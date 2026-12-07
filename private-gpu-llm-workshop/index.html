@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A private GPU model your tools can reach</title>
-<meta name="description" content="A hands-on Field Guide for a small team that wants an OpenAI-compatible model on a GPU it controls: price, VRAM, boot, mmap, router mode, tailnet access, the Python client, evals, and an idle stop. Labs stay in the browser. Independent project by Kevin Phillips.">
+<meta name="description" content="A hands-on Field Guide for a small team that wants an OpenAI-compatible model on a GPU it controls: price, VRAM, boot, mmap, router mode, tailnet access, the Python client, evals, and an idle pod. Labs stay in the browser. Independent project by Kevin Phillips.">
 <meta name="author" content="Kevin Phillips">
 <link rel="canonical" href="https://www.kpphillips.com/ai-workshops/private-gpu-llm-workshop/">
 <meta property="og:title" content="A private GPU model your tools can reach">
@@ -22,7 +22,7 @@
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "name": "A private GPU model your tools can reach",
-  "description": "A hands-on guide for a fictional team that wants an OpenAI-compatible private model: price versus a hosted API, VRAM, storage, loading, router mode, networking, a Python client, evals, and an idle stop.",
+  "description": "A hands-on guide for a fictional team that wants an OpenAI-compatible private model: price versus a hosted API, VRAM, storage, loading, router mode, networking, a Python client, evals, and an idle pod.",
   "url": "https://www.kpphillips.com/ai-workshops/private-gpu-llm-workshop/",
   "author": { "@type": "Person", "name": "Kevin Phillips" },
   "educationalLevel": "Intermediate",
@@ -253,7 +253,7 @@ window.wsTrack=(function(){
     <li><a href="#m5"><span class="n">6</span>Private network</a></li>
     <li><a href="#m6"><span class="n">7</span>Client drop-in</a></li>
     <li><a href="#m7"><span class="n">8</span>Evals</a></li>
-    <li><a href="#m8"><span class="n">9</span>Idle stop</a></li>
+    <li><a href="#m8"><span class="n">9</span>Idle pod</a></li>
     <li><a href="#m9"><span class="n">10</span>Ship gate</a></li>
   </ol>
   <div class="nav-foot">
@@ -275,7 +275,7 @@ window.wsTrack=(function(){
   <h1>A private GPU model your tools can reach</h1>
   <p class="lead">A small team wants an OpenAI-compatible model on a GPU it controls, so tools it already runs can send requests to a host it chose. The price below is why that choice is not a discount.</p>
   <div class="legend" aria-label="Evidence labels">
-    <span><span class="tag q">Quoted</span> a figure from the linked page, read 6 Dec 2026</span>
+    <span><span class="tag q">Quoted</span> a figure from the linked page. Runpod prices re-read 7 Dec 2026. Other quotes read 6 Dec 2026</span>
     <span><span class="tag d">Derived</span> arithmetic on this page</span>
     <span><span class="tag a">Author-reported</span> the author's build notes, Dec 2026, not measured here</span>
     <span><span class="tag i">Illustrative</span> a stand-in, not a measurement</span>
@@ -284,12 +284,14 @@ window.wsTrack=(function(){
     <div class="lab-head"><h2>Price the million tokens</h2><span class="lab-kind">Calculator</span></div>
     <p class="muted">Set the GPU rate, the speed, the share of the hour the GPU is actually generating, and an API output price. Privacy and control do not change the dollars.</p>
     <div class="tbl-wrap"><table>
-      <caption class="cap"><span class="tag q">Quoted</span> Read 6 Dec 2026. Runpod pricing was marked updated 3 Dec 2026. OpenRouter is the model page for <code>qwen/qwen4-35b-a3b</code>.</caption>
+      <caption class="cap"><span class="tag q">Quoted</span> Runpod pricing re-read 7 Dec 2026. That page was still marked updated 3 Dec 2026. OpenRouter was read 6 Dec 2026, model page <code>qwen/qwen4-35b-a3b</code>.</caption>
       <thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Where</th></tr></thead>
       <tbody>
         <tr><td>NVIDIA A40, Secure</td><td class="num">$0.59/hr</td><td><a href="https://www.runpod.io/pricing" target="_blank" rel="noopener noreferrer">Runpod pricing</a></td></tr>
         <tr><td>NVIDIA A40, Community</td><td class="num">$0.35/hr</td><td>Same page, Community offer</td></tr>
         <tr><td>Pod compute</td><td>Billed per second</td><td><a href="https://docs.runpod.io/accounts-billing/billing" target="_blank" rel="noopener noreferrer">Billing overview</a></td></tr>
+        <tr><td>Volume disk while stopped</td><td class="num">$0.20/GB/month</td><td><a href="https://docs.runpod.io/pods/pricing" target="_blank" rel="noopener noreferrer">Pod pricing</a>, read 7 Dec 2026. Kept until the pod is deleted. Running volume disk is $0.10/GB/month.</td></tr>
+        <tr><td>Community A40 capacity, Dec 6</td><td>No A40s that day, so the pod used Secure at about $0.59/hr</td><td><span class="tag a">Author-reported</span> unconfirmed as a standing fact. The catalog still listed both rates on 7 Dec 2026.</td></tr>
         <tr><td>Global volume</td><td>First 100 GB free, then $0.09/GB/month. Requests are billed from the first request.</td><td><a href="https://docs.runpod.io/storage/globalvolume/overview" target="_blank" rel="noopener noreferrer">Global volume overview</a></td></tr>
         <tr><td>Network volume</td><td class="num">$0.07/GB/month</td><td>Under 1 TB, no free tier. <a href="https://docs.runpod.io/storage/network-volumes" target="_blank" rel="noopener noreferrer">Network volumes</a></td></tr>
         <tr><td>Hosted output, page headline</td><td class="num">$0.04 in / $0.30 out per 1M</td><td><a href="https://openrouter.ai/qwen/qwen4-35b-a3b" target="_blank" rel="noopener noreferrer">OpenRouter</a></td></tr>
@@ -297,14 +299,14 @@ window.wsTrack=(function(){
         <tr><td>Cheapest standard output on that table</td><td class="num">$0.30 per 1M</td><td>Venice. A separate Flex tier lists $0.18 out.</td></tr>
       </tbody>
     </table></div>
-    <p class="cap"><span class="tag a">Author-reported</span> December 2026 notes: NVIDIA A40 48 GB, Qwen4-35B-A3B (mixture of experts, about 3B active) at Q4_K_M, about 90 to 92 tokens per second after the load fix. <span class="tag d">Derived</span> formula on this page:</p>
+    <p class="cap"><span class="tag a">Author-reported</span> December 2026 notes: NVIDIA A40 48 GB, Qwen4-35B-A3B (mixture of experts, about 3B active) at Q4_K_M. A later Dec 6 note is about 86 tokens per second after warmup. An earlier note was about 90 to 92 after the load fix. <span class="tag d">Derived</span> formula on this page:</p>
     <pre><code>$ / 1M output = ($ / hour) / (tok/s * 3600 * utilization) * 1000000</code></pre>
     <div class="row">
       <label class="field"><span>GPU $ per hour</span>
         <input type="number" id="gpuRate" min="0.01" max="20" step="0.01" value="0.59" aria-describedby="gpuHint">
       </label>
       <label class="field"><span>Tokens per second</span>
-        <input type="number" id="toks" min="0.1" max="2000" step="0.1" value="92">
+        <input type="number" id="toks" min="0.1" max="2000" step="0.1" value="86">
       </label>
       <label class="field grow"><span>Utilization <b class="num" id="utilVal">30%</b></span>
         <input type="range" id="util" min="5" max="100" step="5" value="30" aria-valuemin="5" aria-valuemax="100" aria-valuenow="30" aria-valuetext="30 percent">
@@ -313,7 +315,7 @@ window.wsTrack=(function(){
         <input type="number" id="apiPrice" min="0.01" max="100" step="0.01" value="0.30">
       </label>
     </div>
-    <p class="faint" id="gpuHint">Quoted anchors: Secure 0.59, Community 0.35. Author-reported speed to type back in: 92.</p>
+    <p class="faint" id="gpuHint">Quoted anchors, re-read 7 Dec 2026: Secure 0.59, Community 0.35. Later author-reported speed to type back in: 86. Earlier report: 92.</p>
     <div class="checks">
       <label><input type="checkbox" id="wantPrivacy"> Privacy matters: prompts and files stay inside the boundary you chose</label>
       <label><input type="checkbox" id="wantControl"> Control matters: you pin the model file and the server build</label>
@@ -328,10 +330,10 @@ window.wsTrack=(function(){
 <section class="mod" id="m1" data-mod="1">
   <div class="tick" aria-hidden="true"></div>
   <h2>Fit it in VRAM</h2>
-  <p class="lead">The author's build kept a Q4_K_M file of about 33 GB, vision projector included, and a 131,072-token q8_0 cache, all inside a 48 GB card. The bar keeps that file as one reported block and lets the cache move.</p>
+  <p class="lead">The author's notes, unconfirmed on this page, describe a Q4_K_M file of about 33 GB, vision projector included, and a 131,072-token q8_0 cache, all inside a 48 GB card. The bar keeps that file as one reported block and lets the cache move.</p>
   <div class="lab">
     <div class="lab-head"><h3>Budget the 48 GB card</h3><span class="lab-kind">Stack</span></div>
-    <p class="muted">The file size is the author's round number. The KV line uses a constant chosen so 131,072 tokens at q8_0 draw 12 GB on this page.</p>
+    <p class="muted">The file size is the author's round number. The 131,072-token option is that same unconfirmed note. The KV line uses a constant chosen so that option draws 12 GB on this page.</p>
     <div class="row">
       <label class="field"><span>Context tokens</span>
         <select id="ctx" aria-label="Context tokens">
@@ -352,7 +354,7 @@ window.wsTrack=(function(){
       </label>
     </div>
     <canvas class="fig" id="vramCanvas" data-h="168" role="img" aria-label="Stacked budget of the author-reported model file and an illustrative KV cache against 48 GB."></canvas>
-    <p class="cap"><span class="tag a">Author-reported</span> weights + mmproj, about 33 GB, not split further here. <span class="tag i">Illustrative</span> KV. Card size matches the A40 48 GB line.</p>
+    <p class="cap"><span class="tag a">Author-reported</span> weights + mmproj, about 33 GB, not split further here. The 131,072 context is unconfirmed. <span class="tag i">Illustrative</span> KV. Card size matches the A40 48 GB line.</p>
     <div class="row"><button class="btn" id="vramRun" type="button">Read the budget</button></div>
     <div class="out" id="vramOut" aria-live="polite"></div>
   </div>
@@ -378,8 +380,22 @@ chmod +x /tmp/bin/*
 export LD_LIBRARY_PATH=/tmp/bin</code></pre>
   <div class="lab">
     <div class="lab-head"><h3>Order the boot</h3><span class="lab-kind">Sequence</span></div>
-    <p class="muted">The script above is the working order. Put the four steps in that order, then read why a swap breaks boot.</p>
+    <p class="muted">The script above is the working order. Put the four steps in that order, then say how you would find the pod after a migrate.</p>
     <ol class="place" id="bootList"></ol>
+    <div class="row">
+      <label class="field"><span>After a migrate, find the pod</span>
+        <select id="findPod" aria-label="How to find the pod after a migrate">
+          <option value="id">By the old pod id</option>
+          <option value="name" selected>By the pod name</option>
+        </select>
+      </label>
+      <label class="field"><span>Tailscale state directory</span>
+        <select id="tsState" aria-label="Where Tailscale state is stored">
+          <option value="disk">On the container disk</option>
+          <option value="volume" selected>On /workspace</option>
+        </select>
+      </label>
+    </div>
     <div class="row"><button class="btn" id="bootRun" type="button">Read this order</button></div>
     <div class="out" id="bootOut" aria-live="polite"></div>
   </div>
@@ -388,7 +404,7 @@ export LD_LIBRARY_PATH=/tmp/bin</code></pre>
 <section class="mod" id="m3" data-mod="3">
   <div class="tick" aria-hidden="true"></div>
   <h2>The mmap trap</h2>
-  <p class="lead">Default loading mapped the file and still read some tensors later, so a model already in VRAM waited on the object-backed volume. The author's December 2026 notes record 0.8 to 0.9 tokens per second that way, and 90 to 92 after the fix.</p>
+  <p class="lead">Default loading mapped the file and still read some tensors later, so a model already in VRAM waited on the object-backed volume. The author's December 2026 notes record 0.8 to 0.9 tokens per second that way, an earlier 90 to 92 after the load fix, and a later Dec 6 note of about 86 after warmup.</p>
   <div class="codehead"><span class="faint">ini, working keys</span><button class="btn ghost sm" type="button" data-copy="goodIni">Copy</button></div>
   <pre id="goodIni"><code>load-mode = none
 lazy-mode = off</code></pre>
@@ -421,17 +437,32 @@ no-mmap = true</code></pre>
 <section class="mod" id="m4" data-mod="4">
   <div class="tick" aria-hidden="true"></div>
   <h2>Router mode</h2>
-  <p class="lead">Router mode is llama-server with a preset file and no model argument on the command line. The JSON <code>model</code> field selects a section, and <code>--models-max 1</code> unloads the least recently used preset before another one loads.</p>
-  <div class="codehead"><span class="faint">bash</span><button class="btn ghost sm" type="button" data-copy="serveSh">Copy</button></div>
-  <pre id="serveSh"><code>LD_LIBRARY_PATH=/tmp/bin /tmp/bin/llama-server \
+  <p class="lead">The author's notes, unconfirmed on this page, name llama-server in router mode: a preset file, no model argument, and <code>--models-max 1</code>. The JSON <code>model</code> field is how that project's README says a request picks a section.</p>
+  <div class="codehead"><span class="faint">bash, env file</span><button class="btn ghost sm" type="button" data-copy="serveSh">Copy</button></div>
+  <pre id="serveSh"><code># Author's sketch of the server, unconfirmed. The key is not an argument.
+# Write /workspace/secrets/api.env in an editor as one line:
+# LLAMA_API_KEY=&lt;YOUR_API_KEY&gt;
+# Then source it. The secret stays out of the process list.
+set -a
+. /workspace/secrets/api.env
+set +a
+LD_LIBRARY_PATH=/tmp/bin exec /tmp/bin/llama-server \
   --models-preset /workspace/models.ini \
   --models-max 1 \
-  --api-key &lt;YOUR_API_KEY&gt; \
+  --host 127.0.0.1 \
+  --port 8000</code></pre>
+  <div class="codehead"><span class="faint">bash, stdin</span><button class="btn ghost sm" type="button" data-copy="serveStdin">Copy</button></div>
+  <pre id="serveStdin"><code># Or read one line from stdin into the environment the README names for --api-key.
+IFS= read -r LLAMA_API_KEY
+export LLAMA_API_KEY
+LD_LIBRARY_PATH=/tmp/bin exec /tmp/bin/llama-server \
+  --models-preset /workspace/models.ini \
+  --models-max 1 \
   --host 127.0.0.1 \
   --port 8000</code></pre>
   <div class="lab">
     <div class="lab-head"><h3>Route one request</h3><span class="lab-kind">Preset file</span></div>
-    <p class="muted">Both sections are the same base file at two context lengths. Edit them, type a model id, and read which preset the request hits.</p>
+    <p class="muted">Both sections are the same base file. The 131,072 context in the long preset is the author's unconfirmed note. Edit them, type a model id, and read which preset the request hits.</p>
     <label class="field"><span>models.ini</span>
       <textarea id="ini" aria-label="models.ini" spellcheck="false"></textarea>
     </label>
@@ -450,7 +481,7 @@ no-mmap = true</code></pre>
   <h2>Private networking</h2>
   <p class="lead">Binding to 127.0.0.1 does not publish the port on the tailnet address. What you put in front of that port decides the trust boundary.</p>
   <div class="codehead"><span class="faint">bash</span><button class="btn ghost sm" type="button" data-copy="netSh">Copy</button></div>
-  <pre id="netSh"><code>tailscaled --tun=userspace-networking &amp;
+  <pre id="netSh"><code>tailscaled --tun=userspace-networking --statedir=/workspace/tailscale &amp;
 tailscale up --auth-key=&lt;TAILSCALE_AUTH_KEY&gt;
 tailscale serve --bg 8000</code></pre>
   <div class="lab">
@@ -460,6 +491,10 @@ tailscale serve --bg 8000</code></pre>
     <label class="field"><span>Fix for the unreachable loopback server</span>
       <select id="fixPick" aria-label="Fix for the unreachable loopback server"></select>
     </label>
+    <div class="checks">
+      <label><input type="checkbox" id="sshBackup"> A second session already signed in with the backup key</label>
+      <label><input type="checkbox" id="sshLock"> Lock SSH to key-only on this pass</label>
+    </div>
     <div class="row"><button class="btn" id="netRun" type="button">Read the boundary</button></div>
     <div class="out" id="netOut" aria-live="polite"></div>
   </div>
@@ -469,12 +504,18 @@ tailscale serve --bg 8000</code></pre>
   <div class="tick" aria-hidden="true"></div>
   <h2>Client drop-in</h2>
   <p class="lead">The OpenAI Python package only needs a <code>/v1</code> base URL and a bearer token to reach this server. Chat Completions and Responses are two paths on that same root.</p>
+  <div class="codehead"><span class="faint">bash</span><button class="btn ghost sm" type="button" data-copy="pyEnv">Copy</button></div>
+  <pre id="pyEnv"><code>IFS= read -r LLM_API_KEY
+export LLM_API_KEY
+export LLM_BASE_URL="http://&lt;PRIVATE_HOST&gt;:8000/v1"
+python client.py</code></pre>
   <div class="codehead"><span class="faint">python</span><button class="btn ghost sm" type="button" data-copy="pySh">Copy</button></div>
-  <pre id="pySh"><code>from openai import OpenAI
+  <pre id="pySh"><code>import os
+from openai import OpenAI
 
 client = OpenAI(
-    base_url="http://&lt;PRIVATE_HOST&gt;:8000/v1",
-    api_key="&lt;YOUR_API_KEY&gt;",
+    base_url=os.environ.get("LLM_BASE_URL", "http://&lt;PRIVATE_HOST&gt;:8000/v1"),
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 client.chat.completions.create(
@@ -503,8 +544,35 @@ client.responses.create(
         </select>
       </label>
     </div>
+    <div class="row">
+      <label class="field"><span>How the key is passed</span>
+        <select id="keyPath" aria-label="How the API key is passed">
+          <option value="stdin" selected>stdin into the environment</option>
+          <option value="envfile">env file sourced, not on the command line</option>
+          <option value="argv">--api-key on the command line</option>
+        </select>
+      </label>
+      <label class="field"><span>If the private pod is down</span>
+        <select id="downMode" aria-label="What happens if the private pod is down">
+          <option value="error" selected>Error and stop</option>
+          <option value="fallback">Fall back to a hosted API</option>
+        </select>
+      </label>
+    </div>
     <div class="row"><button class="btn" id="clientRun" type="button">Show the request</button></div>
     <div class="out" id="clientOut" aria-live="polite"></div>
+  </div>
+  <div class="lab">
+    <div class="lab-head"><h3>Wait out the warmup</h3><span class="lab-kind">Timeout</span></div>
+    <p class="muted">Set a client timeout. The author's Dec 6 notes, unconfirmed here, say about 44 seconds until the server answers, then about 5 minutes to load, about 6 minutes in all, then about 86 tokens per second.</p>
+    <div class="row">
+      <label class="field"><span>Client timeout (seconds)</span>
+        <input type="number" id="warmupTimeout" min="30" max="1800" step="30" value="300">
+      </label>
+      <label class="checks"><span><input type="checkbox" id="warmupHelper"> Run a warmup helper before the client request</span></label>
+    </div>
+    <div class="row"><button class="btn" id="warmupRun" type="button">Read this timeout</button></div>
+    <div class="out" id="warmupOut" aria-live="polite"></div>
   </div>
 </section>
 
@@ -517,7 +585,7 @@ client.responses.create(
   - id: openai:chat:qwen4-q4
     config:
       apiBaseUrl: http://&lt;PRIVATE_HOST&gt;:8000/v1
-      apiKey: &lt;YOUR_API_KEY&gt;
+      apiKeyEnvar: LLM_API_KEY
 prompts:
   - "Reply as JSON with one key, line, whose value builds a csv.DictReader from a file object named f."
 tests:
@@ -528,7 +596,9 @@ tests:
       - type: contains
         value: csv.DictReader</code></pre>
   <div class="codehead"><span class="faint">bash</span><button class="btn ghost sm" type="button" data-copy="evalSh">Copy</button></div>
-  <pre id="evalSh"><code>npx promptfoo@latest eval --no-cache</code></pre>
+  <pre id="evalSh"><code>IFS= read -r LLM_API_KEY
+export LLM_API_KEY
+npx promptfoo@latest eval --no-cache</code></pre>
   <div class="lab">
     <div class="lab-head"><h3>Assert on a canned reply</h3><span class="lab-kind">Checks</span></div>
     <p class="muted">These replies were written for this page. Turn asserts on, pick a reply, and read pass or fail.</p>
@@ -547,10 +617,13 @@ tests:
 
 <section class="mod" id="m8" data-mod="8">
   <div class="tick" aria-hidden="true"></div>
-  <h2>Idle auto-stop</h2>
-  <p class="lead">Runpod bills a running pod per second, including minutes at 0% GPU utilization. The author's watcher stops the pod after a stretch of zeros so the rest of the window is not billed.</p>
-  <div class="codehead"><span class="faint">bash</span><button class="btn ghost sm" type="button" data-copy="idleSh">Copy</button></div>
-  <pre id="idleSh"><code># Sketch of the author's watcher. Poll every 60s. Stop after LIMIT minutes at 0%.
+  <h2>Idle the pod</h2>
+  <p class="lead">Runpod bills a running pod per second, including minutes at 0% GPU utilization. Stopping releases the GPU and can leave the pod, and the author's Dec 6 notes say that stranded pod still cost money.</p>
+  <div class="codehead"><span class="faint">bash, unconfirmed sketch</span><button class="btn ghost sm" type="button" data-copy="idleSh">Copy</button></div>
+  <pre id="idleSh"><code># Unconfirmed sketch from the author's Dec 6 notes. Not a captured script.
+# Poll every 60s. After LIMIT minutes at 0%, delete the pod.
+# runpodctl pod stop only releases the GPU. Volume disk is still billed while stopped.
+# runpodctl pod delete terminates the pod. A global volume at /workspace is kept.
 LIMIT=20
 ZERO=0
 while true; do
@@ -561,14 +634,14 @@ while true; do
     ZERO=0
   fi
   if [ "$ZERO" -ge "$LIMIT" ]; then
-    runpodctl stop pod "$RUNPOD_POD_ID"
+    runpodctl pod delete "$RUNPOD_POD_ID"
     exit 0
   fi
   sleep 60
 done</code></pre>
   <div class="lab">
     <div class="lab-head"><h3>Bill the quiet minutes</h3><span class="lab-kind">Timeline</span></div>
-    <p class="muted">The window is 180 minutes. The pattern is a fiction. The dollars use the per-second rate times the minutes before the stop.</p>
+    <p class="muted">The window is 180 minutes. The pattern is a fiction. The GPU dollars use the per-second rate times the minutes before the idle action.</p>
     <div class="row">
       <label class="field grow"><span>Idle limit <b class="num" id="idleVal">20 min</b></span>
         <input type="range" id="idleLimit" min="5" max="60" step="5" value="20" aria-valuemin="5" aria-valuemax="60" aria-valuenow="20" aria-valuetext="20 minutes">
@@ -583,6 +656,12 @@ done</code></pre>
       <label class="field"><span>GPU $ per hour</span>
         <input type="number" id="idleRate" min="0.01" max="20" step="0.01" value="0.59">
       </label>
+      <label class="field"><span>Idle action</span>
+        <select id="idleAction" aria-label="Idle action">
+          <option value="stop">runpodctl pod stop</option>
+          <option value="delete" selected>runpodctl pod delete</option>
+        </select>
+      </label>
     </div>
     <div class="row"><button class="btn" id="idleRun" type="button">Read the bill</button></div>
     <div class="out" id="idleOut" aria-live="polite"></div>
@@ -595,7 +674,7 @@ done</code></pre>
   <p class="lead">Tick a line when you can do it from this page. There is no score.</p>
   <ul class="gate" id="gate"></ul>
   <p class="count" id="gateCount" role="status">0 ticked.</p>
-  <div class="limit"><span class="ttl">One honest limitation</span> This loses on dollars per token at low and medium volume: at the author's 92 tokens per second, the Secure rate is $1.78 per million output tokens even at full utilization, against about $0.30 to $0.36 on standard API routing and $0.18 on the separate Flex tier, and the idle minutes, the compile, and the cold GGUF read are extra cost. Model files move fast, so a pinned build is a choice you have to remake, and nothing on this page was measured against a live GPU.</div>
+  <div class="limit"><span class="ttl">One honest limitation</span> This loses on dollars per token at low and medium volume: at the later author report of about 86 tokens per second, the Secure rate is $1.91 per million output tokens even at full utilization, against about $0.30 to $0.36 on standard API routing and $0.18 on the separate Flex tier, and an earlier author report of about 92 tokens per second was $1.78 on the same formula. Idle minutes, a stranded stopped pod, the compile, and the cold read are extra cost, model files move fast, and nothing on this page was measured against a live GPU.</div>
 </section>
 
 </div>
@@ -611,7 +690,7 @@ done</code></pre>
 <footer>
   <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Runpod, Alibaba, the Qwen team, the llama.cpp project, ggml, Tailscale, Promptfoo, OpenAI, OpenRouter, or NVIDIA. Names belong to their owners.</p>
   <p>Usage and terms: <a href="https://www.runpod.io/legal/terms-of-service" target="_blank" rel="noopener noreferrer">Runpod terms of service</a>, <a href="https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service" target="_blank" rel="noopener noreferrer">Alibaba Cloud product terms</a>, <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Qwen4-35B-A3B Apache-2.0 license</a>, <a href="https://github.com/ggml-org/llama.cpp/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">llama.cpp / ggml LICENSE</a>, <a href="https://tailscale.com/terms" target="_blank" rel="noopener noreferrer">Tailscale terms</a>, <a href="https://github.com/promptfoo/promptfoo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Promptfoo LICENSE</a>, <a href="https://openai.com/policies/usage-policies" target="_blank" rel="noopener noreferrer">OpenAI usage policies</a>, <a href="https://openrouter.ai/terms" target="_blank" rel="noopener noreferrer">OpenRouter terms</a>, <a href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/" target="_blank" rel="noopener noreferrer">NVIDIA terms of service</a>.</p>
-  <p>Labs on this page are simulated in the browser. Nothing is sent, and the page does not start a GPU. Figures were checked on 6 Dec 2026 against the Runpod pricing page (marked updated 3 Dec 2026), the Runpod billing overview, the global volume overview, the network volume page, the OpenRouter model page, the Qwen4-35B-A3B model card, the llama.cpp server README, the Promptfoo OpenAI provider and deterministic-assert docs, and the Tailscale userspace-networking and serve docs. The author's build notes are from December 2026 and are labeled author-reported, not measured here. Prices and docs change.</p>
+  <p>Labs on this page are simulated in the browser. Nothing is sent, and the page does not start a GPU. Runpod pricing, pod pricing, Manage Pods, and the global volume overview were re-read on 7 Dec 2026. The pricing page was still marked updated 3 Dec 2026. On 6 Dec 2026 this page was also checked against the Runpod billing overview, the network volume page, the OpenRouter model page, the Qwen4-35B-A3B model card, the llama.cpp server README, the Promptfoo OpenAI provider and deterministic-assert docs, and the Tailscale userspace-networking, serve, and tailscaled docs. The author's build notes, including the Dec 6 field notes, are labeled author-reported, not measured here. Prices and docs change.</p>
   <p><a href="../privacy/">Privacy</a>: this page uses cookie-free analytics and collects no personal data. It does not ask for a live key, and nothing you type is sent. Simulated outputs say "illustrative, not measurements".</p>
 </footer>
 <script>
@@ -621,7 +700,9 @@ done</code></pre>
 
   var FILE_GB = 33;
   var CARD_GB = 48;
-  var AUTHOR_TPS = 92;
+  var AUTHOR_TPS = 86;
+  var PRIOR_TPS = 92;
+  var WARM_S = 360;
   var SECURE = 0.59;
   var KIB = { f16: 192, q8_0: 96, q4_0: 48 };
   var BOOT = [
@@ -672,6 +753,7 @@ done</code></pre>
     '[qwen4-q4-long]',
     'model = /workspace/models/qwen4-35b-a3b-Q4_K_M.gguf',
     'mmproj = /workspace/models/mmproj.gguf',
+    '; ctx-size 131072 is the author\'s unconfirmed note, not a measurement on this page',
     'ctx-size = 131072',
     ''
   ].join('\n');
@@ -868,15 +950,17 @@ done</code></pre>
     var util = num($('#util'), 30, 5, 100) / 100;
     var api = num($('#apiPrice'), 0.30, 0.01, 100);
     var host = perM(rate, tps, util);
-    var anchor = [1, 0.3, 0.1].map(function (u) { return money(perM(SECURE, AUTHOR_TPS, u)); });
+    var later = [1, 0.3, 0.1].map(function (u) { return money(perM(SECURE, AUTHOR_TPS, u)); });
+    var earlier = [1, 0.3, 0.1].map(function (u) { return money(perM(SECURE, PRIOR_TPS, u)); });
     var live = [1, 0.3, 0.1].map(function (u) { return money(perM(rate, tps, u)); });
     var loses = host > api;
     var html = SIM;
     html += '<h4>' + (loses ? 'Not for price.' : 'These inputs beat the API price you typed.') + ' ' + TG.d + '</h4>';
     html += '<p>At the slider, host ' + money(host) + ' per 1M output tokens, API ' + money(api) + '.</p>';
     html += '<p>Same rate and speed at 100%, 30%, and 10% utilization: ' + live.join(', ') + '.</p>';
-    html += '<p>Author-reported 92 tok/s on the Secure $0.59 rate, same three utilizations: ' + anchor.join(', ') + '. ' + TG.a + ' ' + TG.d + '</p>';
-    if (!loses) html += '<p>Type 92 and 0.59 to land back on the author\'s point, which loses to a $0.30 to $0.36 API output price.</p>';
+    html += '<p>Later author report, Dec 6, about 86 tok/s on the Secure $0.59 rate, same three utilizations: ' + later.join(', ') + '. ' + TG.a + ' ' + TG.d + '</p>';
+    html += '<p>Earlier author report, about 92 tok/s on that same rate: ' + earlier.join(', ') + '. ' + TG.a + ' ' + TG.d + '</p>';
+    if (!loses) html += '<p>Type 86 and 0.59 to land back on the later author report, which still loses to a $0.30 to $0.36 API output price.</p>';
     html += '<h4>What the toggles change ' + TG.d + '</h4>';
     if ($('#wantPrivacy').checked) html += '<p>Privacy is on: prompts and files stay on the host you chose. A hosted API receives them.</p>';
     else html += '<p>Privacy is off in this run. Turning it on does not change the dollars.</p>';
@@ -902,7 +986,7 @@ done</code></pre>
     html += '<p>Sum <span class="num">' + gb(used) + ' GB</span> against the <span class="num">48 GB</span> card.</p>';
     if (free >= 0) html += '<p class="ok">Fits, with <span class="num">' + gb(free) + ' GB</span> unused on this illustration.</p>';
     else html += '<p class="bad">Does not fit. Over the card by <span class="num">' + gb(-free) + ' GB</span> on this illustration.</p>';
-    html += '<p>The author\'s reported point is 131,072 tokens at q8_0, in VRAM, beside the 33 GB file. That point is 12 GB of KV and 45 GB total on this constant. ' + TG.a + '</p>';
+    html += '<p>The author\'s unconfirmed note is 131,072 tokens at q8_0, beside the 33 GB file. On this page\'s constant that point is 12 GB of KV and 45 GB total. It is not a measurement. ' + TG.a + '</p>';
     html += '<p class="muted">The README lists more KV types than these three, and q8_0 has block overhead this constant ignores. The server README default for the cache type is f16.</p>';
     $('#vramOut').innerHTML = html;
     paintVram();
@@ -943,6 +1027,12 @@ done</code></pre>
       ? '<p>This order matches the boot in the author\'s notes: compile where you can execute, persist on the volume, copy back, then set <code>LD_LIBRARY_PATH</code>.</p>'
       : '<p>The working order is compile, persist, copy back, then <code>LD_LIBRARY_PATH</code>. Running from <code>/workspace/bin</code> fails because that mount will not execute the binary.</p>';
     html += '<p class="muted">Author-reported: the volume is noexec. ' + TG.a + ' Quoted from the global volume docs: object-backed storage, and permission bits cannot be set. ' + TG.q + ' Container disk is temporary. ' + TG.q + '</p>';
+    html += '<h4>After a migrate ' + TG.a + '</h4>';
+    html += '<p>Author-reported Dec 6, unconfirmed here: a migrate changed the pod id and the address. Only <code>/workspace</code> was still there.</p>';
+    if ($('#findPod').value === 'name') html += '<p class="ok">Look the pod up by the name from <code>runpodctl pod create --name</code>. <code>runpodctl pod list</code> is the current list command. The old id is not the new pod. ' + TG.q + '</p>';
+    else html += '<p class="bad">The old id does not survive a migrate in the author\'s notes. List pods and match the name.</p>';
+    if ($('#tsState').value === 'volume') html += '<p class="ok">Tailscale state is on the volume. The tailscaled docs name <code>--statedir</code> for keys and node state. Point that directory at <code>/workspace/tailscale</code> so a new pod keeps the same tailnet identity. ' + TG.q + '</p>';
+    else html += '<p class="bad">Container disk is cleared when the pod stops. State left there is a new tailnet node after a migrate.</p>';
     $('#bootOut').innerHTML = html;
   });
 
@@ -961,7 +1051,7 @@ done</code></pre>
     html += '<h4>' + (fixed ? 'Working pair' : 'Slow path') + ' ' + TG.a + '</h4>';
     html += '<p><code>load-mode = ' + esc(load) + '</code>, <code>lazy-mode = ' + esc(lazy) + '</code>.</p>';
     if (fixed) {
-      html += '<p>Author-reported after this pair: about 90 to 92 tokens per second. At 92 tokens per second, a reciprocal is <span class="num">10.9 ms</span> per token. ' + TG.d + '</p>';
+      html += '<p>Author-reported after this pair: an earlier note of about 90 to 92 tokens per second, and a later Dec 6 note of about 86 after warmup. At 86 tokens per second, a reciprocal is <span class="num">' + (1000 / AUTHOR_TPS).toFixed(1) + ' ms</span> per token. ' + TG.d + '</p>';
       html += '<p>The cost is a one-time read of the GGUF on the first request. Warm that request before any latency check.</p>';
     } else {
       html += '<p>Author-reported with default mmap and lazy reads: 0.8 to 0.9 tokens per second, and about 1,060 ms per token. This page does not force those two figures to be reciprocals of each other.</p>';
@@ -1016,7 +1106,7 @@ done</code></pre>
     var swapped = loadedModel && loadedModel !== hit.name;
     html += '<p>Request model <code>' + esc(want) + '</code> matches preset <code>' + esc(hit.name) + '</code>.</p>';
     html += '<p>model path: <code>' + esc(opt('model')) + '</code></p>';
-    html += '<p>ctx-size: <span class="num">' + esc(opt('ctx-size')) + '</span>. load-mode: <code>' + esc(opt('load-mode')) + '</code>. lazy-mode: <code>' + esc(opt('lazy-mode')) + '</code>.</p>';
+    html += '<p>ctx-size: <span class="num">' + esc(opt('ctx-size')) + '</span>. A 131072 value is the author\'s unconfirmed note, not a measured maximum. load-mode: <code>' + esc(opt('load-mode')) + '</code>. lazy-mode: <code>' + esc(opt('lazy-mode')) + '</code>.</p>';
     if (!loadedModel) html += '<p>Nothing was loaded on this page yet. With <code>--models-max 1</code> this preset becomes the one resident model. A later request for the other preset unloads it first.</p>';
     else if (swapped) html += '<p>Swap: unload <code>' + esc(loadedModel) + '</code> (least recently used) and load <code>' + esc(hit.name) + '</code>. The README says <code>--models-max</code> limits how many models are loaded at once, least recently used first. The first request after the swap pays the cold GGUF read.</p>';
     else html += '<p>Already the resident preset on this page. No unload.</p>';
@@ -1050,6 +1140,13 @@ done</code></pre>
     else if (fix === 'public') html += '<p>Reachable from the public internet. That is a wider boundary than the tailnet, and it is the one the author\'s build avoided.</p>';
     else html += '<p>Userspace networking does not create a tun device, so there is no tailnet address in the kernel to bind. The port stays unpublished. Binding the tailnet address is the alternative only when a kernel tun exists, and then the listener itself sits on the tailnet, which is wider than loopback plus a proxy.</p>';
     html += '<p class="muted">Quoted: <code>--tun=userspace-networking</code> on tailscaled, and serve as a tailnet proxy whose HTTP target is 127.0.0.1. ' + TG.q + '</p>';
+    var backup = $('#sshBackup').checked;
+    var lock = $('#sshLock').checked;
+    html += '<h4>SSH ' + TG.a + '</h4>';
+    html += '<p>Author-reported Dec 6: locking SSH to keys before a backup key was proven almost closed the door.</p>';
+    if (lock && !backup) html += '<p class="bad">Key-only is selected, and the backup key is not confirmed. Stop. Sign in with that key in a second session first.</p>';
+    else if (lock && backup) html += '<p class="ok">Backup key works, then key-only. That is the order in the author\'s notes.</p>';
+    else html += '<p>Key-only is not selected yet. Confirm the backup key before you turn passwords off.</p>';
     $('#netOut').innerHTML = html;
   });
 
@@ -1073,8 +1170,28 @@ done</code></pre>
     html += '<h4>Stand-in response ' + TG.i + '</h4>';
     html += '<pre><code>' + esc(fake) + '</code></pre>';
     html += '<p>Shortened on purpose. The README shows <code>response.output_text</code> for Responses, and a <code>choices</code> message for Chat Completions. This is not a captured body.</p>';
-    html += '<p class="muted">Bearer auth matches the README curl examples. The router uses the <code>model</code> field. Nothing left this browser.</p>';
+    var keyPath = $('#keyPath').value;
+    html += '<h4>Key path ' + TG.d + '</h4>';
+    if (keyPath === 'argv') html += '<p class="bad"><code>--api-key</code> on the command line puts the secret in the process list, including <code>--api-key "$(cat ...)"</code>. Read it from stdin or source an env file instead. The README name for that variable is <code>LLAMA_API_KEY</code>.</p>';
+    else if (keyPath === 'envfile') html += '<p class="ok">An env file sourced with <code>set -a</code> puts <code>LLAMA_API_KEY</code> in the environment, not in argv. Write the file in an editor. Do not build it with a command that includes the secret.</p>';
+    else html += '<p class="ok"><code>IFS= read -r</code> takes the key from stdin. <code>export</code> hands it to the process as an environment variable. The process list shows the variable name, not the secret.</p>';
+    if ($('#downMode').value === 'fallback') html += '<h4>Pod down ' + TG.d + '</h4><p class="bad">Fail open. The private request would be sent to a hosted API. That leaves the boundary. A private job has to error and stop.</p>';
+    else html += '<h4>Pod down ' + TG.d + '</h4><p class="ok">Fail closed. The pod is down, the request errors, and nothing is sent to a hosted API.</p>';
+    html += '<p class="muted">Bearer auth matches the README curl examples. The router uses the <code>model</code> field. Nothing left this browser. The key typed above is only drawn on this page.</p>';
     $('#clientOut').innerHTML = html;
+  });
+
+  $('#warmupRun').addEventListener('click', function () {
+    var timeout = num($('#warmupTimeout'), 300, 1, 3600);
+    var helper = $('#warmupHelper').checked;
+    var html = SIM;
+    html += '<h4>Warmup ' + TG.a + ' ' + TG.i + '</h4>';
+    html += '<p>Author-reported Dec 6, unconfirmed here: about 44 seconds until the server answers, then about 5 minutes to load the model, about 6 minutes total, then about 86 tokens per second.</p>';
+    html += '<p>This page treats that warmup as <span class="num">' + WARM_S + '</span> seconds.</p>';
+    if (helper) html += '<p class="ok">The helper runs first and waits out the warmup. The client timeout of <span class="num">' + timeout + ' s</span> then covers only the generation request, so this setup succeeds on the simulation.</p>';
+    else if (timeout < WARM_S) html += '<p class="bad">Fail. A <span class="num">' + timeout + ' s</span> timeout ends before the <span class="num">' + WARM_S + ' s</span> warmup. A 300 second timeout is the one the author raised to 600.</p>';
+    else html += '<p class="ok">The timeout of <span class="num">' + timeout + ' s</span> is longer than the ' + WARM_S + ' second warmup, so the simulated request stays open until the model answers. The author raised the timeout from 300 seconds to 600.</p>';
+    $('#warmupOut').innerHTML = html;
   });
 
   $('#sample').innerHTML = SAMPLES.map(function (s) {
@@ -1137,7 +1254,7 @@ done</code></pre>
     var sim = idleSim(pattern, limit);
     var cost = sim.billed / 60 * rate;
     var full = 180 / 60 * rate;
-    var names = { busy: 'Busy', idle: 'Idle, still billed', stopped: 'Stopped, not billed' };
+    var names = { busy: 'Busy', idle: 'Idle, GPU still billed', stopped: 'GPU released' };
     var html = SIM;
     html += '<h4>180 minute window ' + TG.i + ' ' + TG.d + '</h4>';
     html += '<div class="tbar" aria-hidden="true">';
@@ -1149,13 +1266,16 @@ done</code></pre>
       html += '<li>' + names[g.k] + ': <span class="num">' + g.n + ' min</span></li>';
     });
     html += '</ul>';
-    html += '<p>Billed minutes before the stop: <span class="num">' + sim.billed + '</span>. Cost <span class="num">' + money(cost) + '</span> at ' + money(rate) + ' per hour.</p>';
+    html += '<p>GPU minutes before the idle action: <span class="num">' + sim.billed + '</span>. GPU cost <span class="num">' + money(cost) + '</span> at ' + money(rate) + ' per hour.</p>';
     html += '<p>The same window with no watcher: <span class="num">180 min</span>, <span class="num">' + money(full) + '</span>. The difference is <span class="num">' + money(full - cost) + '</span>.</p>';
-    if (pattern === 'gap' && sim.stoppedAt !== null && sim.stoppedAt < 50) html += '<p>The gap is 30 minutes. This limit stops the pod before the second job, so that job needs a new start.</p>';
+    if (pattern === 'gap' && sim.stoppedAt !== null && sim.stoppedAt < 50) html += '<p>The gap is 30 minutes. This limit takes the idle action before the second job, so that job needs a new pod.</p>';
     else if (pattern === 'gap') html += '<p>This limit is longer than the 30 minute gap, so the second job still runs on the same pod, and the idle gap is billed.</p>';
-    else if (pattern === 'steady') html += '<p>Utilization never hits zero, so the watcher does not stop the pod. You pay the whole window.</p>';
-    else html += '<p>The 25 minute job is busy. The next ' + limit + ' minutes are idle and still billed. Then the pod is stopped.</p>';
-    html += '<p class="muted">Per-second billing is quoted from the Runpod billing overview. The 60 second poll and the 20 minute default are the author\'s watcher. ' + TG.q + ' ' + TG.a + ' The pattern itself was written for this page.</p>';
+    else if (pattern === 'steady') html += '<p>Utilization never hits zero, so the watcher does not act. You pay the whole window.</p>';
+    else html += '<p>The 25 minute job is busy. The next ' + limit + ' minutes are idle and the GPU is still billed. Then the idle action runs.</p>';
+    if ($('#idleAction').value === 'stop') html += '<p class="bad"><code>runpodctl pod stop</code> releases the GPU. Manage Pods, read 7 Dec 2026, says volume disk is still charged while stopped, and to terminate the pod if you do not need to retain the environment. Pod pricing quotes stopped volume disk at $0.20/GB/month, kept until the pod is deleted. Author-reported Dec 6, unconfirmed here: stop left a stranded pod that still cost money. ' + TG.q + ' ' + TG.a + '</p>';
+    else html += '<p class="ok"><code>runpodctl pod delete</code> terminates the pod. Manage Pods says terminating deletes data that is not on a network volume, and a network volume at <code>/workspace</code> is kept whether you stop or terminate. The global volume overview says that volume persists when a pod is stopped or deleted. The author\'s files are on that volume, so delete is the idle action in the Dec 6 notes. ' + TG.q + ' ' + TG.a + '</p>';
+    html += '<p>List prices re-read 7 Dec 2026: Secure $0.59/hr and Community $0.35/hr are both still on the pricing page. Author-reported Dec 6: Community had no A40 capacity, so the pod ran at the Secure rate. ' + TG.q + ' ' + TG.a + '</p>';
+    html += '<p class="muted">Per-second billing is quoted from the Runpod billing overview. The 60 second poll, the 20 minute default, and this script are the author\'s unconfirmed sketch. ' + TG.q + ' ' + TG.a + ' The pattern itself was written for this page.</p>';
     $('#idleOut').innerHTML = html;
   });
 
@@ -1183,6 +1303,8 @@ done</code></pre>
     runpodPrice: ['Runpod GPU cloud pricing', 'https://www.runpod.io/pricing'],
     runpodBill: ['Runpod billing overview', 'https://docs.runpod.io/accounts-billing/billing'],
     runpodPod: ['Runpod pod pricing', 'https://docs.runpod.io/pods/pricing'],
+    runpodManage: ['Runpod manage pods', 'https://docs.runpod.io/pods/manage-pods'],
+    runpodctl: ['runpodctl', 'https://github.com/runpod/runpodctl'],
     globalVol: ['Runpod global volume overview', 'https://docs.runpod.io/storage/globalvolume/overview'],
     netVol: ['Runpod network volumes', 'https://docs.runpod.io/storage/network-volumes'],
     openrouter: ['OpenRouter qwen/qwen4-35b-a3b', 'https://openrouter.ai/qwen/qwen4-35b-a3b'],
@@ -1196,6 +1318,7 @@ done</code></pre>
     tsUser: ['Tailscale userspace networking', 'https://tailscale.com/docs/concepts/userspace-networking'],
     tsServe: ['Tailscale Serve', 'https://tailscale.com/docs/features/tailscale-serve'],
     tsCli: ['tailscale serve command', 'https://tailscale.com/docs/reference/tailscale-cli/serve'],
+    tsDaemon: ['tailscaled daemon', 'https://tailscale.com/docs/reference/tailscaled'],
     oai: ['OpenAI usage policies', 'https://openai.com/policies/usage-policies'],
     orTerms: ['OpenRouter terms', 'https://openrouter.ai/terms'],
     runpodTerms: ['Runpod terms of service', 'https://www.runpod.io/legal/terms-of-service'],
@@ -1207,43 +1330,43 @@ done</code></pre>
   function refLi(k) { var s = S[k]; return s ? '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + '</a></li>' : ''; }
   var RAIL = [
     { name: 'When it pays',
-      tips: ['Host $ per 1M output tokens = ($ per hour) / (tok/s * 3600 * utilization) * 1,000,000.', 'At 92 tok/s and $0.59/hr the formula gives $1.78, $5.94, and $17.81 at 100%, 30%, and 10%.', 'The OpenRouter headline on 6 Dec 2026 was $0.04 in and $0.30 out. Several providers still list $0.36 out.', 'Privacy and control are why a team hosts. They do not shrink the token price.', 'Pods are billed per second, including quiet minutes, until something stops them.'],
+      tips: ['Host $ per 1M output tokens = ($ per hour) / (tok/s * 3600 * utilization) * 1,000,000.', 'At the later 86 tok/s and $0.59/hr the formula gives $1.91, $6.35, and $19.06 at 100%, 30%, and 10%.', 'The earlier 92 tok/s report on that rate is $1.78, $5.94, and $17.81.', 'The OpenRouter headline on 6 Dec 2026 was $0.04 in and $0.30 out. Several providers still list $0.36 out.', 'On 7 Dec 2026 the pricing page still listed A40 Community at $0.35/hr and Secure at $0.59/hr.'],
       refs: ['runpodPrice', 'runpodBill', 'openrouter', 'qwenCard'],
       gloss: [['Utilization', 'The share of the hour spent generating tokens, from 0 to 1 in the formula.'], ['Not for price', 'The author\'s reported speed loses to the quoted API output price.']] },
     { name: 'Fit in VRAM',
-      tips: ['The author\'s file is about 33 GB including the vision projector, on a 48 GB card.', 'This page uses 96 KiB per token at q8_0 so 131,072 tokens draw 12 GB. That constant is illustrative.', 'f16 doubles it. q4_0 halves it. The README default cache type is f16.', '131,072 at q8_0 fits on this bar (45 GB). f16 at that context does not (57 GB).', 'The model card says 35B parameters with 3B activated, and Apache-2.0.'],
+      tips: ['The author\'s file is about 33 GB including the vision projector, on a 48 GB card.', '131,072 tokens at q8_0 is an unconfirmed author note, not a measured context.', 'This page uses 96 KiB per token at q8_0 so that note draws 12 GB. The constant is illustrative.', 'f16 at that context does not fit on this bar (57 GB). q8_0 does (45 GB).', 'The model card says 35B parameters with 3B activated, and Apache-2.0.'],
       refs: ['qwenCard', 'llama', 'runpodPrice'],
       gloss: [['mmproj', 'The vision projector file. The author counted it inside the 33 GB, not as its own number.'], ['q8_0', 'An 8-bit KV cache type listed in the server README.']] },
     { name: 'Storage',
-      tips: ['Compile in /tmp. Persist llama-server and the *.so* files on /workspace/bin.', 'On boot, copy back to /tmp/bin, chmod +x, and set LD_LIBRARY_PATH=/tmp/bin.', 'The author\'s volume is noexec. The docs also say permission bits cannot be set, and the volume is object-backed.', 'Container disk is temporary and is not charged once the pod stops.', 'Global volume: first 100 GB free, requests billed separately. Network volume: $0.07/GB/month under 1 TB, no free tier.'],
-      refs: ['globalVol', 'netVol', 'runpodPod'],
+      tips: ['Compile in /tmp. Persist llama-server and the *.so* files on /workspace/bin.', 'On boot, copy back to /tmp/bin, chmod +x, and set LD_LIBRARY_PATH=/tmp/bin.', 'Author-reported Dec 6, unconfirmed: a migrate changed the pod id and the address. Only /workspace remained.', 'Look the pod up by name with runpodctl pod list. Do not trust a remembered id.', 'Keep Tailscale state on the volume with tailscaled --statedir=/workspace/tailscale.'],
+      refs: ['globalVol', 'netVol', 'runpodPod', 'runpodManage', 'tsDaemon'],
       gloss: [['noexec', 'A mount that will not run a binary. Author-reported for /workspace on that build.'], ['Container disk', 'Local disk that is erased when the pod stops.']] },
     { name: 'mmap trap',
-      tips: ['load-mode auto maps the file. lazy-mode auto reads large tensors on demand.', 'The author saw 0.8 to 0.9 tok/s and about 1,060 ms/token with that default, and 90 to 92 tok/s after the fix.', 'Working keys: load-mode = none and lazy-mode = off.', 'mmap = 0 and no-mmap = true were rejected: option mmap not recognized, exit 1.', 'The first request after load-mode none reads the whole GGUF. Warm once before a latency check.'],
+      tips: ['load-mode auto maps the file. lazy-mode auto reads large tensors on demand.', 'The author saw 0.8 to 0.9 tok/s and about 1,060 ms/token with that default.', 'An earlier note after the fix was 90 to 92 tok/s. A later Dec 6 note was about 86 after warmup.', 'Working keys: load-mode = none and lazy-mode = off.', 'mmap = 0 and no-mmap = true were rejected: option mmap not recognized, exit 1.'],
       refs: ['llama', 'globalVol'],
       gloss: [['load-mode none', 'README: no special loading mode. The author used it to stop mmap against the volume.'], ['lazy-mode off', 'README: keep those tensors resident instead of reading rows from disk.']] },
     { name: 'Router mode',
-      tips: ['Start llama-server with --models-preset and no model on the command line.', 'Section names are model ids. Keys are CLI flags without the leading dashes.', 'POST /v1/chat/completions is routed on the JSON model field.', '--models-max limits how many models stay loaded. The README says least recently used first. The author used 1.', 'Command-line flags outrank the preset file. Do not pass a second load-mode that fights the ini.'],
+      tips: ['The serving engine in the author\'s notes is unconfirmed on this page.', 'The README pattern is --models-preset and no model on the command line.', 'Pass LLAMA_API_KEY from stdin or an env file. Do not put --api-key on the command line.', 'POST /v1/chat/completions is routed on the JSON model field.', '--models-max limits how many models stay loaded. The README says least recently used first. The author used 1.'],
       refs: ['llama'],
       gloss: [['Preset', 'One [section] in the ini, a base model path plus its flags.'], ['Swap', 'With models-max 1, a different model id unloads the resident preset first.']] },
     { name: 'Private network',
-      tips: ['A server on 127.0.0.1 is not reachable at the tailnet address.', 'tailscaled --tun=userspace-networking works without /dev/net/tun. It does not publish port 8000.', 'tailscale serve --bg 8000 proxies the tailnet to that local port. The docs also show tailscale serve 8000.', 'The serve docs say an HTTP proxy target is http://127.0.0.1 only.', 'tailscale funnel opens the service to the public internet. That is a different boundary. The author exposed no public ports.'],
-      refs: ['tsUser', 'tsServe', 'tsCli'],
+      tips: ['A server on 127.0.0.1 is not reachable at the tailnet address.', 'tailscaled --tun=userspace-networking works without /dev/net/tun. It does not publish port 8000.', 'tailscale serve --bg 8000 proxies the tailnet to that local port.', 'Put Tailscale state on the volume with --statedir. Container disk does not survive a stop.', 'Confirm a backup SSH key in a second session before you lock SSH to keys only.'],
+      refs: ['tsUser', 'tsServe', 'tsCli', 'tsDaemon'],
       gloss: [['Tailnet', 'The private network of machines on the same tailnet.'], ['Userspace networking', 'Tailscale without a kernel tun device.']] },
     { name: 'Client drop-in',
-      tips: ['base_url is the /v1 root, for example http://<PRIVATE_HOST>:8000/v1.', 'chat.completions.create posts to /v1/chat/completions. responses.create posts to /v1/responses.', 'Authorization is Bearer, matching the server README curl examples.', 'The router still needs the model field, set to a preset name.', 'The response on this page is a shortened stand-in. Nothing is sent.'],
+      tips: ['base_url is the /v1 root, for example http://<PRIVATE_HOST>:8000/v1.', 'Read the API key from stdin into the environment. A command-line --api-key shows up in the process list.', 'If the private pod is down, error and stop. Do not fall back to a hosted API.', 'Author-reported warmup, unconfirmed: about 44 seconds, then about 5 minutes to load, about 6 minutes total, then about 86 tok/s.', 'A 300 second timeout fails that warmup. 600 seconds, or a warmup helper first, covers it on this page.'],
       refs: ['llama', 'oai'],
       gloss: [['base_url', 'The /v1 root the OpenAI Python client prefixes onto each path.'], ['Bearer', 'The Authorization scheme in the server README examples.']] },
     { name: 'Evals',
       tips: ['apiBaseUrl points at the /v1 root. Do not include /chat/completions in that value.', 'is-json checks that the output parses. contains checks a substring. latency compares milliseconds to a threshold.', 'The sample threshold is 5000. A latency assert needs eval --no-cache.', 'Warm once after load-mode none. The cold GGUF read is not a steady latency.', 'These canned replies were written for the page. They are not model output.'],
       refs: ['promptfoo', 'promptfooAssert'],
       gloss: [['apiBaseUrl', 'Promptfoo\'s base URL for an OpenAI-compatible server, including /v1.'], ['Warm-up', 'One request that pays the cold file read before you measure.']] },
-    { name: 'Idle stop',
-      tips: ['The author\'s watcher reads nvidia-smi every 60 seconds.', 'After 20 minutes at 0% it runs runpodctl stop pod on RUNPOD_POD_ID.', 'Idle minutes before the stop are still billed. Per-second billing does not skip them.', 'A gap longer than the limit stops the pod before the next job.', 'A pod that never hits 0% is billed for the whole window.'],
-      refs: ['runpodBill', 'runpodPrice'],
-      gloss: [['Idle limit', 'How many minutes of 0% utilization the watcher allows before it stops the pod.'], ['Billed minutes', 'Time from start until the stop, including the idle stretch.']] },
+    { name: 'Idle pod',
+      tips: ['The watcher script is an unconfirmed author sketch, not a captured file.', 'runpodctl pod stop releases the GPU and can leave a pod that still bills volume disk.', 'Pod pricing, read 7 Dec 2026, quotes stopped volume disk at $0.20/GB/month until the pod is deleted.', 'runpodctl pod delete is the idle action when the files live on a volume that survives delete.', 'A global volume persists when the pod is stopped or deleted. Data that is only on the pod does not.'],
+      refs: ['runpodBill', 'runpodPrice', 'runpodPod', 'runpodManage', 'globalVol'],
+      gloss: [['Idle limit', 'How many minutes of 0% utilization the watcher allows before the idle action.'], ['Stranded pod', 'A stopped pod that still exists, and can still cost money. Author-reported Dec 6.']] },
     { name: 'Ship gate',
-      tips: ['Tick a line when you can do the thing, not when it sounds familiar.', 'The price lesson is the limitation: this loses on $ per token at low and medium volume.', 'Ops time, cold loads, and model versions that move are part of that cost.', 'The $1.78 figure is the formula at 92 tok/s, $0.59/hr, and 100% utilization.', 'This page is not linked from the workshop index.'],
+      tips: ['Tick a line when you can do the thing, not when it sounds familiar.', 'The price lesson is the limitation: this loses on $ per token at low and medium volume.', 'The $1.91 figure is the formula at the later 86 tok/s, $0.59/hr, and 100% utilization.', 'The earlier 92 tok/s report was $1.78 on that same formula.', 'This page is not linked from the workshop index.'],
       refs: ['runpodPrice', 'openrouter', 'llama'],
       gloss: [['Ship gate', 'A checklist you tick yourself. It is not a grade.']] }
   ];
@@ -1260,16 +1383,20 @@ done</code></pre>
   $('#allSources').innerHTML = Object.keys(S).map(refLi).join('');
 
   var GATE = [
-    'I can compute host dollars per million output tokens from dollars per hour, tokens per second, and utilization, and I can show that 92 tok/s on the Secure rate loses to the quoted API output price.',
+    'I can compute host dollars per million output tokens from dollars per hour, tokens per second, and utilization, and I can show that the later 86 tok/s report on the Secure rate loses to the quoted API output price. The earlier report was about 92 tok/s.',
     'I can say what the host still buys: prompts stay inside the boundary, the model file stays pinned, and private images do not have to be uploaded.',
-    'I can place the 33 GB file and a KV cache on a 48 GB card, and I know the KV line on this page is illustrative.',
+    'I can place the 33 GB file and a KV cache on a 48 GB card, and I know the 131,072 context is an unconfirmed author note and the KV line is illustrative.',
     'I can order the boot: compile in /tmp, persist llama-server and its libraries, copy them back, chmod, and set LD_LIBRARY_PATH.',
     'I can set load-mode = none and lazy-mode = off, and I know the old mmap keys were rejected on the author\'s late-2026 build.',
-    'I can route a request by the model field to a base-model preset, and I know --models-max 1 unloads the least recently used preset first.',
+    'I can route a request by the model field to a base-model preset, and I know the serving engine in the author\'s notes is unconfirmed here.',
     'I can keep the server on 127.0.0.1 and publish it with tailscale serve, and I can say a public port is a different trust boundary.',
-    'I can point the OpenAI Python package at the /v1 root and tell /v1/chat/completions from /v1/responses.',
+    'I can point the OpenAI Python package at the /v1 root, and I pass the API key from stdin or an env file, not as a command-line argument.',
     'I can write is-json, latency, and contains asserts, and I will warm the server once before I judge latency.',
-    'I can set an idle stop, and I know the idle minutes before that stop are still billed.'
+    'I delete an idle pod when the files live on a volume that survives delete, and I know runpodctl pod stop can leave a stranded pod that still costs money.',
+    'I confirm a backup SSH key works in a second session before I lock SSH to keys only.',
+    'After a migrate I look the pod up by name, and I keep Tailscale state on the volume because only /workspace persists.',
+    'I set the client timeout longer than the warmup, or I run a warmup helper first. A 300 second timeout fails a 6 minute warmup.',
+    'If the private pod is down, the job errors and stops. It does not fall back to a hosted API.'
   ];
   var gateState = {};
   try { gateState = JSON.parse(store('private-gpu-llm-gate') || '{}') || {}; } catch (e) { gateState = {}; }
@@ -1300,6 +1427,7 @@ done</code></pre>
     '#routerRun': 'm4-router',
     '#netRun': 'm5-network',
     '#clientRun': 'm6-client',
+    '#warmupRun': 'm6-warmup',
     '#evalRun': 'm7-evals',
     '#idleRun': 'm8-idle'
   });
