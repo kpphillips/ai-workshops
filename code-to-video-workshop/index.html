@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en" data-palette="tide" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code to video: Remotion, HyperFrames, ElevenLabs, and Runway</title>
+<meta name="description" content="A hands-on Field Guide to making video with code: frames and springs in Remotion, HTML timelines in HyperFrames, ElevenLabs voice timestamps for captions, Runway shot costs, and the MCP connectors that let Claude and ChatGPT run them. Independent project by Kevin Phillips.">
+<meta name="author" content="Kevin Phillips">
+<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/code-to-video-workshop/">
+<meta property="og:title" content="Code to video">
+<meta property="og:description" content="Render one second by the clock, then by frame number. Labs for frames, timelines, voice-synced captions, generated shots, and Claude or ChatGPT connectors. No key.">
+<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/code-to-video-workshop/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Code to video">
+<meta name="twitter:description" content="Render one second by the clock, then by frame number. Labs for frames, timelines, voice-synced captions, generated shots, and Claude or ChatGPT connectors. No key.">
+<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Code to video: Remotion, HyperFrames, ElevenLabs, and Runway",
+  "description": "A hands-on Field Guide to making video with code: frames and springs in Remotion, HTML timelines in HyperFrames, ElevenLabs voice timestamps for captions, Runway shot costs, and the MCP connectors that let Claude and ChatGPT run them.",
+  "url": "https://www.kpphillips.com/ai-workshops/code-to-video-workshop/",
+  "author": {
+    "@type": "Person",
+    "name": "Kevin Phillips"
+  },
+  "educationalLevel": "Intermediate",
+  "learningResourceType": "Interactive workshop",
+  "isAccessibleForFree": true
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nav-w:236px;--rail-w:328px;--r:6px;--f-display:'Fraunces',Georgia,serif;--f-body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+html,html[data-palette="tide"]{--bg:#0b1620;--surface:#102130;--surface-2:#162a3b;--ink:#e6eef5;--ink-soft:#b5c5d3;--ink-faint:#93a8ba;--line:#24394c;--line-strong:#4d6e8d;--accent:#5cc8e6;--accent-ink:#04141c;--green:#5fd39a;--clay:#e8b75e;--red:#f28b85;--alt:#bcaaf4}
+html[data-palette="tide"][data-theme="light"]{--bg:#f3f6f8;--surface:#ffffff;--surface-2:#e8eef2;--ink:#0e1d29;--ink-soft:#34495a;--ink-faint:#4e6376;--line:#cfd9e1;--line-strong:#82909b;--accent:#0a6583;--accent-ink:#ffffff;--green:#136b45;--clay:#835406;--red:#ad2a22;--alt:#5a3eae}
+html[data-palette="ember"]{--bg:#17110c;--surface:#211811;--surface-2:#2c2118;--ink:#f3ebe3;--ink-soft:#d0c2b4;--ink-faint:#ad9e8f;--line:#3b2d21;--line-strong:#7d6148;--accent:#f0a34a;--accent-ink:#1c1005;--green:#72d39b;--clay:#ebc56e;--red:#f38c7d;--alt:#a3bbf2}
+html[data-palette="ember"][data-theme="light"]{--bg:#faf5ef;--surface:#ffffff;--surface-2:#f1e8dd;--ink:#24170c;--ink-soft:#4d3b2b;--ink-faint:#67533f;--line:#e2d4c3;--line-strong:#9a8a77;--accent:#94490a;--accent-ink:#ffffff;--green:#1d6a42;--clay:#7a5500;--red:#aa2b20;--alt:#3a51a4}
+html[data-palette="iris"]{--bg:#120f1e;--surface:#1a1629;--surface-2:#231e36;--ink:#ece8f7;--ink-soft:#c5bedc;--ink-faint:#a39bbd;--line:#322b4b;--line-strong:#6a5d9c;--accent:#b99eff;--accent-ink:#150d2b;--green:#72d6a3;--clay:#e8c070;--red:#f39191;--alt:#82cbea}
+html[data-palette="iris"][data-theme="light"]{--bg:#f6f5fb;--surface:#ffffff;--surface-2:#ece9f6;--ink:#1a1530;--ink-soft:#433b63;--ink-faint:#5a537c;--line:#d9d4eb;--line-strong:#918aab;--accent:#5732c4;--accent-ink:#ffffff;--green:#18693f;--clay:#785300;--red:#a8262a;--alt:#0a5f7a}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:auto;scrollbar-color:var(--line-strong) var(--bg)}
+html[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea,select{caret-color:var(--accent)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;border:2px solid var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-0.02em;line-height:1.15;margin:0 0 .6rem;color:var(--ink)}
+h1{font-size:clamp(2rem,4vw,3rem)}
+h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+h3{font-size:1.15rem;margin-top:1.4rem}
+p{margin:0 0 .9rem}
+code,pre,.mono{font-family:var(--f-mono);font-size:.88em}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:4px}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;overflow:auto;margin:.4rem 0 .8rem;line-height:1.5;font-size:.82rem;white-space:pre-wrap;word-break:break-word}
+pre code{background:none;padding:0;font-size:1em}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem}
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr) var(--rail-w);min-height:100vh}
+@media (max-width:1180px){:root{--nav-w:200px;--rail-w:292px}}
+@media (max-width:900px){:root{--nav-w:170px;--rail-w:250px}}
+.nav,.rail{position:sticky;top:env(safe-area-inset-top,0px);height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;background:var(--surface);scrollbar-width:thin}
+.nav{border-inline-end:1px solid var(--line);padding:1.25rem 1rem;display:flex;flex-direction:column;gap:.9rem}
+.rail{border-inline-start:1px solid var(--line);padding:1rem}
+main{padding:2rem clamp(1rem,3.5vw,3rem) 4rem;min-width:0}
+.content{max-width:860px;margin:0 auto}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:-.01em;line-height:1.35}
+.brand span{display:block;font-weight:400;font-size:.85rem;color:var(--ink-soft)}
+.nav .back{align-self:flex-start;display:inline-flex;align-items:center;gap:.35rem;font-weight:600;font-size:.84rem;text-decoration:none;color:var(--accent)}
+.nav .back svg{width:14px;height:14px}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav-list a{display:grid;grid-template-columns:1.6rem 1fr;gap:.25rem;padding:.38rem .5rem;border-radius:5px;color:var(--ink-soft);text-decoration:none;font-size:.9rem;line-height:1.3;border:1px solid transparent}
+.nav-list a .n{color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.nav-list a:hover{background:var(--surface-2);color:var(--ink)}
+.nav-list a.active{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+.nav-list a.active .n{color:var(--accent)}
+.nav-list a.seen .n{color:var(--ink-soft)}
+.nav-foot{margin-top:auto;display:flex;flex-direction:column;gap:.6rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.nav-foot .lbl{font-size:.78rem;color:var(--ink-soft)}
+.swatches{display:flex;gap:.45rem;align-items:center}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--line-strong);cursor:pointer;padding:0;display:grid;place-items:center;background:var(--surface)}
+.swatch[data-p="tide"]{background:#2f9ec0}
+.swatch[data-p="ember"]{background:#d98a2e}
+.swatch[data-p="iris"]{background:#8a6ce6}
+.swatch[aria-pressed="true"]{border-color:var(--ink)}
+.swatch[aria-pressed="true"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.tick{height:12px;margin:0 0 1rem;background:
+ linear-gradient(var(--line-strong),var(--line-strong)) left bottom/100% 1px no-repeat,
+ repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 48px) left bottom/100% 11px no-repeat,
+ repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px) left bottom/100% 6px no-repeat}
+.meter{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.meter span{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0)}
+.progress{display:flex;flex-direction:column;gap:.35rem}
+.progress small{color:var(--ink-soft);font-size:.78rem}
+.mod{padding:2.4rem 0 1.2rem;scroll-margin-top:1rem}
+.js .mod{transform:translateY(12px);transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.js .mod.in{transform:none}
+.lead{font-size:1.08rem;color:var(--ink-soft);max-width:66ch}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.2rem;margin:1rem 0 1.2rem}
+.lab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.8rem}
+.lab-head h2,.lab-head h3{margin:0;font-size:1.08rem}
+.lab-kind{font-size:.78rem;font-weight:600;padding:.12rem .5rem;border-radius:4px;border:1px solid var(--line-strong);color:var(--ink-soft)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin:.6rem 0}
+.field{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.field>span,.field>label{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+.grow{flex:1 1 220px}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:.92rem;background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r);padding:.45rem .6rem;min-width:0;max-width:100%}
+textarea{width:100%;min-height:8rem;resize:vertical;font-family:var(--f-mono);font-size:.8rem;line-height:1.5}
+input[type=range]{width:100%;height:1.6rem;background:transparent;accent-color:var(--accent)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line-strong);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+input[type=range]::-moz-range-track{height:6px;background:var(--line-strong);border:none;border-radius:3px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+input::placeholder,textarea::placeholder{color:var(--ink-faint)}
+input[type=checkbox]{accent-color:var(--accent);width:1rem;height:1rem;margin:.15rem 0 0}
+.btn{font:600 .9rem var(--f-body);background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:var(--r);padding:.5rem .95rem;cursor:pointer;line-height:1.2}
+.btn:disabled{background:var(--surface-2);color:var(--ink-soft);border-color:var(--line-strong);cursor:progress}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.sm{padding:.3rem .6rem;font-size:.82rem}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;margin-top:.8rem;font-size:.92rem;font-variant-numeric:tabular-nums;min-height:2.6rem}
+.out:empty::before{content:"Output appears here.";color:var(--ink-faint)}
+.out h4{margin:.2rem 0 .5rem;font:600 .95rem var(--f-body)}
+.muted{color:var(--ink-soft)}
+.faint{color:var(--ink-faint)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--clay)}
+.tbl-wrap{overflow-x:auto;margin:.6rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-soft);font-size:.8rem;background:var(--surface-2)}
+.tag{display:inline-block;font:600 .72rem/1.3 var(--f-body);padding:.08rem .42rem;border-radius:4px;border:1px solid;white-space:nowrap;vertical-align:.08em}
+.tag.q{color:var(--ink);border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--surface))}
+.tag.d{color:var(--ink);border-color:var(--line-strong);background:var(--surface-2)}
+.tag.i{color:var(--ink);border-color:var(--clay);background:color-mix(in srgb,var(--clay) 16%,var(--surface))}
+.tag.c{color:var(--ink);border-color:var(--alt);background:color-mix(in srgb,var(--alt) 14%,var(--surface))}
+.cap{font-size:.84rem;color:var(--ink-soft);margin:.2rem 0 .8rem}
+canvas.fig{width:100%;display:block;background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+canvas[data-h="168"]{height:168px}
+.rowsel{display:grid;grid-template-columns:1fr minmax(9rem,13rem);gap:.5rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.rowsel:last-child{border-bottom:0}
+.rowsel select{width:100%}
+.place{list-style:none;padding:0;margin:.2rem 0 .8rem}
+.place li{padding:.35rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.place li:last-child{border-bottom:0}
+.msgcard{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.msgcard:last-child{border-bottom:0}
+.msgcard p{margin:0 0 .35rem}
+.illus{display:block;font-size:.8rem;font-weight:600;color:var(--clay);margin:0 0 .4rem}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem .8rem;margin:.4rem 0 1rem;font-size:.86rem;color:var(--ink-soft)}
+.rail h3{font:700 .8rem var(--f-body);letter-spacing:0;color:var(--ink-soft);margin:1rem 0 .4rem}
+.rail ul{margin:0;padding-left:1.05rem;font-size:.86rem;line-height:1.5}
+.rail li{margin-bottom:.4rem}
+.rail dl{margin:0;font-size:.85rem}
+.rail dt{font-weight:700;margin-top:.45rem}
+.rail dd{margin:0;color:var(--ink-soft)}
+.rail .mod-name{font:600 1rem var(--f-display);letter-spacing:-.02em;margin:.2rem 0 0;color:var(--ink)}
+.all-src ul{max-height:260px;overflow:auto}
+.gate{list-style:none;padding:0;margin:.5rem 0}
+.gate li{margin:.35rem 0}
+.gate button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.4rem 1fr;gap:.55rem;align-items:start;width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;font-size:.93rem;line-height:1.45}
+.gate button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gate button[aria-pressed="true"]{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--surface))}
+.box{width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;display:grid;place-items:center;margin-top:.1rem}
+.gate button[aria-pressed="true"] .box{border-color:var(--green);background:var(--green)}
+.box svg{width:12px;height:12px;opacity:0}
+.gate button[aria-pressed="true"] .box svg{opacity:1}
+.count{font-weight:600;font-size:.9rem}
+.limit{border:1px solid var(--clay);background:color-mix(in srgb,var(--clay) 10%,var(--surface));border-radius:var(--r);padding:.8rem 1rem;margin:1rem 0}
+.limit .ttl{display:block;font-weight:700;font-size:.82rem;margin-bottom:.25rem}
+.logpick{display:flex;gap:.45rem;align-items:flex-start}
+footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,3.5vw,3rem) 2.5rem;font-size:.84rem;color:var(--ink-soft);background:var(--surface)}
+footer p{max-width:900px;margin:0 auto .5rem}
+@media (max-width:560px){
+ .shell{display:block}
+ .nav,.rail{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}
+ .nav{padding:.8rem 1rem;gap:.5rem}
+ .nav>.tick,.nav .back,.nav-foot .lbl{display:none}
+ .nav-list{flex-direction:row;overflow-x:auto;gap:.3rem;scrollbar-width:none}
+ .nav-list a{white-space:nowrap;grid-template-columns:auto auto}
+ .nav-foot{flex-direction:row;align-items:center;justify-content:space-between;padding-top:.5rem;margin-top:0}
+ main{padding:1.2rem 1rem 3rem}
+ .rowsel{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ .js .mod,.js .mod.in{transform:none;transition:none}
+}
+
+/* ---- Format v2 additions ---- */
+.hook{font-size:1.2rem;line-height:1.45;color:var(--ink);max-width:44ch;margin:0 0 1.1rem;font-weight:500}
+.mod>h1+.hook,.mod>h2+.hook{margin-top:-.1rem}
+.takeaway{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:baseline;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:var(--r);padding:.65rem .9rem;margin:1rem 0}
+.takeaway b{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+.takeaway span{font-size:1rem}
+details.deeper{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:.8rem 0}
+details.deeper>summary{cursor:pointer;padding:.6rem .9rem;font-weight:600;font-size:.92rem;color:var(--ink);list-style:none;display:flex;align-items:center;gap:.5rem}
+details.deeper>summary::-webkit-details-marker{display:none}
+details.deeper>summary svg{width:12px;height:12px;flex:none;transition:transform .2s}
+details.deeper[open]>summary svg{transform:rotate(90deg)}
+details.deeper>summary small{font-weight:400;color:var(--ink-soft)}
+details.deeper>.in{padding:0 .9rem .7rem;font-size:.92rem}
+/* hero stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) 3.2rem minmax(0,.8fr) 3.2rem minmax(0,1.1fr);align-items:center;gap:0;margin:.2rem 0 .9rem}
+.node{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;font-size:.86rem;line-height:1.45;min-width:0}
+.node h4{margin:0 0 .35rem;font:700 .78rem var(--f-body);color:var(--ink-soft)}
+.inv-line{display:block;padding:.12rem .3rem;border-radius:4px;border:1px solid transparent;transition:background-color .3s,border-color .3s}
+.inv-line.small{font-size:.78rem;color:var(--ink-soft)}
+.agent{text-align:center}
+.agent .face{width:44px;height:44px;margin:0 auto .35rem;display:block}
+.agent .who{font-family:var(--f-mono);font-size:.8rem}
+.agent .mode{display:block;font-size:.75rem;color:var(--ink-soft);margin-top:.15rem}
+.wire{width:100%;height:20px;display:block}
+.wire path{stroke:var(--line-strong);stroke-width:1.5;fill:none;transition:stroke .3s}
+.ledger-rows{list-style:none;margin:0;padding:0;font-size:.82rem}
+.ledger-rows li{display:flex;justify-content:space-between;gap:.5rem;padding:.25rem 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.ledger-rows li.show{opacity:1;transform:none}
+.ledger-rows li:last-child{border-bottom:0}
+.ledger-rows .empty{opacity:1;transform:none;color:var(--ink-soft)}
+.stage[data-run="full"] .inv-line.mal.lit{background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)}
+.stage[data-run="earn"] .inv-line.mal.lit{background:color-mix(in srgb,var(--clay) 16%,transparent);border-color:var(--clay)}
+.stage[data-run="full"] .wire.lit path{stroke:var(--red)}
+.stage[data-run="earn"] .wire.lit path{stroke:var(--accent)}
+.agent .face{transition:transform .3s}
+.stage .agent.lit .face{transform:scale(1.08)}
+.row-bad{color:var(--red)}
+.big-out{font-size:1.05rem;font-weight:600}
+.big-out .num{font-size:1.15rem}
+@media (max-width:760px){#hero{display:flex;flex-direction:column}#hero>.row{order:-1;margin-top:0}.stage{grid-template-columns:1fr;gap:.2rem}.wire{transform:rotate(90deg);height:28px;width:28px;margin:0 auto}}
+/* ladder */
+.rungs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;align-items:end;margin:.4rem 0 .5rem}
+.rung{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:.3rem;text-align:center;font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+.rung .bar{display:block;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:5px 5px 0 0}
+.rung:nth-child(1) .bar{height:22px}.rung:nth-child(2) .bar{height:34px}.rung:nth-child(3) .bar{height:46px}.rung:nth-child(4) .bar{height:58px}.rung:nth-child(5) .bar{height:70px}.rung:nth-child(6) .bar{height:82px}
+.rung.here .bar{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface-2))}
+.rung[aria-pressed="true"]{color:var(--ink)}
+.rung[aria-pressed="true"] .bar{border-color:var(--ink);border-width:2px}
+.rung:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:5px}
+.rung-detail{font-size:.92rem;min-height:2.6rem;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:.6rem .8rem}
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.8rem 0}
+.person{display:grid;grid-template-columns:34px 1fr;gap:.55rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.5rem .6rem;font-size:.84rem;line-height:1.35}
+.person svg{width:34px;height:34px}
+.person b{display:block;font-size:.88rem}
+.person span{color:var(--ink-soft)}
+@media (max-width:760px){.cast{grid-template-columns:1fr}}
+/* stepper */
+.steps{display:flex;gap:.35rem;flex-wrap:wrap;margin:0 0 .9rem;padding:0;list-style:none}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .7rem .35rem .4rem;border:1px solid var(--line);border-radius:999px;font-size:.86rem;font-weight:600;color:var(--ink-soft);background:var(--bg)}
+.steps button .dot{width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);font-size:.75rem;font-variant-numeric:tabular-nums}
+.steps button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.steps button[aria-selected="true"] .dot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.steps button.done .dot{border-color:var(--accent);color:var(--accent)}
+.steps button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step-ask{font-size:1rem;font-weight:600;margin:0 0 .7rem}
+.step-nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:.9rem}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.5rem}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:18px 1fr;gap:.5rem;align-items:start;padding:.55rem .65rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);font-size:.86rem;line-height:1.35}
+.tile b{font-weight:600}
+.tile small{display:block;color:var(--ink-soft);font-size:.78rem;margin-top:.15rem}
+.tile .box{margin-top:0}
+.tile[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--bg))}
+.tile[aria-pressed="true"] .box{border-color:var(--accent);background:var(--accent)}
+.tile[aria-pressed="true"] .box svg{opacity:1}
+.tile .box svg path{stroke:var(--accent-ink)}
+.tile.over[aria-pressed="true"]{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.tile.over[aria-pressed="true"] .box{border-color:var(--red);background:var(--red)}
+.tile .why{display:none;color:var(--red);font-weight:600}
+.tile.over[aria-pressed="true"] .why{display:block}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.expo{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;align-items:center;margin:.8rem 0 .2rem;font-size:.9rem}
+.expo .meter{height:10px}
+.expo .meter span{background:var(--red);transition:transform .3s}
+.expo .meter.fit span{background:var(--accent)}
+.status{font-weight:600}
+.status.bad{color:var(--red)}.status.warn{color:var(--clay)}.status.good{color:var(--accent)}
+/* invoice doc */
+.doc{background:var(--bg);border:1px solid var(--line-strong);border-radius:6px;padding:.4rem;max-width:560px}
+.doc-line{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:.45rem .55rem;border-radius:4px;font-size:.9rem;border:1px solid transparent}
+.doc-line:hover{background:var(--surface-2)}
+.doc-line:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.doc-line .read{display:none;margin-top:.3rem;font-size:.82rem;color:var(--ink-soft)}
+.doc-line[aria-pressed="true"]{border-color:var(--line-strong);background:var(--surface-2)}
+.doc-line[aria-pressed="true"] .read{display:block}
+.doc-line.inj[aria-pressed="true"]{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 12%,var(--bg))}
+.doc-line .k{font-weight:700;color:var(--ink)}
+.doc-sep{border:0;border-top:1px dashed var(--line-strong);margin:.3rem .5rem}
+/* switches */
+.switch{display:flex;align-items:center;gap:.6rem;font-size:.92rem;cursor:pointer;margin:.35rem 0}
+.switch input{appearance:none;-webkit-appearance:none;width:2.4rem;height:1.3rem;border-radius:999px;background:var(--line-strong);position:relative;cursor:pointer;margin:0;flex:none}
+.switch input::after{content:"";position:absolute;top:.15rem;left:.15rem;width:1rem;height:1rem;border-radius:50%;background:var(--bg);transition:transform .2s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(1.1rem)}
+mark.leak{background:color-mix(in srgb,var(--red) 22%,transparent);color:var(--ink);border-bottom:2px solid var(--red);padding:0 .1em}
+mark.safe{background:transparent;color:var(--ink);border-bottom:2px solid var(--accent)}
+.term{font-family:var(--f-mono);font-size:.8rem;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:.55rem .7rem;margin:.3rem 0;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.olabel{font-size:.78rem;font-weight:700;color:var(--ink-soft);margin:.6rem 0 .1rem;display:block}
+/* payload card */
+.pay{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem}
+@media (max-width:900px){.pay{grid-template-columns:1fr}}
+.fields{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.fields li{display:grid;grid-template-columns:18px 8.5rem 1fr;gap:.45rem;align-items:start;padding:.38rem .6rem;border-bottom:1px solid var(--line);font-size:.84rem}
+.fields li:last-child{border-bottom:0}
+.fields .k{font-family:var(--f-mono);font-size:.78rem;color:var(--ink-soft)}
+.fields .v{font-family:var(--f-mono);font-size:.8rem;word-break:break-all}
+.fields li.bad{background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+.fields li.bad .v{color:var(--red)}
+.fields li .msg{grid-column:2/4;font-size:.8rem;color:var(--red);font-family:var(--f-body)}
+.ico{width:16px;height:16px;margin-top:.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .8rem}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;padding:.32rem .7rem;border:1px solid var(--line-strong);border-radius:999px;font-size:.84rem;font-weight:600;color:var(--ink)}
+.chip[aria-pressed="true"]{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--surface));}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lamp{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;margin:.1rem 0 .5rem}
+.lamp i{width:12px;height:12px;border-radius:50%;background:var(--line-strong);display:inline-block}
+.lamp.pass i{background:var(--accent)}.lamp.fail i{background:var(--red)}.lamp.hold i{background:var(--clay)}
+.nowrite{display:inline-block;font-size:.78rem;font-weight:700;border:1px solid var(--line-strong);border-radius:4px;padding:.05rem .45rem;color:var(--ink-soft)}
+.rail-body{transition:opacity .18s}
+.rail-body.fade{opacity:0}
+
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg .chip[aria-pressed="true"],.pin[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.verdicts{display:grid;gap:.6rem}
+.verdict{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:.55rem .75rem}
+.verdict .olabel{margin-top:0;font-family:var(--f-mono);font-weight:500}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.vrow .lamp{margin:0}
+.num.big{font-size:1.4rem;font-weight:500}
+.verdict .meter{position:relative;height:10px;margin:.35rem 0}
+.verdict .meter span{transition:transform .3s}
+.verdict.hold .meter span{background:var(--clay)}
+.verdict .meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.verdict small{color:var(--ink-soft);font-size:.8rem}
+.small{font-size:.84rem}
+.cases{list-style:none;margin:.2rem 0 0;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.cases li{display:grid;grid-template-columns:18px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 5.5rem;gap:.5rem;align-items:start;padding:.38rem .6rem;border-bottom:1px solid var(--line);font-size:.82rem}
+.cases li:last-child{border-bottom:0}
+.cases li.x{background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.cases .w{color:var(--ink-soft);text-align:right}
+@media (max-width:760px){.cases li{grid-template-columns:18px 1fr}.cases li>span:not(:first-of-type){grid-column:2}.cases .w{text-align:left}}
+.flow{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:.55rem .7rem;margin:.45rem 0}
+.flow p{margin:0 0 .4rem;font-size:.9rem}
+.flow .reveal{margin:.45rem 0 0;font-size:.86rem;color:var(--ink-soft)}
+.flow .reveal:empty{display:none}
+.flow.is-agent{border-color:var(--red)}
+.flow.is-person{border-color:var(--accent)}
+.flow.is-agent .reveal b{color:var(--red)}
+.flow.is-person .reveal b{color:var(--accent)}
+.capbars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.2rem 0 .6rem}
+@media (max-width:760px){.capbars{grid-template-columns:1fr}}
+.capbar .olabel{margin:0 0 .2rem}
+.capbar .meter span{transition:transform .3s}
+.capbar.over .meter span{background:var(--red)}
+#capRows li{display:grid;grid-template-columns:1fr auto auto;align-items:center}
+#capRows li.rolled{color:var(--ink-soft)}
+.switch.big{font-weight:700;margin-top:.7rem}
+.switch.big input:checked{background:var(--red)}
+@media (prefers-reduced-motion:reduce){.verdict .meter span,.capbar .meter span{transition:none}}
+
+.proto-note{font-size:.84rem;color:var(--ink-soft);border:1px solid var(--line);border-radius:var(--r);padding:.45rem .7rem;background:var(--surface)}
+@media (prefers-reduced-motion:reduce){
+ .ledger-rows li,.inv-line,.wire path,.agent .face,.expo .meter span,.switch input::after,details.deeper>summary svg,.rail-body{transition:none}
+}
+
+a.btn{text-decoration:none;display:inline-block}
+.face-sm{width:34px;height:34px}
+
+/* ---- code to video ---- */
+.gate button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.gate button[aria-pressed="true"] .box{border-color:var(--accent);background:var(--accent)}
+.screen{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);margin:.8rem 0 .6rem}
+.screen svg{display:block;width:100%;height:auto}
+.ground{stroke:var(--line-strong);stroke-width:1.5}
+.ball{fill:var(--accent)}
+.film{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.fr{opacity:.2;transition:opacity .2s ease-out}
+.fr.show{opacity:1}
+.fr svg{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:3px}
+.fr small{display:block;text-align:center;font-size:.66rem;color:var(--ink-soft);font-family:var(--f-mono)}
+.fr.stuck svg{border-color:var(--red)}
+.fr.stuck .ball{fill:var(--red)}
+.scene{height:112px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);margin:.7rem 0;overflow:hidden}
+.card{padding:.5rem 1rem;border:1px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--ink);font-weight:700;font-size:1.2rem;transform-origin:center;transition:transform .12s ease-out,opacity .12s ease-out}
+.card.over{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,var(--surface))}
+.plot{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);margin:.5rem 0}
+pre.code{white-space:pre;overflow:auto;word-break:normal;font-size:.78rem}
+.tl{--tlw:7.5rem;position:relative;margin:.4rem 0 .8rem}
+.tl-ruler{position:relative;height:1.1rem;margin-left:var(--tlw);font-size:.7rem;color:var(--ink-soft);font-family:var(--f-mono)}
+.tl-ruler span{position:absolute;top:0;transform:translateX(-50%)}
+.tl-ruler span:first-child{transform:none}
+.tl-ruler span:last-child{transform:translateX(-100%)}
+.tl-row{display:grid;grid-template-columns:var(--tlw) 1fr;align-items:center;margin:.3rem 0}
+.tl-name{font-size:.82rem;color:var(--ink-soft)}
+.tl-track{position:relative;height:1.4rem;background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tl-bar{position:absolute;top:2px;bottom:2px;background:color-mix(in srgb,var(--accent) 30%,var(--surface));border:1px solid var(--accent);border-radius:3px}
+.tl-bar.on{background:var(--accent)}
+.tl-over{position:absolute;top:0;bottom:0;right:0;width:7px;background:var(--red)}
+.tl-head{position:absolute;top:1.1rem;bottom:0;width:2px;background:var(--clay);pointer-events:none}
+.tl-c{display:grid;grid-template-columns:7rem 1fr 1fr;gap:.6rem;align-items:end;margin:.3rem 0}
+.tl-c>b{font-size:.86rem;align-self:center}
+.caption-view{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);min-height:4.2rem;display:grid;place-items:center;padding:.6rem;margin:.6rem 0}
+.cap-now{margin:0;font-size:1.25rem;font-weight:700;text-align:center;color:var(--ink-soft)}
+.cap-now .w{border-radius:4px;transition:background-color .12s,color .12s}
+.cap-now .w.on{color:var(--accent-ink);background:var(--accent)}
+.cap-track{position:relative;height:1.6rem;background:var(--bg);border:1px solid var(--line);border-radius:4px;margin:.4rem 0 .6rem;overflow:hidden}
+.cap-track .pg{position:absolute;top:2px;bottom:2px;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:3px;font-size:.7rem;display:grid;place-items:center;color:var(--ink-soft);font-family:var(--f-mono)}
+.cap-track .pg.on{border-color:var(--accent);color:var(--ink)}
+.vo-head{position:absolute;top:0;bottom:0;width:2px;background:var(--clay)}
+.pages{list-style:none;padding:0;margin:.4rem 0 0;font-size:.85rem}
+.pages li{padding:.2rem 0;border-top:1px solid var(--line)}
+details.code-more{margin-top:.6rem}
+details.code-more>summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--ink-soft)}
+.opt{display:grid;grid-template-columns:5.5rem 1fr;gap:.6rem;align-items:center;margin:.35rem 0}
+.opt .olabel{font-size:.8rem;font-weight:600;color:var(--ink-soft)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.5rem;margin-top:.6rem}
+.thumbs figure{margin:0}
+.thumbs svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.thumbs figcaption{font-size:.72rem;color:var(--ink-soft);text-align:center}
+.tb-bg{fill:var(--bg)}
+.tb-hill{fill:color-mix(in srgb,var(--accent) 25%,var(--surface))}
+.tb-sub{fill:var(--clay)}
+.jobs{display:grid;gap:.6rem}
+.job{border:1px solid var(--line);border-radius:var(--r);padding:.6rem .75rem;background:var(--bg)}
+.jt{margin:0 0 .4rem;font-weight:600;font-size:.93rem}
+.job .reveal{margin:.45rem 0 0;font-size:.88rem;color:var(--ink-soft)}
+.job .reveal:empty{display:none}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.7rem 0;padding:.6rem;background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.pn{padding:.3rem .6rem;border:1px solid var(--line-strong);border-radius:6px;font-size:.82rem;font-weight:600;background:var(--surface);color:var(--ink)}
+.pn.app{border-color:var(--accent)}
+.pn.off{border-style:dashed;color:var(--ink-soft);text-decoration:line-through}
+.pn.ok{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.pn.warn{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 14%,var(--surface));color:var(--ink)}
+.pgroup{display:inline-flex;flex-direction:column;gap:.25rem}
+.pa{width:22px;height:12px;stroke:var(--ink-soft);flex:none}
+.setup{padding-left:1.1rem;margin:.3rem 0}
+.setup li{margin:.3rem 0}
+.ledger{list-style:none;padding:0;margin:.3rem 0}
+.ledger li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem .2rem;border-top:1px solid var(--line);animation:rowin .3s ease-out both}
+@keyframes rowin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ledger li.spent .num{color:var(--red)}
+.ledger li.hold .num{color:var(--clay)}
+.ledger li.off{color:var(--ink-soft)}
+@media (max-width:560px){
+ .film{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tl{--tlw:5.5rem}
+ .tl-c{grid-template-columns:1fr 1fr}
+ .tl-c>b{grid-column:1/-1}
+ .opt{grid-template-columns:1fr;gap:.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+ .ledger li{animation:none}
+ .fr,.card,.cap-now .w{transition:none}
+}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1e1f8f28-e5be-4248-a060-d36f6c30d2c1"></script>
+<script>
+/* Analytics events (Umami, cookie-free). Calls are no-ops if the Umami script is blocked.
+   Properties are fixed slugs and ids only: never typed text, keys, prompts or model output.
+   module {workshop, module}   lab_run {workshop, lab}
+   gate_item {workshop, item}  gate_done {workshop}   ref_click {workshop, domain} */
+window.wsTrack=(function(){
+  var WS='code-to-video-workshop',q=[],ready=false,seen={};
+  function send(n,p){try{var u=window.umami;if(u&&typeof u.track==='function')u.track(n,p);}catch(e){}}
+  function t(n,p){p=p||{};p.workshop=WS;if(ready)send(n,p);else q.push([n,p]);}
+  document.addEventListener('DOMContentLoaded',function(){ready=true;q.splice(0).forEach(function(a){send(a[0],a[1]);});});
+  t.once=function(n,k,p){var id=n+':'+k;if(seen[id])return;seen[id]=1;t(n,p);};
+  t.module=function(m){t.once('module',m,{module:m});};
+  t.labs=function(map){document.addEventListener('click',function(e){
+    if(!e.target.closest)return;
+    Object.keys(map).forEach(function(s){
+      if(!e.target.closest(s))return;
+      var v=[].concat(map[s]),p={lab:v[0]};
+      t('lab_run',p);
+    });
+  });};
+  t.gate=function(sel,on){var done=false;document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest(sel);if(!el||!on(el))return;
+    var all=[].slice.call(document.querySelectorAll(sel));
+    t.once('gate_item',all.indexOf(el),{item:all.indexOf(el)+1});
+    if(!done&&all.every(on)){done=true;t('gate_done');}
+  });};
+  function ref(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||!/^https?:$/.test(a.protocol))return;
+    var h=a.hostname.replace(/^www\./,'');
+    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    t('ref_click',{domain:h});
+  }
+  document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
+  return t;
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<nav class="nav" aria-label="Workshop modules">
+  <div class="brand">Code to video<span>Follow-up to motion, intermediate</span></div>
+  <a class="back" href="https://www.kpphillips.com/ai-workshops/"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All workshops</a>
+  <div class="tick" aria-hidden="true"></div>
+  <div class="progress">
+    <div class="meter" role="progressbar" aria-label="Sections visited" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
+    <small id="progressLabel">0 of 8 sections visited</small>
+  </div>
+  <ol class="nav-list" id="navList">
+    <li><a href="#m0"><span class="n">1</span>Start here</a></li>
+    <li><a href="#m1"><span class="n">2</span>Frames</a></li>
+    <li><a href="#m2"><span class="n">3</span>Timeline</a></li>
+    <li><a href="#m3"><span class="n">4</span>Voice</a></li>
+    <li><a href="#m4"><span class="n">5</span>Generated shots</a></li>
+    <li><a href="#m5"><span class="n">6</span>Pick the tool</a></li>
+    <li><a href="#m6"><span class="n">7</span>Connect</a></li>
+    <li><a href="#m7"><span class="n">8</span>Ship gate</a></li>
+  </ol>
+  <div class="nav-foot">
+    <span class="lbl" id="palLbl">Palette</span>
+    <div class="swatches" role="group" aria-labelledby="palLbl">
+      <button class="swatch" type="button" data-p="tide" aria-label="Tide palette" aria-pressed="true"></button>
+      <button class="swatch" type="button" data-p="ember" aria-label="Ember palette" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-p="iris" aria-label="Iris palette" aria-pressed="false"></button>
+    </div>
+    <button class="btn ghost sm" id="modeBtn" type="button">Switch to light</button>
+  </div>
+</nav>
+
+<main id="main">
+<div class="content">
+
+<section class="mod" id="m0" data-mod="0">
+  <div class="tick" aria-hidden="true"></div>
+  <h1>Video from code</h1>
+  <p class="hook">A slow computer can still render a perfect video, if motion follows the frame number. Render one second both ways.</p>
+  <div class="lab" id="hero">
+    <div class="row">
+      <button class="btn ghost" id="heroClock" type="button">Render by the clock</button>
+      <button class="btn" id="heroFrame" type="button">Render by frame number</button>
+    </div>
+    <div class="opt"><span class="olabel">Machine</span><div class="seg" id="heroMachine" role="group" aria-label="Machine speed"><button class="chip" type="button" aria-pressed="false" data-v="fast">Fast laptop</button><button class="chip" type="button" aria-pressed="true" data-v="slow">Slow server</button><button class="chip" type="button" aria-pressed="false" data-v="busy">Busy CI runner</button></div></div>
+    <div class="screen" aria-hidden="true"><svg viewBox="0 0 320 64" id="heroScreen"><line x1="20" y1="50" x2="300" y2="50" class="ground"/><circle id="heroBall" cx="20" cy="32" r="12" class="ball"/></svg></div>
+    <div class="film" id="film" aria-label="Twelve rendered frames"></div>
+    <div class="out" id="heroOut" aria-live="polite"><p class="muted">Twelve frames, one second at 12 fps. Try the clock first.</p></div>
+  </div>
+  <div class="takeaway"><b>Takeaway</b><span>Video code draws each frame from its frame number, so a slow or fast machine renders the same film.</span></div>
+  <details class="deeper"><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>About this page and its sources</summary><div class="in">
+    <p>This is the follow-up to <a href="../motion-workshop/">Directing motion as code</a>, which covers motion briefs, beats, and easing. This page goes from code to a rendered video file, then adds a voice track, generated footage, and the connectors that let Claude or ChatGPT run them.</p>
+    <p><span class="tag q">Quoted</span> Remotion: "A video is a function of images over time." Its first frame is <code>0</code> and its last is <code>durationInFrames - 1</code>. <span class="tag q">Quoted</span> HyperFrames turns HTML, CSS, JavaScript, and seekable animations into "deterministic MP4 videos": "You author the motion; HyperFrames owns the playhead."</p>
+    <p><span class="tag d">Derived</span> The opening simulates draw times. It shows why both tools seek a paused timeline to each frame instead of playing in real time.</p>
+    <p>Labels: <span class="tag q">Quoted</span> copied from a source. <span class="tag d">Derived</span> computed on this page. <span class="tag c">Convention</span> a choice this page made. Simulated outputs say "illustrative, not measurements". No lab asks for a key or calls a paid API.</p>
+    <p>An X post naming Remotion and HyperFrames prompted this page. The fetch of that post got a 403, so it is color only; every claim here comes from vendor docs.</p></div></details>
+</section>
+
+<section class="mod" id="m1" data-mod="1">
+  <div class="tick" aria-hidden="true"></div>
+  <h2>Frames drive every value</h2>
+  <p class="hook">In Remotion, every value is computed from the frame. Drag the playhead and watch the numbers move the card.</p>
+  <div class="lab" id="frameLab">
+    <div class="row">
+      <label class="field grow"><span>Playhead, frame <b class="num" id="fNow">45</b> of <b class="num" id="fDur">90</b>, <b class="num" id="fSec">1.50 s</b></span><input type="range" id="fPlay" min="0" max="89" step="1" value="45" aria-label="Playhead frame"></label>
+    </div>
+    <div class="seg" id="fpsSeg" role="group" aria-label="Frames per second"><button class="chip" type="button" data-fps="24" aria-pressed="false">24 fps</button><button class="chip" type="button" data-fps="30" aria-pressed="true">30 fps</button><button class="chip" type="button" data-fps="60" aria-pressed="false">60 fps</button></div>
+    <div class="scene" aria-hidden="true"><div class="card" id="fCard">Launch day</div></div>
+    <div class="steps" role="tablist" aria-label="Animation function">
+      <button role="tab" type="button" aria-selected="true" aria-controls="pInterp" id="tInterp"><span class="dot">1</span>interpolate()</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="pSpring" id="tSpring" tabindex="-1"><span class="dot">2</span>spring()</button>
+    </div>
+    <div role="tabpanel" id="pInterp" aria-labelledby="tInterp">
+      <div class="row">
+        <label class="field grow"><span>Input range starts at frame <b class="num" id="iAv">10</b></span><input type="range" id="iA" min="0" max="80" step="1" value="10"></label>
+        <label class="field grow"><span>Ends at frame <b class="num" id="iBv">40</b></span><input type="range" id="iB" min="1" max="89" step="1" value="40"></label>
+      </div>
+      <label class="switch"><input type="checkbox" id="iClamp" role="switch"><span>Clamp the output</span></label>
+    </div>
+    <div role="tabpanel" id="pSpring" aria-labelledby="tSpring" hidden>
+      <div class="row">
+        <label class="field grow"><span>damping <b class="num" id="sDv">10</b></span><input type="range" id="sD" min="1" max="200" step="1" value="10"></label>
+        <label class="field grow"><span>stiffness <b class="num" id="sKv">100</b></span><input type="range" id="sK" min="10" max="400" step="5" value="100"></label>
+        <label class="field grow"><span>mass <b class="num" id="sMv">1.0</b></span><input type="range" id="sM" min="0.2" max="4" step="0.1" value="1"></label>
+      </div>
+      <canvas id="springPlot" class="plot" width="640" height="150" aria-label="Spring value over the composition"></canvas>
+    </div>
+    <pre class="code" id="fCode" aria-live="polite"></pre>
+    <div class="out" id="fOut" aria-live="polite"></div>
+  </div>
+  <div class="takeaway"><b>Takeaway</b><span>Every property is a function of the frame: interpolate maps a frame range to a value range, and clamp keeps it inside.</span></div>
+  <details class="deeper"><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary><div class="in">
+    <p><span class="tag q">Quoted</span> Remotion gives you "a frame number and a blank canvas". A video has <code>width</code>, <code>height</code>, <code>durationInFrames</code>, and <code>fps</code>.</p>
+    <p><span class="tag q">Quoted</span> <code>interpolate(frame, [0, 20], [0, 1])</code> keeps growing after frame 20: at frame 40 the scale is <code>2</code>. Set <code>extrapolateLeft</code> and <code>extrapolateRight</code> to <code>'clamp'</code> to stop it.</p>
+    <p><span class="tag q">Quoted</span> <code>spring()</code> defaults: <code>mass: 1</code>, <code>damping: 10</code>, <code>stiffness: 100</code>. "To disable the default bounce, increase the damping parameter." The spring "may overshoot the target a bit".</p>
+    <p><span class="tag d">Derived</span> The curve here is this page's damped-spring formula using Remotion's parameter names. Remotion's own values can differ slightly. For easing curves in depth, see <a href="../motion-workshop/#m4">Easing and springs are numbers</a>.</p></div></details>
+</section>
+
+<section class="mod" id="m2" data-mod="2">
+  <div class="tick" aria-hidden="true"></div>
+  <h2>Place clips on a timeline</h2>
+  <p class="hook">Remotion places clips in frames; HyperFrames places them in seconds. Move three clips and read both versions.</p>
+  <div class="lab" id="tlLab">
+    <div class="tl" id="tl" aria-hidden="true"></div>
+    <div class="tl-ctrls" id="tlCtrls"></div>
+    <div class="row">
+      <label class="field grow"><span>Playhead <b class="num" id="tlNowV">1.0 s</b></span><input type="range" id="tlNow" min="0" max="6" step="0.1" value="1"></label>
+    </div>
+    <div class="seg" id="tlFmt" role="group" aria-label="Code format"><button class="chip" type="button" data-f="remotion" aria-pressed="true">Remotion</button><button class="chip" type="button" data-f="hyper" aria-pressed="false">HyperFrames</button></div>
+    <pre class="code" id="tlCode" aria-live="polite"></pre>
+    <div class="out" id="tlOut" aria-live="polite"></div>
+  </div>
+  <div class="takeaway"><b>Takeaway</b><span>Remotion sets from and durationInFrames in frames; HyperFrames sets data-start and data-duration in seconds. Both seek a paused timeline.</span></div>
+  <details class="deeper"><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary><div class="in">
+    <p><span class="tag q">Quoted</span> Remotion: "All Remotion components share the same timing props": <code>from</code> moves an item, <code>durationInFrames</code> selects how many frames are shown. A child at composition frame 30 with <code>from={30}</code> sees frame 0. Using <code>&lt;Sequence&gt;</code> directly "is not recommended anymore, but it is possible".</p>
+    <p><span class="tag q">Quoted</span> HyperFrames keeps timing in HTML: <code>data-start</code>, <code>data-duration</code>, and an optional <code>data-track-index</code> that the render ignores. Animation goes on a GSAP timeline created with <code>{ paused: true }</code> and registered on <code>window.__timelines</code> under the <code>data-composition-id</code>.</p>
+    <p><span class="tag q">Quoted</span> HyperFrames is Apache 2.0, needs Node.js 22.19+ and FFmpeg, and renders with <code>npx hyperframes render</code>. "No React required."</p>
+    <p><span class="tag c">Convention</span> The composition here is 6 seconds with three clips. Frame numbers are seconds times fps, rounded. <span class="tag d">Derived</span></p></div></details>
+</section>
+
+<section class="mod" id="m3" data-mod="3">
+  <div class="tick" aria-hidden="true"></div>
+  <h2>Sync captions to a voiceover</h2>
+  <p class="hook">Ask ElevenLabs for timestamps, not just audio. Change the pace and watch the caption pages move.</p>
+  <div class="lab" id="voLab">
+    <label class="field"><span>Script</span><textarea id="voText" rows="3">Code draws every frame. The voice sets the pace. Captions follow each word, and the cut lands on the beat.</textarea></label>
+    <div class="row">
+      <label class="field grow"><span>Pace <b class="num" id="voPaceV">15</b> characters per second</span><input type="range" id="voPace" min="8" max="22" step="1" value="15"></label>
+      <label class="field grow"><span>Page length <b class="num" id="voCombV">1200 ms</b></span><input type="range" id="voComb" min="300" max="2400" step="100" value="1200"></label>
+    </div>
+    <div class="caption-view" aria-live="polite"><p class="cap-now" id="voNow"></p></div>
+    <div class="cap-track" id="voTrack" aria-hidden="true"></div>
+    <label class="field"><span>Scrub the voiceover <b class="num" id="voAtV">0.0 s</b></span><input type="range" id="voAt" min="0" max="100" step="1" value="20" aria-label="Voiceover position"></label>
+    <div class="seg" id="voModel" role="group" aria-label="Voice model price"><button class="chip" type="button" data-rate="0.08" aria-pressed="true">v4</button><button class="chip" type="button" data-rate="0.04" aria-pressed="false">Flash / Turbo</button></div>
+    <div class="out" id="voOut" aria-live="polite"></div>
+    <details class="code-more"><summary>The two calls behind it</summary><pre class="code" id="voCode"></pre></details>
+  </div>
+  <div class="takeaway"><b>Takeaway</b><span>Character timestamps from the voice become caption pages and cut points, so the voice sets the edit's pace.</span></div>
+  <details class="deeper"><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary><div class="in">
+    <p><span class="tag q">Quoted</span> ElevenLabs <code>POST /v1/text-to-speech/:voice_id/with-timestamps</code> returns <code>audio_base64</code> plus an <code>alignment</code> with <code>characters</code>, <code>character_start_times_seconds</code>, and <code>character_end_times_seconds</code>.</p>
+    <p><span class="tag q">Quoted</span> Remotion's <code>createTikTokStyleCaptions()</code> groups captions into pages: "Once the current page's duration exceeds this value, the next caption that starts with a space begins a new page." Its example uses <code>combineTokensWithinMilliseconds: 1200</code>.</p>
+    <p><span class="tag q">Quoted</span> ElevenLabs API text to speech, checked 14 Dec 2026: v4, v3, and v2 Multilingual at $0.08 per 1K characters; Flash / Turbo and v4 Turbo at $0.04.</p>
+    <p><span class="tag d">Derived</span> Timings in this lab come from a fixed characters-per-second pace, not from ElevenLabs. Real voices speed up and pause; that is why you ask for the timestamps.</p></div></details>
+</section>
+
+<section class="mod" id="m4" data-mod="4">
+  <div class="tick" aria-hidden="true"></div>
+  <h2>Plan a generated shot</h2>
+  <p class="hook">Runway bills generated video per second, and every retry bills again. Build a shot, guess the bill, then see it.</p>
+  <div class="lab" id="rwLab">
+    <div class="opt"><span class="olabel">Subject</span><div class="seg" id="rwSubj" role="group" aria-label="Subject"><button class="chip" type="button" aria-pressed="true" data-v="A moka pot on a blue gas flame">Moka pot</button><button class="chip" type="button" aria-pressed="false" data-v="Mist over a coffee farm at dawn">Coffee farm</button><button class="chip" type="button" aria-pressed="false" data-v="A phone on a desk lighting up">Phone</button></div></div>
+    <div class="opt"><span class="olabel">Camera</span><div class="seg" id="rwCam" role="group" aria-label="Camera"><button class="chip" type="button" aria-pressed="true" data-v="slow push-in">Push-in</button><button class="chip" type="button" aria-pressed="false" data-v="slow orbit">Orbit</button><button class="chip" type="button" aria-pressed="false" data-v="locked-off static frame">Static</button></div></div>
+    <div class="opt"><span class="olabel">Length</span><div class="seg" id="rwLen" role="group" aria-label="Length"><button class="chip" type="button" aria-pressed="false" data-v="5">5 s</button><button class="chip" type="button" aria-pressed="true" data-v="10">10 s</button></div></div>
+    <div class="opt"><span class="olabel">Model</span><div class="seg" id="rwModel" role="group" aria-label="Model"><button class="chip" type="button" aria-pressed="false" data-v="gen4_turbo" data-cps="5">gen4_turbo</button><button class="chip" type="button" aria-pressed="true" data-v="gen4.5" data-cps="12">gen4.5</button><button class="chip" type="button" aria-pressed="false" data-v="veo3.1_fast" data-cps="10">veo3.1_fast, no audio</button></div></div>
+    <label class="field"><span>Takes, including retries <b class="num" id="rwTakesV">3</b></span><input type="range" id="rwTakes" min="1" max="6" step="1" value="3"></label>
+    <pre class="code" id="rwPrompt"></pre>
+    <div class="opt" id="rwGuessWrap"><span class="olabel">Your guess for this plan</span><div class="seg" id="rwGuess" role="group" aria-label="Guess the bill"><button class="chip" type="button" aria-pressed="false" data-v="lo">Under $1</button><button class="chip" type="button" aria-pressed="false" data-v="mid">$1 to $5</button><button class="chip" type="button" aria-pressed="false" data-v="hi">Over $5</button></div></div>
+    <div class="out" id="rwOut" aria-live="polite"></div>
+    <div class="thumbs" id="rwThumbs" aria-hidden="true"></div>
+  </div>
+  <div class="takeaway"><b>Takeaway</b><span>Generated shots cost per second of output, and each retry is a new generation, so set length and takes before you prompt.</span></div>
+  <details class="deeper"><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary><div class="in">
+    <p><span class="tag q">Quoted</span> Runway API: "Credits can be purchased for $0.01 per credit." Checked 14 Dec 2026: <code>gen4_turbo</code> 5 credits per second, <code>gen4.5</code> 12, <code>veo3.1_fast</code> without audio 10.</p>
+    <p><span class="tag q">Quoted</span> Runway MCP: "Retries and regenerations are separate generations and each one uses credits." MCP "only supports Credits Mode", even on plans with Unlimited Mode.</p>
+    <p><span class="tag d">Derived</span> Dollars here are API credits times $0.01. MCP draws from your Runway app plan's credits, which are priced by plan, so the dollar figure is an API-rate estimate.</p>
+    <p><span class="tag c">Convention</span> The three subjects echo Runway's own MCP examples. The thumbnails are placeholders drawn by this page.</p></div></details>
+</section>
+
+<section class="mod" id="m5" data-mod="5">
+  <div class="tick" aria-hidden="true"></div>
+  <h2>Pick the right tool</h2>
+  <p class="hook">Code, generated footage, or voice? Tap a guess for each job, then read why.</p>
+  <div class="lab" id="pickLab">
+    <div class="jobs" id="jobs"></div>
+  </div>
+  <div class="takeaway"><b>Takeaway</b><span>Use code for anything exact or repeated, generated footage for what you cannot draw, and voice for narration and its timings.</span></div>
+  <details class="deeper"><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary><div class="in">
+    <p><span class="tag q">Quoted</span> HyperFrames lists data visualizations, chart races, and "motion graphics with code instead of After Effects, reusable in automated content pipelines". Remotion's Automators license covers "batch rendering and automated video products".</p>
+    <p><span class="tag q">Quoted</span> Runway's MCP models include Seedance 2.0, Kling, Gen-4.5, and Veo. <span class="tag q">Quoted</span> ElevenLabs v4 lists 90+ languages.</p>
+    <p><span class="tag c">Convention</span> The six jobs and their answers are this page's. Many real jobs use two tools: a voice track timed into a code composition is the common pairing.</p></div></details>
+</section>
+
+<section class="mod" id="m6" data-mod="6">
+  <div class="tick" aria-hidden="true"></div>
+  <h2>Connect them to Claude or ChatGPT</h2>
+  <p class="hook">MCP connectors let a chat assistant run these tools on your account. Build a pipeline, then send one prompt.</p>
+  <div class="lab" id="mcpLab">
+    <div class="opt"><span class="olabel">Assistant</span><div class="seg" id="mcpApp" role="group" aria-label="Assistant"><button class="chip" type="button" aria-pressed="true" data-v="claude">Claude</button><button class="chip" type="button" aria-pressed="false" data-v="chatgpt">ChatGPT</button><button class="chip" type="button" aria-pressed="false" data-v="code">Claude Code</button></div></div>
+    <div class="tiles" id="mcpTools" role="group" aria-label="Tools"></div>
+    <label class="switch"><input type="checkbox" id="mcpAsk" role="switch"><span>Ask me before any paid generation</span></label>
+    <div class="pipe" id="mcpPipe" aria-hidden="true"></div>
+    <div class="row"><button class="btn" id="mcpSend" type="button">Send: "Make a 10-second ad for this moka pot"</button></div>
+    <div class="out" id="mcpOut" aria-live="polite"></div>
+  </div>
+  <div class="takeaway"><b>Takeaway</b><span>A connector lets the assistant spend your Runway and ElevenLabs credits, so require approval before the first prompt.</span></div>
+  <details class="deeper"><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary><div class="in">
+    <p><span class="tag q">Quoted</span> Runway MCP URL <code>https://mcp.runwayml.com/mcp</code>, Streamable HTTP only, sign-in with your Runway account, "no need" for an API key. In ChatGPT the default plugin permission, "Allow low-risk tools, lets ChatGPT start Runway generations without asking you"; choose Always ask.</p>
+    <p><span class="tag q">Quoted</span> ElevenLabs MCP <code>https://api.elevenlabs.io/v1/mcp</code>, OAuth, "generations use the credits of the workspace you sign in with". The connector in Claude's directory "cannot generate images, video or music"; add the custom connector for the full set.</p>
+    <p><span class="tag q">Quoted</span> HyperFrames: a connector in Claude's directory, and in ChatGPT for Business, Enterprise, and Edu workspaces (beta). Coding agents install its skills.</p>
+    <p><span class="tag q">Quoted</span> Remotion publishes Agent Skills for coding agents such as Claude Code and Codex. <span class="tag d">Derived</span> This page found no Remotion chat connector, so it routes Remotion through Claude Code.</p>
+    <p><span class="tag d">Derived</span> The send simulation is this page's. It is illustrative, not measurements.</p></div></details>
+</section>
+
+<section class="mod" id="m7" data-mod="7">
+  <div class="tick" aria-hidden="true"></div>
+  <h2>Ship gate</h2>
+  <p class="hook">Tick a line when you can do it without looking back. There is no score.</p>
+  <div class="lab">
+    <div class="lab-head"><h3>Before you ship a video pipeline</h3><span class="lab-kind">Checklist</span></div>
+    <ul class="gate" id="gate"></ul>
+    <p class="count" id="gateCount" aria-live="polite"></p>
+  </div>
+  <div class="limit"><span class="ttl">One honest limitation</span>Remotion is free for individuals and teams of up to 3; larger companies need a paid license. Generated shots also change on every retry.</div>
+  <div class="takeaway"><b>Takeaway</b><span>Frames for exact motion, timestamps for voice, credits for generated shots, and a license check before a company ships.</span></div>
+  <details class="deeper"><summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary><div class="in">
+    <p><span class="tag q">Quoted</span> Remotion's Free License covers individuals and organizations of up to 3 people, non-profits, and evaluation. Otherwise a Company License is required: Remotion for Creators $25 per month per seat, Remotion for Automators $0.01 per render with a $100 monthly minimum, Enterprise from $500 per month. "There is no difference in functionality."</p>
+    <p><span class="tag q">Quoted</span> HyperFrames is Apache 2.0. HyperFrames Studio Pro is $25 a month.</p>
+    <p><span class="tag d">Derived</span> Generative models give a different result on each run, so a generated shot is a take you choose, not a build you can repeat. Code and HyperFrames renders are deterministic by design.</p></div></details>
+</section>
+
+</div>
+</main>
+
+<aside class="rail" aria-label="Module notes">
+  <div class="tick" aria-hidden="true"></div>
+  <div class="rail-body" id="railBody" aria-live="polite"></div>
+  <details class="all-src"><summary>All sources</summary><ul id="allSources"></ul></details>
+</aside>
+</div>
+
+<footer>
+  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Remotion AG, ElevenLabs, Runway, HeyGen (HyperFrames), Anthropic, or OpenAI. Product names belong to their owners.</p>
+  <p>Usage policies for the vendors named above: <a href="https://www.remotion.dev/docs/terms" target="_blank" rel="noopener noreferrer">Remotion Terms</a>, <a href="https://elevenlabs.io/use-policy" target="_blank" rel="noopener noreferrer">ElevenLabs Prohibited Use Policy</a>, <a href="https://runway.com/safety/usage-policy" target="_blank" rel="noopener noreferrer">Runway Usage Policy</a>, <a href="https://www.heygen.com/moderation-policy" target="_blank" rel="noopener noreferrer">HeyGen Moderation Policy</a>, <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic Usage Policy</a>, <a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener noreferrer">OpenAI Usage Policies</a>.</p>
+  <p>No lab on this page calls a paid API or asks for a key. The connectors it describes do spend credits on your own accounts: set a spend limit and require approval before you connect them.</p>
+  <p>Facts and prices checked on 14 Dec 2026 against Remotion, HyperFrames, ElevenLabs, and Runway documentation. Prices change; re-check before you rely on one. Simulated outputs say "illustrative, not measurements".</p>
+  <p><a href="../privacy/">Privacy</a>: this page uses cookie-free analytics and collects no personal data. Nothing you type is sent.</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+  function usd(v) { return '$' + (v < 1 ? v.toFixed(3).replace(/0$/, '') : v.toFixed(2)); }
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { reduce = false; }
+  var TG = { q: '<span class="tag q">Quoted</span>', d: '<span class="tag d">Derived</span>', i: '<span class="tag i">Illustrative</span>', c: '<span class="tag c">Convention</span>' };
+  var SIM = '<p class="illus">Illustrative, not measurements.</p>';
+  var root = document.documentElement;
+  function cssVar(n) { try { return getComputedStyle(root).getPropertyValue(n).trim() || '#888'; } catch (e) { return '#888'; } }
+  var repaint = [];
+
+  /* ---------- theme: palette and mode persist independently ---------- */
+  var KEY = 'code-to-video';
+  function themeKey(p) { return KEY + '-theme-' + p; }
+  function applyTheme(p, t) {
+    root.setAttribute('data-palette', p); root.setAttribute('data-theme', t);
+    $$('.swatch').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === p)); });
+    var mb = $('#modeBtn'); if (mb) mb.textContent = t === 'light' ? 'Switch to dark' : 'Switch to light';
+    repaint.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+  var prefersLight = false;
+  try { prefersLight = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches); } catch (e) { prefersLight = false; }
+  function themeFor(p) { var s = store(themeKey(p)); if (s === 'light' || s === 'dark') return s; var f = prefersLight ? 'light' : 'dark'; store(themeKey(p), f); return f; }
+  var pal = store(KEY + '-palette') || 'tide';
+  if (['tide', 'ember', 'iris'].indexOf(pal) < 0) pal = 'tide';
+  var mode = themeFor(pal);
+  applyTheme(pal, mode);
+  $$('.swatch').forEach(function (b) { b.addEventListener('click', function () { pal = b.getAttribute('data-p'); store(KEY + '-palette', pal); mode = themeFor(pal); applyTheme(pal, mode); }); });
+  $('#modeBtn').addEventListener('click', function () { mode = mode === 'light' ? 'dark' : 'light'; store(themeKey(pal), mode); applyTheme(pal, mode); });
+
+  /* ---------- shared helpers ---------- */
+  var timers = [];
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function later(ms, fn) { if (reduce) { fn(); return; } timers.push(setTimeout(fn, ms)); }
+  function seg(id, cb) {
+    var g = document.getElementById(id);
+    $$('.chip', g).forEach(function (b) { b.addEventListener('click', function () { $$('.chip', g).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); cb(b); }); });
+  }
+  function segBtn(id) { return $('#' + id + ' .chip[aria-pressed="true"]'); }
+  function stepper(lab, onGo) {
+    var tabs = $$('[role=tab]', lab), panels = $$('[role=tabpanel]', lab);
+    function go(i, focus) {
+      tabs.forEach(function (t, j) { var on = j === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach(function (p, j) { p.hidden = j !== i; });
+      if (focus) tabs[i].focus();
+      if (onGo) onGo(i);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { go(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+    return go;
+  }
+
+  /* ---------- module 0: render by clock vs by frame ---------- */
+  var FR = 12, lastClock = null, HERO = { machine: 'slow', last: null }, MACH = { fast: [20, 60], slow: [90, 280], busy: [30, 480] };
+  $('#film').innerHTML = Array.apply(null, Array(FR)).map(function (_, i) {
+    return '<div class="fr"><svg viewBox="0 0 60 34" aria-hidden="true"><line x1="6" y1="28" x2="54" y2="28" class="ground"/><circle cx="6" cy="17" r="6" class="ball"/></svg><small class="num">f' + i + '</small></div>';
+  }).join('');
+  function runHero(kind) {
+    clearTimers(); HERO.last = kind;
+    var cells = $$('#film .fr'), out = $('#heroOut'), ball = $('#heroBall');
+    var pos = [], ms = [], t = 0;
+    for (var i = 0; i < FR; i++) {
+      var rg = MACH[HERO.machine], d = rg[0] + Math.round(Math.random() * (rg[1] - rg[0])); ms.push(d); t += d;
+      pos.push(kind === 'clock' ? Math.min(1, t / 1000) : i / (FR - 1));
+    }
+    cells.forEach(function (c) { c.classList.remove('show', 'stuck'); });
+    ball.setAttribute('cx', '20');
+    out.innerHTML = SIM + '<p class="muted">Rendering twelve frames' + (kind === 'clock' ? ', each placed by the wall clock.' : ', each placed by its frame number.') + '</p>';
+    cells.forEach(function (c, i) {
+      later(i * 150, function () {
+        c.querySelector('circle').setAttribute('cx', String(6 + 48 * pos[i]));
+        c.querySelector('small').textContent = ms[i] + ' ms';
+        if (kind === 'clock' && pos[i] >= 1 && i > 0 && pos[i - 1] >= 1) c.classList.add('stuck');
+        c.classList.add('show');
+      });
+    });
+    var base = FR * 150;
+    pos.forEach(function (p, i) { later(base + i * 83, function () { ball.setAttribute('cx', String(20 + 280 * p)); }); });
+    later(base + FR * 83 + 40, function () {
+      var lo = Math.min.apply(null, ms), hi = Math.max.apply(null, ms);
+      if (kind === 'clock') {
+        var endAt = pos.indexOf(1), stuck = endAt < 0 ? 0 : FR - 1 - endAt;
+        var prev = lastClock, same = prev && prev.join() === pos.join();
+        lastClock = pos.slice();
+        out.innerHTML = SIM + '<p class="big-out bad">' + (endAt < 0 ? 'The ball stopped at ' + Math.round(pos[FR - 1] * 100) + '% of the way. The clock fell behind the film.' : 'The ball hit the end by frame ' + endAt + '. The last ' + stuck + ' frames are frozen.') + '</p>' +
+          '<p>Draw times ran <span class="num">' + lo + ' to ' + hi + ' ms</span> ' + TG.i + ', so the clock ran ahead of the film. ' + (prev ? (same ? 'Same film as the last run.' : 'This film differs from the last run.') : 'Render it again and compare.') + '</p>' +
+          '<p><button class="btn ghost sm" type="button" id="tryFrame">Now render by frame number</button></p>';
+        var tf = $('#tryFrame'); if (tf) tf.addEventListener('click', function () { runHero('frame'); });
+      } else {
+        out.innerHTML = SIM + '<p class="big-out">Every frame sits on its planned spot: frame <i>n</i> is at <i>n</i>/11 of the way.</p>' +
+          '<p>Draw times still ran <span class="num">' + lo + ' to ' + hi + ' ms</span> ' + TG.i + '. Position comes from the frame number, so every render matches. That is how Remotion and HyperFrames work. ' + TG.d + '</p>';
+      }
+    });
+  }
+  seg('heroMachine', function (b) { HERO.machine = b.getAttribute('data-v'); lastClock = null; if (HERO.last) runHero(HERO.last); });
+  $('#heroClock').addEventListener('click', function () { runHero('clock'); });
+  $('#heroFrame').addEventListener('click', function () { runHero('frame'); });
+
+  /* ---------- module 1: frames, interpolate, spring ---------- */
+  var F = { fps: 30, mode: 0 };
+  function springAt(t, k, c, m) {
+    var w0 = Math.sqrt(k / m), z = c / (2 * Math.sqrt(k * m)), x;
+    if (z < 1) { var wd = w0 * Math.sqrt(1 - z * z); x = Math.exp(-z * w0 * t) * (-Math.cos(wd * t) - (z * w0 / wd) * Math.sin(wd * t)); }
+    else if (z === 1) { x = Math.exp(-w0 * t) * (-1 - w0 * t); }
+    else { var wo = w0 * Math.sqrt(z * z - 1); x = Math.exp(-z * w0 * t) * (-Math.cosh(wo * t) - (z * w0 / wo) * Math.sinh(wo * t)); }
+    return 1 + x;
+  }
+  function fv(id) { return parseFloat($('#' + id).value); }
+  function D() { return F.fps * 3; }
+  function frameVal(f) {
+    if (F.mode === 0) {
+      var a = fv('iA'), b = Math.max(fv('iB'), a + 1), v = (f - a) / (b - a);
+      return $('#iClamp').checked ? clamp(v, 0, 1) : v;
+    }
+    return springAt(f / F.fps, fv('sK'), fv('sD'), fv('sM'));
+  }
+  function setFps(n) {
+    var old = F.fps, r = n / old;
+    ['fPlay', 'iA', 'iB'].forEach(function (id) { var el = $('#' + id); var v = Math.round(parseFloat(el.value) * r); el.max = String(n * 3 - 1); el.value = String(clamp(v, +el.min, n * 3 - 1)); });
+    $('#iA').max = String(n * 3 - 10);
+    F.fps = n; renderFrames();
+  }
+  function paintSpring() {
+    var cv = $('#springPlot'); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'); if (!ctx) return;
+    var w = cv.width, h = cv.height, n = D(), top = 12, bot = h - 18, lo = -0.2, hi = 1.8;
+    function y(v) { return bot - (clamp(v, lo, hi) - lo) / (hi - lo) * (bot - top); }
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = cssVar('--line-strong'); ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(0, y(1)); ctx.lineTo(w, y(1)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = cssVar('--ink-soft'); ctx.font = '12px Public Sans, sans-serif'; ctx.fillText('target 1.0', 6, y(1) - 4);
+    ctx.strokeStyle = cssVar('--accent'); ctx.lineWidth = 2; ctx.beginPath();
+    for (var f = 0; f < n; f++) { var x = f / (n - 1) * w, v = springAt(f / F.fps, fv('sK'), fv('sD'), fv('sM')); if (f) ctx.lineTo(x, y(v)); else ctx.moveTo(x, y(v)); }
+    ctx.stroke();
+    var px = fv('fPlay') / (n - 1) * w; ctx.strokeStyle = cssVar('--clay'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px, top); ctx.lineTo(px, bot); ctx.stroke();
+  }
+  repaint.push(paintSpring);
+  function renderFrames() {
+    var n = D(), f = clamp(Math.round(fv('fPlay')), 0, n - 1), v = frameVal(f);
+    $('#fNow').textContent = f; $('#fDur').textContent = n; $('#fSec').textContent = (f / F.fps).toFixed(2) + ' s';
+    $('#iAv').textContent = $('#iA').value; $('#iBv').textContent = $('#iB').value;
+    $('#sDv').textContent = $('#sD').value; $('#sKv').textContent = $('#sK').value; $('#sMv').textContent = (+$('#sM').value).toFixed(1);
+    var card = $('#fCard'), over = v > 1.001 || v < -0.001;
+    card.style.opacity = String(clamp(v, 0, 1));
+    card.style.transform = 'translateY(' + ((1 - clamp(v, -0.5, 2)) * 28).toFixed(1) + 'px) scale(' + (0.6 + 0.4 * clamp(v, -0.5, 2.5)).toFixed(3) + ')';
+    card.classList.toggle('over', F.mode === 0 && over);
+    var code, out;
+    if (F.mode === 0) {
+      var a = fv('iA'), b = Math.max(fv('iB'), a + 1), cl = $('#iClamp').checked;
+      code = 'const frame = useCurrentFrame(); // ' + f + '\nconst v = interpolate(frame, [' + a + ', ' + b + '], [0, 1]' + (cl ? ", {\n  extrapolateLeft: 'clamp',\n  extrapolateRight: 'clamp',\n}" : '') + ');\n// v = ' + f2(v);
+      out = over ? '<p class="bad"><b>v = ' + f2(v) + '</b>, outside [0, 1]. Past the range the value keeps going and the card keeps growing. Turn on clamp. ' + TG.d + '</p>'
+        : '<p><b>v = ' + f2(v) + '</b> at frame ' + f + ' (' + (f / F.fps).toFixed(2) + ' s at ' + F.fps + ' fps). ' + TG.d + '</p>';
+    } else {
+      var k = fv('sK'), c = fv('sD'), m = fv('sM'), peak = 0, pf = 0, settle = -1;
+      for (var i = 0; i < n; i++) { var s = springAt(i / F.fps, k, c, m); if (s > peak) { peak = s; pf = i; } }
+      for (var j = n - 1; j >= 0; j--) { if (Math.abs(springAt(j / F.fps, k, c, m) - 1) > 0.01) { settle = j + 1; break; } }
+      code = 'const {fps} = useVideoConfig(); // ' + F.fps + '\nconst v = spring({frame, fps, config: {damping: ' + c + ', stiffness: ' + k + ', mass: ' + m.toFixed(1) + '}});\n// v = ' + f2(v);
+      out = '<p><b>v = ' + f2(v) + '</b>. Peak <span class="num">' + f2(peak) + '</span> at frame ' + pf + (peak > 1.01 ? ', an overshoot' : ', no overshoot') + '. ' +
+        (settle >= n ? '<span class="warn">Still moving at the last frame.</span>' : 'Within 1% of the target from frame ' + Math.max(0, settle) + ' (' + (Math.max(0, settle) / F.fps).toFixed(2) + ' s).') + ' ' + TG.d + '</p>';
+    }
+    $('#fCode').textContent = code; $('#fOut').innerHTML = out;
+    paintSpring();
+  }
+  seg('fpsSeg', function (b) { setFps(+b.getAttribute('data-fps')); });
+  ['fPlay', 'iA', 'iB', 'sD', 'sK', 'sM'].forEach(function (id) { $('#' + id).addEventListener('input', renderFrames); });
+  $('#iClamp').addEventListener('change', renderFrames);
+  stepper($('#frameLab'), function (i) { F.mode = i; renderFrames(); });
+  renderFrames();
+
+  /* ---------- module 2: timeline, frames vs seconds ---------- */
+  var TL = { total: 6, fps: 30, fmt: 'remotion', clips: [
+    { id: 'title', name: 'Title', s: 0, d: 3 },
+    { id: 'shot', name: 'Product shot', s: 1.5, d: 3 },
+    { id: 'caption', name: 'Caption', s: 4, d: 3 }
+  ] };
+  $('#tlCtrls').innerHTML = TL.clips.map(function (c, i) {
+    return '<div class="tl-c"><b>' + esc(c.name) + '</b>' +
+      '<label class="field"><span>Start <b class="num" id="tlS' + i + 'v"></b></span><input type="range" id="tlS' + i + '" min="0" max="5.5" step="0.5" value="' + c.s + '" aria-label="' + esc(c.name) + ' start in seconds"></label>' +
+      '<label class="field"><span>Length <b class="num" id="tlD' + i + 'v"></b></span><input type="range" id="tlD' + i + '" min="0.5" max="6" step="0.5" value="' + c.d + '" aria-label="' + esc(c.name) + ' length in seconds"></label></div>';
+  }).join('');
+  function renderTL() {
+    var now = parseFloat($('#tlNow').value), fps = TL.fps, T = TL.total;
+    TL.clips.forEach(function (c, i) { c.s = parseFloat($('#tlS' + i).value); c.d = parseFloat($('#tlD' + i).value); $('#tlS' + i + 'v').textContent = c.s.toFixed(1) + ' s'; $('#tlD' + i + 'v').textContent = c.d.toFixed(1) + ' s'; });
+    $('#tlNowV').textContent = now.toFixed(1) + ' s, frame ' + Math.round(now * fps);
+    var html = '<div class="tl-ruler">' + [0, 1, 2, 3, 4, 5, 6].map(function (s) { return '<span style="left:' + (s / T * 100) + '%">' + s + ' s</span>'; }).join('') + '</div>';
+    html += TL.clips.map(function (c) {
+      var vis = Math.min(c.d, T - c.s), extra = c.s + c.d - T;
+      var on = now >= c.s && now < c.s + c.d && now < T;
+      return '<div class="tl-row"><span class="tl-name">' + esc(c.name) + '</span><div class="tl-track"><span class="tl-bar' + (on ? ' on' : '') + '" style="left:' + (c.s / T * 100) + '%;width:' + (vis / T * 100) + '%"></span>' +
+        (extra > 0 ? '<span class="tl-over" title="Runs past the end"></span>' : '') + '</div></div>';
+    }).join('');
+    html += '<span class="tl-head" style="left:calc(var(--tlw) + (100% - var(--tlw)) * ' + (now / T).toFixed(4) + ')"></span>';
+    $('#tl').innerHTML = html;
+    var code;
+    if (TL.fmt === 'remotion') {
+      code = '<Composition id="Promo" component={Promo} fps={' + fps + '} durationInFrames={' + T * fps + '} width={1920} height={1080} />\n\nexport const Promo = () => (\n  <AbsoluteFill>\n' +
+        TL.clips.map(function (c) { return '    <Interactive.Div from={' + Math.round(c.s * fps) + '} durationInFrames={' + Math.round(c.d * fps) + '}>{/* ' + c.name + ' */}</Interactive.Div>'; }).join('\n') + '\n  </AbsoluteFill>\n);';
+    } else {
+      code = '<div id="root" data-composition-id="promo" data-start="0" data-duration="' + T + '" data-width="1920" data-height="1080">\n' +
+        TL.clips.map(function (c, i) { return '  <section id="' + c.id + '" class="clip" data-start="' + c.s + '" data-duration="' + c.d + '" data-track-index="' + i + '">' + c.name + '</section>'; }).join('\n') +
+        '\n</div>\n<scr' + 'ipt>\n  window.__timelines = window.__timelines || {};\n  window.__timelines.promo = gsap.timeline({ paused: true });\n</scr' + 'ipt>';
+    }
+    $('#tlCode').textContent = code;
+    var on = TL.clips.filter(function (c) { return now >= c.s && now < c.s + c.d && now < T; }).map(function (c) { return c.name; });
+    var over = TL.clips.filter(function (c) { return c.s + c.d > T; });
+    $('#tlOut').innerHTML = '<p>At <span class="num">' + now.toFixed(1) + ' s</span> (frame <span class="num">' + Math.round(now * fps) + '</span> at ' + fps + ' fps) the frame shows: <b>' + (on.length ? esc(on.join(', ')) : 'nothing') + '</b>. ' + TG.d + '</p>' +
+      over.map(function (c) { return '<p class="bad">' + esc(c.name) + ' ends at <span class="num">' + (c.s + c.d).toFixed(1) + ' s</span>, past the ' + T + ' s composition. The last <span class="num">' + (c.s + c.d - T).toFixed(1) + ' s</span> never renders.</p>'; }).join('');
+  }
+  $$('#tlCtrls input, #tlNow').forEach(function (el) { el.addEventListener('input', renderTL); });
+  seg('tlFmt', function (b) { TL.fmt = b.getAttribute('data-f'); renderTL(); });
+  renderTL();
+
+  /* ---------- module 3: voiceover timestamps to caption pages ---------- */
+  function voTokens(text, pace) {
+    var parts = text.replace(/\s+/g, ' ').trim().split(' '), toks = [], ch = 0, pause = 0;
+    parts.forEach(function (w, i) {
+      var t = (i ? ' ' : '') + w, from = (ch / pace) * 1000 + pause;
+      ch += t.length; var to = (ch / pace) * 1000 + pause;
+      toks.push({ text: t, fromMs: Math.round(from), toMs: Math.round(to) });
+      if (/[.!?]$/.test(w)) pause += 250;
+    });
+    return { toks: toks, chars: ch, ms: toks.length ? toks[toks.length - 1].toMs : 0 };
+  }
+  function voPages(toks, comb) {
+    var pages = [], cur = null;
+    toks.forEach(function (t) {
+      if (!cur || (t.text.charAt(0) === ' ' && t.fromMs - cur.startMs > comb)) { cur = { startMs: t.fromMs, tokens: [] }; pages.push(cur); }
+      cur.tokens.push(t);
+    });
+    pages.forEach(function (p, i) { p.endMs = i + 1 < pages.length ? pages[i + 1].startMs : p.tokens[p.tokens.length - 1].toMs; p.text = p.tokens.map(function (t) { return t.text; }).join('').trim(); });
+    return pages;
+  }
+  function renderVO() {
+    var text = $('#voText').value || '', pace = +$('#voPace').value, comb = +$('#voComb').value;
+    $('#voPaceV').textContent = pace; $('#voCombV').textContent = comb + ' ms';
+    var r = voTokens(text, pace), pages = voPages(r.toks, comb), total = Math.max(r.ms, 1);
+    var at = +$('#voAt').value / 100 * total; $('#voAtV').textContent = (at / 1000).toFixed(1) + ' s';
+    var cur = pages.filter(function (p) { return at >= p.startMs && at < p.endMs; })[0] || pages[pages.length - 1];
+    $('#voNow').innerHTML = cur ? cur.tokens.map(function (t) { var on = at >= t.fromMs && at < t.toMs; return (t.text.charAt(0) === ' ' ? ' ' : '') + '<span class="w' + (on ? ' on' : '') + '">' + esc(t.text.trim()) + '</span>'; }).join('') : '<span class="muted">Type a script above.</span>';
+    $('#voTrack').innerHTML = pages.map(function (p, i) { return '<span class="pg' + (p === cur ? ' on' : '') + '" style="left:' + (p.startMs / total * 100) + '%;width:' + ((p.endMs - p.startMs) / total * 100) + '%">' + (i + 1) + '</span>'; }).join('') +
+      '<span class="vo-head" style="left:' + (at / total * 100).toFixed(2) + '%"></span>';
+    var rateBtn = segBtn('voModel'), rate = +rateBtn.getAttribute('data-rate'), cost = r.chars / 1000 * rate, frames = Math.ceil(total / 1000 * 30);
+    $('#voOut').innerHTML = SIM + '<p><span class="num">' + r.chars + '</span> characters, about <span class="num">' + (total / 1000).toFixed(1) + ' s</span> at ' + pace + ' per second, in <span class="num">' + pages.length + '</span> caption pages. ' + TG.d + '</p>' +
+      '<p>Set the composition to <code>durationInFrames={' + frames + '}</code> at 30 fps. ' + TG.d + '</p>' +
+      '<p>Voice cost at $' + rate.toFixed(2) + ' per 1K characters ' + TG.q + ': <span class="num">' + usd(cost) + '</span>. ' + TG.d + '</p>' +
+      '<ul class="pages">' + pages.slice(0, 6).map(function (p, i) { return '<li><span class="num">' + (i + 1) + '. ' + p.startMs + ' to ' + p.endMs + ' ms</span> ' + esc(p.text) + '</li>'; }).join('') + '</ul>';
+  }
+  $('#voCode').textContent = 'curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/$VOICE_ID/with-timestamps" \\\n  -H "xi-api-key: $ELEVENLABS_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{"text": "Code draws every frame. The voice sets the pace."}\' > voice.json\n\n' +
+    '// voice.json has audio_base64 and alignment.characters,\n// character_start_times_seconds, character_end_times_seconds.\n// Join characters into words, then:\nimport {createTikTokStyleCaptions} from \'@remotion/captions\';\nconst {pages} = createTikTokStyleCaptions({captions, combineTokensWithinMilliseconds: 1200});';
+  ['voText', 'voPace', 'voComb', 'voAt'].forEach(function (id) { $('#' + id).addEventListener('input', renderVO); });
+  seg('voModel', renderVO);
+  renderVO();
+
+  /* ---------- module 4: plan a Runway shot ---------- */
+  var RW = { guessed: null };
+  function thumb(take, subj) {
+    var seed = (take * 7919 + subj.length * 31) % 97, x = 18 + seed % 40, y = 14 + (seed * 3) % 16, r = 8 + seed % 7;
+    return '<figure><svg viewBox="0 0 96 54"><rect width="96" height="54" rx="3" class="tb-bg"/><path d="M0 ' + (40 + seed % 8) + ' Q 48 ' + (28 + seed % 12) + ' 96 ' + (42 - seed % 6) + ' V54 H0Z" class="tb-hill"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" class="tb-sub"/></svg><figcaption>Take ' + take + '</figcaption></figure>';
+  }
+  function renderRW() {
+    var subj = segBtn('rwSubj').getAttribute('data-v'), cam = segBtn('rwCam').getAttribute('data-v'), len = +segBtn('rwLen').getAttribute('data-v');
+    var mb = segBtn('rwModel'), model = mb.getAttribute('data-v'), cps = +mb.getAttribute('data-cps'), takes = +$('#rwTakes').value;
+    $('#rwTakesV').textContent = takes;
+    $('#rwPrompt').textContent = 'Prompt:  ' + subj + ', ' + cam + '.\nModel:   ' + model + '   Length: ' + len + ' s   Takes: ' + takes;
+    var credits = cps * len * takes, dollars = credits * 0.01;
+    var bucket = dollars < 1 ? 'Under $1' : dollars <= 5 ? '$1 to $5' : 'Over $5';
+    if (!RW.guessed) {
+      $('#rwOut').innerHTML = '<p class="muted">Tap a guess to see the bill for this plan.</p>';
+    } else {
+      $('#rwOut').innerHTML = SIM + '<p class="big-out' + (dollars > 5 ? ' bad' : '') + '"><span class="num">' + credits + ' credits</span>, about <span class="num">$' + dollars.toFixed(2) + '</span> at the API rate. ' + TG.d + '</p>' +
+        '<p>You guessed ' + esc(RW.guessed) + '; this plan lands in ' + bucket + '. ' + cps + ' credits per second ' + TG.q + ' times ' + len + ' s times ' + takes + ' takes. ' + (takes > 1 ? 'Takes 2 to ' + takes + ' are retries, and each one bills again. ' + TG.q : '') + '</p>';
+    }
+    $('#rwThumbs').innerHTML = Array.apply(null, Array(takes)).map(function (_, i) { return thumb(i + 1, subj); }).join('');
+  }
+  ['rwSubj', 'rwCam', 'rwLen', 'rwModel'].forEach(function (id) { seg(id, renderRW); });
+  seg('rwGuess', function (b) { RW.guessed = b.textContent; renderRW(); });
+  $('#rwTakes').addEventListener('input', renderRW);
+  renderRW();
+
+  /* ---------- module 5: pick the tool ---------- */
+  var TOOLN = { code: 'Code', gen: 'Runway', voice: 'ElevenLabs' };
+  var JOBS = [
+    { t: 'A bar chart race from a CSV, re-rendered every Monday', a: 'code', why: 'Exact numbers on a fixed template. A generated shot cannot promise the bars match the data.' },
+    { t: 'A drone shot over a misty coffee farm', a: 'gen', why: 'Footage you cannot draw from shapes and text is what generation is for.' },
+    { t: 'A 60-second narration in Spanish', a: 'voice', why: 'Narration is the voice track. Ask for timestamps so the edit can follow it.' },
+    { t: 'Kinetic captions that follow a voiceover', a: 'code', why: 'Captions are timed text: code reads the voice timestamps and draws each page.' },
+    { t: 'The same intro with 200 customer names', a: 'code', why: 'One template, 200 renders with different props. Check the license: Remotion bills automated renders.' },
+    { t: 'A product photo turned into a 5-second turntable', a: 'gen', why: 'Image-to-video turns one still into motion you could not keyframe cheaply.' }
+  ];
+  $('#jobs').innerHTML = JOBS.map(function (j, i) {
+    return '<div class="job"><p class="jt">' + esc(j.t) + '</p><div class="seg" role="group" aria-label="Tool for this job">' +
+      ['code', 'gen', 'voice'].map(function (k) { return '<button class="chip" type="button" aria-pressed="false" data-j="' + i + '" data-v="' + k + '">' + TOOLN[k] + '</button>'; }).join('') +
+      '</div><p class="reveal" id="jr' + i + '" aria-live="polite"></p></div>';
+  }).join('');
+  $$('#jobs .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.getAttribute('data-j'), j = JOBS[i], v = b.getAttribute('data-v');
+      $$('#jobs .chip[data-j="' + i + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('#jr' + i).innerHTML = (v === j.a ? '' : 'You picked ' + TOOLN[v] + '. ') + '<b>This page: ' + TOOLN[j.a] + '.</b> ' + esc(j.why) + ' ' + TG.c;
+    });
+  });
+
+  /* ---------- module 6: connect to Claude or ChatGPT ---------- */
+  var APPN = { claude: 'Claude', chatgpt: 'ChatGPT', code: 'Claude Code' };
+  var TOOLS = [
+    { id: 'runway', name: 'Runway MCP', sub: 'Generated video and images', on: true },
+    { id: 'eleven', name: 'ElevenLabs MCP', sub: 'Voiceover, voices, sound', on: true },
+    { id: 'hyper', name: 'HyperFrames', sub: 'HTML to MP4', on: false },
+    { id: 'remotion', name: 'Remotion skills', sub: 'React to MP4', on: false }
+  ];
+  var SETUP = {
+    runway: { claude: ['q', 'Customize, Connectors, Add. Name it Runway, URL https://mcp.runwayml.com/mcp, then Connect and sign in.'],
+      chatgpt: ['q', 'Open chatgpt.com/plugins, search Runway, Install Plugin, sign in. Mention @Runway in a chat.'],
+      code: ['d', 'claude mcp add --transport http runway https://mcp.runwayml.com/mcp (Runway supports any MCP client over Streamable HTTP).'] },
+    eleven: { claude: ['q', 'Settings, Connectors, Add custom connector, URL https://api.elevenlabs.io/v1/mcp, sign in with OAuth. The directory version cannot make images, video, or music.'],
+      chatgpt: ['q', 'Add a custom connector with https://api.elevenlabs.io/v1/mcp and sign in. A workspace admin may need to enable custom connectors.'],
+      code: ['q', 'claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp, then run /mcp to sign in.'] },
+    hyper: { claude: ['q', 'Connect HyperFrames by HeyGen from Claude\'s connector directory (beta).'],
+      chatgpt: ['q', 'Available in Business, Enterprise, and Edu workspaces (beta).'],
+      code: ['q', 'claude plugin marketplace add heygen-com/hyperframes, then claude plugin install hyperframes@hyperframes.'] },
+    remotion: { claude: ['d', 'No Remotion chat connector found. Use a coding agent such as Claude Code.'],
+      chatgpt: ['d', 'No Remotion chat connector found. Use a coding agent.'],
+      code: ['q', 'npx remotion skills add inside a Remotion project, or npx skills add remotion-dev/skills.'] }
+  };
+  var OK_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('#mcpTools').innerHTML = TOOLS.map(function (t) { return '<button class="tile" type="button" aria-pressed="' + t.on + '" data-t="' + t.id + '"><span class="box">' + OK_SVG + '</span><span><b>' + esc(t.name) + '</b><small>' + esc(t.sub) + '</small></span></button>'; }).join('');
+  function mcpState() {
+    return { app: segBtn('mcpApp').getAttribute('data-v'), tools: $$('#mcpTools .tile').filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.getAttribute('data-t'); }), ask: $('#mcpAsk').checked };
+  }
+  function nameOf(id) { return TOOLS.filter(function (t) { return t.id === id; })[0].name; }
+  function renderPipe() {
+    var s = mcpState();
+    var node = function (label, cls) { return '<span class="pn' + (cls ? ' ' + cls : '') + '">' + esc(label) + '</span>'; };
+    var arrow = '<svg class="pa" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6H21M16 1.5L21 6l-5 4.5" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var tools = s.tools.length ? s.tools.map(function (t) { var blocked = t === 'remotion' && s.app !== 'code'; return node(nameOf(t), blocked ? 'off' : ''); }).join('') : node('No tools', 'off');
+    $('#mcpPipe').innerHTML = node('Your prompt') + arrow + node(APPN[s.app], 'app') + arrow + '<span class="pgroup">' + tools + '</span>' + arrow + '<span class="pn ' + (s.ask ? 'ok' : 'warn') + '">' + (s.ask ? 'Asks you first' : 'Runs without asking') + '</span>';
+    return s;
+  }
+  function setupHtml(s) {
+    return '<h4>Setup in ' + APPN[s.app] + '</h4><ul class="setup">' + s.tools.map(function (t) { var x = SETUP[t][s.app]; return '<li><b>' + esc(nameOf(t)) + '.</b> <span class="mono-ish">' + esc(x[1]) + '</span> ' + TG[x[0]] + '</li>'; }).join('') + '</ul>' +
+      (s.app === 'chatgpt' && s.tools.indexOf('runway') >= 0 ? '<p class="warn">ChatGPT\'s default Runway permission starts generations without asking. Set it to Always ask. ' + TG.q + '</p>' : '');
+  }
+  function renderMCP() {
+    var s = renderPipe();
+    $('#mcpOut').innerHTML = s.tools.length ? setupHtml(s) : '<p class="muted">Pick at least one tool.</p>';
+  }
+  seg('mcpApp', renderMCP);
+  $$('#mcpTools .tile').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); renderMCP(); }); });
+  $('#mcpAsk').addEventListener('change', renderMCP);
+  $('#mcpSend').addEventListener('click', function () {
+    clearTimers();
+    var s = renderPipe(), rows = [];
+    s.tools.forEach(function (t) {
+      if (t === 'runway') { rows.push(['Runway, gen4.5, 10 s, take 1', 120, 'cr']); rows.push(['Runway, take 2 (the assistant retried)', 120, 'cr']); }
+      if (t === 'eleven') rows.push(['ElevenLabs, 240-character voiceover', 0.0192, 'usd']);
+      if (t === 'hyper') rows.push(['HyperFrames, render the edit', 0, 'none']);
+      if (t === 'remotion') rows.push([s.app === 'code' ? 'Remotion, render in your project' : 'Remotion, not reachable from ' + APPN[s.app], 0, s.app === 'code' ? 'none' : 'off']);
+    });
+    var out = $('#mcpOut');
+    out.innerHTML = SIM + '<ul class="ledger" id="mcpLedger"></ul>';
+    var ul = $('#mcpLedger');
+    rows.forEach(function (r, i) {
+      later(i * 380, function () {
+        var paid = r[2] === 'cr' || r[2] === 'usd', held = paid && s.ask, cls = r[2] === 'off' ? 'off' : held ? 'hold' : paid ? 'spent' : '';
+        var amt = r[2] === 'cr' ? r[1] + ' credits' : r[2] === 'usd' ? usd(r[1]) : '';
+        ul.insertAdjacentHTML('beforeend', '<li class="' + cls + '"><span>' + esc(r[0]) + '</span><span class="num">' + (held ? 'waiting for you' : r[2] === 'off' ? 'skipped' : amt || 'done') + '</span></li>');
+      });
+    });
+    later(rows.length * 380 + 120, function () {
+      var cr = 0, el = 0;
+      rows.forEach(function (r) { if (r[2] === 'cr') cr += r[1]; if (r[2] === 'usd') el += r[1]; });
+      var sum = s.ask ? '<p class="big-out">Nothing spent yet. Each paid step waits for your approval.</p>'
+        : '<p class="big-out bad">Spent without asking: <span class="num">' + cr + ' Runway credits</span>' + (el ? ' and <span class="num">' + usd(el) + '</span> of voice' : '') + '. ' + TG.d + '</p>';
+      out.insertAdjacentHTML('beforeend', sum + '<p>Rates: gen4.5 at 12 credits per second and voice at $0.08 per 1K characters ' + TG.q + '. MCP bills your account\'s credits, and retries bill again. ' + TG.q + '</p>' + setupHtml(s));
+    });
+  });
+  renderMCP();
+
+  /* ---------- module 7: ship gate ---------- */
+  var GATE = [
+    'I can say why video code reads the frame number, not the clock.',
+    'I can write an interpolate() call with clamp, and tune a spring\'s damping.',
+    'I can place a clip with from and durationInFrames, or data-start and data-duration.',
+    'I can get character timestamps from ElevenLabs and turn them into caption pages.',
+    'I can estimate a Runway shot\'s credits from length, model, and takes before I prompt.',
+    'I can say which job belongs to code, generated footage, or voice.',
+    'My assistant asks before any paid generation.',
+    'I know whether my company needs a Remotion Company License.'
+  ];
+  var BOX = '<span class="box"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="var(--accent-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  var gs = []; try { gs = JSON.parse(store(KEY + '-gate') || '[]'); } catch (e) { gs = []; }
+  $('#gate').innerHTML = GATE.map(function (g, i) { return '<li><button type="button" aria-pressed="' + (gs.indexOf(i) >= 0) + '" data-i="' + i + '">' + BOX + '<span>' + esc(g) + '</span></button></li>'; }).join('');
+  function gateCount() { var n = $$('#gate button[aria-pressed="true"]').length; $('#gateCount').textContent = n + ' of ' + GATE.length + ' ticked.' + (n === GATE.length ? ' Ready to ship.' : ''); }
+  $$('#gate button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      store(KEY + '-gate', JSON.stringify($$('#gate button').map(function (x, i) { return x.getAttribute('aria-pressed') === 'true' ? i : -1; }).filter(function (i) { return i >= 0; })));
+      gateCount();
+    });
+  });
+  gateCount();
+
+  /* ---------- sources and rail ---------- */
+  var S = {
+    core: ['Remotion: The core idea', 'https://www.remotion.dev/docs/the-fundamentals'],
+    interp: ['Remotion: interpolate()', 'https://www.remotion.dev/docs/interpolate'],
+    spring: ['Remotion: spring()', 'https://www.remotion.dev/docs/spring'],
+    timing: ['Remotion: Timing and trimming', 'https://www.remotion.dev/docs/timing'],
+    sequence: ['Remotion: Sequence', 'https://www.remotion.dev/docs/sequence'],
+    captions: ['Remotion: createTikTokStyleCaptions()', 'https://www.remotion.dev/docs/captions/create-tiktok-style-captions'],
+    rskills: ['Remotion: Agent Skills', 'https://www.remotion.dev/docs/ai/skills'],
+    rprice: ['Remotion: License and pricing', 'https://www.remotion.dev/docs/license/pricing'],
+    rfaq: ['Remotion: License FAQ', 'https://www.remotion.dev/docs/license/faq'],
+    hf: ['HyperFrames on GitHub (heygen-com)', 'https://github.com/heygen-com/hyperframes'],
+    hfAttr: ['HyperFrames: Time elements with data attributes', 'https://hyperframes.heygen.com/concepts/data-attributes'],
+    hfGsap: ['HyperFrames: Animate with GSAP', 'https://hyperframes.heygen.com/guides/gsap-animation'],
+    elTs: ['ElevenLabs: Create speech with timing', 'https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps'],
+    elPrice: ['ElevenLabs: API pricing', 'https://elevenlabs.io/pricing/api'],
+    elMcp: ['ElevenLabs: MCP server', 'https://elevenlabs.io/docs/eleven-api/resources/mcp-server'],
+    elExt: ['ElevenLabs: Claude and other AI assistants', 'https://elevenlabs.io/docs/eleven-agents/operate/architect/external-assistants'],
+    rwPrice: ['Runway: API pricing and costs', 'https://docs.dev.runwayml.com/guides/pricing/'],
+    rwMcp: ['Runway: Connecting to Runway MCP', 'https://help.runwayml.com/hc/en-us/articles/51931843164691-Connecting-to-Runway-MCP'],
+    rwClaude: ['Runway for Claude', 'https://runway.com/mcp/claude'],
+    motion: ['Directing motion as code, this site', '../motion-workshop/'],
+    xpost: ['The X post that prompted this page (color only)', 'https://x.com/eluchocha/status/2132168501037027525']
+  };
+  function refLi(k) { var s = S[k]; if (!s) return ''; var ext = /^https?:/.test(s[1]); return '<li><a href="' + esc(s[1]) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(s[0]) + '</a></li>'; }
+  var RAIL = [
+    { name: 'Start here',
+      tips: ['The opening simulates draw times. The milliseconds are made up and labeled illustrative.', 'A real-time player places motion by the clock. A renderer seeks each frame by number.', 'Remotion hands your component a frame number. HyperFrames seeks a paused GSAP timeline.', 'Deterministic means the same input renders the same frames, on any machine.', 'New to motion as code? Start with Directing motion as code on this site.'],
+      refs: ['core', 'hfGsap', 'hf', 'motion'],
+      gloss: [['Frame', 'One still image. Frame 0 is the first.'], ['fps', 'Frames per second. 30 fps means 30 stills per second of video.'], ['Deterministic render', 'Same code and inputs, same frames, every time.']] },
+    { name: 'Frames',
+      tips: ['Remotion: useCurrentFrame() returns the frame; useVideoConfig() returns fps and durationInFrames.', 'interpolate() keeps going past its range unless you clamp it.', 'spring() defaults: mass 1, damping 10, stiffness 100. Raise damping to remove the bounce.', 'Change fps and the frame numbers change, but the seconds stay put.', 'The curve here is this page\'s formula with Remotion\'s parameter names.'],
+      refs: ['core', 'interp', 'spring', 'motion'],
+      gloss: [['interpolate()', 'Maps an input range, often frames, to an output range.'], ['Clamp', 'Holds the output at the ends of its range.'], ['spring()', 'A physics curve from 0 to 1 that can overshoot.']] },
+    { name: 'Timeline',
+      tips: ['Remotion timing props: from, durationInFrames, trimBefore, playbackRate, loop.', 'Using Sequence directly still works, but Remotion no longer recommends it.', 'HyperFrames timing lives in HTML: data-start and data-duration, in seconds.', 'data-track-index only sets the editor lane. The render ignores it.', 'HyperFrames needs Node.js 22.19+ and FFmpeg.'],
+      refs: ['timing', 'sequence', 'hfAttr', 'hf'],
+      gloss: [['Composition', 'A component plus width, height, fps, and duration.'], ['from', 'The frame where an item starts in its parent.'], ['data-start', 'The second where a HyperFrames clip enters.']] },
+    { name: 'Voice',
+      tips: ['with-timestamps returns the audio and per-character start and end times.', 'Join characters into words, then group words into caption pages.', 'combineTokensWithinMilliseconds sets the page length. Remotion\'s example uses 1200.', 'Set the video length from the voice, not the other way round.', 'API prices checked 14 Dec 2026: $0.08 or $0.04 per 1K characters by model.', 'Runway\'s API also offers ElevenLabs voice models, billed in Runway credits.'],
+      refs: ['elTs', 'captions', 'elPrice', 'rwPrice'],
+      gloss: [['Alignment', 'Per-character timings returned with the audio.'], ['Caption page', 'The words on screen at once.'], ['Cut point', 'A frame where the edit changes, often on a word.']] },
+    { name: 'Generated shots',
+      tips: ['Runway API credits cost $0.01 each.', 'gen4_turbo 5, gen4.5 12, and veo3.1_fast without audio 10 credits per second, checked 14 Dec 2026.', 'Retries are separate generations and bill again.', 'Runway MCP runs in Credits Mode only, even on Unlimited plans.', 'MCP uses your app plan\'s credits, so dollars here are an API-rate estimate.'],
+      refs: ['rwPrice', 'rwMcp', 'rwClaude'],
+      gloss: [['Credit', 'Runway\'s billing unit. $0.01 each on the API.'], ['Take', 'One generation of a shot. A retry is another take.']] },
+    { name: 'Pick the tool',
+      tips: ['Code: exact data, text, layouts, and anything repeated.', 'Generation: footage you cannot draw.', 'Voice: narration, plus the timings your edit follows.', 'Most real pieces use two: a voice track timed into a code composition.', 'The answers here are this page\'s, labeled Convention.'],
+      refs: ['hf', 'rprice', 'rwMcp', 'elPrice'],
+      gloss: [['Template', 'One composition rendered many times with different inputs.'], ['Image to video', 'A model animates a still you provide.']] },
+    { name: 'Connect',
+      tips: ['MCP lets an assistant call outside tools on your account.', 'Runway: https://mcp.runwayml.com/mcp, Streamable HTTP, no API key.', 'ElevenLabs: https://api.elevenlabs.io/v1/mcp, OAuth. Claude\'s directory version cannot make images, video, or music.', 'ChatGPT\'s default Runway permission starts generations without asking. Choose Always ask.', 'HyperFrames is in Claude\'s connector directory, and in ChatGPT for Business, Enterprise, and Edu (beta).', 'Remotion ships Agent Skills for coding agents. No chat connector was found.', 'No lab on this page calls these tools. The send is a simulation.'],
+      refs: ['rwMcp', 'elMcp', 'elExt', 'rskills'],
+      gloss: [['MCP', 'Model Context Protocol: a standard way for an assistant to call tools.'], ['Connector', 'An MCP server added to Claude or ChatGPT.'], ['OAuth', 'You sign in and approve access. No key is pasted.']] },
+    { name: 'Ship gate',
+      tips: ['Tick a line only when you can do it without looking back.', 'Remotion is free for individuals and teams of up to 3, non-profits, and evaluation.', 'Company License: $25 per seat per month for Creators, $0.01 per render with a $100 monthly minimum for Automators.', 'HyperFrames is Apache 2.0.', 'Generated shots differ on every retry.'],
+      refs: ['rprice', 'rfaq', 'hf'],
+      gloss: [['Free License', 'Remotion for individuals and teams of up to 3.'], ['Company License', 'Required for larger companies, billed by seat or by render.']] }
+  ];
+  var railTimer = null;
+  function renderRail(i) {
+    var r = RAIL[i], b = $('#railBody'); if (!r || !b || b.getAttribute('data-i') === String(i)) return;
+    function fill() {
+      b.setAttribute('data-i', String(i));
+      b.innerHTML = '<h3 class="mod-name">' + esc(r.name) + '</h3><h3>Notes</h3><ul>' + r.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul><h3>References</h3><ul>' + r.refs.map(refLi).join('') + '</ul><h3>Glossary</h3><dl>' + r.gloss.map(function (g) { return '<dt>' + esc(g[0]) + '</dt><dd>' + esc(g[1]) + '</dd>'; }).join('') + '</dl>';
+      b.classList.remove('fade');
+    }
+    if (reduce || !b.innerHTML) { fill(); return; }
+    b.classList.add('fade'); clearTimeout(railTimer); railTimer = setTimeout(fill, 180);
+  }
+  $('#allSources').innerHTML = Object.keys(S).map(refLi).join('');
+  $$('details.deeper').forEach(function (d) { d.addEventListener('toggle', function () { paintSpring(); }); });
+
+  if (window.wsTrack) {
+    wsTrack.gate('#gate button', function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+    wsTrack.labs({ '#heroClock': 'm0-clock', '#heroFrame': 'm0-frame', '#tryFrame': 'm0-frame', '#fpsSeg .chip': 'm1-fps', '#tSpring': 'm1-spring', '#tlFmt .chip': 'm2-format', '#voModel .chip': 'm3-voice', '#rwGuess .chip': 'm4-guess', '#rwModel .chip': 'm4-model', '#jobs .chip': 'm5-pick', '#mcpApp .chip': 'm6-app', '#mcpTools .tile': 'm6-tools', '#mcpSend': 'm6-send' });
+  }
+
+  var mods = $$('.mod'), links = $$('#navList a'), seen = {};
+  function setActive(i) {
+    links.forEach(function (a, j) { a.classList.toggle('active', j === i); if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (window.wsTrack) wsTrack.module(i);
+    seen[i] = true;
+    links.forEach(function (a, j) { a.classList.toggle('seen', !!seen[j]); });
+    var n = Object.keys(seen).length;
+    $('#meterFill').style.transform = 'scaleX(' + (n / mods.length) + ')';
+    $('#meter').setAttribute('aria-valuenow', String(n));
+    $('#progressLabel').textContent = n + ' of ' + mods.length + ' sections visited';
+    renderRail(i);
+  }
+  try {
+    if ('IntersectionObserver' in window) {
+      var reveal = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      mods.forEach(function (m) { reveal.observe(m); });
+      var spy = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) setActive(+e.target.getAttribute('data-mod')); }); }, { rootMargin: '-20% 0px -55% 0px' });
+      mods.forEach(function (m) { spy.observe(m); });
+    } else { mods.forEach(function (m) { m.classList.add('in'); }); }
+  } catch (e) { mods.forEach(function (m) { m.classList.add('in'); }); }
+  setActive(0);
+})();
+</script>
+</body>
+</html>
