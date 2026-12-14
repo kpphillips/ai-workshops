@@ -185,6 +185,39 @@ footer p{max-width:900px;margin:0 auto .5rem}
  .js .mod,.js .mod.in{transform:none;transition:none}
  .meter span,.rail-body,.connect{transition:none}
 }
+
+/* ---- Format v2 ---- */
+.hook{font-size:1.2rem;line-height:1.45;color:var(--ink);max-width:44ch;margin:0 0 1.1rem;font-weight:500}
+.mod>h1+.hook,.mod>h2+.hook{margin-top:-.1rem}
+.takeaway{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:baseline;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:var(--r);padding:.65rem .9rem;margin:1rem 0}
+.takeaway b{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+.takeaway span{font-size:1rem}
+details.deeper{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:.8rem 0}
+details.deeper>summary{cursor:pointer;padding:.6rem .9rem;font-weight:600;font-size:.92rem;color:var(--ink);list-style:none;display:flex;align-items:center;gap:.5rem}
+details.deeper>summary::-webkit-details-marker{display:none}
+details.deeper>summary svg{width:12px;height:12px;flex:none;transition:transform .2s}
+details.deeper[open]>summary svg{transform:rotate(90deg)}
+details.deeper>.in{padding:0 .9rem .7rem;font-size:.92rem}
+.v2chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .4rem}
+.v2chip{all:unset;box-sizing:border-box;cursor:pointer;padding:.3rem .7rem;border:1px solid var(--line-strong);border-radius:999px;font-size:.84rem;font-weight:600;color:var(--ink);background:var(--surface);transition:background-color .15s,border-color .15s}
+.v2chip:hover{background:var(--surface-2)}
+.v2chip[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.v2chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.v2-hide{position:absolute!important;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.rowsel.v2row{grid-template-columns:1fr}
+.v2sel{display:block;min-width:0}
+.ways-out{margin-top:.5rem}
+@media (max-width:560px){
+ .nav{padding:.8rem 1rem;gap:.5rem}
+ .nav>.tick,.nav .back,.nav-foot .lbl{display:none}
+ .nav-list{display:flex;flex-direction:row;overflow-x:auto;gap:.3rem;scrollbar-width:none}
+ .nav-list a{white-space:nowrap;grid-template-columns:auto auto}
+ .nav-foot{flex-direction:row;align-items:center;justify-content:space-between;padding-top:.5rem;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+ details.deeper>summary svg,.v2chip{transition:none}
+}
+.back svg{width:14px;height:14px;vertical-align:-2px;margin-right:.35rem}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1e1f8f28-e5be-4248-a060-d36f6c30d2c1"></script>
 <script>
@@ -199,7 +232,7 @@ window.wsTrack=(function(){
   document.addEventListener('DOMContentLoaded',function(){ready=true;q.splice(0).forEach(function(a){send(a[0],a[1]);});});
   t.once=function(n,k,p){var id=n+':'+k;if(seen[id])return;seen[id]=1;t(n,p);};
   t.module=function(m){t.once('module',m,{module:m});};
-  t.labs=function(map){document.addEventListener('click',function(e){
+  t.labs=function(map){document.addEventListener('click',function(e){if(window.__v2quiet)return;
     if(!e.target.closest)return;
     Object.keys(map).forEach(function(s){
       if(!e.target.closest(s))return;
@@ -231,7 +264,7 @@ window.wsTrack=(function(){
 <div class="shell">
 <nav class="nav" aria-label="Workshop modules">
   <div class="brand">Looking things up<span>Retrieval is one way. It is not the only way.</span></div>
-  <a class="back" href="https://www.kpphillips.com/ai-workshops/">← All workshops</a>
+  <a class="back" href="https://www.kpphillips.com/ai-workshops/"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All workshops</a>
   <div class="tick" aria-hidden="true"></div>
   <div class="progress">
     <div class="meter" role="progressbar" aria-label="Modules visited" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
@@ -259,164 +292,91 @@ window.wsTrack=(function(){
 
 <main id="main">
 <div class="content">
+<section class="mod" data-mod="1" id="m1"><div aria-hidden="true" class="tick"></div><h1>Looking things up</h1><p class="hook">Four ways to give a model facts: weights, a retrieved page, a long prompt, a tool. Start by cutting one page.</p><div class="lab">
+<div class="lab-head"><h3>Cut one page</h3><span class="lab-kind">Chunk window</span></div>
 
-<section class="mod" id="m1" data-mod="1">
-  <div class="tick" aria-hidden="true"></div>
-  <h1>Looking things up</h1>
-  <p class="lead">A model can answer from its weights, from a retrieved page, from a long prompt, or from a tool that opens a file. This workshop runs all four against one small handbook so you can see what each one actually does.</p>
-  <div class="legend" aria-label="Evidence labels">
-    <span><span class="tag q">Quoted</span> published by the linked source</span>
-    <span><span class="tag d">Derived</span> computed on this page</span>
-    <span><span class="tag i">Illustrative</span> demo data, not measurements</span>
-    <span><span class="tag t">Your run</span> a live call you paid for</span>
-    <span><span class="tag c">Convention</span> this page's choice, not a spec</span>
-  </div>
-  <p class="muted">Every module is a lab. Nothing here is scored. Demo mode needs no key. One lab, in module 6, can call a model once you connect a key in the <a href="#connect">Live labs panel</a>. The other labs are arithmetic and scripted traces.</p>
-
-  <h2>1. What retrieval-augmented generation is, and where a fixed window cuts</h2>
-  <p class="intro">In 2020 Lewis and colleagues defined retrieval-augmented generation as a generator with two memories. The parametric memory is the generator's weights. In their system that generator was BART-large, which they describe as a seq2seq Transformer with 400 million parameters. The non-parametric memory was a dense index of Wikipedia, built from the December 2018 dump and split into disjoint 100-word chunks, 21 million of them, retrieved by a pretrained Dense Passage Retriever. <span class="tag q">Quoted</span> <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv:2005.11401</a></p>
-  <p>They trained two ways of using the retrieved chunk. RAG-Sequence conditions every token of the answer on the same retrieved chunk. RAG-Token may use a different chunk for each token. Both marginalize over a top-k list. They kept the document encoder fixed and fine-tuned the query encoder and BART. <span class="tag q">Quoted</span></p>
-  <p>On the Natural Questions open-domain test set they report exact-match of <span class="num">44.5</span> for RAG-Sequence and <span class="num">44.1</span> for RAG-Token, against <span class="num">41.5</span> for the DPR extractive pipeline and <span class="num">34.5</span> for a closed-book T5 with 11 billion parameters. The abstract says the same models set the state of the art on three open-domain question sets: Natural Questions, WebQuestions, and CuratedTrec. Those are 2020 numbers on those sets. They are not a ranking of later systems. <span class="tag q">Quoted</span></p>
-  <p>The introduction names three limits of a weights-only model: it cannot easily expand or revise its memory, it cannot straightforwardly show where an answer came from, and it may produce hallucinations. In an index-swap test they built a second index from the December 2016 Wikipedia dump and asked “Who is {position}?” about 82 world leaders who had changed by December 2018. RAG answered 70% correctly with the 2016 index on the 2016 leaders and 68% with the 2018 index on the 2018 leaders. The 2018 index on the 2016 leaders scored 12%, and the 2016 index on the 2018 leaders scored 4%. <span class="tag q">Quoted</span></p>
-  <div class="callout">
-    <span class="ttl">A different cut, which that paper does not measure</span>
+<div class="field" style="margin-bottom:.6rem"><label for="chunkSize">Window <span class="num" id="chunkSizeVal">240</span> characters</label><input id="chunkSize" max="700" min="80" step="20" type="range" value="240"/></div>
+<div class="field" style="margin-bottom:.8rem"><label for="chunkOverlap">Overlap <span class="num" id="chunkOverlapVal">0</span> characters</label><input id="chunkOverlap" max="120" min="0" step="10" type="range" value="0"/></div>
+<details open=""><summary>The page, with the watched sentence marked</summary><p id="chunkSource" style="margin-top:.6rem"></p></details>
+<p class="muted" style="font-size:.9rem;margin-top:0">The page is fictional. The watched fact is the gateway sentence, marked in the source. Move the window, then split. A shorter window is not always the one that cuts the sentence. The boundary can fall just before it. Overlap is this page's control, not a setting from the 2020 paper. <span class="tag c">Convention</span></p><div class="row"><button class="btn" id="chunkRun" type="button">Split the page</button></div>
+<div aria-live="polite" class="out" id="chunkOut"></div>
+</div><div class="lab"><div class="lab-head"><h3>Four ways to look things up</h3><span class="lab-kind">Map</span></div><div aria-label="Four ways" class="v2chips" id="waysChips" role="group"><button aria-pressed="false" class="v2chip" data-w="weights" type="button">Weights</button><button aria-pressed="false" class="v2chip" data-w="page" type="button">A retrieved page</button><button aria-pressed="false" class="v2chip" data-w="prompt" type="button">The whole prompt</button><button aria-pressed="false" class="v2chip" data-w="tool" type="button">A tool loop</button></div><div aria-live="polite" class="out ways-out" id="waysOut"><p class="muted">Pick one to see what it changes and where its lab is.</p></div></div><div class="takeaway"><b>Takeaway</b><span>Retrieval starts at the cut: a window boundary can split the one sentence a question needs.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>About this page and its sources</summary><div class="in"><p class="lead">A model can answer from its weights, from a retrieved page, from a long prompt, or from a tool that opens a file. This workshop runs all four against one small handbook so you can see what each one actually does.</p><div aria-label="Evidence labels" class="legend">
+<span><span class="tag q">Quoted</span> published by the linked source</span>
+<span><span class="tag d">Derived</span> computed on this page</span>
+<span><span class="tag i">Illustrative</span> demo data, not measurements</span>
+<span><span class="tag t">Your run</span> a live call you paid for</span>
+<span><span class="tag c">Convention</span> this page's choice, not a spec</span>
+</div><p class="muted">Every module is a lab. Nothing here is scored. Demo mode needs no key. One lab, in module 6, can call a model once you connect a key in the <a href="#connect">Live labs panel</a>. The other labs are arithmetic and scripted traces.</p><h2>1. What retrieval-augmented generation is, and where a fixed window cuts</h2><p class="intro">In 2020 Lewis and colleagues defined retrieval-augmented generation as a generator with two memories. The parametric memory is the generator's weights. In their system that generator was BART-large, which they describe as a seq2seq Transformer with 400 million parameters. The non-parametric memory was a dense index of Wikipedia, built from the December 2018 dump and split into disjoint 100-word chunks, 21 million of them, retrieved by a pretrained Dense Passage Retriever. <span class="tag q">Quoted</span> <a href="https://arxiv.org/abs/2005.11401" rel="noopener" target="_blank">arXiv:2005.11401</a></p><p>They trained two ways of using the retrieved chunk. RAG-Sequence conditions every token of the answer on the same retrieved chunk. RAG-Token may use a different chunk for each token. Both marginalize over a top-k list. They kept the document encoder fixed and fine-tuned the query encoder and BART. <span class="tag q">Quoted</span></p><p>On the Natural Questions open-domain test set they report exact-match of <span class="num">44.5</span> for RAG-Sequence and <span class="num">44.1</span> for RAG-Token, against <span class="num">41.5</span> for the DPR extractive pipeline and <span class="num">34.5</span> for a closed-book T5 with 11 billion parameters. The abstract says the same models set the state of the art on three open-domain question sets: Natural Questions, WebQuestions, and CuratedTrec. Those are 2020 numbers on those sets. They are not a ranking of later systems. <span class="tag q">Quoted</span></p><p>The introduction names three limits of a weights-only model: it cannot easily expand or revise its memory, it cannot straightforwardly show where an answer came from, and it may produce hallucinations. In an index-swap test they built a second index from the December 2016 Wikipedia dump and asked “Who is {position}?” about 82 world leaders who had changed by December 2018. RAG answered 70% correctly with the 2016 index on the 2016 leaders and 68% with the 2018 index on the 2018 leaders. The 2018 index on the 2016 leaders scored 12%, and the 2016 index on the 2018 leaders scored 4%. <span class="tag q">Quoted</span></p><div class="callout">
+<span class="ttl">A different cut, which that paper does not measure</span>
     Their index unit was a 100-word Wikipedia chunk. A handbook procedure is not a Wikipedia paragraph. The lab below cuts one fictional page on a character window. Whether the watched sentence survives in a single chunk is arithmetic on this text. <span class="tag d">Derived</span> It is not a result from the paper.
-  </div>
+  </div></div></details></section>
+<section class="mod" data-mod="2" id="m2"><div aria-hidden="true" class="tick"></div><h2>2. Put the whole handbook in the prompt</h2><p class="hook">Skip retrieval and paste every page into the prompt. Set the sizes and watch the token budget and the bill.</p><div class="lab">
+<div class="lab-head"><h3>Context budget</h3><span class="lab-kind">Calculator</span></div>
 
-  <div class="lab">
-    <div class="lab-head"><h3>Cut one page</h3><span class="lab-kind">Chunk window</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">The page is fictional. The watched fact is the gateway sentence, marked in the source. Move the window, then split. A shorter window is not always the one that cuts the sentence. The boundary can fall just before it. Overlap is this page's control, not a setting from the 2020 paper. <span class="tag c">Convention</span></p>
-    <div class="field" style="margin-bottom:.6rem"><label for="chunkSize">Window <span class="num" id="chunkSizeVal">240</span> characters</label><input type="range" id="chunkSize" min="80" max="700" step="20" value="240"></div>
-    <div class="field" style="margin-bottom:.8rem"><label for="chunkOverlap">Overlap <span class="num" id="chunkOverlapVal">0</span> characters</label><input type="range" id="chunkOverlap" min="0" max="120" step="10" value="0"></div>
-    <details open><summary>The page, with the watched sentence marked</summary><p id="chunkSource" style="margin-top:.6rem"></p></details>
-    <div class="row"><button class="btn" id="chunkRun" type="button">Split the page</button></div>
-    <div class="out" id="chunkOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m2" data-mod="2">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>2. Put the whole handbook in the prompt</h2>
-  <p class="intro">Retrieval exists partly because the prompt used to be short. A long context window is a different design: paste the pages, and do not retrieve. Pasting has a budget, in tokens and in money. It also has a use question, which is not the same as the budget question.</p>
-  <p>Liu and colleagues, in 2023, studied multi-document question answering and a synthetic key-value task. They report that, on the models they tested, accuracy was often highest when the relevant text sat at the beginning or the end of the prompt, and lower when it sat in the middle. The models were MPT-30B-Instruct, LongChat-13B (16K), GPT-3.5-Turbo, and Claude-1.3. On their multi-document task, GPT-3.5-Turbo with the relevant document in the middle scored below its own closed-book figure of <span class="num">56.1%</span>. In a separate Natural Questions case study, moving from 20 retrieved documents to 50 improved GPT-3.5-Turbo by about 1.5 points and Claude-1.3 by about 1 point, which they describe with a tilde. <span class="tag q">Quoted</span> <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">arXiv:2307.03172</a></p>
-  <p>That paper does not measure models from 2026, and this page does not repeat the experiment. The lab only does the budget.</p>
-
-  <div class="lab">
-    <div class="lab-head"><h3>Context budget</h3><span class="lab-kind">Calculator</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Token counts here are characters divided by four. A real tokenizer will differ. <span class="tag c">Convention</span> The handbook is the eight short pages from module 3, not the long page you just cut. Prices are the OpenRouter figures recorded below.</p>
-    <div class="row">
-      <label class="field"><span>Context window (tokens)</span><input type="number" id="winIn" min="100" step="100" value="262144"></label>
-      <label class="field"><span>Instruction allowance</span><input type="number" id="instIn" min="0" step="10" value="200"></label>
-      <label class="field"><span>Output reserve</span><input type="number" id="outIn" min="1" step="10" value="300"></label>
-    </div>
-    <div class="row">
-      <button class="btn" id="budgetRun" type="button">Calculate the budget</button>
-      <button class="btn ghost" id="winPreset" type="button">Use 262,144</button>
-    </div>
-    <p class="faint" style="font-size:.84rem;margin:0">262,144 is the context length on OpenRouter's catalog and on the <a href="https://openrouter.ai/inclusionai/ling-3.0-tiny" target="_blank" rel="noopener">Ling 3.0 Tiny pricing page</a>, both read on 20 November 2026. <span class="tag q">Quoted</span> Type a smaller window if you want to see the overflow line. Fitting is a budget fact. It does not say whether a model will use a sentence in the middle.</p>
-    <div class="out" id="budgetOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m3" data-mod="3">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>3. Word scores, teaching vectors, and rank fusion</h2>
-  <p class="intro">The 2020 RAG system retrieved with a dense bi-encoder. In the same paper they also swapped that retriever for BM25 and used the BM25 scores as the retrieval logits. They report that BM25 performed best on FEVER in that comparison, and that the learned retriever improved the other tasks they measured. <span class="tag q">Quoted</span> A word score is the method that lights up when the query contains a rare string that also appears on the page. This module runs a word score, a hand-built vector score, and one merge of the two lists, on eight fictional pages. It is not a rerun of their table.</p>
-  <p>BM25 scores a page by summing, over the query words that appear on it, a product of an inverse-document-frequency term and a saturated term frequency, with a penalty for page length. Robertson and Zaragoza (2009) write that the model does not say how to set the saturation parameter <span class="num">k1</span> and the length parameter <span class="num">b</span>, and that experiments suggest values such as <span class="num">0.5 &lt; b &lt; 0.8</span> and <span class="num">1.2 &lt; k1 &lt; 2</span> are reasonably good on many collections, while the best values depend on the collection. <span class="tag q">Quoted</span> <a href="https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf" target="_blank" rel="noopener">The Probabilistic Relevance Framework: BM25 and Beyond</a></p>
-  <p>This page sets <span class="num">k1 = 1.2</span> and <span class="num">b = 0.75</span>. <span class="num">b</span> sits inside the range they report. <span class="num">k1</span> sits on the edge of the strict range they wrote. Both are a choice. <span class="tag c">Convention</span> The IDF term is <span class="num">ln(1 + (N − df + 0.5) / (df + 0.5))</span>, where <span class="num">N</span> is the number of pages and <span class="num">df</span> is how many pages contain the word. That expression is also a choice. <span class="tag c">Convention</span> Tokens are lowercase words and dotted identifiers. There is no stemmer, so "visitor" does not match "visitors" unless the page uses that form. A short stop list is dropped. <span class="tag c">Convention</span></p>
-  <p>The second ranker is not an embedding model. Each page and each fixed question has a hand-built vector over a few concepts (remote, credential, wireless, guest, and so on). The score is cosine similarity. Empty vectors are omitted. These vectors exist so a paraphrase can outrank a page that shares no words. They will miss an identifier they have no dimension for. <span class="tag i">Illustrative</span></p>
-  <p>The third list is reciprocal rank fusion. Cormack, Clarke, and Buettcher (SIGIR 2009) define the score of a document as the sum, over rankings, of <span class="num">1 / (k + rank)</span>, with <span class="num">k = 60</span> fixed in a pilot and not changed afterward. On the TREC runs they combined, they report that this beat Condorcet fusion and, with one exception where the best run was manual, the best single run. <span class="tag q">Quoted</span> <a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf" target="_blank" rel="noopener">their SIGIR paper</a> This page uses <span class="num">k = 60</span> and 1-based ranks. A page missing from a list adds nothing from that list. Equal scores keep the earlier page in the handbook. <span class="tag c">Convention</span> Their TREC result is not a result on this handbook.</p>
-
-  <div class="lab">
-    <div class="lab-head"><h3>Rank one question three ways</h3><span class="lab-kind">Comparison</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">The five wordings are fixed, because the teaching vectors were written for those wordings. The correct page was chosen with the question, before any score on this page was computed.</p>
-    <div class="row">
-      <label class="field grow"><span>Question</span><select id="rankQ"></select></label>
-      <button class="btn" id="rankRun" type="button">Rank this question</button>
-    </div>
-    <div class="out" id="rankOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m4" data-mod="4">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>4. Let the model search with tools</h2>
-  <p class="intro">A retriever returns a list in one shot. A tool loop can grep, read, and grep again. Yao and colleagues (2022) describe ReAct as interleaving a reasoning trace with actions that read an external source. On HotpotQA and FEVER they used a Wikipedia API. On ALFWorld and WebShop they report absolute success-rate gains of 34 and 10 points against the imitation and reinforcement-learning methods in that paper, using one or two in-context examples. <span class="tag q">Quoted</span> <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">arXiv:2210.03629</a></p>
-  <p>Those are their tasks. The stepper here is a scripted trace on the fictional handbook. It is not a model log, and it is not a ReAct run. <span class="tag i">Illustrative</span> Watch the context grow, and watch a first read that shares a word with the question and does not hold the answer.</p>
-
-  <div class="lab">
-    <div class="lab-head"><h3>Step through a scripted search</h3><span class="lab-kind">Stepper</span></div>
-    <div class="row">
-      <label class="field grow"><span>Trace</span><select id="stepWhich"></select></label>
-      <button class="btn" id="stepNext" type="button">Next step</button>
-      <button class="btn ghost" id="stepReset" type="button">Reset</button>
-    </div>
-    <div class="out" id="stepOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m5" data-mod="5">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>5. Fine-tuning and retrieval change different things</h2>
-  <p class="intro">Fine-tuning continues training and changes weights. Retrieval leaves the weights alone and adds text at question time. They are not two scores on one axis, and a paper that compares them has a setup.</p>
-  <p>Ovadia, Brief, Mishaeli, and Elisha (2023) compared unsupervised fine-tuning, meaning continued training on the raw text, with RAG. Their abstract says RAG consistently outperformed that fine-tuning, both for knowledge the models had seen in pretraining and for new knowledge, and that the models struggled to learn new facts from unsupervised fine-tuning alone. The conclusion says they found RAG the more reliable choice for knowledge injection in that work. <span class="tag q">Quoted</span> <a href="https://arxiv.org/abs/2312.05934" target="_blank" rel="noopener">arXiv:2312.05934</a></p>
-  <p>The same paper's limitations and future-work sections bound that sentence. They used unsupervised training, not instruction-tuning and not reinforcement learning. They used three models. Every knowledge base was from Wikipedia. The number of retrieved passages, K, was unstable across tasks, and they call that instability a practical downside of RAG. They say generalization to other models should be tested, and that hyperparameters matter. <span class="tag q">Quoted</span> This page did not fine-tune a model and did not repeat their tests.</p>
-  <p>Lewis and colleagues, separately, showed that replacing the non-parametric index updates what their 2020 system can answer. That is a property of an index you can rebuild. It is not a property of every file a tool might read, and it says nothing about a fine-tune whose job is the shape of a reply rather than a fact.</p>
-
-  <div class="lab">
-    <div class="lab-head"><h3>Which constraints apply</h3><span class="lab-kind">Approach picker</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Check the rows that describe the change you have in mind. The notes that come back are the considerations tied to those rows. They do not add up to a recommendation.</p>
-    <div class="checks" id="pickBoxes">
-      <label><input type="checkbox" value="edits"> A person can edit the page, and the words will change without a training run.</label>
-      <label><input type="checkbox" value="cite"> The reply should name the page it used.</label>
-      <label><input type="checkbox" value="shape"> The change I want is the shape of the reply, and I have examples of that shape.</label>
-      <label><input type="checkbox" value="size"> The handbook is larger than the window I want to pay to fill.</label>
-      <label><input type="checkbox" value="weights"> I cannot change the model's weights. I can change the files.</label>
-      <label><input type="checkbox" value="rare"> I believe this fact was rare in pretraining.</label>
-    </div>
-    <div class="row" style="margin-top:.8rem"><button class="btn" id="pickRun" type="button">Read the checked rows</button></div>
-    <div class="out" id="pickOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m6" data-mod="6">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>6. Count hits on five questions</h2>
-  <p class="intro">Manning, Raghavan, and Schütze define recall as the fraction of relevant documents that the system retrieved. Recall at k uses only the top k. With one relevant page, recall at k is 1 if that page is in the top k and 0 otherwise. <span class="tag q">Quoted</span> <a href="https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html" target="_blank" rel="noopener">Introduction to Information Retrieval</a>, the unranked-evaluation section; the cutoff at k is the ranked variant of that ratio.</p>
-  <p>Five questions cannot settle a method. The tally is a teaching count on this handbook. The banner on the result says so. Two columns can share a count and miss different questions. Read the rows.</p>
-
-  <div class="lab">
-    <div class="lab-head"><h3>Tiny retrieval tally</h3><span class="lab-kind">Five questions</span></div>
-    <div class="row"><button class="btn" id="evalRun" type="button">Tally the five questions</button></div>
-    <div class="out" id="evalOut" aria-live="polite"></div>
-  </div>
-
-  <div class="lab">
-    <div class="lab-head"><h3>Answer from the top word-score page only</h3><span class="lab-kind">Demo or one live call</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Demo mode returns a canned reply written from that page, labeled illustrative, not measurements. Live mode sends the question and that one page to <span class="num">inclusionai/ling-3.0-tiny</span>. On 20 November 2026 the OpenRouter catalog and the <a href="https://openrouter.ai/inclusionai/ling-3.0-tiny" target="_blank" rel="noopener">pricing page</a> both listed <span class="num">$0.015</span> per million input tokens and <span class="num">$0.045</span> per million output tokens, context <span class="num">262,144</span>, one provider (Ant Digital). <span class="tag q">Quoted</span> The canonical slug in the catalog that day was <span class="num">inclusionai/ling-3.0-tiny-20260806</span>.</p>
-    <p class="muted" style="font-size:.9rem">Selection rule for this page: among text-to-text models that are not routers and whose slug does not end in <span class="num">:free</span>, take the lowest catalog prompt-plus-completion price whose pricing-page headline matches the catalog. <span class="tag c">Convention</span> Mistral Nemo's catalog row that day was slightly lower at <span class="num">$0.029 / $0.030</span>, but its pricing-page headline was <span class="num">$0.01656 / $0.0216</span> and the same page listed a provider at <span class="num">$0.15 / $0.15</span>. Those figures disagree, so the live lab does not use that slug. <span class="tag q">Quoted</span> <a href="https://openrouter.ai/mistralai/mistral-nemo" target="_blank" rel="noopener">Mistral Nemo page</a>, read the same day. Slugs ending in <span class="num">:free</span> listed a zero price. This page does not call them.</p>
-    <div class="row">
-      <label class="field grow"><span>Question</span><select id="ansQ"></select></label>
-      <button class="btn" id="answerRun" type="button">Answer from the top page</button>
-      <button class="btn ghost" id="catalogBtn" type="button">Check the slug against the live catalog</button>
-    </div>
-    <div class="out" id="answerOut" aria-live="polite"></div>
-    <div class="out" id="catalogOut" aria-live="polite"><p class="faint">The catalog check prints here. It sends no key.</p></div>
-  </div>
-</section>
-
-<section class="mod" id="m7" data-mod="7">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>7. Ship gate</h2>
-  <p class="intro">Tick a row when it is true of a system you are responsible for, not because a lab on this page ran. The count is only how many you have ticked.</p>
-  <ul class="gate" id="gate"></ul>
-  <p class="msg" id="gateCount" role="status"></p>
-  <div class="callout caution">
-    <span class="ttl">One limit to carry out of this page</span>
+<div class="row">
+<label class="field"><span>Context window (tokens)</span><input id="winIn" min="100" step="100" type="number" value="262144"/></label>
+<label class="field"><span>Instruction allowance</span><input id="instIn" min="0" step="10" type="number" value="200"/></label>
+<label class="field"><span>Output reserve</span><input id="outIn" min="1" step="10" type="number" value="300"/></label>
+</div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Token counts here are characters divided by four. A real tokenizer will differ. <span class="tag c">Convention</span> The handbook is the eight short pages from module 3, not the long page you just cut. Prices are the OpenRouter figures recorded below.</p><div class="row">
+<button class="btn" id="budgetRun" type="button">Calculate the budget</button>
+<button class="btn ghost" id="winPreset" type="button">Use 262,144</button>
+</div>
+<p class="faint" style="font-size:.84rem;margin:0">262,144 is the context length on OpenRouter's catalog and on the <a href="https://openrouter.ai/inclusionai/ling-3.0-tiny" rel="noopener" target="_blank">Ling 3.0 Tiny pricing page</a>, both read on 20 November 2026. <span class="tag q">Quoted</span> Type a smaller window if you want to see the overflow line. Fitting is a budget fact. It does not say whether a model will use a sentence in the middle.</p>
+<div aria-live="polite" class="out" id="budgetOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>A long context removes the retriever, not the budget: every pasted page is paid for on every call.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="intro">Retrieval exists partly because the prompt used to be short. A long context window is a different design: paste the pages, and do not retrieve. Pasting has a budget, in tokens and in money. It also has a use question, which is not the same as the budget question.</p><p>Liu and colleagues, in 2023, studied multi-document question answering and a synthetic key-value task. They report that, on the models they tested, accuracy was often highest when the relevant text sat at the beginning or the end of the prompt, and lower when it sat in the middle. The models were MPT-30B-Instruct, LongChat-13B (16K), GPT-3.5-Turbo, and Claude-1.3. On their multi-document task, GPT-3.5-Turbo with the relevant document in the middle scored below its own closed-book figure of <span class="num">56.1%</span>. In a separate Natural Questions case study, moving from 20 retrieved documents to 50 improved GPT-3.5-Turbo by about 1.5 points and Claude-1.3 by about 1 point, which they describe with a tilde. <span class="tag q">Quoted</span> <a href="https://arxiv.org/abs/2307.03172" rel="noopener" target="_blank">arXiv:2307.03172</a></p><p>That paper does not measure models from 2026, and this page does not repeat the experiment. The lab only does the budget.</p></div></details></section>
+<section class="mod" data-mod="3" id="m3"><div aria-hidden="true" class="tick"></div><h2>3. Word scores, teaching vectors, and rank fusion</h2><p class="hook">Three retrievers, one question. Pick a wording and compare the rankings.</p><div class="lab">
+<div class="lab-head"><h3>Rank one question three ways</h3><span class="lab-kind">Comparison</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">The five wordings are fixed, because the teaching vectors were written for those wordings. The correct page was chosen with the question, before any score on this page was computed.</p>
+<div class="row">
+<label class="field grow"><span>Question</span><select id="rankQ"></select></label>
+<button class="btn" id="rankRun" type="button">Rank this question</button>
+</div>
+<div aria-live="polite" class="out" id="rankOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>No method wins every wording; the 2020 RAG paper reports BM25 performed best on FEVER.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="intro">The 2020 RAG system retrieved with a dense bi-encoder. In the same paper they also swapped that retriever for BM25 and used the BM25 scores as the retrieval logits. They report that BM25 performed best on FEVER in that comparison, and that the learned retriever improved the other tasks they measured. <span class="tag q">Quoted</span> A word score is the method that lights up when the query contains a rare string that also appears on the page. This module runs a word score, a hand-built vector score, and one merge of the two lists, on eight fictional pages. It is not a rerun of their table.</p><p>BM25 scores a page by summing, over the query words that appear on it, a product of an inverse-document-frequency term and a saturated term frequency, with a penalty for page length. Robertson and Zaragoza (2009) write that the model does not say how to set the saturation parameter <span class="num">k1</span> and the length parameter <span class="num">b</span>, and that experiments suggest values such as <span class="num">0.5 &lt; b &lt; 0.8</span> and <span class="num">1.2 &lt; k1 &lt; 2</span> are reasonably good on many collections, while the best values depend on the collection. <span class="tag q">Quoted</span> <a href="https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf" rel="noopener" target="_blank">The Probabilistic Relevance Framework: BM25 and Beyond</a></p><p>This page sets <span class="num">k1 = 1.2</span> and <span class="num">b = 0.75</span>. <span class="num">b</span> sits inside the range they report. <span class="num">k1</span> sits on the edge of the strict range they wrote. Both are a choice. <span class="tag c">Convention</span> The IDF term is <span class="num">ln(1 + (N − df + 0.5) / (df + 0.5))</span>, where <span class="num">N</span> is the number of pages and <span class="num">df</span> is how many pages contain the word. That expression is also a choice. <span class="tag c">Convention</span> Tokens are lowercase words and dotted identifiers. There is no stemmer, so "visitor" does not match "visitors" unless the page uses that form. A short stop list is dropped. <span class="tag c">Convention</span></p><p>The second ranker is not an embedding model. Each page and each fixed question has a hand-built vector over a few concepts (remote, credential, wireless, guest, and so on). The score is cosine similarity. Empty vectors are omitted. These vectors exist so a paraphrase can outrank a page that shares no words. They will miss an identifier they have no dimension for. <span class="tag i">Illustrative</span></p><p>The third list is reciprocal rank fusion. Cormack, Clarke, and Buettcher (SIGIR 2009) define the score of a document as the sum, over rankings, of <span class="num">1 / (k + rank)</span>, with <span class="num">k = 60</span> fixed in a pilot and not changed afterward. On the TREC runs they combined, they report that this beat Condorcet fusion and, with one exception where the best run was manual, the best single run. <span class="tag q">Quoted</span> <a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf" rel="noopener" target="_blank">their SIGIR paper</a> This page uses <span class="num">k = 60</span> and 1-based ranks. A page missing from a list adds nothing from that list. Equal scores keep the earlier page in the handbook. <span class="tag c">Convention</span> Their TREC result is not a result on this handbook.</p></div></details></section>
+<section class="mod" data-mod="4" id="m4"><div aria-hidden="true" class="tick"></div><h2>4. Let the model search with tools</h2><p class="hook">A tool loop searches, reads, and searches again. Step through a scripted trace.</p><div class="lab">
+<div class="lab-head"><h3>Step through a scripted search</h3><span class="lab-kind">Stepper</span></div>
+<div class="row">
+<label class="field grow"><span>Trace</span><select id="stepWhich"></select></label>
+<button class="btn" id="stepNext" type="button">Next step</button>
+<button class="btn ghost" id="stepReset" type="button">Reset</button>
+</div>
+<div aria-live="polite" class="out" id="stepOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>A tool loop swaps one ranked list for a sequence of steps you can inspect.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="intro">A retriever returns a list in one shot. A tool loop can grep, read, and grep again. Yao and colleagues (2022) describe ReAct as interleaving a reasoning trace with actions that read an external source. On HotpotQA and FEVER they used a Wikipedia API. On ALFWorld and WebShop they report absolute success-rate gains of 34 and 10 points against the imitation and reinforcement-learning methods in that paper, using one or two in-context examples. <span class="tag q">Quoted</span> <a href="https://arxiv.org/abs/2210.03629" rel="noopener" target="_blank">arXiv:2210.03629</a></p><p>Those are their tasks. The stepper here is a scripted trace on the fictional handbook. It is not a model log, and it is not a ReAct run. <span class="tag i">Illustrative</span> Watch the context grow, and watch a first read that shares a word with the question and does not hold the answer.</p></div></details></section>
+<section class="mod" data-mod="5" id="m5"><div aria-hidden="true" class="tick"></div><h2>5. Fine-tuning and retrieval change different things</h2><p class="hook">Fine-tuning changes weights; retrieval adds text at question time. Tick the constraints that fit your change.</p><div class="lab">
+<div class="lab-head"><h3>Which constraints apply</h3><span class="lab-kind">Approach picker</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Check the rows that describe the change you have in mind. The notes that come back are the considerations tied to those rows. They do not add up to a recommendation.</p>
+<div class="checks" id="pickBoxes">
+<label><input type="checkbox" value="edits"/> A person can edit the page, and the words will change without a training run.</label>
+<label><input type="checkbox" value="cite"/> The reply should name the page it used.</label>
+<label><input type="checkbox" value="shape"/> The change I want is the shape of the reply, and I have examples of that shape.</label>
+<label><input type="checkbox" value="size"/> The handbook is larger than the window I want to pay to fill.</label>
+<label><input type="checkbox" value="weights"/> I cannot change the model's weights. I can change the files.</label>
+<label><input type="checkbox" value="rare"/> I believe this fact was rare in pretraining.</label>
+</div>
+<div class="row" style="margin-top:.8rem"><button class="btn" id="pickRun" type="button">Read the checked rows</button></div>
+<div aria-live="polite" class="out" id="pickOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>Fine-tuning and retrieval are not two scores on one axis; your constraints decide which fits.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="intro">Fine-tuning continues training and changes weights. Retrieval leaves the weights alone and adds text at question time. They are not two scores on one axis, and a paper that compares them has a setup.</p><p>Ovadia, Brief, Mishaeli, and Elisha (2023) compared unsupervised fine-tuning, meaning continued training on the raw text, with RAG. Their abstract says RAG consistently outperformed that fine-tuning, both for knowledge the models had seen in pretraining and for new knowledge, and that the models struggled to learn new facts from unsupervised fine-tuning alone. The conclusion says they found RAG the more reliable choice for knowledge injection in that work. <span class="tag q">Quoted</span> <a href="https://arxiv.org/abs/2312.05934" rel="noopener" target="_blank">arXiv:2312.05934</a></p><p>The same paper's limitations and future-work sections bound that sentence. They used unsupervised training, not instruction-tuning and not reinforcement learning. They used three models. Every knowledge base was from Wikipedia. The number of retrieved passages, K, was unstable across tasks, and they call that instability a practical downside of RAG. They say generalization to other models should be tested, and that hyperparameters matter. <span class="tag q">Quoted</span> This page did not fine-tune a model and did not repeat their tests.</p><p>Lewis and colleagues, separately, showed that replacing the non-parametric index updates what their 2020 system can answer. That is a property of an index you can rebuild. It is not a property of every file a tool might read, and it says nothing about a fine-tune whose job is the shape of a reply rather than a fact.</p></div></details></section>
+<section class="mod" data-mod="6" id="m6"><div aria-hidden="true" class="tick"></div><h2>6. Count hits on five questions</h2><p class="hook">Was the right page in the top k? Tally five questions, then answer from one page.</p><div class="lab">
+<div class="lab-head"><h3>Tiny retrieval tally</h3><span class="lab-kind">Five questions</span></div>
+<div class="row"><button class="btn" id="evalRun" type="button">Tally the five questions</button></div>
+<div aria-live="polite" class="out" id="evalOut"></div>
+</div><div class="lab">
+<div class="lab-head"><h3>Answer from the top word-score page only</h3><span class="lab-kind">Demo or one live call</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Demo mode returns a canned reply written from that page, labeled illustrative, not measurements. Live mode sends the question and that one page to <span class="num">inclusionai/ling-3.0-tiny</span>. On 20 November 2026 the OpenRouter catalog and the <a href="https://openrouter.ai/inclusionai/ling-3.0-tiny" rel="noopener" target="_blank">pricing page</a> both listed <span class="num">$0.015</span> per million input tokens and <span class="num">$0.045</span> per million output tokens, context <span class="num">262,144</span>, one provider (Ant Digital). <span class="tag q">Quoted</span> The canonical slug in the catalog that day was <span class="num">inclusionai/ling-3.0-tiny-20260806</span>.</p>
+<p class="muted" style="font-size:.9rem">Selection rule for this page: among text-to-text models that are not routers and whose slug does not end in <span class="num">:free</span>, take the lowest catalog prompt-plus-completion price whose pricing-page headline matches the catalog. <span class="tag c">Convention</span> Mistral Nemo's catalog row that day was slightly lower at <span class="num">$0.029 / $0.030</span>, but its pricing-page headline was <span class="num">$0.01656 / $0.0216</span> and the same page listed a provider at <span class="num">$0.15 / $0.15</span>. Those figures disagree, so the live lab does not use that slug. <span class="tag q">Quoted</span> <a href="https://openrouter.ai/mistralai/mistral-nemo" rel="noopener" target="_blank">Mistral Nemo page</a>, read the same day. Slugs ending in <span class="num">:free</span> listed a zero price. This page does not call them.</p>
+<div class="row">
+<label class="field grow"><span>Question</span><select id="ansQ"></select></label>
+<button class="btn" id="answerRun" type="button">Answer from the top page</button>
+<button class="btn ghost" id="catalogBtn" type="button">Check the slug against the live catalog</button>
+</div>
+<div aria-live="polite" class="out" id="answerOut"></div>
+<div aria-live="polite" class="out" id="catalogOut"><p class="faint">The catalog check prints here. It sends no key.</p></div>
+</div><div class="takeaway"><b>Takeaway</b><span>Count hits on questions written first; an answer is only as good as its page.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="intro">Manning, Raghavan, and Schütze define recall as the fraction of relevant documents that the system retrieved. Recall at k uses only the top k. With one relevant page, recall at k is 1 if that page is in the top k and 0 otherwise. <span class="tag q">Quoted</span> <a href="https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html" rel="noopener" target="_blank">Introduction to Information Retrieval</a>, the unranked-evaluation section; the cutoff at k is the ranked variant of that ratio.</p><p>Five questions cannot settle a method. The tally is a teaching count on this handbook. The banner on the result says so. Two columns can share a count and miss different questions. Read the rows.</p></div></details></section>
+<section class="mod" data-mod="7" id="m7"><div aria-hidden="true" class="tick"></div><h2>7. Ship gate</h2><p class="hook">Tick a row only when it is true of a system you run.</p><div class="lab"><div class="lab-head"><h3>Before you ship</h3><span class="lab-kind">Checklist</span></div><ul class="gate" id="gate"></ul><p class="msg" id="gateCount" role="status"></p></div><div class="callout caution"><span class="ttl">One limit to carry out of this page</span> The rankings are a toy: eight fictional pages and hand-built vectors. Decide with your own pages and untuned questions.</div><div class="takeaway"><b>Takeaway</b><span>Ship on written questions, known edit delays, and a capped key, not on a lab that ran.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="intro">Tick a row when it is true of a system you are responsible for, not because a lab on this page ran. The count is only how many you have ticked.</p><div class="callout caution">
+<span class="ttl">One limit to carry out of this page</span>
     The rankings are a toy: eight short fictional pages, a word score with chosen parameters, and hand-built vectors. They are not a measurement of any retrieval system, and they do not decide what you should ship. A decision needs your pages, questions you did not use to tune the index, and a count of misses you can stand.
-  </div>
-</section>
-
+  </div></div></details></section>
 </div>
 </main>
 
@@ -1172,6 +1132,52 @@ window.wsTrack=(function(){
     mods.forEach(function (m) { m.classList.add('in'); });
   }
   setActive(1);
+})();
+</script>
+<script>
+(function(){
+'use strict';
+function init(){
+var C={"live": [{"run": "#chunkRun", "inputs": "#chunkSize,#chunkOverlap"}], "chips": [{"sel": "#rankQ", "run": "#rankRun"}, {"sel": "#stepWhich"}], "ways": {"weights": ["Weights.", "The model answers from what training stored. Nothing is looked up at question time; fine-tuning changes this.", "m5"], "page": ["A retrieved page.", "A retriever scores pages and passes the top ones in. The cut, the score, and the count all matter.", "m3"], "prompt": ["The whole prompt.", "Paste every page and skip retrieval. The budget is tokens and money on every call.", "m2"], "tool": ["A tool loop.", "The model greps, reads, and greps again, one inspectable step at a time.", "m4"]}};
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function deb(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms)}}
+var fired={};
+function run(sel){var b=$(sel);if(!b)return;if(fired[sel])window.__v2quiet=true;fired[sel]=true;try{b.click()}finally{window.__v2quiet=false}}
+$$('details.deeper').forEach(function(d){d.addEventListener('toggle',function(){window.dispatchEvent(new Event('resize'))})});
+(C.live||[]).forEach(function(L){var go=deb(function(){run(L.run)},180);$$(L.inputs).forEach(function(el){el.addEventListener('input',go);el.addEventListener('change',go)})});
+function chipify(s,runSel){
+  if(s.dataset.v2chips)return;s.dataset.v2chips='1';
+  var g=document.createElement('div');g.className='v2chips';g.setAttribute('role','group');
+  g.setAttribute('aria-label',s.getAttribute('aria-label')||((s.closest('label')||{}).textContent||'Choose').trim());
+  var btns=[];
+  Array.prototype.forEach.call(s.options,function(o){
+    if(o.value==='')return;
+    var c=document.createElement('button');c.type='button';c.className='v2chip';c.textContent=o.textContent;c.dataset.v=o.value;
+    c.addEventListener('click',function(){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));sync();if(runSel)run(runSel)});
+    btns.push(c);g.appendChild(c);
+  });
+  function sync(){btns.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.v===s.value))})}
+  sync();s.addEventListener('change',sync);
+  s.classList.add('v2-hide');s.setAttribute('tabindex','-1');s.setAttribute('aria-hidden','true');
+  var lab=s.closest('label');
+  if(lab){lab.insertAdjacentElement('afterend',g)}
+  else{var w=document.createElement('span');w.className='v2sel';s.parentNode.insertBefore(w,s);w.appendChild(s);w.appendChild(g);if(s.parentNode.parentNode.classList.contains('rowsel'))s.parentNode.parentNode.classList.add('v2row')}
+}
+(C.chips||[]).forEach(function(X){$$(X.sel).forEach(function(s){chipify(s,X.run)})});
+(C.presets||[]).forEach(function(P){
+  $$(P.sel).forEach(function(b){b.addEventListener('click',function(){
+    var v=JSON.parse(b.dataset.set);Object.keys(v).forEach(function(id){var el=document.getElementById(id);if(!el)return;el.value=v[id];el.dispatchEvent(new Event('input',{bubbles:true}))});
+    $$(P.sel).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    setTimeout(function(){run(P.run)},0);
+  })});
+});
+var W=C.ways;if(W){$$('#waysChips .v2chip').forEach(function(b){b.addEventListener('click',function(){
+  $$('#waysChips .v2chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  var w=W[b.dataset.w];$('#waysOut').innerHTML='<p><strong>'+w[0]+'</strong> '+w[1]+'</p><p><a href="#'+w[2]+'">Go to the lab</a></p>';
+})})}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
