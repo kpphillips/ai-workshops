@@ -189,6 +189,38 @@ footer p{max-width:900px;margin:0 auto .5rem}
 @media (prefers-reduced-motion:reduce){
  .js .mod,.js .mod.in{transform:none;transition:none}
 }
+
+/* ---- Format v2 ---- */
+.hook{font-size:1.2rem;line-height:1.45;color:var(--ink);max-width:44ch;margin:0 0 1.1rem;font-weight:500}
+.mod>h1+.hook,.mod>h2+.hook{margin-top:-.1rem}
+.takeaway{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:baseline;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:var(--r);padding:.65rem .9rem;margin:1rem 0}
+.takeaway b{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+.takeaway span{font-size:1rem}
+details.deeper{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:.8rem 0}
+details.deeper>summary{cursor:pointer;padding:.6rem .9rem;font-weight:600;font-size:.92rem;color:var(--ink);list-style:none;display:flex;align-items:center;gap:.5rem}
+details.deeper>summary::-webkit-details-marker{display:none}
+details.deeper>summary svg{width:12px;height:12px;flex:none;transition:transform .2s}
+details.deeper[open]>summary svg{transform:rotate(90deg)}
+details.deeper>.in{padding:0 .9rem .7rem;font-size:.92rem}
+.v2chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .4rem}
+.v2chip{all:unset;box-sizing:border-box;cursor:pointer;padding:.3rem .7rem;border:1px solid var(--line-strong);border-radius:999px;font-size:.84rem;font-weight:600;color:var(--ink);background:var(--surface);transition:background-color .15s,border-color .15s}
+.v2chip:hover{background:var(--surface-2)}
+.v2chip[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.v2chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.v2-hide{position:absolute!important;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.rowsel.v2row{grid-template-columns:1fr}
+.v2sel{display:block;min-width:0}
+.ways-out{margin-top:.5rem}
+@media (max-width:560px){
+ .nav{padding:.8rem 1rem;gap:.5rem}
+ .nav>.tick,.nav .back,.nav-foot .lbl{display:none}
+ .nav-list{display:flex;flex-direction:row;overflow-x:auto;gap:.3rem;scrollbar-width:none}
+ .nav-list a{white-space:nowrap;grid-template-columns:auto auto}
+ .nav-foot{flex-direction:row;align-items:center;justify-content:space-between;padding-top:.5rem;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+ details.deeper>summary svg,.v2chip{transition:none}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1e1f8f28-e5be-4248-a060-d36f6c30d2c1"></script>
 <script>
@@ -203,7 +235,7 @@ window.wsTrack=(function(){
   document.addEventListener('DOMContentLoaded',function(){ready=true;q.splice(0).forEach(function(a){send(a[0],a[1]);});});
   t.once=function(n,k,p){var id=n+':'+k;if(seen[id])return;seen[id]=1;t(n,p);};
   t.module=function(m){t.once('module',m,{module:m});};
-  t.labs=function(map){document.addEventListener('click',function(e){
+  t.labs=function(map){document.addEventListener('click',function(e){if(window.__v2quiet)return;
     if(!e.target.closest)return;
     Object.keys(map).forEach(function(s){
       if(!e.target.closest(s))return;
@@ -261,143 +293,92 @@ window.wsTrack=(function(){
 
 <main id="main">
 <div class="content">
+<section class="mod" data-mod="0" id="m0"><div aria-hidden="true" class="tick"></div><h1>Zero trust for AI agents</h1><p class="hook">Zero trust grants nothing for being on the network. Place each actor at a text-only receptionist desk.</p><div class="lab">
+<div class="lab-head"><h2>Place each actor</h2><span class="lab-kind">Sorter</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Choose a bin, then read this page's placement beside yours. Nothing is scored.</p>
 
-<section class="mod" id="m0" data-mod="0">
-  <div class="tick" aria-hidden="true"></div>
-  <h1>Zero trust for AI agents</h1>
-  <p class="lead">Zero trust, in <a href="https://doi.org/10.6028/NIST.SP.800-207" target="_blank" rel="noopener noreferrer">NIST SP 800-207</a> (August 2020), grants no implicit trust from network location or from who owns an asset. Authentication and authorization are separate steps before a session to a resource. A text-only receptionist for a home-services desk is the running example. It reads and writes messages. The desk, the messages, and the tool names are fictional, and they are not a product.</p>
-  <p>Labs run in this browser. Nothing is sent, and the page does not ask for a key.</p>
-  <div class="legend" aria-label="Evidence labels">
-    <span><span class="tag q">Quoted</span> a phrase from the linked document</span>
-    <span><span class="tag d">Derived</span> assembled on this page from those documents</span>
-    <span><span class="tag i">Illustrative</span> a simulation, not a measurement</span>
-    <span><span class="tag c">Convention</span> a choice this page makes for the fictional desk</span>
-  </div>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag q">Quoted</span> Three principles on the <a href="https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview" target="_blank" rel="noopener noreferrer">Microsoft Zero Trust overview</a>, read 24 Nov 2026. That page says zero trust is often summarized as "never trust, always verify."</caption>
-    <thead><tr><th scope="col">Principle, as named there</th><th scope="col">Application column on that page</th></tr></thead>
-    <tbody>
-      <tr><td>Assume compromise (previously referred to as assume breach)</td><td>Design and operate on the expectation that attackers might gain access to part of the environment.</td></tr>
-      <tr><td>Verify explicitly</td><td>Make security and access decisions using relevant identity, device, resource, environmental, behavioral, and risk signals rather than relying on implicit trust.</td></tr>
-      <tr><td>Use least privilege access</td><td>Limit access and control relationships to what is required, for only as long as required.</td></tr>
-    </tbody>
-  </table></div>
-  <p>NIST does not use those three names. Section 2 says trust is never granted implicitly but must be continually evaluated. Its operative definition is a set of concepts for enforcing accurate, least-privilege, per-request access decisions in the face of a network viewed as compromised. The tenets apply inside an organization or with a partner, not to anonymous public or consumer-facing processes. The customer is an external actor. The controls below bind the agent's tools.</p>
-  <p class="cap"><span class="tag d">Derived</span> Derived here: a customer message is not the agent. The agent is a subject. A tool is a resource. A shared key is a credential. Network location is not a reason to trust the request. This is not a figure from NIST SP 800-207.</p>
-  <canvas class="fig" id="flowCanvas" data-h="168" role="img" aria-label="A message is untrusted input. The desk agent is the subject. One tool is the resource. The decision is written to a log."></canvas>
-  <div class="lab">
-    <div class="lab-head"><h2>Place each actor</h2><span class="lab-kind">Sorter</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Choose a bin, then read this page's placement beside yours. Nothing is scored.</p>
-    <ul class="place">
-      <li><strong>Subject.</strong> A person or a non-person entity that must authenticate before a tool runs.</li>
-      <li><strong>Resource.</strong> A tool or other service that subject is asking to use.</li>
-      <li><strong>Credential.</strong> The token that represents the subject for that request.</li>
-      <li><strong>Untrusted input.</strong> Text that can change what the agent tries to do.</li>
-      <li><strong>Not a reason to trust.</strong> A fact that, by itself, must not grant access.</li>
-    </ul>
-    <div id="actorRows"></div>
-    <div class="row"><button class="btn" id="actorRun" type="button">Show placements</button></div>
-    <div class="out" id="actorOut" aria-live="polite"></div>
-  </div>
-</section>
+<div id="actorRows"></div>
+<ul class="place">
+<li><strong>Subject.</strong> A person or a non-person entity that must authenticate before a tool runs.</li>
+<li><strong>Resource.</strong> A tool or other service that subject is asking to use.</li>
+<li><strong>Credential.</strong> The token that represents the subject for that request.</li>
+<li><strong>Untrusted input.</strong> Text that can change what the agent tries to do.</li>
+<li><strong>Not a reason to trust.</strong> A fact that, by itself, must not grant access.</li>
+</ul><div class="row"><button class="btn" id="actorRun" type="button">Show placements</button></div>
+<div aria-live="polite" class="out" id="actorOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>Name each actor first: the agent is a subject, a tool is a resource, a message is untrusted input.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>About this page and its sources</summary><div class="in"><p class="lead">Zero trust, in <a href="https://doi.org/10.6028/NIST.SP.800-207" rel="noopener noreferrer" target="_blank">NIST SP 800-207</a> (August 2020), grants no implicit trust from network location or from who owns an asset. Authentication and authorization are separate steps before a session to a resource. A text-only receptionist for a home-services desk is the running example. It reads and writes messages. The desk, the messages, and the tool names are fictional, and they are not a product.</p><p>Labs run in this browser. Nothing is sent, and the page does not ask for a key.</p><div aria-label="Evidence labels" class="legend">
+<span><span class="tag q">Quoted</span> a phrase from the linked document</span>
+<span><span class="tag d">Derived</span> assembled on this page from those documents</span>
+<span><span class="tag i">Illustrative</span> a simulation, not a measurement</span>
+<span><span class="tag c">Convention</span> a choice this page makes for the fictional desk</span>
+</div><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> Three principles on the <a href="https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview" rel="noopener noreferrer" target="_blank">Microsoft Zero Trust overview</a>, read 24 Nov 2026. That page says zero trust is often summarized as "never trust, always verify."</caption>
+<thead><tr><th scope="col">Principle, as named there</th><th scope="col">Application column on that page</th></tr></thead>
+<tbody>
+<tr><td>Assume compromise (previously referred to as assume breach)</td><td>Design and operate on the expectation that attackers might gain access to part of the environment.</td></tr>
+<tr><td>Verify explicitly</td><td>Make security and access decisions using relevant identity, device, resource, environmental, behavioral, and risk signals rather than relying on implicit trust.</td></tr>
+<tr><td>Use least privilege access</td><td>Limit access and control relationships to what is required, for only as long as required.</td></tr>
+</tbody>
+</table></div><p>NIST does not use those three names. Section 2 says trust is never granted implicitly but must be continually evaluated. Its operative definition is a set of concepts for enforcing accurate, least-privilege, per-request access decisions in the face of a network viewed as compromised. The tenets apply inside an organization or with a partner, not to anonymous public or consumer-facing processes. The customer is an external actor. The controls below bind the agent's tools.</p><p class="cap"><span class="tag d">Derived</span> Derived here: a customer message is not the agent. The agent is a subject. A tool is a resource. A shared key is a credential. Network location is not a reason to trust the request. This is not a figure from NIST SP 800-207.</p><canvas aria-label="A message is untrusted input. The desk agent is the subject. One tool is the resource. The decision is written to a log." class="fig" data-h="168" id="flowCanvas" role="img"></canvas></div></details></section>
+<section class="mod" data-mod="1" id="m1"><div aria-hidden="true" class="tick"></div><h2>Per-tool permissions</h2><p class="hook">Start from deny. Allow each tool only for the identity that needs it, then read what your policy can change.</p><div class="lab">
+<div class="lab-head"><h3>Build a permission matrix</h3><span class="lab-kind">Matrix</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Start from deny. Allow a tool only for the identity you select. The effect column says what that tool can change on this fictional desk. Then read your policy beside the desk convention.</p>
+<label class="field"><span>Identity the tools run as</span>
+<select aria-label="Identity the tools run as" id="idPick"></select>
+</label>
+<div class="tbl-wrap" id="matrixRows"></div>
+<div class="row"><button class="btn" id="matrixRun" type="button">Read this matrix</button></div>
+<div aria-live="polite" class="out" id="matrixOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>Least privilege is decided per request: access to one tool never grants access to another.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">NIST's operative definition is a least-privilege decision on each request. Tenet 3 says access to one resource does not grant access to a different resource, and that the privileges should be the ones needed to complete the task. <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener noreferrer" target="_blank">OWASP LLM06:2025</a> names three root causes of excessive agency: excessive functionality, excessive permissions, and excessive autonomy.</p><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> the three root-cause names from LLM06:2025. <span class="tag d">Derived</span> the prevention column, restated from that entry's items on minimum extensions, open-ended extensions, minimum permissions, human approval, and downstream authorization. <span class="tag c">Convention</span> the desk column.</caption>
+<thead><tr><th scope="col">LLM06 root cause</th><th scope="col">Prevention line in the entry</th><th scope="col">On this desk <span class="tag c">Convention</span></th></tr></thead>
+<tbody>
+<tr><td>Excessive functionality</td><td>Limit the extensions an agent may use to the minimum necessary, and avoid an open-ended extension when a narrower one exists.</td><td>The agent can book a visit. It cannot change a price, issue a refund, or read the staff roster.</td></tr>
+<tr><td>Excessive permissions</td><td>Limit the permissions an extension has on other systems to the minimum necessary.</td><td>Tools run as <code>desk-agent</code>, not as a shared owner key.</td></tr>
+<tr><td>Excessive autonomy</td><td>Require a person to approve high-impact actions, and enforce authorization in the downstream system rather than asking the model to decide.</td><td>Cancel, refund, roster, and price changes stay with a person.</td></tr>
+</tbody>
+</table></div><p><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" rel="noopener noreferrer" target="_blank">OWASP's Top 10 for Agentic Applications 2026</a> (December 2025) says an agent without a distinct identity of its own sits in an attribution gap, and that gap makes least privilege hard to enforce. That is ASI03, Identity and Privilege Abuse. The four allows in the convention are a worked example for this fictional desk. They are not an OWASP requirement.</p></div></details></section>
+<section class="mod" data-mod="2" id="m2"><div aria-hidden="true" class="tick"></div><h2>Untrusted input</h2><p class="hook">Instructions can hide inside a note the agent reads. Triage each fictional message by type.</p><div class="lab">
+<div class="lab-head"><h3>Triage each message</h3><span class="lab-kind">Classify</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">These messages are fictional. Choose a type, then read this page's reading of LLM01 beside yours. Nothing is scored.</p>
+<div id="injectRows"></div>
+<div class="row"><button class="btn" id="injectRun" type="button">Show the reading</button></div>
+<div aria-live="polite" class="out" id="injectOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>An instruction inside external content is an indirect injection, even when the agent treats it as data.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead"><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener noreferrer" target="_blank">OWASP LLM01:2025</a> defines prompt injection as a user prompt that alters the model's behavior or output in unintended ways. A direct injection is in the user's own prompt. An indirect injection is in external content the model accepts, such as a file, and that content alters behavior. The same entry says to separate and clearly mark untrusted content, and to keep the model's privileges at the minimum for the task.</p><p>ASI01, Agent Goal Hijack, in the agentic top 10 says to treat natural-language inputs, including retrieved content, as untrusted before they influence a goal or a tool. It distinguishes that multi-step effect from LLM01's focus on a single model response. NIST section 5.7 discusses a different setting, software agents used in zero trust administration, and says an attacker who can interact with such an agent could induce it to perform a task the attacker is not privileged to perform. Mapping that sentence onto this desk's messages is a derivation on this page, not a scenario in the NIST publication.</p></div></details></section>
+<section class="mod" data-mod="3" id="m3"><div aria-hidden="true" class="tick"></div><h2>Scoped, short-lived credentials</h2><p class="hook">Drag scope and lifetime and watch the token card change.</p><div class="lab">
+<div class="lab-head"><h3>Set the scope and the lifetime</h3><span class="lab-kind">Slider</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">The card is not a real credential. Widening the scope slider adds the next tool in this fixed order, which is a convention of this page. Lifetime starts at 15 minutes.</p>
 
-<section class="mod" id="m1" data-mod="1">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Per-tool permissions</h2>
-  <p class="lead">NIST's operative definition is a least-privilege decision on each request. Tenet 3 says access to one resource does not grant access to a different resource, and that the privileges should be the ones needed to complete the task. <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener noreferrer">OWASP LLM06:2025</a> names three root causes of excessive agency: excessive functionality, excessive permissions, and excessive autonomy.</p>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag q">Quoted</span> the three root-cause names from LLM06:2025. <span class="tag d">Derived</span> the prevention column, restated from that entry's items on minimum extensions, open-ended extensions, minimum permissions, human approval, and downstream authorization. <span class="tag c">Convention</span> the desk column.</caption>
-    <thead><tr><th scope="col">LLM06 root cause</th><th scope="col">Prevention line in the entry</th><th scope="col">On this desk <span class="tag c">Convention</span></th></tr></thead>
-    <tbody>
-      <tr><td>Excessive functionality</td><td>Limit the extensions an agent may use to the minimum necessary, and avoid an open-ended extension when a narrower one exists.</td><td>The agent can book a visit. It cannot change a price, issue a refund, or read the staff roster.</td></tr>
-      <tr><td>Excessive permissions</td><td>Limit the permissions an extension has on other systems to the minimum necessary.</td><td>Tools run as <code>desk-agent</code>, not as a shared owner key.</td></tr>
-      <tr><td>Excessive autonomy</td><td>Require a person to approve high-impact actions, and enforce authorization in the downstream system rather than asking the model to decide.</td><td>Cancel, refund, roster, and price changes stay with a person.</td></tr>
-    </tbody>
-  </table></div>
-  <p><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noopener noreferrer">OWASP's Top 10 for Agentic Applications 2026</a> (December 2025) says an agent without a distinct identity of its own sits in an attribution gap, and that gap makes least privilege hard to enforce. That is ASI03, Identity and Privilege Abuse. The four allows in the convention are a worked example for this fictional desk. They are not an OWASP requirement.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Build a permission matrix</h3><span class="lab-kind">Matrix</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Start from deny. Allow a tool only for the identity you select. The effect column says what that tool can change on this fictional desk. Then read your policy beside the desk convention.</p>
-    <label class="field"><span>Identity the tools run as</span>
-      <select id="idPick" aria-label="Identity the tools run as"></select>
-    </label>
-    <div class="tbl-wrap" id="matrixRows"></div>
-    <div class="row"><button class="btn" id="matrixRun" type="button">Read this matrix</button></div>
-    <div class="out" id="matrixOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m2" data-mod="2">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Untrusted input</h2>
-  <p class="lead"><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP LLM01:2025</a> defines prompt injection as a user prompt that alters the model's behavior or output in unintended ways. A direct injection is in the user's own prompt. An indirect injection is in external content the model accepts, such as a file, and that content alters behavior. The same entry says to separate and clearly mark untrusted content, and to keep the model's privileges at the minimum for the task.</p>
-  <p>ASI01, Agent Goal Hijack, in the agentic top 10 says to treat natural-language inputs, including retrieved content, as untrusted before they influence a goal or a tool. It distinguishes that multi-step effect from LLM01's focus on a single model response. NIST section 5.7 discusses a different setting, software agents used in zero trust administration, and says an attacker who can interact with such an agent could induce it to perform a task the attacker is not privileged to perform. Mapping that sentence onto this desk's messages is a derivation on this page, not a scenario in the NIST publication.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Triage each message</h3><span class="lab-kind">Classify</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">These messages are fictional. Choose a type, then read this page's reading of LLM01 beside yours. Nothing is scored.</p>
-    <div id="injectRows"></div>
-    <div class="row"><button class="btn" id="injectRun" type="button">Show the reading</button></div>
-    <div class="out" id="injectOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m3" data-mod="3">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Scoped, short-lived credentials</h2>
-  <p class="lead">NIST tenet 3 grants access per session, with the least privileges needed for that task, and says authorization for one resource does not extend to another. Tenet 6 says authentication and authorization are enforced before access, and that policy can require a fresh check on a timer or when a new resource is requested. Section 3 says the policy engine logs the decision as approved or denied, and the policy administrator generates the session-specific credential used to reach the resource.</p>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag q">Quoted</span> Lifetime and scope, from the documents named in the last column. Checked 24 Nov 2026.</caption>
-    <thead><tr><th scope="col">Source</th><th scope="col">What it says about a credential</th></tr></thead>
-    <tbody>
-      <tr><td>NIST SP 800-207, tenet 3</td><td>"Access to individual enterprise resources is granted on a per-session basis." Access should also be granted with "the least privileges needed to complete the task."</td></tr>
-      <tr><td>Microsoft Zero Trust overview</td><td>Least privilege limits access "for only as long as required." Just-in-time access is "time-bounded elevation."</td></tr>
-      <tr><td>OWASP ASI03 mitigation</td><td>Issue "short-lived, narrowly scoped tokens per task," using per-agent identities.</td></tr>
-      <tr><td>OWASP ASI02 mitigation</td><td>"Grant temporary credentials or API tokens that expire immediately after use. Bind keys to specific user sessions."</td></tr>
-    </tbody>
-  </table></div>
-  <p class="cap"><span class="tag c">Convention</span> The desk card on this page is for <code>desk-agent</code>, lasts 15 minutes, and includes only the first four tools in the slider's order: send a reply, read this thread, read open windows, book a visit.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Set the scope and the lifetime</h3><span class="lab-kind">Slider</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">The card is not a real credential. Widening the scope slider adds the next tool in this fixed order, which is a convention of this page. Lifetime starts at 15 minutes.</p>
-    <ol class="place" id="scopeOrder"></ol>
-    <label class="field"><span>Lifetime <b class="num" id="lifeVal">15 minutes</b></span>
-      <input type="range" id="life" min="0" max="6" step="1" value="1" aria-label="Credential lifetime" aria-valuemin="0" aria-valuemax="6">
-    </label>
-    <label class="field"><span>Tools on the card <b class="num" id="scopeVal">4</b></span>
-      <input type="range" id="scope" min="1" max="8" step="1" value="4" aria-label="Number of tools on the credential" aria-valuemin="1" aria-valuemax="8">
-    </label>
-    <div class="row"><button class="btn" id="credRun" type="button">Write the token card</button></div>
-    <div class="out" id="credOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m4" data-mod="4">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Audit log</h2>
-  <p class="lead">NIST section 3 says the policy engine makes and logs each decision as approved or denied. Tenet 7 says the enterprise collects information about asset state and communications and uses it to improve its security posture. LLM06:2025 says logging and monitoring will not prevent excessive agency. They can limit damage by making an unwanted action visible. ASI01 says permitted actions should be explicit enough to audit.</p>
-  <p>A log line for this desk needs four fields: which identity ran, which tool it asked for, whether the policy allowed it, and which credential was used. The rows in the lab were written for this page.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Read one morning</h3><span class="lab-kind">Log reader</span></div>
-    <p class="illus">These rows are illustrative, not measurements.</p>
-    <p class="muted" style="font-size:.9rem">Pick a question, check the rows you would use, then read the rows this page uses. Nothing is scored.</p>
-    <label class="field"><span>Question</span>
-      <select id="logQ" aria-label="Question about the log"></select>
-    </label>
-    <div class="tbl-wrap" id="logRows"></div>
-    <div class="row"><button class="btn" id="logRun" type="button">Show the reading</button></div>
-    <div class="out" id="logOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m5" data-mod="5">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Ship gate</h2>
-  <p class="lead">Tick a line when you can point to the source for it. There is no score.</p>
-  <ul class="gate" id="gate"></ul>
-  <p class="count" id="gateCount" role="status">0 ticked.</p>
-  <div class="limit"><span class="ttl">One honest limitation</span>NIST SP 800-207 is an enterprise architecture publication from August 2020. Section 5.7 says how a software agent authenticates to zero trust components is an open issue, and that an attacker who can interact with the agent could induce a task the attacker is not privileged to perform. The tenets are not written for anonymous public or consumer-facing processes. OWASP LLM01:2025 says that, given how generative models work, it is unclear whether fool-proof prevention of prompt injection exists. The matrix, the token card, and the log on this page limit and record what the fictional agent can do. They do not make a model reliably ignore a hidden instruction. LLM06:2025 says logging does not prevent excessive agency.</div>
-</section>
-
+<div aria-label="Presets" class="v2chips" role="group"><span class="tag c">Convention</span><button aria-pressed="false" class="v2chip zpre" data-set='{"scope":"1","life":"1"}' type="button">One task, 15 minutes</button><button aria-pressed="false" class="v2chip zpre" data-set='{"scope":"8","life":"6"}' type="button">Shared owner key</button></div><label class="field"><span>Lifetime <b class="num" id="lifeVal">15 minutes</b></span>
+<input aria-label="Credential lifetime" aria-valuemax="6" aria-valuemin="0" id="life" max="6" min="0" step="1" type="range" value="1"/>
+</label>
+<label class="field"><span>Tools on the card <b class="num" id="scopeVal">4</b></span>
+<input aria-label="Number of tools on the credential" aria-valuemax="8" aria-valuemin="1" id="scope" max="8" min="1" step="1" type="range" value="4"/>
+</label>
+<ol class="place" id="scopeOrder"></ol><div class="row"><button class="btn" id="credRun" type="button">Write the token card</button></div>
+<div aria-live="polite" class="out" id="credOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>A short-lived, per-task token limits a leak; a shared owner key does not.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">NIST tenet 3 grants access per session, with the least privileges needed for that task, and says authorization for one resource does not extend to another. Tenet 6 says authentication and authorization are enforced before access, and that policy can require a fresh check on a timer or when a new resource is requested. Section 3 says the policy engine logs the decision as approved or denied, and the policy administrator generates the session-specific credential used to reach the resource.</p><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> Lifetime and scope, from the documents named in the last column. Checked 24 Nov 2026.</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">What it says about a credential</th></tr></thead>
+<tbody>
+<tr><td>NIST SP 800-207, tenet 3</td><td>"Access to individual enterprise resources is granted on a per-session basis." Access should also be granted with "the least privileges needed to complete the task."</td></tr>
+<tr><td>Microsoft Zero Trust overview</td><td>Least privilege limits access "for only as long as required." Just-in-time access is "time-bounded elevation."</td></tr>
+<tr><td>OWASP ASI03 mitigation</td><td>Issue "short-lived, narrowly scoped tokens per task," using per-agent identities.</td></tr>
+<tr><td>OWASP ASI02 mitigation</td><td>"Grant temporary credentials or API tokens that expire immediately after use. Bind keys to specific user sessions."</td></tr>
+</tbody>
+</table></div><p class="cap"><span class="tag c">Convention</span> The desk card on this page is for <code>desk-agent</code>, lasts 15 minutes, and includes only the first four tools in the slider's order: send a reply, read this thread, read open windows, book a visit.</p></div></details></section>
+<section class="mod" data-mod="4" id="m4"><div aria-hidden="true" class="tick"></div><h2>Audit log</h2><p class="hook">Every allow and deny leaves a row. Filter one illustrative morning of decisions.</p><div class="lab">
+<div class="lab-head"><h3>Read one morning</h3><span class="lab-kind">Log reader</span></div>
+<p class="illus">These rows are illustrative, not measurements.</p>
+<p class="muted" style="font-size:.9rem">Pick a question, check the rows you would use, then read the rows this page uses. Nothing is scored.</p>
+<label class="field"><span>Question</span>
+<select aria-label="Question about the log" id="logQ"></select>
+</label>
+<div class="tbl-wrap" id="logRows"></div>
+<div class="row"><button class="btn" id="logRun" type="button">Show the reading</button></div>
+<div aria-live="polite" class="out" id="logOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>The policy engine logs each allow and deny; LLM06 says logging records excessive agency but does not prevent it.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">NIST section 3 says the policy engine makes and logs each decision as approved or denied. Tenet 7 says the enterprise collects information about asset state and communications and uses it to improve its security posture. LLM06:2025 says logging and monitoring will not prevent excessive agency. They can limit damage by making an unwanted action visible. ASI01 says permitted actions should be explicit enough to audit.</p><p>A log line for this desk needs four fields: which identity ran, which tool it asked for, whether the policy allowed it, and which credential was used. The rows in the lab were written for this page.</p></div></details></section>
+<section class="mod" data-mod="5" id="m5"><div aria-hidden="true" class="tick"></div><h2>Ship gate</h2><p class="hook">Tick a line when you can point to its source. There is no score.</p><div class="lab"><div class="lab-head"><h3>Before you ship</h3><span class="lab-kind">Checklist</span></div><ul class="gate" id="gate"></ul><p class="count" id="gateCount" role="status">0 ticked.</p></div><div class="limit"><span class="ttl">One honest limitation</span> These controls limit and record what the agent can do. They do not make a model reliably ignore a hidden instruction.</div><div class="takeaway"><b>Takeaway</b><span>Identity, least privilege, untrusted input, short credentials, and a log: each one traced to a source.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">Tick a line when you can point to the source for it. There is no score.</p><div class="limit"><span class="ttl">One honest limitation</span>NIST SP 800-207 is an enterprise architecture publication from August 2020. Section 5.7 says how a software agent authenticates to zero trust components is an open issue, and that an attacker who can interact with the agent could induce a task the attacker is not privileged to perform. The tenets are not written for anonymous public or consumer-facing processes. OWASP LLM01:2025 says that, given how generative models work, it is unclear whether fool-proof prevention of prompt injection exists. The matrix, the token card, and the log on this page limit and record what the fictional agent can do. They do not make a model reliably ignore a hidden instruction. LLM06:2025 says logging does not prevent excessive agency.</div></div></details></section>
 </div>
 </main>
 
@@ -865,6 +846,52 @@ window.wsTrack=(function(){
   }
   setActive(0);
   paintAll();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+function init(){
+var C={"live": [{"run": "#credRun", "inputs": "#life,#scope"}], "chips": [{"sel": "#actorRows select"}, {"sel": "#injectRows select"}], "presets": [{"sel": ".zpre", "run": "#credRun"}]};
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function deb(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms)}}
+var fired={};
+function run(sel){var b=$(sel);if(!b)return;if(fired[sel])window.__v2quiet=true;fired[sel]=true;try{b.click()}finally{window.__v2quiet=false}}
+$$('details.deeper').forEach(function(d){d.addEventListener('toggle',function(){window.dispatchEvent(new Event('resize'))})});
+(C.live||[]).forEach(function(L){var go=deb(function(){run(L.run)},180);$$(L.inputs).forEach(function(el){el.addEventListener('input',go);el.addEventListener('change',go)})});
+function chipify(s,runSel){
+  if(s.dataset.v2chips)return;s.dataset.v2chips='1';
+  var g=document.createElement('div');g.className='v2chips';g.setAttribute('role','group');
+  g.setAttribute('aria-label',s.getAttribute('aria-label')||((s.closest('label')||{}).textContent||'Choose').trim());
+  var btns=[];
+  Array.prototype.forEach.call(s.options,function(o){
+    if(o.value==='')return;
+    var c=document.createElement('button');c.type='button';c.className='v2chip';c.textContent=o.textContent;c.dataset.v=o.value;
+    c.addEventListener('click',function(){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));sync();if(runSel)run(runSel)});
+    btns.push(c);g.appendChild(c);
+  });
+  function sync(){btns.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.v===s.value))})}
+  sync();s.addEventListener('change',sync);
+  s.classList.add('v2-hide');s.setAttribute('tabindex','-1');s.setAttribute('aria-hidden','true');
+  var lab=s.closest('label');
+  if(lab){lab.insertAdjacentElement('afterend',g)}
+  else{var w=document.createElement('span');w.className='v2sel';s.parentNode.insertBefore(w,s);w.appendChild(s);w.appendChild(g);if(s.parentNode.parentNode.classList.contains('rowsel'))s.parentNode.parentNode.classList.add('v2row')}
+}
+(C.chips||[]).forEach(function(X){$$(X.sel).forEach(function(s){chipify(s,X.run)})});
+(C.presets||[]).forEach(function(P){
+  $$(P.sel).forEach(function(b){b.addEventListener('click',function(){
+    var v=JSON.parse(b.dataset.set);Object.keys(v).forEach(function(id){var el=document.getElementById(id);if(!el)return;el.value=v[id];el.dispatchEvent(new Event('input',{bubbles:true}))});
+    $$(P.sel).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    setTimeout(function(){run(P.run)},0);
+  })});
+});
+var W=C.ways;if(W){$$('#waysChips .v2chip').forEach(function(b){b.addEventListener('click',function(){
+  $$('#waysChips .v2chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  var w=W[b.dataset.w];$('#waysOut').innerHTML='<p><strong>'+w[0]+'</strong> '+w[1]+'</p><p><a href="#'+w[2]+'">Go to the lab</a></p>';
+})})}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
