@@ -689,7 +689,7 @@ window.wsTrack=(function(){
   <h2>Connect them to Claude or ChatGPT</h2>
   <p class="hook">MCP connectors let a chat assistant run these tools on your account. Build a pipeline, then send one prompt.</p>
   <div class="lab" id="mcpLab">
-    <div class="opt"><span class="olabel">Assistant</span><div class="seg" id="mcpApp" role="group" aria-label="Assistant"><button class="chip" type="button" aria-pressed="true" data-v="claude">Claude</button><button class="chip" type="button" aria-pressed="false" data-v="chatgpt">ChatGPT</button><button class="chip" type="button" aria-pressed="false" data-v="code">Claude Code</button></div></div>
+    <div class="opt"><span class="olabel">Assistant</span><div class="seg" id="mcpApp" role="group" aria-label="Assistant"><button class="chip" type="button" aria-pressed="true" data-v="claude">Claude</button><button class="chip" type="button" aria-pressed="false" data-v="chatgpt">ChatGPT</button><button class="chip" type="button" aria-pressed="false" data-v="code">Claude Code</button><button class="chip" type="button" aria-pressed="false" data-v="codex">Codex</button></div></div>
     <div class="tiles" id="mcpTools" role="group" aria-label="Tools"></div>
     <label class="switch"><input type="checkbox" id="mcpAsk" role="switch"><span>Ask me before any paid generation</span></label>
     <div class="pipe" id="mcpPipe" aria-hidden="true"></div>
@@ -701,7 +701,8 @@ window.wsTrack=(function(){
     <p><span class="tag q">Quoted</span> Runway MCP URL <code>https://mcp.runwayml.com/mcp</code>, Streamable HTTP only, sign-in with your Runway account, "no need" for an API key. In ChatGPT the default plugin permission, "Allow low-risk tools, lets ChatGPT start Runway generations without asking you"; choose Always ask.</p>
     <p><span class="tag q">Quoted</span> ElevenLabs MCP <code>https://api.elevenlabs.io/v1/mcp</code>, OAuth, "generations use the credits of the workspace you sign in with". The connector in Claude's directory "cannot generate images, video or music"; add the custom connector for the full set.</p>
     <p><span class="tag q">Quoted</span> HyperFrames: a connector in Claude's directory, and in ChatGPT for Business, Enterprise, and Edu workspaces (beta). Coding agents install its skills.</p>
-    <p><span class="tag q">Quoted</span> Remotion publishes Agent Skills for coding agents such as Claude Code and Codex. <span class="tag d">Derived</span> This page found no Remotion chat connector, so it routes Remotion through Claude Code.</p>
+    <p><span class="tag q">Quoted</span> Remotion publishes Agent Skills for coding agents such as Claude Code and Codex. <span class="tag d">Derived</span> This page found no Remotion chat connector, so it routes Remotion through Claude Code and Codex.</p>
+    <p><span class="tag q">Quoted</span> Codex's openai-curated marketplace, synced from openai/plugins, lists Remotion and HyperFrames plugins; both bundle skills, not MCP servers. <span class="tag q">Quoted</span> Plugins work in the ChatGPT desktop app and Codex CLI, not the IDE extension.</p>
     <p><span class="tag d">Derived</span> The send simulation is this page's. It is illustrative, not measurements.</p></div></details>
 </section>
 
@@ -1055,7 +1056,7 @@ window.wsTrack=(function(){
   });
 
   /* ---------- module 6: connect to Claude or ChatGPT ---------- */
-  var APPN = { claude: 'Claude', chatgpt: 'ChatGPT', code: 'Claude Code' };
+  var APPN = { claude: 'Claude', chatgpt: 'ChatGPT', code: 'Claude Code', codex: 'Codex' };
   var TOOLS = [
     { id: 'runway', name: 'Runway MCP', sub: 'Generated video and images', on: true },
     { id: 'eleven', name: 'ElevenLabs MCP', sub: 'Voiceover, voices, sound', on: true },
@@ -1065,16 +1066,20 @@ window.wsTrack=(function(){
   var SETUP = {
     runway: { claude: ['q', 'Customize, Connectors, Add. Name it Runway, URL https://mcp.runwayml.com/mcp, then Connect and sign in.'],
       chatgpt: ['q', 'Open chatgpt.com/plugins, search Runway, Install Plugin, sign in. Mention @Runway in a chat.'],
-      code: ['d', 'claude mcp add --transport http runway https://mcp.runwayml.com/mcp (Runway supports any MCP client over Streamable HTTP).'] },
+      code: ['d', 'claude mcp add --transport http runway https://mcp.runwayml.com/mcp (Runway supports any MCP client over Streamable HTTP).'],
+      codex: ['d', 'codex mcp add runway --url https://mcp.runwayml.com/mcp, then codex mcp login runway (Runway works with any Streamable HTTP MCP client; openai/plugins has no Runway plugin).'] },
     eleven: { claude: ['q', 'Settings, Connectors, Add custom connector, URL https://api.elevenlabs.io/v1/mcp, sign in with OAuth. The directory version cannot make images, video, or music.'],
       chatgpt: ['q', 'Add a custom connector with https://api.elevenlabs.io/v1/mcp and sign in. A workspace admin may need to enable custom connectors.'],
-      code: ['q', 'claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp, then run /mcp to sign in.'] },
+      code: ['q', 'claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp, then run /mcp to sign in.'],
+      codex: ['q', 'codex plugin marketplace add elevenlabs/plugin, codex plugin add elevenlabs@elevenlabs, then codex mcp login elevenlabs.'] },
     hyper: { claude: ['q', 'Connect HyperFrames by HeyGen from Claude\'s connector directory (beta).'],
       chatgpt: ['q', 'Available in Business, Enterprise, and Edu workspaces (beta).'],
-      code: ['q', 'claude plugin marketplace add heygen-com/hyperframes, then claude plugin install hyperframes@hyperframes.'] },
+      code: ['q', 'claude plugin marketplace add heygen-com/hyperframes, then claude plugin install hyperframes@hyperframes.'],
+      codex: ['d', "Install the HyperFrames plugin from Codex's openai-curated marketplace: /plugins in Codex CLI, or codex plugin add hyperframes@openai-curated. Five skills; needs Node.js 22+ and FFmpeg."] },
     remotion: { claude: ['d', 'No Remotion chat connector found. Use a coding agent such as Claude Code.'],
       chatgpt: ['d', 'No Remotion chat connector found. Use a coding agent.'],
-      code: ['q', 'npx remotion skills add inside a Remotion project, or npx skills add remotion-dev/skills.'] }
+      code: ['q', 'npx remotion skills add inside a Remotion project, or npx skills add remotion-dev/skills.'],
+      codex: ['d', "Install the Remotion plugin from Codex's openai-curated marketplace: /plugins in Codex CLI, or codex plugin add remotion@openai-curated. Twelve Remotion skills by Remotion."] }
   };
   var OK_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('#mcpTools').innerHTML = TOOLS.map(function (t) { return '<button class="tile" type="button" aria-pressed="' + t.on + '" data-t="' + t.id + '"><span class="box">' + OK_SVG + '</span><span><b>' + esc(t.name) + '</b><small>' + esc(t.sub) + '</small></span></button>'; }).join('');
@@ -1086,7 +1091,7 @@ window.wsTrack=(function(){
     var s = mcpState();
     var node = function (label, cls) { return '<span class="pn' + (cls ? ' ' + cls : '') + '">' + esc(label) + '</span>'; };
     var arrow = '<svg class="pa" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6H21M16 1.5L21 6l-5 4.5" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var tools = s.tools.length ? s.tools.map(function (t) { var blocked = t === 'remotion' && s.app !== 'code'; return node(nameOf(t), blocked ? 'off' : ''); }).join('') : node('No tools', 'off');
+    var tools = s.tools.length ? s.tools.map(function (t) { var blocked = t === 'remotion' && s.app !== 'code' && s.app !== 'codex'; return node(nameOf(t), blocked ? 'off' : ''); }).join('') : node('No tools', 'off');
     $('#mcpPipe').innerHTML = node('Your prompt') + arrow + node(APPN[s.app], 'app') + arrow + '<span class="pgroup">' + tools + '</span>' + arrow + '<span class="pn ' + (s.ask ? 'ok' : 'warn') + '">' + (s.ask ? 'Asks you first' : 'Runs without asking') + '</span>';
     return s;
   }
@@ -1108,7 +1113,7 @@ window.wsTrack=(function(){
       if (t === 'runway') { rows.push(['Runway, gen4.5, 10 s, take 1', 120, 'cr']); rows.push(['Runway, take 2 (the assistant retried)', 120, 'cr']); }
       if (t === 'eleven') rows.push(['ElevenLabs, 240-character voiceover', 0.0192, 'usd']);
       if (t === 'hyper') rows.push(['HyperFrames, render the edit', 0, 'none']);
-      if (t === 'remotion') rows.push([s.app === 'code' ? 'Remotion, render in your project' : 'Remotion, not reachable from ' + APPN[s.app], 0, s.app === 'code' ? 'none' : 'off']);
+      if (t === 'remotion') { var rc = s.app === 'code' || s.app === 'codex'; rows.push([rc ? 'Remotion, render in your project' : 'Remotion, not reachable from ' + APPN[s.app], 0, rc ? 'none' : 'off']); }
     });
     var out = $('#mcpOut');
     out.innerHTML = SIM + '<ul class="ledger" id="mcpLedger"></ul>';
@@ -1163,6 +1168,11 @@ window.wsTrack=(function(){
     sequence: ['Remotion: Sequence', 'https://www.remotion.dev/docs/sequence'],
     captions: ['Remotion: createTikTokStyleCaptions()', 'https://www.remotion.dev/docs/captions/create-tiktok-style-captions'],
     rskills: ['Remotion: Agent Skills', 'https://www.remotion.dev/docs/ai/skills'],
+    cxRemotion: ['openai/plugins: Remotion plugin for Codex', 'https://github.com/openai/plugins/tree/main/plugins/remotion'],
+    cxHyper: ['openai/plugins: HyperFrames plugin for Codex', 'https://github.com/openai/plugins/tree/main/plugins/hyperframes'],
+    codex: ['openai/codex: Codex CLI', 'https://github.com/openai/codex'],
+    cxPlugins: ['OpenAI: Plugins in ChatGPT and Codex', 'https://developers.openai.com/codex/plugins'],
+    cxMcp: ['OpenAI: Codex MCP', 'https://developers.openai.com/codex/mcp'],
     rprice: ['Remotion: License and pricing', 'https://www.remotion.dev/docs/license/pricing'],
     rfaq: ['Remotion: License FAQ', 'https://www.remotion.dev/docs/license/faq'],
     hf: ['HyperFrames on GitHub (heygen-com)', 'https://github.com/heygen-com/hyperframes'],
@@ -1205,8 +1215,8 @@ window.wsTrack=(function(){
       refs: ['hf', 'rprice', 'rwMcp', 'elPrice'],
       gloss: [['Template', 'One composition rendered many times with different inputs.'], ['Image to video', 'A model animates a still you provide.']] },
     { name: 'Connect',
-      tips: ['MCP lets an assistant call outside tools on your account.', 'Runway: https://mcp.runwayml.com/mcp, Streamable HTTP, no API key.', 'ElevenLabs: https://api.elevenlabs.io/v1/mcp, OAuth. Claude\'s directory version cannot make images, video, or music.', 'ChatGPT\'s default Runway permission starts generations without asking. Choose Always ask.', 'HyperFrames is in Claude\'s connector directory, and in ChatGPT for Business, Enterprise, and Edu (beta).', 'Remotion ships Agent Skills for coding agents. No chat connector was found.', 'No lab on this page calls these tools. The send is a simulation.'],
-      refs: ['rwMcp', 'elMcp', 'elExt', 'rskills'],
+      tips: ['MCP lets an assistant call outside tools on your account.', 'Runway: https://mcp.runwayml.com/mcp, Streamable HTTP, no API key.', 'ElevenLabs: https://api.elevenlabs.io/v1/mcp, OAuth. Claude\'s directory version cannot make images, video, or music.', 'ChatGPT\'s default Runway permission starts generations without asking. Choose Always ask.', 'HyperFrames is in Claude\'s connector directory, and in ChatGPT for Business, Enterprise, and Edu (beta).', 'Remotion ships Agent Skills for coding agents. No chat connector was found.', 'Codex: openai/plugins ships Remotion (12 skills) and HyperFrames (5 skills) plugins. Install from /plugins.', 'No lab on this page calls these tools. The send is a simulation.'],
+      refs: ['rwMcp', 'elMcp', 'elExt', 'rskills', 'cxRemotion', 'cxHyper', 'codex', 'cxPlugins', 'cxMcp'],
       gloss: [['MCP', 'Model Context Protocol: a standard way for an assistant to call tools.'], ['Connector', 'An MCP server added to Claude or ChatGPT.'], ['OAuth', 'You sign in and approve access. No key is pasted.']] },
     { name: 'Ship gate',
       tips: ['Tick a line only when you can do it without looking back.', 'Remotion is free for individuals and teams of up to 3, non-profits, and evaluation.', 'Company License: $25 per seat per month for Creators, $0.01 per render with a $100 monthly minimum for Automators.', 'HyperFrames is Apache 2.0.', 'Generated shots differ on every retry.'],
