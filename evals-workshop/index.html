@@ -715,7 +715,7 @@ svg.chart{width:100%;max-width:640px;height:auto;display:block;background:var(--
 <div class="takeaway"><b>Takeaway</b><span>Evals turn "it feels worse" into a number you can act on, but only for the cases you thought to write.</span></div>
 <details class="deeper"><summary><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Run it in Python, and the rest of the picture</summary><div class="in">
 <p><span class="tag q">Quoted</span> Anthropic, <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents</a>, compares automated evals with production monitoring, A/B tests, user feedback, manual transcript review, and human studies, and borrows the Swiss Cheese Model: "no single evaluation layer catches every issue."</p>
-<p>A companion Python repo, <a href="https://github.com/kpphillips/evals-workshop" target="_blank" rel="noopener noreferrer">kpphillips/evals-workshop</a>, runs a fuller version of this desk. It is private for now: you need an invite or an approved access request to clone it.</p>
+<p>A companion Python repo, <a href="https://github.com/kpphillips/evals-workshop" target="_blank" rel="noopener noreferrer">kpphillips/evals-workshop</a>, runs this desk as one file: <code>python3 evals.py</code> grades ten cases three times each in demo mode, no key. Its <code>advanced/</code> folder holds the longer project. The repo is private for now: you need an invite or an approved access request to clone it.</p>
 <p>This list is for you to tick. Nothing is scored or sent.</p>
 </div></details>
 </section>
@@ -1287,7 +1287,7 @@ svg.chart{width:100%;max-width:640px;height:auto;display:block;background:var(--
     orModels: ['OpenRouter model catalog (API)', 'https://openrouter.ai/api/v1/models'],
     orModel: ['OpenRouter: upstage/solar-mini-4-5', 'https://openrouter.ai/upstage/solar-mini-4-5'],
     orKeys: ['OpenRouter keys and credit limits', 'https://openrouter.ai/keys'],
-    repo: ['Companion repo (private, invite needed)', 'https://github.com/kpphillips/evals-workshop']
+    repo: ['Companion repo: evals.py starter, advanced/ folder (private, invite needed)', 'https://github.com/kpphillips/evals-workshop']
   };
   function refLi(k) { var s = S[k]; return s ? '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + '</a></li>' : ''; }
   var RAIL = [
