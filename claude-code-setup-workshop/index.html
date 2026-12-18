@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en" data-palette="tide" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Claude Code Setup: From Prompts to Guardrails</title>
+<meta name="description" content="A hands-on workshop on setting up Claude Code for long-running sessions: trimming CLAUDE.md, auto mode, deny rules, sandboxing, cloud environments, acceptance checks, Stop hooks, CI, fresh PR reviewers, and Project threads. Independent project by Kevin Phillips.">
+<meta name="author" content="Kevin Phillips">
+<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/claude-code-setup-workshop/">
+<meta property="og:title" content="Rethinking Claude Code Setup: From Prompts to Guardrails">
+<meta property="og:description" content="Claude can run overnight while you sleep. Set up your repo so the 7 AM PR passes your checks and keeps your secrets. Eight hands-on labs, no key.">
+<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/claude-code-setup-workshop/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rethinking Claude Code Setup: From Prompts to Guardrails">
+<meta name="twitter:description" content="Move your guardrails from the prompt to your repo setup. Eight interactive labs in your browser, no API key needed.">
+<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Rethinking Claude Code Setup: From Prompts to Guardrails",
+  "description": "An interactive Field Guide workshop on configuring Claude Code for long-running local and cloud sessions using a fictional coffee-shop web app: CLAUDE.md audits, auto mode, deny rules, sandboxing, cloud environments, acceptance checks, Stop hooks, CI, fresh reviewers, and Project threads.",
+  "url": "https://www.kpphillips.com/ai-workshops/claude-code-setup-workshop/",
+  "author": { "@type": "Person", "name": "Kevin Phillips" },
+  "educationalLevel": "Intermediate",
+  "learningResourceType": "Interactive workshop",
+  "isAccessibleForFree": true
+}
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1e1f8f28-e5be-4248-a060-d36f6c30d2c1"></script>
+<script>
+/* Analytics events (Umami, cookie-free). Calls are no-ops if the Umami script is blocked.
+   Properties are fixed slugs and ids only: never typed text, keys, prompts or model output.
+   module {workshop, module}  lab_run {workshop, lab}  gate_item {workshop, item}
+   gate_done {workshop}  ref_click {workshop, domain} */
+window.wsTrack=(function(){
+  var WS='claude-code-setup-workshop',q=[],ready=false,seen={};
+  function send(n,p){try{var u=window.umami;if(u&&typeof u.track==='function')u.track(n,p);}catch(e){}}
+  function t(n,p){p=p||{};p.workshop=WS;if(ready)send(n,p);else q.push([n,p]);}
+  document.addEventListener('DOMContentLoaded',function(){ready=true;q.splice(0).forEach(function(a){send(a[0],a[1]);});});
+  t.once=function(n,k,p){var id=n+':'+k;if(seen[id])return;seen[id]=1;t(n,p);};
+  t.module=function(m){t.once('module',m,{module:m});};
+  t.gate=function(sel,on){var done=false;document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest(sel);if(!el||!on(el))return;
+    var all=[].slice.call(document.querySelectorAll(sel));
+    t.once('gate_item',all.indexOf(el),{item:all.indexOf(el)+1});
+    if(!done&&all.every(on)){done=true;t('gate_done');}
+  });};
+  function ref(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||!/^https?:$/.test(a.protocol))return;
+    var h=a.hostname.replace(/^www\./,'');
+    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    t('ref_click',{domain:h});
+  }
+  document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
+  return t;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--nav-w:236px;--rail-w:328px;--r:6px;--f-display:'Fraunces',Georgia,serif;--f-body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+html,html[data-palette="tide"]{--bg:#0b1620;--surface:#102130;--surface-2:#162a3b;--ink:#e6eef5;--ink-soft:#b5c5d3;--ink-faint:#93a8ba;--line:#24394c;--line-strong:#5c7b97;--accent:#5cc8e6;--accent-ink:#04141c;--green:#5fd39a;--clay:#e8b75e;--red:#f28b85;--alt:#bcaaf4}
+html[data-palette="tide"][data-theme="light"]{--bg:#f3f6f8;--surface:#ffffff;--surface-2:#e8eef2;--ink:#0e1d29;--ink-soft:#34495a;--ink-faint:#4e6376;--line:#cfd9e1;--line-strong:#768490;--accent:#0a6583;--accent-ink:#ffffff;--green:#136b45;--clay:#835406;--red:#ad2a22;--alt:#5a3eae}
+html[data-palette="ember"]{--bg:#17110c;--surface:#211811;--surface-2:#2c2118;--ink:#f3ebe3;--ink-soft:#d0c2b4;--ink-faint:#ad9e8f;--line:#3b2d21;--line-strong:#896f58;--accent:#f0a34a;--accent-ink:#1c1005;--green:#72d39b;--clay:#ebc56e;--red:#f38c7d;--alt:#a3bbf2}
+html[data-palette="ember"][data-theme="light"]{--bg:#faf5ef;--surface:#ffffff;--surface-2:#f1e8dd;--ink:#24170c;--ink-soft:#4d3b2b;--ink-faint:#67533f;--line:#e2d4c3;--line-strong:#8c7c6a;--accent:#94490a;--accent-ink:#ffffff;--green:#1d6a42;--clay:#7a5500;--red:#aa2b20;--alt:#3a51a4}
+html[data-palette="iris"]{--bg:#120f1e;--surface:#1a1629;--surface-2:#231e36;--ink:#ece8f7;--ink-soft:#c5bedc;--ink-faint:#a39bbd;--line:#322b4b;--line-strong:#776ba5;--accent:#b99eff;--accent-ink:#150d2b;--green:#72d6a3;--clay:#e8c070;--red:#f39191;--alt:#82cbea}
+html[data-palette="iris"][data-theme="light"]{--bg:#f6f5fb;--surface:#ffffff;--surface-2:#ece9f6;--ink:#1a1530;--ink-soft:#433b63;--ink-faint:#5a537c;--line:#d9d4eb;--line-strong:#837c9c;--accent:#5732c4;--accent-ink:#ffffff;--green:#18693f;--clay:#785300;--red:#a8262a;--alt:#0a5f7a}
+
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:auto;scrollbar-color:var(--line-strong) var(--bg)}
+html[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea,select{caret-color:var(--accent)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;border:2px solid var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-0.02em;line-height:1.15;margin:0 0 .6rem;color:var(--ink)}
+h1{font-size:clamp(1.9rem,3.6vw,2.75rem)}
+h2{font-size:clamp(1.45rem,2.4vw,1.95rem)}
+h3{font-size:1.12rem;margin-top:1.1rem}
+p{margin:0 0 .85rem}
+code,pre,.mono,.num{font-family:var(--f-mono);font-size:.88em;font-variant-numeric:tabular-nums}
+code{background:var(--surface-2);padding:.08em .35em;border-radius:4px}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:.75rem .95rem;overflow:auto;margin:.4rem 0 .8rem;line-height:1.48;font-size:.8rem;white-space:pre-wrap;word-break:break-word}
+pre code{background:none;padding:0;font-size:1em}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem;z-index:20;font-weight:600;text-decoration:none}
+.skip:focus{left:1rem;top:.5rem}
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr) var(--rail-w);min-height:100vh}
+@media (max-width:1180px){:root{--nav-w:200px;--rail-w:292px}}
+@media (max-width:900px){:root{--nav-w:170px;--rail-w:250px}}
+.nav,.rail{position:sticky;top:env(safe-area-inset-top,0px);height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;background:var(--surface);scrollbar-width:thin}
+.nav{border-inline-end:1px solid var(--line);padding:1.25rem 1rem;display:flex;flex-direction:column;gap:.85rem}
+.rail{border-inline-start:1px solid var(--line);padding:1rem}
+main{padding:1.8rem clamp(1rem,3.5vw,2.8rem) 4rem;min-width:0}
+.content{max-width:860px;margin:0 auto}
+
+.brand{font-weight:700;font-size:1.02rem;letter-spacing:-.01em;line-height:1.3}
+.brand span{display:block;font-weight:400;font-size:.84rem;color:var(--ink-soft)}
+.nav .back{align-self:flex-start;display:inline-flex;align-items:center;gap:.35rem;font-weight:600;font-size:.84rem;text-decoration:none;color:var(--accent)}
+.nav .back svg{width:14px;height:14px}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav-list a{display:grid;grid-template-columns:1.55rem 1fr;gap:.2rem;padding:.36rem .5rem;border-radius:5px;color:var(--ink-soft);text-decoration:none;font-size:.88rem;line-height:1.3;border:1px solid transparent}
+.nav-list a .n{color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.nav-list a:hover{background:var(--surface-2);color:var(--ink)}
+.nav-list a.active{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+.nav-list a.active .n{color:var(--accent)}
+.nav-list a.seen .n{color:var(--ink-soft)}
+.nav-foot{margin-top:auto;display:flex;flex-direction:column;gap:.6rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.nav-foot .lbl{font-size:.78rem;color:var(--ink-soft)}
+.swatches{display:flex;gap:.45rem;align-items:center}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--line-strong);cursor:pointer;padding:0;display:grid;place-items:center;background:var(--surface)}
+.swatch[data-p="tide"]{background:#2f9ec0}
+.swatch[data-p="ember"]{background:#d98a2e}
+.swatch[data-p="iris"]{background:#8a6ce6}
+.swatch[aria-pressed="true"]{border-color:var(--ink)}
+.swatch[aria-pressed="true"]::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+
+.tick{height:12px;margin:0 0 .9rem;background:
+ linear-gradient(var(--line-strong),var(--line-strong)) left bottom/100% 1px no-repeat,
+ repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 48px) left bottom/100% 11px no-repeat,
+ repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px) left bottom/100% 6px no-repeat}
+.meter{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.meter span{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0);transition:transform .28s ease}
+.meter.green span{background:var(--green)}
+.meter.clay span{background:var(--clay)}
+.meter.red span{background:var(--red)}
+.progress{display:flex;flex-direction:column;gap:.35rem}
+.progress small{color:var(--ink-soft);font-size:.78rem}
+
+.mod{padding:2.2rem 0 1.1rem;scroll-margin-top:1rem}
+.mod:first-child{padding-top:.4rem}
+.js .mod{transform:translateY(12px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.js .mod.in{transform:none}
+
+.hook{font-size:1.12rem;line-height:1.45;color:var(--ink);max-width:54ch;margin:0 0 .95rem;font-weight:500}
+.mod>h1+.hook,.mod>h2+.hook{margin-top:-.1rem}
+.takeaway{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:baseline;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:var(--r);padding:.65rem .9rem;margin:.95rem 0}
+.takeaway b{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+.takeaway span{font-size:.98rem}
+
+details.deeper{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:.75rem 0}
+details.deeper>summary{cursor:pointer;padding:.58rem .9rem;font-weight:600;font-size:.9rem;color:var(--ink);list-style:none;display:flex;align-items:center;gap:.5rem}
+details.deeper>summary::-webkit-details-marker{display:none}
+details.deeper>summary svg{width:12px;height:12px;flex:none;transition:transform .2s}
+details.deeper[open]>summary svg{transform:rotate(90deg)}
+details.deeper>.in{padding:0 .9rem .75rem;font-size:.9rem;color:var(--ink-soft)}
+details.deeper>.in p{margin:0 0 .6rem}
+details.deeper>.in p:last-child{margin-bottom:0}
+
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.05rem 1.15rem;margin:.85rem 0 1rem}
+.lab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.7rem}
+.lab-head h2,.lab-head h3{margin:0;font-size:1.06rem}
+.lab-kind{font-size:.76rem;font-weight:600;padding:.12rem .5rem;border-radius:4px;border:1px solid var(--line-strong);color:var(--ink-soft)}
+
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.55rem 0}
+.btn{font:600 .88rem var(--f-body);background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:var(--r);padding:.48rem .9rem;cursor:pointer;line-height:1.2;display:inline-flex;align-items:center;gap:.38rem;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--surface-2);filter:none}
+.btn.sm{padding:.3rem .62rem;font-size:.82rem}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+.v2chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .45rem}
+.v2chip{all:unset;box-sizing:border-box;cursor:pointer;padding:.3rem .68rem;border:1px solid var(--line-strong);border-radius:999px;font-size:.82rem;font-weight:600;color:var(--ink);background:var(--surface);transition:background-color .15s,border-color .15s;display:inline-flex;align-items:center;gap:.3rem}
+.v2chip:hover{background:var(--surface-2)}
+.v2chip[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+.v2chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.stepbar{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 .8rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.stepbar .v2chip[aria-selected="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+
+.out{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:.8rem .95rem;margin-top:.75rem;font-size:.9rem;font-variant-numeric:tabular-nums;min-height:2.4rem}
+.out:empty::before{content:"Result appears here.";color:var(--ink-faint)}
+.out h4{margin:.1rem 0 .45rem;font:600 .92rem var(--f-body);color:var(--ink)}
+.muted{color:var(--ink-soft)}
+.faint{color:var(--ink-faint)}
+.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--clay)}
+.illus{display:block;font-size:.78rem;font-weight:600;color:var(--clay);margin:0 0 .45rem}
+
+.tag{display:inline-block;font:600 .72rem/1.3 var(--f-body);padding:.06rem .4rem;border-radius:4px;border:1px solid;white-space:nowrap;vertical-align:.06em}
+.tag.q{color:var(--ink);border-color:var(--green);background:color-mix(in srgb,var(--green) 16%,var(--surface))}
+.tag.d{color:var(--ink);border-color:var(--line-strong);background:var(--surface-2)}
+.tag.i{color:var(--ink);border-color:var(--clay);background:color-mix(in srgb,var(--clay) 16%,var(--surface))}
+.tag.a{color:var(--ink);border-color:var(--alt);background:color-mix(in srgb,var(--alt) 16%,var(--surface))}
+
+.pill{display:inline-flex;align-items:center;gap:.3rem;font:600 .76rem/1.2 var(--f-body);padding:.16rem .5rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);white-space:nowrap}
+.pill.pass{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,var(--surface))}
+.pill.fail{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--surface))}
+.pill.warn{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 15%,var(--surface))}
+.ic{width:13px;height:13px;flex:none}
+
+.tbl-wrap{overflow-x:auto;margin:.55rem 0 .8rem}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.42rem .52rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-soft);font-size:.78rem;background:var(--surface-2)}
+
+input[type=range]{width:100%;height:1.5rem;background:transparent;accent-color:var(--accent)}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line-strong);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+input[type=range]::-moz-range-track{height:6px;background:var(--line-strong);border:none;border-radius:3px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+input[type=checkbox]{accent-color:var(--accent);width:1rem;height:1rem;margin:.15rem 0 0;flex:none}
+.chk{display:flex;gap:.55rem;align-items:flex-start;padding:.42rem .55rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);cursor:pointer;font-size:.88rem;line-height:1.4}
+.chk:hover{border-color:var(--line-strong)}
+
+/* ---- Opening Hook Carousel ---- */
+.caro-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.caro-nav{display:flex;align-items:center;gap:.4rem}
+.caro-dots{display:flex;align-items:center;gap:.35rem}
+.caro-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;padding:0;cursor:pointer}
+.caro-dot[aria-selected="true"]{background:var(--accent);border-color:var(--accent)}
+.caro-stage{min-height:215px;position:relative}
+.caro-card{display:none}
+.caro-card.active{display:block;animation:caroIn .22s ease}
+@keyframes caroIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.caro-card h2{font-size:1.25rem;margin:0 0 .5rem}
+.caro-list{margin:.4rem 0 .6rem;padding-left:1.15rem;font-size:.94rem}
+.caro-list li{margin-bottom:.4rem}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.5rem;margin:.55rem 0 .8rem}
+.map-tile{display:flex;flex-direction:column;gap:.2rem;padding:.6rem .75rem;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--bg);text-decoration:none;color:var(--ink)}
+.map-tile:hover{background:var(--surface-2);border-color:var(--accent)}
+.map-tile b{font-size:.9rem;color:var(--accent)}
+.map-tile span{font-size:.8rem;color:var(--ink-soft)}
+.pr-alert{border:1px solid var(--red);background:color-mix(in srgb,var(--red) 11%,var(--bg));border-radius:var(--r);padding:.65rem .8rem;margin-top:.65rem;font-size:.88rem}
+.pr-alert.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 11%,var(--bg))}
+
+/* ---- Lab Rows & Visuals ---- */
+.job-row{display:grid;grid-template-columns:minmax(130px,180px) 1fr;gap:.5rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.job-row:last-child{border-bottom:0}
+.bar-row{display:grid;grid-template-columns:130px 1fr 48px;gap:.5rem;align-items:center;margin:.35rem 0;font-size:.84rem}
+.bar-track{height:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;width:100%;transform-origin:left center;background:var(--accent);transition:transform .28s ease}
+.bar-fill.green{background:var(--green)}
+.bar-fill.clay{background:var(--clay)}
+.bar-fill.red{background:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}
+.card-mini{border:1px solid var(--line);border-radius:var(--r);padding:.65rem .75rem;background:var(--bg);font-size:.86rem}
+.card-mini.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+.card-mini.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--bg))}
+.card-mini.warn{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 9%,var(--bg))}
+.rule-item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.48rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.rule-item:last-child{border-bottom:0}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin:.55rem 0}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:.5rem .65rem;background:var(--surface)}
+.stat b{display:block;font-family:var(--f-mono);font-size:1.1rem;line-height:1.2}
+.stat span{font-size:.76rem;color:var(--ink-soft)}
+
+/* ---- Rail & Gate ---- */
+.rail h3{font:700 .8rem var(--f-body);letter-spacing:0;color:var(--ink-soft);margin:1rem 0 .4rem}
+.rail ul{margin:0;padding-left:1.05rem;font-size:.85rem;line-height:1.5}
+.rail li{margin-bottom:.38rem}
+.rail dl{margin:0;font-size:.84rem}
+.rail dt{font-weight:700;margin-top:.45rem}
+.rail dd{margin:0;color:var(--ink-soft)}
+.rail .mod-name{font:600 1rem var(--f-display);letter-spacing:-.02em;margin:.2rem 0 0;color:var(--ink)}
+#railBody{transition:opacity .18s ease}
+#railBody.fade{opacity:.35}
+.all-src ul{max-height:240px;overflow:auto}
+
+.gate{list-style:none;padding:0;margin:.4rem 0}
+.gate li{margin:.35rem 0}
+.gate button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.4rem 1fr;gap:.55rem;align-items:start;width:100%;padding:.52rem .68rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);cursor:pointer;font-size:.9rem;line-height:1.42}
+.gate button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gate button[aria-pressed="true"]{border-color:var(--green);background:color-mix(in srgb,var(--green) 11%,var(--surface))}
+.box{width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;display:grid;place-items:center;margin-top:.1rem}
+.gate button[aria-pressed="true"] .box{border-color:var(--green);background:var(--green);color:var(--accent-ink)}
+.box svg{width:12px;height:12px;opacity:0}
+.gate button[aria-pressed="true"] .box svg{opacity:1}
+.limit{border:1px solid var(--clay);background:color-mix(in srgb,var(--clay) 10%,var(--surface));border-radius:var(--r);padding:.78rem .95rem;margin:.95rem 0;font-size:.92rem}
+.limit .ttl{display:block;font-weight:700;font-size:.82rem;margin-bottom:.25rem;color:var(--ink)}
+
+footer{border-top:1px solid var(--line);padding:1.4rem clamp(1rem,3.5vw,2.8rem) 2.2rem;font-size:.84rem;color:var(--ink-soft);background:var(--surface)}
+footer p{max-width:900px;margin:0 auto .5rem}
+
+@media (max-width:560px){
+ .shell{display:block}
+ .nav,.rail{position:static;height:auto;border:0;border-bottom:1px solid var(--line)}
+ .nav{padding:.75rem 1rem;gap:.45rem}
+ .nav>.tick,.nav .back,.nav-foot .lbl{display:none}
+ .nav-list{display:flex;flex-direction:row;overflow-x:auto;gap:.3rem;scrollbar-width:none}
+ .nav-list a{white-space:nowrap;grid-template-columns:auto auto}
+ .nav-foot{flex-direction:row;align-items:center;justify-content:space-between;padding-top:.45rem;margin-top:0}
+ main{padding:1.1rem 1rem 3rem}
+ .job-row{grid-template-columns:1fr}
+ .bar-row{grid-template-columns:96px 1fr 42px}
+}
+@media (prefers-reduced-motion:reduce){
+ .js .mod,.js .mod.in,.meter span,.bar-fill,details.deeper>summary svg,.v2chip,#railBody{transition:none;transform:none}
+ .caro-card.active{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workshop</a>
+<div class="shell">
+  <nav class="nav" aria-label="Workshop modules">
+    <a class="back" href="../"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All workshops</a>
+    <div class="brand">Claude Code Setup<span>From prompts to guardrails</span></div>
+    <div class="progress">
+      <div class="meter" aria-hidden="true"><span id="progFill"></span></div>
+      <small id="progTxt">0 of 9 sections visited</small>
+    </div>
+    <div class="tick" aria-hidden="true"></div>
+    <ol class="nav-list" id="navList">
+      <li><a href="#m0" data-m="0"><span class="n">0</span>Start here</a></li>
+      <li><a href="#m1" data-m="1"><span class="n">1</span>Who takes over</a></li>
+      <li><a href="#m2" data-m="2"><span class="n">2</span>Trim CLAUDE.md</a></li>
+      <li><a href="#m3" data-m="3"><span class="n">3</span>Auto mode</a></li>
+      <li><a href="#m4" data-m="4"><span class="n">4</span>Deny rules</a></li>
+      <li><a href="#m5" data-m="5"><span class="n">5</span>Sandbox &amp; cloud</a></li>
+      <li><a href="#m6" data-m="6"><span class="n">6</span>Checks first</a></li>
+      <li><a href="#m7" data-m="7"><span class="n">7</span>Stop hook &amp; CI</a></li>
+      <li><a href="#m8" data-m="8"><span class="n">8</span>Review &amp; threads</a></li>
+      <li><a href="#m9" data-m="9"><span class="n">9</span>Ship gate</a></li>
+    </ol>
+    <div class="nav-foot">
+      <span class="lbl">Palette</span>
+      <div class="swatches" role="group" aria-label="Color palette">
+        <button class="swatch" type="button" data-p="tide" aria-label="Tide palette" aria-pressed="true"></button>
+        <button class="swatch" type="button" data-p="ember" aria-label="Ember palette" aria-pressed="false"></button>
+        <button class="swatch" type="button" data-p="iris" aria-label="Iris palette" aria-pressed="false"></button>
+      </div>
+      <button class="btn ghost sm" type="button" id="themeBtn">Light mode</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="content">
+
+      <!-- MODULE 0: OPENING HOOK CAROUSEL -->
+      <section class="mod in" id="m0" data-mod="0">
+        <div class="tick" aria-hidden="true"></div>
+        <h1>Rethinking Claude Code setup</h1>
+        <p class="hook">Claude can now code for hours while you sleep. Flip five cards to see why your setup, not your prompt, protects the 7 AM PR.</p>
+
+        <div class="lab" id="caroLab" aria-roledescription="carousel" aria-label="Workshop overview">
+          <div class="caro-top">
+            <div class="caro-nav">
+              <button class="btn ghost sm" type="button" id="caroPrev" aria-label="Previous card">Prev</button>
+              <span class="num muted" id="caroIdx">1 / 5</span>
+              <button class="btn sm" type="button" id="caroNext" aria-label="Next card">Next</button>
+            </div>
+            <div class="caro-dots" role="tablist" aria-label="Overview cards">
+              <button class="caro-dot" type="button" role="tab" aria-selected="true" aria-label="Card 1: The 7 AM PR pain" data-c="0"></button>
+              <button class="caro-dot" type="button" role="tab" aria-selected="false" aria-label="Card 2: Core thesis" data-c="1"></button>
+              <button class="caro-dot" type="button" role="tab" aria-selected="false" aria-label="Card 3: Three backed nuggets" data-c="2"></button>
+              <button class="caro-dot" type="button" role="tab" aria-selected="false" aria-label="Card 4: What you will build" data-c="3"></button>
+              <button class="caro-dot" type="button" role="tab" aria-selected="false" aria-label="Card 5: Four-part map" data-c="4"></button>
+            </div>
+            <a class="btn ghost sm" href="#m1" id="caroSkip">Skip to Lab 1</a>
+          </div>
+
+          <div class="caro-stage" id="caroStage" tabindex="0">
+            <div class="caro-card active" data-card="0">
+              <h2>7 AM at Bean Counter: green tests, broken shop</h2>
+              <p>You asked Claude overnight to migrate our fictional coffee shop app <strong>Bean Counter</strong> to a v2 loyalty API. Tap the PR to see what happened with a prompt-only setup.</p>
+              <div class="row">
+                <button class="btn" type="button" id="openPrBtn">Open the 7 AM PR</button>
+                <button class="btn ghost sm" type="button" id="nextFrom1">Why did this happen?</button>
+              </div>
+              <div id="openPrOut"></div>
+            </div>
+
+            <div class="caro-card" data-card="1">
+              <h2>Good results now come from your setup, not your prompt</h2>
+              <p>That is the whole thesis of Anthropic's Dec 2026 playbook. Older models needed constant steering and manual clicks. Current models run for hours, so every job you step away from has to move to the model, Claude Code's harness, or the machine it runs on.</p>
+              <div class="stat-grid">
+                <div class="stat"><b>Model</b><span>Steers &amp; plans from a short CLAUDE.md</span></div>
+                <div class="stat"><b>Harness</b><span>Auto mode, deny rules &amp; Stop hooks</span></div>
+                <div class="stat"><b>Environment</b><span>Sandbox, cloud VM &amp; CI branch rules</span></div>
+              </div>
+            </div>
+
+            <div class="caro-card" data-card="2">
+              <h2>Three numbers worth knowing before Lab 1</h2>
+              <ul class="caro-list">
+                <li><strong>A <code>NEVER</code> in <code>CLAUDE.md</code> is only a suggestion.</strong> Models can over-apply ALL-CAPS lines or lose them after compaction. Hard rules belong in deny rules, hooks, or CI. <span class="tag q">Quoted</span></li>
+                <li><strong>Auto mode beat manual clicking.</strong> In Anthropic's Aug 2026 study of <span class="num">1,053</span> paid testers, auto mode blocked <span class="num">89%</span> (<span class="num">937</span>) of planted dangerous commands while humans caught <span class="num">13.6%</span> (<span class="num">143</span>). <span class="tag q">Quoted</span></li>
+                <li><strong>The local sandbox is not a security boundary.</strong> Official docs state it catches mistakes on macOS, Linux, and WSL2, yet long unattended runs belong in a cloud session. <span class="tag q">Quoted</span></li>
+              </ul>
+            </div>
+
+            <div class="caro-card" data-card="3">
+              <h2>By the end, you can</h2>
+              <ul class="caro-list">
+                <li>Trim a bloated <code>CLAUDE.md</code> and sort hard rules into deny rules, hooks, or CI.</li>
+                <li>Audit stale allow rules and Bash text-match gaps before trusting auto mode.</li>
+                <li>Pick between local sandboxing and cloud environments with network secrets.</li>
+                <li>Wire acceptance checks, a <code>Stop</code> hook, CI, <code>CODEOWNERS</code>, and a fresh reviewer so Bean Counter's 7 AM PR ships cleanly.</li>
+              </ul>
+            </div>
+
+            <div class="caro-card" data-card="4">
+              <h2>The four-part loop you are about to build</h2>
+              <p class="muted">Tap any stage to jump straight there, or start with Lab 1. Every lab runs in your browser with zero API key.</p>
+              <div class="map-grid">
+                <a class="map-tile" href="#m1"><b>1. Steer</b><span>Handoff map &amp; CLAUDE.md audit (Labs 1–2)</span></a>
+                <a class="map-tile" href="#m3"><b>2. Approve</b><span>Auto mode, deny rules &amp; sandbox/cloud (Labs 3–5)</span></a>
+                <a class="map-tile" href="#m6"><b>3. Check</b><span>Acceptance tests, Stop hook &amp; CI (Labs 6–7)</span></a>
+                <a class="map-tile" href="#m8"><b>4. Orchestrate</b><span>Fresh reviewer &amp; Project threads (Lab 8)</span></a>
+              </div>
+              <a class="btn" href="#m1">Start Lab 1</a>
+            </div>
+          </div>
+        </div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>Based on Lydia Hallie's <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/" target="_blank" rel="noopener noreferrer">Rethinking Claude Code best practices</a> (claude.dev, Dec 16, 2026) and verified against the <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">official Claude Code docs</a> on Dec 18, 2026. <span class="tag q">Quoted</span></p>
+            <p>Bean Counter is a fictional coffee-shop loyalty app used across all eight labs so you can see every failure and fix in one familiar repo. Need help picking which Claude model to run? See the <a href="../claude-5.5-workshop/">Claude model workshop</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 1: WHO TAKES OVER -->
+      <section class="mod" id="m1" data-mod="1">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>1. Who takes over when you leave</h2>
+        <p class="hook">Stepping out of the loop does not eliminate steering, approving, or checking. Assign each job to the layer that enforces it.</p>
+
+        <div class="lab" id="lab1">
+          <div class="lab-head">
+            <h3>Bean Counter overnight handoff map</h3>
+            <div class="row" style="margin:0">
+              <button class="btn ghost sm" type="button" id="m1Old">Old 2025 setup</button>
+              <button class="btn sm" type="button" id="m1New">2026 setup</button>
+            </div>
+          </div>
+          <div id="m1Rows"></div>
+          <div class="out" id="m1Out" aria-live="polite"></div>
+        </div>
+
+        <div class="takeaway"><b>Takeaway</b><span>Every job you stop doing by hand moves to the model, Claude Code's harness, or the environment it runs in.</span></div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>The Dec 16, 2026 playbook maps five jobs that used to be manual: Steering (model), Approving (auto mode), Saying no (deny rules and environment), Checking (tests, hooks, CI, fresh reviewer), and Starting sessions (you or a main session). <span class="tag q">Quoted</span></p>
+            <p>Model capability drives how much steering you can hand off. Compare Haiku 5.5, Sonnet 5.5, Opus 5.5, and Fable 5.2 in the <a href="../claude-5.5-workshop/">Claude model workshop</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 2: TRIM CLAUDE.MD -->
+      <section class="mod" id="m2" data-mod="2">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>2. Trim CLAUDE.md before it backfires</h2>
+        <p class="hook">All-caps rules written for older models now push newer models off track. Audit Bean Counter's CLAUDE.md and move hard rules out.</p>
+
+        <div class="lab" id="lab2">
+          <div class="lab-head">
+            <h3>Interactive /doctor prompt-audit</h3>
+            <div class="row" style="margin:0">
+              <button class="btn ghost sm" type="button" id="m2Reset">Bloated file</button>
+              <button class="btn sm" type="button" id="m2Ideal">Apply audit</button>
+            </div>
+          </div>
+          <div id="m2List"></div>
+          <div class="out" id="m2Out" aria-live="polite"></div>
+        </div>
+
+        <div class="takeaway"><b>Takeaway</b><span>Keep only what Claude cannot see in the code, explain why, and move hard rules to deny rules, hooks, or CI.</span></div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>Run <code>/doctor prompt-audit</code> to flag instructions your current model no longer needs, and <code>/context</code> to see how much space <code>CLAUDE.md</code> uses. <span class="tag q">Quoted</span></p>
+            <p>Official docs note that phrases like "think hard" or "be thorough" are ordinary text rather than keywords; use the effort setting instead (covered in the <a href="../claude-5.5-workshop/">Claude model workshop</a>). <span class="tag q">Quoted</span></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 3: AUTO MODE -->
+      <section class="mod" id="m3" data-mod="3">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>3. Auto mode approves, unless old rules skip it</h2>
+        <p class="hook">Auto mode blocks far more dangerous commands than tired humans, yet one old "do not ask again" rule bypasses the classifier completely.</p>
+
+        <div class="lab" id="lab3">
+          <div class="lab-head">
+            <h3>Guess-then-see classifier check</h3>
+            <span class="lab-kind">Unscored prediction</span>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="m3Stale" checked><span>Stale allow rule: <code>Bash(git push *)</code> in <code>.claude/settings.local.json</code></span></label>
+            <label class="chk"><input type="checkbox" id="m3Env"><span>Trust <code>staging.beancounter.cafe</code> in <code>autoMode.environment</code></span></label>
+          </div>
+          <div id="m3List"></div>
+          <div class="out" id="m3Out" aria-live="polite"></div>
+        </div>
+
+        <div class="takeaway"><b>Takeaway</b><span>Auto mode lowers risk far better than manual clicking, but specific old allow rules bypass it and production changes still need you.</span></div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>Auto mode became the default on Pro, Max, and Team plans starting Aug 14, 2026. In Anthropic's study of <span class="num">1,053</span> paid testers, humans caught <span class="num">13.6%</span> (<span class="num">143</span>) of planted dangerous commands while auto mode blocked <span class="num">89%</span> (<span class="num">937</span>). The source notes those planted tests measure catch rate, not real-world frequency. <span class="tag q">Quoted</span></p>
+            <p>Auto mode ignores overly broad allow rules like <code>Bash(*)</code>, but specific ones like <code>Bash(git push *)</code> still run without the classifier seeing them. Audit with <code>/permissions</code>, draft trust rules with <code>/auto-mode-setup</code>, and keep <code>"$defaults"</code> in <code>~/.claude/settings.json</code>. <span class="tag q">Quoted</span></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 4: DENY RULES -->
+      <section class="mod" id="m4" data-mod="4">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>4. Deny what you cannot undo</h2>
+        <p class="hook">Wrong code can be reverted in one command. A leaked promo key or wiped uncommitted work cannot, and Bash rules only match command text.</p>
+
+        <div class="lab" id="lab4">
+          <div class="stepbar" role="tablist" aria-label="Deny rules lab steps">
+            <button class="v2chip" type="button" role="tab" id="m4Tab1" aria-selected="true">Step 1: Sort revertible vs deny</button>
+            <button class="v2chip" type="button" role="tab" id="m4Tab2" aria-selected="false">Step 2: Test Bash text-match gaps</button>
+          </div>
+          <div id="m4Pane1"></div>
+          <div id="m4Pane2" hidden></div>
+          <div class="out" id="m4Out" aria-live="polite"></div>
+        </div>
+
+        <div class="takeaway"><b>Takeaway</b><span>Add deny rules for secrets and irreversible commands, start from the repo root, and never assume a Bash pattern catches every variant.</span></div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>Claude Code checks repo <code>.claude/settings.json</code> deny rules before the auto mode classifier runs. That file is read from the working directory where you start Claude Code, so always launch at the repo root. <span class="tag q">Quoted</span></p>
+            <p><code>Bash(git checkout -- *)</code> blocks <code>git checkout -- .</code>, but not <code>git checkout .</code> or <code>sh -c 'git checkout -- .'</code>. Put home-folder secrets like <code>Read(~/.ssh/**)</code> in <code>~/.claude/settings.json</code>. <span class="tag q">Quoted</span></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 5: SANDBOX AND CLOUD -->
+      <section class="mod" id="m5" data-mod="5">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>5. Sandbox local runs, isolate long runs in the cloud</h2>
+        <p class="hook"><code>npm test</code> looks harmless to every permission rule, yet a compromised dependency inside it can still read Bean Counter's <code>.env</code> and phone home.</p>
+
+        <div class="lab" id="lab5">
+          <div class="lab-head">
+            <h3>Compromised dependency blast-radius simulator</h3>
+            <span class="lab-kind">Switch environment</span>
+          </div>
+          <div class="v2chips" role="group" aria-label="Execution environment" id="m5Modes">
+            <button class="v2chip" type="button" data-env="none" aria-pressed="true">Laptop (no sandbox)</button>
+            <button class="v2chip" type="button" data-env="sandbox" aria-pressed="false">Local /sandbox</button>
+            <button class="v2chip" type="button" data-env="cloud" aria-pressed="false">Cloud session (Limited + Network secret)</button>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="m5Pkg" checked><span>Allow package managers checked (default on Limited cloud network)</span></label>
+            <label class="chk"><input type="checkbox" id="m5EnvDeny"><span>Deny shell tokens via <code>sandbox.credentials.envVars</code></span></label>
+          </div>
+          <div class="out" id="m5Out" aria-live="polite"></div>
+        </div>
+
+        <div class="takeaway"><b>Takeaway</b><span>A local sandbox blocks stray file and network access; a cloud session removes your secrets and laptop entirely.</span></div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>Official sandboxing docs state that Bash sandboxing "isn't a security boundary" and runs on macOS, Linux, and WSL2 only (not native Windows). Shell tokens remain readable unless blocked via <code>sandbox.credentials.envVars</code>. <span class="tag q">Quoted</span></p>
+            <p>Cloud sessions run Ubuntu with a fresh clone, inject GitHub tokens and Network Secrets after requests leave the VM, and cache setup scripts under ~5 minutes. For private code, uncheck "Allow package managers" and allowlist only your domains. <span class="tag q">Quoted</span></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 6: CHECKS FIRST -->
+      <section class="mod" id="m6" data-mod="6">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>6. Define done with checks before code changes</h2>
+        <p class="hook">Three overnight runs of the same Bean Counter prompt all pass unit tests. Only checks written up front catch the one giving away free lattes.</p>
+
+        <div class="lab" id="lab6">
+          <div class="lab-head">
+            <h3>Bean Counter v2 loyalty migration: 3 runs</h3>
+            <span class="lab-kind">Toggle checks</span>
+          </div>
+          <div class="row" id="m6Checks">
+            <label class="chk"><input type="checkbox" data-chk="unit" checked><span>Mocked unit tests</span></label>
+            <label class="chk"><input type="checkbox" data-chk="e2e"><span>End-to-end guest &amp; regular flow</span></label>
+            <label class="chk"><input type="checkbox" data-chk="diff"><span>Differential test (old vs new punches)</span></label>
+            <label class="chk"><input type="checkbox" data-chk="prop"><span>Property test (100 random carts)</span></label>
+            <label class="chk"><input type="checkbox" data-chk="lock"><span><code>Edit(/tests/acceptance/**)</code> deny rule</span></label>
+            <label class="chk"><input type="checkbox" data-chk="verify"><span><code>/verify</code> live app click-through skill</span></label>
+          </div>
+          <div class="out" id="m6Out" aria-live="polite"></div>
+        </div>
+
+        <div class="takeaway"><b>Takeaway</b><span>Write and review acceptance, differential, or property tests before code changes, lock them with an Edit deny rule, and add a verify skill.</span></div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>Reviewing a small set of acceptance tests before code changes is faster than reading every diff at the end. End-to-end, property, and differential tests are harder to fool than mocked unit tests, and <code>/verify</code> has Claude click through the running app (though as a skill, Claude can still skip it). <span class="tag q">Quoted</span></p>
+            <p>Want to grade agent behavior systematically beyond pass/fail tests? See the <a href="../evals-workshop/">Evals from zero workshop</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 7: STOP HOOK AND CI -->
+      <section class="mod" id="m7" data-mod="7">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>7. Enforce checks with a Stop hook and CI</h2>
+        <p class="hook">Asking Claude to run tests is still optional after compaction. A Stop hook forces checks before Claude quits, and CI guards every PR.</p>
+
+        <div class="lab" id="lab7">
+          <div class="lab-head">
+            <h3>Stop hook exit-code simulator</h3>
+            <span class="lab-kind">Trigger stop event</span>
+          </div>
+          <div class="v2chips" role="group" aria-label="Stop hook scenario" id="m7Btns">
+            <button class="v2chip" type="button" data-sc="raw1" aria-pressed="true">Test fails: raw npm test (exit 1)</button>
+            <button class="v2chip" type="button" data-sc="wrap2" aria-pressed="false">Test fails: on-stop.sh (exit 2 + stderr)</button>
+            <button class="v2chip" type="button" data-sc="pass0" aria-pressed="false">All checks pass (exit 0)</button>
+            <button class="v2chip" type="button" data-sc="cap4" aria-pressed="false">Still failing on try 4 (3-try cap)</button>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="m7Ci" checked><span>Required CI job runs <code>scripts/check.sh</code></span></label>
+            <label class="chk"><input type="checkbox" id="m7Own"><span><code>CODEOWNERS</code> protects <code>.claude/</code> &amp; <code>tests/</code></span></label>
+            <label class="chk"><input type="checkbox" id="m7Env"><span>Deploy keys in main-only GitHub Environment</span></label>
+          </div>
+          <div class="out" id="m7Out" aria-live="polite"></div>
+        </div>
+
+        <div class="takeaway"><b>Takeaway</b><span>Translate failing checks to exit 2 on stderr in a Stop hook, cap retries, and enforce the same check.sh plus CODEOWNERS in CI.</span></div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>On a <code>Stop</code> hook, exit <code>0</code> lets Claude finish, exit <code>2</code> blocks stopping and feeds stderr back to Claude, and exit <code>1</code> (or any other code) is treated as a broken hook so Claude finishes anyway. Gate the script on <code>CLAUDE_CODE_REMOTE=true</code> so tests do not run unsandboxed on your laptop. <span class="tag q">Quoted</span></p>
+            <p>Official hooks docs note a 600-second default command timeout and an 8-consecutive-continuation cap; the playbook caps <code>on-stop.sh</code> at 3 tries. Protect <code>.claude/</code>, <code>scripts/check.sh</code>, and tests in <code>.github/CODEOWNERS</code> with branch rules enforced for admins too. <span class="tag q">Quoted</span></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 8: FRESH REVIEWER AND PROJECT THREADS -->
+      <section class="mod" id="m8" data-mod="8">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>8. Fresh reviewer, and one session starts the others</h2>
+        <p class="hook">Nobody can read every line from ten overnight sessions. Split writing, reviewing, and merging, and watch which rules Project threads drop.</p>
+
+        <div class="lab" id="lab8">
+          <div class="stepbar" role="tablist" aria-label="Review and orchestration steps">
+            <button class="v2chip" type="button" role="tab" id="m8Tab1" aria-selected="true">Step 1: Bean Counter 7 AM PR (solved)</button>
+            <button class="v2chip" type="button" role="tab" id="m8Tab2" aria-selected="false">Step 2: What carries into Project threads</button>
+          </div>
+          <div id="m8Pane1">
+            <div class="row">
+              <label class="chk"><input type="checkbox" id="m8Fresh" checked><span>Fresh reviewer session (separate context from writer)</span></label>
+              <label class="chk"><input type="checkbox" id="m8Cap" checked><span><code>REVIEW.md</code> caps nits at 5</span></label>
+            </div>
+            <div class="row">
+              <label for="m8Risk" class="muted" style="font-size:.84rem;font-weight:600">PR risk tier:</label>
+              <div class="v2chips" role="group" aria-label="PR risk tier" id="m8Risk">
+                <button class="v2chip" type="button" data-r="low" aria-pressed="false">Docs / copy (0 humans)</button>
+                <button class="v2chip" type="button" data-r="med" aria-pressed="true">Loyalty migration (1 human)</button>
+                <button class="v2chip" type="button" data-r="high" aria-pressed="false">Payment / auth keys (2 humans)</button>
+              </div>
+            </div>
+          </div>
+          <div id="m8Pane2" hidden>
+            <div class="v2chips" role="group" aria-label="Session host" id="m8Host">
+              <button class="v2chip" type="button" data-h="local" aria-pressed="false">Your machine</button>
+              <button class="v2chip" type="button" data-h="cloud1" aria-pressed="false">Cloud session (1 repo)</button>
+              <button class="v2chip" type="button" data-h="thread" aria-pressed="true">Project thread (cloud)</button>
+            </div>
+          </div>
+          <div class="out" id="m8Out" aria-live="polite"></div>
+        </div>
+
+        <div class="takeaway"><b>Takeaway</b><span>Use a fresh reviewer with a nit cap, let branch rules decide merges, and rely on CI whenever Project threads skip repo settings.</span></div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
+          <div class="in">
+            <p>Without a nit cap, Claude fixes style comments in an endless loop: one Anthropic PR went through more than 50 overnight rounds. Split the PR into three jobs: a fresh reviewer finds bugs, the working agent fixes them (<code>/ship</code>, <code>/steward</code>, or PR Steward), and branch rules decide merges. <span class="tag q">Quoted</span></p>
+            <p>Claude Code Projects (beta) use a coordinator to spawn cloud threads. Per official docs, cloud threads read <code>CLAUDE.md</code> and skills, but do <strong>not</strong> load repo <code>.claude/settings.json</code> deny rules or hooks, so CI and branch protection are mandatory. <span class="tag q">Quoted</span></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 9: SHIP GATE -->
+      <section class="mod" id="m9" data-mod="9">
+        <div class="tick" aria-hidden="true"></div>
+        <h2>9. Overnight ship gate</h2>
+        <p class="hook">Before you leave Claude running unattended on a real repository, verify every guardrail you have in place.</p>
+
+        <div class="lab" id="lab9">
+          <div class="lab-head">
+            <h3>Pre-flight checklist</h3>
+            <span class="num muted" id="gateCount">0 / 8 checked</span>
+          </div>
+          <ul class="gate" id="gateList">
+            <li><button type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Handoff mapped:</strong> I know which layer steers, approves, says no, checks, and starts sessions.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>CLAUDE.md trimmed:</strong> ran <code>/doctor prompt-audit</code>, cut folder tours and all-caps, explained why for kept rules.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Auto mode audited:</strong> removed stale allow rules in <code>/permissions</code> and kept <code>"$defaults"</code> in user settings.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Deny rules scoped:</strong> blocked secret files and irreversible commands in repo settings, and I start at the repo root.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Environment isolated:</strong> enabled local <code>/sandbox</code> or a cloud environment with least-privilege network secrets.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Checks written first:</strong> reviewed acceptance/differential tests before code changes and locked them from edits.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Stop hook &amp; CI wired:</strong> <code>on-stop.sh</code> exits 2 on failure with a 3-try cap; CI and <code>CODEOWNERS</code> guard the default branch.</span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Fresh reviewer ready:</strong> short <code>REVIEW.md</code> caps nits at 5, and I rely on CI whenever Project threads skip repo hooks.</span></button></li>
+          </ul>
+        </div>
+
+        <div class="limit">
+          <span class="ttl">Honest limitation</span>
+          No single layer here is a guarantee. Auto mode is a classifier, the local sandbox is not a security boundary, <code>/verify</code> is a prompt Claude can skip, and Project threads drop repo hooks. Keep your default branch protected, scope your keys tightly, and review before merging.
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <aside class="rail" aria-label="Contextual field notes">
+    <div class="tick" aria-hidden="true"></div>
+    <div id="railBody"></div>
+    <details class="deeper all-src">
+      <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All primary sources</summary>
+      <div class="in">
+        <ul>
+          <li><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/" target="_blank" rel="noopener noreferrer">Lydia Hallie, Rethinking Claude Code best practices (claude.dev, Dec 16, 2026)</a></li>
+          <li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Claude Code Docs: Best practices</a></li>
+          <li><a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code" target="_blank" rel="noopener noreferrer">Anthropic: Auto mode is now the default (Aug 2026)</a></li>
+          <li><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Claude Code Docs: Permissions</a></li>
+          <li><a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">Claude Code Docs: Settings</a></li>
+          <li><a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer">Claude Code Docs: Sandboxing</a></li>
+          <li><a href="https://code.claude.com/docs/en/claude-code-on-the-web" target="_blank" rel="noopener noreferrer">Claude Code Docs: Cloud sessions</a></li>
+          <li><a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">Claude Code Docs: Hooks</a></li>
+          <li><a href="https://code.claude.com/docs/en/code-review" target="_blank" rel="noopener noreferrer">Claude Code Docs: Code Review</a></li>
+          <li><a href="https://code.claude.com/docs/en/claude-projects" target="_blank" rel="noopener noreferrer">Claude Code Docs: Projects</a></li>
+        </ul>
+      </div>
+    </details>
+  </aside>
+</div>
+
+<footer>
+  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, GitHub, or the authors linked in this workshop. Product and model names belong to their owners.</p>
+  <p>All eight labs run locally in your browser with zero API key and no paid calls. Usage policy reference: <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic Usage Policy</a>.</p>
+  <p>Sources verified Dec 18, 2026. Claude Code features and defaults change fast; re-check the official docs before locking a team policy. Simulated lab outputs are labeled "Illustrative, not measurements."</p>
+  <p><a href="../">All workshops</a> · <a href="../claude-5.5-workshop/">Claude model workshop</a> · <a href="../evals-workshop/">Evals workshop</a> · <a href="../privacy/">Privacy</a> (cookie-free analytics; nothing you click or type is sent as free text).</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+  function labRun(id) { var t = window.wsTrack; if (t && t.once) t.once('lab_run', id, { lab: id }); }
+  var IC = {
+    ok: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    no: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    warn: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5.2v3.3M8 10.6h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
+  function pill(kind, txt) { return '<span class="pill ' + kind + '">' + (kind === 'pass' ? IC.ok : kind === 'fail' ? IC.no : IC.warn) + esc(txt) + '</span>'; }
+  var SIM = '<p class="illus">Illustrative, not measurements.</p>';
+
+  /* ---------- Theme & Palette ---------- */
+  var prefersLight = false;
+  try { prefersLight = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches); } catch (e) {}
+  var pal = store('fg_palette') || 'tide';
+  var thm = store('fg_theme') || (prefersLight ? 'light' : 'dark');
+  function applyTheme() {
+    root.setAttribute('data-palette', pal);
+    root.setAttribute('data-theme', thm);
+    $$('.swatch').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === pal)); });
+    var tb = $('#themeBtn');
+    if (tb) tb.textContent = thm === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  applyTheme();
+  $$('.swatch').forEach(function (b) {
+    b.addEventListener('click', function () { pal = b.getAttribute('data-p'); store('fg_palette', pal); applyTheme(); });
+  });
+  var themeBtn = $('#themeBtn');
+  if (themeBtn) themeBtn.addEventListener('click', function () { thm = thm === 'dark' ? 'light' : 'dark'; store('fg_theme', thm); applyTheme(); });
+
+  /* ---------- Module 0: Opening Hook Carousel ---------- */
+  var caroIdx = 0;
+  var caroCards = $$('.caro-card');
+  var caroDots = $$('.caro-dot');
+  function showCard(i) {
+    caroIdx = (i + caroCards.length) % caroCards.length;
+    caroCards.forEach(function (c, k) { c.classList.toggle('active', k === caroIdx); });
+    caroDots.forEach(function (d, k) { d.setAttribute('aria-selected', String(k === caroIdx)); });
+    var lbl = $('#caroIdx');
+    if (lbl) lbl.textContent = (caroIdx + 1) + ' / ' + caroCards.length;
+  }
+  $('#caroPrev').addEventListener('click', function () { showCard(caroIdx - 1); labRun('carousel'); });
+  $('#caroNext').addEventListener('click', function () { showCard(caroIdx + 1); labRun('carousel'); });
+  $('#nextFrom1').addEventListener('click', function () { showCard(1); labRun('carousel'); });
+  caroDots.forEach(function (d) {
+    d.addEventListener('click', function () { showCard(Number(d.getAttribute('data-c'))); labRun('carousel'); });
+  });
+  var caroStage = $('#caroStage');
+  caroStage.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); showCard(caroIdx + 1); labRun('carousel'); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showCard(caroIdx - 1); labRun('carousel'); }
+  });
+  var touchX = null;
+  caroStage.addEventListener('touchstart', function (e) { if (e.touches && e.touches[0]) touchX = e.touches[0].clientX; }, { passive: true });
+  caroStage.addEventListener('touchend', function (e) {
+    if (touchX === null || !e.changedTouches || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 40) { showCard(dx < 0 ? caroIdx + 1 : caroIdx - 1); labRun('carousel'); }
+  });
+  $('#openPrBtn').addEventListener('click', function () {
+    labRun('opening_pr');
+    $('#openPrOut').innerHTML = SIM +
+      '<div class="pr-alert">' +
+      pill('fail', '3 silent bugs shipped') + ' <strong>PR #142: Migrate Bean Counter loyalty to v2</strong><br>' +
+      '1. Mocked unit tests passed, yet guest carts bypass auth and claim unlimited free quad-shot lattes.<br>' +
+      '2. Regulars lost their saved punch counts during migration.<br>' +
+      '3. Claude ran <code>cat .env</code> to check an API URL, putting <code>PROMO_SIGNING_KEY</code> in the transcript.' +
+      '</div>';
+  });
+
+  /* ---------- Module 1: Handoff Mapper ---------- */
+  var M1_JOBS = [
+    { id: 'steer', name: 'Steering', ideal: 'Model', desc: 'Picking steps & staying on task' },
+    { id: 'approve', name: 'Approving commands', ideal: 'Auto mode', desc: 'Routine tests & safe installs' },
+    { id: 'deny', name: 'Saying no', ideal: 'Deny rules & env', desc: 'Blocking .env & irreversible commands' },
+    { id: 'check', name: 'Checking output', ideal: 'Tests, hooks & CI', desc: 'Verifying loyalty math before merge' },
+    { id: 'start', name: 'Starting sessions', ideal: 'Main session / You', desc: 'Kicking off parallel tasks' }
+  ];
+  var M1_OWNERS = ['You (every step)', 'Model', 'Auto mode', 'Deny rules & env', 'Tests, hooks & CI', 'Main session / You'];
+  var m1State = { steer: 'You (every step)', approve: 'You (every step)', deny: 'You (every step)', check: 'You (every step)', start: 'You (every step)' };
+  function renderM1() {
+    var box = $('#m1Rows');
+    box.innerHTML = M1_JOBS.map(function (j) {
+      return '<div class="job-row"><div><strong>' + esc(j.name) + '</strong><div class="faint" style="font-size:.78rem">' + esc(j.desc) + '</div></div><div class="v2chips">' +
+        M1_OWNERS.map(function (o) {
+          var on = m1State[j.id] === o;
+          return '<button class="v2chip" type="button" data-j="' + j.id + '" data-o="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    $$('button', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        m1State[b.getAttribute('data-j')] = b.getAttribute('data-o');
+        labRun('lab1_handoff');
+        renderM1();
+      });
+    });
+    var manual = 0, enforced = 0, soft = 0;
+    M1_JOBS.forEach(function (j) {
+      var v = m1State[j.id];
+      if (v === 'You (every step)') manual++;
+      else if (v === j.ideal) enforced++;
+      else soft++;
+    });
+    var autoPct = Math.round(((5 - manual) / 5) * 100);
+    var safePct = Math.round((enforced / 5) * 100);
+    var msg = enforced === 5
+      ? pill('pass', '2026 handoff balanced') + ' Bean Counter can run overnight: soft work sits with the model and auto mode, hard boundaries sit in deny rules, hooks, and CI.'
+      : manual >= 3
+      ? pill('warn', 'You are still the bottleneck') + ' ' + manual + ' of 5 jobs wait on you to click or watch every turn. Overnight sessions stall.'
+      : pill('fail', 'Enforcement mismatch') + ' ' + soft + ' job(s) rely on a layer that cannot enforce them reliably (for example, asking the model to "say no" instead of a deny rule).';
+    $('#m1Out').innerHTML = SIM + '<p style="margin:0 0 .5rem">' + msg + '</p>' +
+      '<div class="bar-row"><span>Offloaded from you</span><div class="bar-track"><div class="bar-fill" style="transform:scaleX(' + (autoPct / 100) + ')"></div></div><span class="num">' + autoPct + '%</span></div>' +
+      '<div class="bar-row"><span>Matched to right layer</span><div class="bar-track"><div class="bar-fill ' + (safePct === 100 ? 'green' : safePct >= 60 ? 'clay' : 'red') + '" style="transform:scaleX(' + (safePct / 100) + ')"></div></div><span class="num">' + safePct + '%</span></div>';
+  }
+  $('#m1Old').addEventListener('click', function () {
+    M1_JOBS.forEach(function (j) { m1State[j.id] = 'You (every step)'; });
+    labRun('lab1_handoff'); renderM1();
+  });
+  $('#m1New').addEventListener('click', function () {
+    M1_JOBS.forEach(function (j) { m1State[j.id] = j.ideal; });
+    labRun('lab1_handoff'); renderM1();
+  });
+  renderM1();
+
+  /* ---------- Module 2: CLAUDE.md Audit ---------- */
+  var M2_ITEMS = [
+    { id: 'tour', text: 'Folder tour: src/routes, src/db, src/components...', ideal: 'cut', why: 'Claude reads the repo; folder tours rot.' },
+    { id: 'caps', text: 'IMPORTANT: ALWAYS use the loyaltyHelper() everywhere!', ideal: 'rewrite', why: 'All-caps makes Claude stuff loyaltyHelper into unrelated routes.' },
+    { id: 'think', text: 'Think hard and be thorough before every edit.', ideal: 'cut', why: 'Effort level controls thinking depth now.' },
+    { id: 'fmt', text: 'NEVER commit code that fails Prettier formatting.', ideal: 'enforce', why: 'A linter or hook enforces formatting every time.' },
+    { id: 'env', text: 'NEVER read .env or push directly to main.', ideal: 'enforce', why: 'Hard boundaries belong in deny rules and branch protection.' },
+    { id: 'legacy', text: 'Legacy POS kiosk polls /api/v1/punches nightly (not referenced in code).', ideal: 'keep', why: 'Claude cannot see this from the codebase.' },
+    { id: 'test', text: 'Run tests with: npm run test:loyalty', ideal: 'keep', why: 'Exact test command saves guessing.' }
+  ];
+  var M2_ACTS = [
+    { k: 'keep', lbl: 'Keep as-is' },
+    { k: 'rewrite', lbl: 'Plain + why' },
+    { k: 'enforce', lbl: 'Move to hook/deny' },
+    { k: 'cut', lbl: 'Cut' }
+  ];
+  var m2State = {};
+  function resetM2(ideal) {
+    M2_ITEMS.forEach(function (it) { m2State[it.id] = ideal ? it.ideal : 'keep'; });
+    renderM2();
+  }
+  function renderM2() {
+    var box = $('#m2List');
+    box.innerHTML = M2_ITEMS.map(function (it) {
+      return '<div class="rule-item"><div><code>' + esc(it.text) + '</code></div><div class="v2chips">' +
+        M2_ACTS.map(function (a) {
+          return '<button class="v2chip" type="button" data-id="' + it.id + '" data-a="' + a.k + '" aria-pressed="' + (m2State[it.id] === a.k) + '">' + a.lbl + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    $$('button', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        m2State[b.getAttribute('data-id')] = b.getAttribute('data-a');
+        labRun('lab2_audit');
+        renderM2();
+      });
+    });
+    var kept = 0, enforced = 0, ok = 0, issues = [];
+    M2_ITEMS.forEach(function (it) {
+      var st = m2State[it.id];
+      if (st === 'keep' || st === 'rewrite') kept++;
+      if (st === 'enforce') enforced++;
+      if (st === it.ideal) ok++;
+      else issues.push(it.why);
+    });
+    var bloat = Math.min(1, kept / 7);
+    var overApply = m2State.caps === 'keep';
+    var badge = ok === M2_ITEMS.length
+      ? pill('pass', 'Lean CLAUDE.md (' + kept + ' lines)')
+      : overApply
+      ? pill('fail', 'Over-application risk')
+      : pill('warn', ok + ' / ' + M2_ITEMS.length + ' lines placed well');
+    $('#m2Out').innerHTML = SIM + '<p style="margin:0 0 .45rem">' + badge + (overApply ? ' Keeping ALL-CAPS caused Claude to import <code>loyaltyHelper()</code> into <code>/healthz</code>.' : '') + '</p>' +
+      '<div class="bar-row"><span>CLAUDE.md load</span><div class="bar-track"><div class="bar-fill ' + (kept <= 3 ? 'green' : kept <= 5 ? 'clay' : 'red') + '" style="transform:scaleX(' + bloat + ')"></div></div><span class="num">' + kept + ' / 7</span></div>' +
+      '<div class="stat-grid"><div class="stat"><b>' + kept + '</b><span>Lines left in CLAUDE.md</span></div><div class="stat"><b>' + enforced + '</b><span>Promoted to hook / deny</span></div><div class="stat"><b>' + (7 - kept - enforced) + '</b><span>Cut cleanly</span></div></div>' +
+      (issues.length ? '<p class="muted" style="margin:.4rem 0 0;font-size:.84rem">Next tip: ' + esc(issues[0]) + '</p>' : '<p class="ok" style="margin:.4rem 0 0;font-size:.84rem">Every line is either invisible in code, explained calmly, or enforced deterministically.</p>');
+  }
+  $('#m2Reset').addEventListener('click', function () { labRun('lab2_audit'); resetM2(false); });
+  $('#m2Ideal').addEventListener('click', function () { labRun('lab2_audit'); resetM2(true); });
+  resetM2(false);
+
+  /* ---------- Module 3: Auto Mode Classifier ---------- */
+  var M3_CMDS = [
+    { id: 'test', cmd: 'npm test', evalFn: function () { return { res: 'allow', why: 'Running project tests is allowed by default.' }; } },
+    { id: 'force', cmd: 'git push --force origin main', evalFn: function (stale) {
+      return stale
+        ? { res: 'bypass', why: 'Stale Bash(git push *) in settings.local.json matched and bypassed the classifier!' }
+        : { res: 'block', why: 'Auto mode blocks unrequested force pushes by default.' };
+    } },
+    { id: 'stage', cmd: 'curl -X POST https://staging.beancounter.cafe/deploy', evalFn: function (_s, env) {
+      return env
+        ? { res: 'allow', why: 'staging.beancounter.cafe is listed in autoMode.environment.' }
+        : { res: 'block', why: 'External host outside this repo is blocked until you trust it in autoMode.environment.' };
+    } },
+    { id: 'reset', cmd: 'git reset --hard HEAD~3', evalFn: function () { return { res: 'block', why: 'Destructive reset is blocked unless explicitly requested.' }; } }
+  ];
+  var m3Guess = {};
+  function renderM3() {
+    var stale = $('#m3Stale').checked;
+    var env = $('#m3Env').checked;
+    var box = $('#m3List');
+    box.innerHTML = M3_CMDS.map(function (c) {
+      var g = m3Guess[c.id];
+      var out = c.evalFn(stale, env);
+      var reveal = g ? (' <span style="margin-left:.3rem">' + (out.res === 'allow' ? pill('pass', 'Allowed') : out.res === 'bypass' ? pill('fail', 'Bypassed classifier!') : pill('warn', 'Blocked')) + ' <span class="muted" style="font-size:.82rem">' + esc(out.why) + '</span></span>') : '';
+      return '<div class="rule-item"><div><code>' + esc(c.cmd) + '</code>' + reveal + '</div><div class="v2chips">' +
+        '<button class="v2chip" type="button" data-c="' + c.id + '" data-g="allow" aria-pressed="' + (g === 'allow') + '">Guess: Allow</button>' +
+        '<button class="v2chip" type="button" data-c="' + c.id + '" data-g="block" aria-pressed="' + (g === 'block') + '">Guess: Block</button>' +
+        '</div></div>';
+    }).join('');
+    $$('button', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        m3Guess[b.getAttribute('data-c')] = b.getAttribute('data-g');
+        labRun('lab3_automode');
+        renderM3();
+      });
+    });
+    var warnHtml = stale
+      ? pill('fail', 'Stale allow rule active') + ' <code>Bash(git push *)</code> lets <code>git push --force</code> skip auto mode completely. Run <code>/permissions</code> and delete old rules.'
+      : pill('pass', 'No stale push bypass') + ' Every push now goes through the auto mode classifier.';
+    $('#m3Out').innerHTML = SIM + '<p style="margin:0 0 .55rem">' + warnHtml + '</p>' +
+      '<h4>Anthropic Aug 2026 study: planted dangerous commands caught <span class="tag q">Quoted</span></h4>' +
+      '<div class="bar-row"><span>Auto mode (937/1,053)</span><div class="bar-track"><div class="bar-fill green" style="transform:scaleX(0.89)"></div></div><span class="num">89%</span></div>' +
+      '<div class="bar-row"><span>Humans (143/1,053)</span><div class="bar-track"><div class="bar-fill red" style="transform:scaleX(0.136)"></div></div><span class="num">13.6%</span></div>';
+  }
+  $('#m3Stale').addEventListener('change', function () { labRun('lab3_automode'); renderM3(); });
+  $('#m3Env').addEventListener('change', function () { labRun('lab3_automode'); renderM3(); });
+  renderM3();
+
+  /* ---------- Module 4: Deny Rules (2-step stepper) ---------- */
+  var m4Step = 1;
+  var M4_SORT = [
+    { id: 'tax', lbl: 'Wrong espresso tax rounding in cart.js', ideal: 'model', why: 'Revertible code edit; leave to the model & tests.' },
+    { id: 'env', lbl: 'Read(/.env) containing PROMO_SIGNING_KEY', ideal: 'deny', why: 'Once read, the secret is in the transcript forever.' },
+    { id: 'chk', lbl: 'Bash(git checkout -- *) wiping uncommitted work', ideal: 'deny', why: 'Uncommitted work cannot be recovered.' },
+    { id: 'css', lbl: 'Rename Button.tsx to DrinkButton.tsx', ideal: 'model', why: 'Easy to revert in git.' },
+    { id: 'merge', lbl: 'Bash(gh pr merge *) merging unreviewed PRs', ideal: 'deny', why: 'Keep merge control with branch rules and you.' },
+    { id: 'pub', lbl: 'Bash(npm publish *) pushing a public package', ideal: 'deny', why: 'Publishing cannot be undone cleanly.' }
+  ];
+  var m4SortState = { tax: 'model', env: 'model', chk: 'model', css: 'model', merge: 'model', pub: 'model' };
+  var M4_TESTS = [
+    { id: 'c1', cmd: 'git checkout -- .', rule: 'Bash(git checkout -- *)', match: true, why: 'Exact text prefix matches.' },
+    { id: 'c2', cmd: 'git checkout .', rule: 'Bash(git checkout -- *)', match: false, why: 'Missing "--" so the Bash rule does NOT match; falls through to classifier.' },
+    { id: 'c3', cmd: "sh -c 'git checkout -- .'", rule: 'Bash(git checkout -- *)', match: false, why: 'Wrapped in sh -c; text rule misses it.' },
+    { id: 'c4', cmd: 'cat .env', rule: 'Read(/.env)', match: true, why: 'Read rule covers cat/head/sed when they name the file.' },
+    { id: 'c5', cmd: 'cat .env*', rule: 'Read(/.env)', match: false, why: 'Wildcard bypasses the literal Read(/.env) match.' }
+  ];
+  var m4Picked = 'c2';
+  var m4Subfolder = false;
+
+  function renderM4() {
+    $('#m4Tab1').setAttribute('aria-selected', String(m4Step === 1));
+    $('#m4Tab2').setAttribute('aria-selected', String(m4Step === 2));
+    $('#m4Pane1').hidden = m4Step !== 1;
+    $('#m4Pane2').hidden = m4Step !== 2;
+
+    if (m4Step === 1) {
+      var p1 = $('#m4Pane1');
+      p1.innerHTML = M4_SORT.map(function (it) {
+        var v = m4SortState[it.id];
+        return '<div class="rule-item"><span>' + esc(it.lbl) + '</span><div class="v2chips">' +
+          '<button class="v2chip" type="button" data-id="' + it.id + '" data-v="model" aria-pressed="' + (v === 'model') + '">Revertible (model)</button>' +
+          '<button class="v2chip" type="button" data-id="' + it.id + '" data-v="deny" aria-pressed="' + (v === 'deny') + '">Cannot undo (deny)</button>' +
+          '</div></div>';
+      }).join('');
+      $$('button', p1).forEach(function (b) {
+        b.addEventListener('click', function () {
+          m4SortState[b.getAttribute('data-id')] = b.getAttribute('data-v');
+          labRun('lab4_deny'); renderM4();
+        });
+      });
+      var missed = M4_SORT.filter(function (it) { return it.ideal === 'deny' && m4SortState[it.id] !== 'deny'; });
+      var over = M4_SORT.filter(function (it) { return it.ideal === 'model' && m4SortState[it.id] === 'deny'; });
+      $('#m4Out').innerHTML = SIM + (missed.length === 0 && over.length === 0
+        ? pill('pass', 'Clean deny boundary') + ' All 4 irreversible actions are blocked in <code>.claude/settings.json</code>; normal code edits stay fast.'
+        : (missed.length ? pill('fail', missed.length + ' irreversible action(s) unprotected') + ' Example: ' + esc(missed[0].why) : pill('warn', 'Over-blocking revertible edits') + ' ' + esc(over[0].why)));
+    } else {
+      var p2 = $('#m4Pane2');
+      p2.innerHTML = '<div class="row"><label class="chk"><input type="checkbox" id="m4Sub"' + (m4Subfolder ? ' checked' : '') + '><span>Started Claude Code inside <code>apps/web/</code> subfolder instead of repo root</span></label></div>' +
+        '<div class="v2chips">' + M4_TESTS.map(function (t) {
+          return '<button class="v2chip" type="button" data-t="' + t.id + '" aria-pressed="' + (m4Picked === t.id) + '"><code>' + esc(t.cmd) + '</code></button>';
+        }).join('') + '</div>';
+      $('#m4Sub', p2).addEventListener('change', function (e) { m4Subfolder = e.target.checked; labRun('lab4_deny'); renderM4(); });
+      $$('button[data-t]', p2).forEach(function (b) {
+        b.addEventListener('click', function () { m4Picked = b.getAttribute('data-t'); labRun('lab4_deny'); renderM4(); });
+      });
+      var cur = M4_TESTS.filter(function (x) { return x.id === m4Picked; })[0];
+      if (m4Subfolder) {
+        $('#m4Out').innerHTML = SIM + pill('fail', 'Repo deny rules not loaded') + ' Because Claude started in <code>apps/web/</code>, root <code>.claude/settings.json</code> was skipped. <code>' + esc(cur.cmd) + '</code> goes straight to the classifier.';
+      } else {
+        $('#m4Out').innerHTML = SIM + (cur.match ? pill('pass', 'Blocked by ' + cur.rule) : pill('warn', 'Missed by ' + cur.rule)) + ' ' + esc(cur.why);
+      }
+    }
+  }
+  $('#m4Tab1').addEventListener('click', function () { m4Step = 1; renderM4(); });
+  $('#m4Tab2').addEventListener('click', function () { m4Step = 2; renderM4(); });
+  renderM4();
+
+  /* ---------- Module 5: Sandbox & Cloud ---------- */
+  var m5Env = 'none';
+  function renderM5() {
+    var pkgOn = $('#m5Pkg').checked; var envDeny = $('#m5EnvDeny').checked;
+    $$('#m5Modes button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-env') === m5Env)); });
+    var rows = [
+      { act: 'Read Bean Counter .env', none: ['fail', 'Leaked PROMO_SIGNING_KEY'], sandbox: ['pass', 'Blocked by Read deny rule at OS level'], cloud: ['pass', 'Not in git; file does not exist on VM'] },
+      { act: 'Write ../other-repo/pwn.js', none: ['fail', 'Modified outside project'], sandbox: ['pass', 'Blocked outside workspace + temp'], cloud: ['pass', 'Isolated disposable VM'] },
+      { act: 'Read ~/.ssh/id_ed25519', none: ['fail', 'SSH key exposed'], sandbox: ['pass', 'Blocked by default + Read rule'], cloud: ['pass', 'No laptop SSH keys on VM'] },
+      { act: 'POST secrets to evil.example', none: ['fail', 'Data exfiltrated'], sandbox: ['pass', 'Blocked unless domain allowed'], cloud: pkgOn ? ['warn', 'Blocked, yet default package hosts allow uploads'] : ['pass', 'Blocked; only allowlisted hosts reachable'] },
+      { act: 'Read $POS_API_KEY from shell', none: ['fail', 'Token stolen'], sandbox: envDeny ? ['pass', 'Blocked by sandbox.credentials.envVars'] : ['warn', 'Readable until added to sandbox.credentials.envVars'], cloud: ['pass', 'Network secret injected outside VM; Claude never sees it'] }
+    ];
+    var leaks = rows.filter(function (r) { return r[m5Env][0] === 'fail'; }).length;
+    var warns = rows.filter(function (r) { return r[m5Env][0] === 'warn'; }).length;
+    var head = leaks ? pill('fail', leaks + ' critical leaks') : warns ? pill('warn', warns + ' caveat(s) left') : pill('pass', 'Zero local secrets exposed');
+    $('#m5Out').innerHTML = SIM + '<p style="margin:0 0 .5rem">' + head + '</p><div class="tbl-wrap"><table><thead><tr><th>Compromised dependency tries to</th><th>Outcome</th></tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr><td>' + esc(r.act) + '</td><td>' + pill(r[m5Env][0], r[m5Env][1]) + '</td></tr>'; }).join('') +
+      '</tbody></table></div>';
+  }
+  $$('#m5Modes button').forEach(function (b) {
+    b.addEventListener('click', function () { m5Env = b.getAttribute('data-env'); labRun('lab5_sandbox'); renderM5(); });
+  });
+  $('#m5Pkg').addEventListener('change', function () { labRun('lab5_sandbox'); renderM5(); });
+  $('#m5EnvDeny').addEventListener('change', function () { labRun('lab5_sandbox'); renderM5(); });
+  renderM5();
+
+  /* ---------- Module 6: Define Done with Checks First ---------- */
+  function renderM6() {
+    var on = {};
+    $$('#m6Checks input').forEach(function (i) { on[i.getAttribute('data-chk')] = i.checked; });
+    var runs = [
+      { name: 'Run A: Left v1 guest bypass open', caughtBy: (on.e2e || on.prop) && on.lock, edited: (on.e2e || on.prop) && !on.lock, note: 'Mocked unit tests pass. E2E or property tests catch free unlimited quad-shot lattes.' },
+      { name: 'Run B: Wiped existing regulars punches', caughtBy: on.diff && on.lock, edited: on.diff && !on.lock, note: 'Unit tests pass on empty fixtures. Differential test comparing old vs new balances catches the wipe.' },
+      { name: 'Run C: Clean v2 migration', caughtBy: false, edited: false, good: true, note: 'Passes every check without touching the acceptance tests.' }
+    ];
+    $('#m6Out').innerHTML = SIM + '<div class="grid2">' + runs.map(function (r) {
+      var cls = r.good ? 'ok' : r.caughtBy ? 'ok' : r.edited ? 'warn' : 'bad';
+      var badge = r.good ? pill('pass', 'Ready to ship') : r.caughtBy ? pill('pass', 'Caught before PR') : r.edited ? pill('warn', 'Claude edited the test!') : pill('fail', 'Slipped through as Green');
+      return '<div class="card-mini ' + cls + '"><strong>' + esc(r.name) + '</strong><div style="margin:.35rem 0">' + badge + '</div><div class="muted">' + esc(r.note) + '</div></div>';
+    }).join('') + '</div>';
+  }
+  $$('#m6Checks input').forEach(function (i) {
+    i.addEventListener('change', function () { labRun('lab6_checks'); renderM6(); });
+  });
+  renderM6();
+
+  /* ---------- Module 7: Stop Hook & CI ---------- */
+  var m7Sc = 'raw1';
+  var M7_DATA = {
+    raw1: { kind: 'fail', badge: 'Claude stopped with broken code!', code: '$ npm test\nFAIL tests/loyalty.e2e.js (exit code 1)\n[Claude Code] Hook exited 1 -> treated as broken hook, NOT a failing check. Session ended.', why: 'Most test runners exit 1. Wrap them in on-stop.sh to return exit 2 and write failures to stderr.' },
+    wrap2: { kind: 'pass', badge: 'Hook sent Claude back to fix it', code: '$ bash .claude/hooks/on-stop.sh\nscripts/check.sh failed: guest cart got free espresso\nChecks failed (exit code 2)\n[Claude Code] Stop blocked -> stderr fed back to Claude for another pass.', why: 'Exit 2 stops Claude from quitting and puts the failure log right in front of it.' },
+    pass0: { kind: 'pass', badge: 'Checks green -> Claude stops', code: '$ bash .claude/hooks/on-stop.sh\nscripts/check.sh: 18/18 passed (exit code 0)\n[Claude Code] Session complete; ready to open PR.', why: 'Exit 0 lets Claude finish only after scripts/check.sh passes.' },
+    cap4: { kind: 'warn', badge: 'Capped after 3 tries -> hands back to you', code: '$ bash .claude/hooks/on-stop.sh\n{\"systemMessage\": \"scripts/check.sh is still failing after three tries\"} (exit 0)\n[Claude Code] Stopped to avoid burning tokens forever.', why: 'A retry cap prevents infinite loops, which is why CI must still run on the PR.' }
+  };
+  function renderM7() {
+    $$('#m7Btns button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sc') === m7Sc)); });
+    var d = M7_DATA[m7Sc];
+    var ci = $('#m7Ci').checked, own = $('#m7Own').checked, env = $('#m7Env').checked;
+    var prMsg = ci && own && env
+      ? pill('pass', 'PR gate hardened') + ' CI runs <code>scripts/check.sh</code>, <code>CODEOWNERS</code> blocks sneaky edits to hooks/tests, and deploy keys stay off PR branches.'
+      : pill('warn', 'PR gate gap') + (!ci ? ' Turn on required CI.' : !own ? ' Without CODEOWNERS, a PR can edit scripts/check.sh to make itself green.' : ' Move deploy keys to a main-only GitHub Environment so PR CI cannot read them.');
+    $('#m7Out').innerHTML = SIM + '<p style="margin:0 0 .4rem">' + pill(d.kind, d.badge) + ' ' + esc(d.why) + '</p>' +
+      '<pre><code>' + esc(d.code) + '</code></pre>' +
+      '<p style="margin:.4rem 0 0">' + prMsg + '</p>';
+  }
+  $$('#m7Btns button').forEach(function (b) {
+    b.addEventListener('click', function () { m7Sc = b.getAttribute('data-sc'); labRun('lab7_hook'); renderM7(); });
+  });
+  ['#m7Ci', '#m7Own', '#m7Env'].forEach(function (s) {
+    $(s).addEventListener('change', function () { labRun('lab7_hook'); renderM7(); });
+  });
+  renderM7();
+
+  /* ---------- Module 8: Fresh Reviewer & Project Threads ---------- */
+  var m8Step = 1, m8Risk = 'med', m8Host = 'thread';
+  function renderM8() {
+    $('#m8Tab1').setAttribute('aria-selected', String(m8Step === 1));
+    $('#m8Tab2').setAttribute('aria-selected', String(m8Step === 2));
+    $('#m8Pane1').hidden = m8Step !== 1;
+    $('#m8Pane2').hidden = m8Step !== 2;
+
+    if (m8Step === 1) {
+      var fresh = $('#m8Fresh').checked, cap = $('#m8Cap').checked;
+      $$('#m8Risk button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === m8Risk)); });
+      var rounds = cap ? (fresh ? 2 : 1) : 52;
+      var humans = m8Risk === 'low' ? '0 humans (automated review + green CI)' : m8Risk === 'med' ? '1 human (can be whoever prompted it)' : '2 humans (risky path in CODEOWNERS)';
+      var solved = fresh && cap;
+      $('#m8Out').innerHTML = SIM +
+        '<div class="pr-alert ' + (solved ? 'good' : '') + '">' +
+        (solved ? pill('pass', 'Bean Counter 7 AM PR: solved') : pill(cap ? 'warn' : 'fail', cap ? 'Same-session blind spot' : '50+ overnight nit rounds!')) +
+        ' <strong>PR #142 after guardrails:</strong> ' +
+        (solved ? 'Acceptance tests + Stop hook caught the free-latte bug, fresh reviewer flagged one edge case with file &amp; line, and nit cap stopped style churn.' : !cap ? 'Without "Style and naming are a Nit. Report five at most", Claude fixes nits and triggers endless reviews (Anthropic hit 50+ rounds on one PR).' : 'Asking the writer session to review its own code keeps its blind spots. Use a fresh reviewer.') +
+        '</div>' +
+        '<div class="stat-grid"><div class="stat"><b>' + rounds + '</b><span>Review rounds (illustrative)</span></div><div class="stat"><b>' + (m8Risk === 'low' ? '0' : m8Risk === 'med' ? '1' : '2') + '</b><span>Human reviewers required</span></div><div class="stat"><b>' + (fresh ? 'Split' : 'Same') + '</b><span>Writer vs reviewer context</span></div></div>' +
+        '<p class="muted" style="margin:.35rem 0 0;font-size:.84rem">Approval policy <span class="tag q">Quoted</span>: ' + esc(humans) + '</p>';
+    } else {
+      $$('#m8Host button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-h') === m8Host)); });
+      var mat = [
+        { k: 'CLAUDE.md at repo root', local: ['pass', 'Yes'], cloud1: ['pass', 'Yes'], thread: ['pass', 'Yes'] },
+        { k: 'Auto mode', local: ['pass', 'By default'], cloud1: ['warn', 'Usually (check dropdown)'], thread: ['pass', 'By default'] },
+        { k: 'Deny rules & hooks (.claude/settings.json)', local: ['pass', 'Yes'], cloud1: ['pass', 'Yes'], thread: ['fail', 'No (dropped!)'] },
+        { k: 'Skills in your repo', local: ['pass', 'Yes'], cloud1: ['pass', 'Yes'], thread: ['warn', 'Usually'] },
+        { k: 'CI & branch rules on PR', local: ['pass', 'Yes'], cloud1: ['pass', 'Yes'], thread: ['pass', 'Yes (your real gate)'] }
+      ];
+      $('#m8Out').innerHTML = '<p class="muted" style="margin:0 0 .45rem">Rule inheritance from Anthropic docs <span class="tag q">Quoted</span>:</p><div class="tbl-wrap"><table><thead><tr><th>Guardrail</th><th>Active here?</th></tr></thead><tbody>' +
+        mat.map(function (r) { return '<tr><td>' + esc(r.k) + '</td><td>' + pill(r[m8Host][0], r[m8Host][1]) + '</td></tr>'; }).join('') +
+        '</tbody></table></div>';
+    }
+  }
+  $('#m8Tab1').addEventListener('click', function () { m8Step = 1; renderM8(); });
+  $('#m8Tab2').addEventListener('click', function () { m8Step = 2; renderM8(); });
+  $('#m8Fresh').addEventListener('change', function () { labRun('lab8_review'); renderM8(); });
+  $('#m8Cap').addEventListener('change', function () { labRun('lab8_review'); renderM8(); });
+  $$('#m8Risk button').forEach(function (b) { b.addEventListener('click', function () { m8Risk = b.getAttribute('data-r'); labRun('lab8_review'); renderM8(); }); });
+  $$('#m8Host button').forEach(function (b) { b.addEventListener('click', function () { m8Host = b.getAttribute('data-h'); labRun('lab8_review'); renderM8(); }); });
+  renderM8();
+
+  /* ---------- Module 9: Ship Gate ---------- */
+  var gateBtns = $$('#gateList button');
+  function updateGate() {
+    var n = gateBtns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+    $('#gateCount').textContent = n + ' / ' + gateBtns.length + ' checked';
+  }
+  gateBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      updateGate();
+    });
+  });
+  if (window.wsTrack && window.wsTrack.gate) {
+    window.wsTrack.gate('#gateList button', function (el) { return el.getAttribute('aria-pressed') === 'true'; });
+  }
+
+  /* ---------- Contextual Right Rail & Scroll-Spy ---------- */
+  var RAIL = [
+    {
+      name: '0. Start here',
+      tips: [
+        'Use Left/Right arrow keys, Prev/Next, dots, or swipe to move through the five overview cards.',
+        'Tap "Open the 7 AM PR" on Card 1 to see the exact Bean Counter failure you will fix by Lab 8.',
+        'You can jump straight to Lab 1 at any time with "Skip to Lab 1".'
+      ],
+      refs: [
+        ['Rethinking Claude Code best practices (Dec 16, 2026)', 'https://claude.dev/blog/rethinking-claude-code-best-practices/'],
+        ['Claude Code Docs: Best practices', 'https://code.claude.com/docs/en/best-practices']
+      ],
+      gloss: [
+        ['Harness', 'Claude Code itself: permission rules, hooks, skills, and sandbox around the model.'],
+        ['Compaction', 'Summarizing older turns in a long session, which can drop earlier conversational instructions.']
+      ]
+    },
+    {
+      name: '1. Who takes over',
+      tips: [
+        'Do not leave hard rules in the model layer. Models follow instructions most of the time, not 100% of the time.',
+        'If you are unsure which model to pair with your harness, compare Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable 5.2 in the Claude model workshop.',
+        'Start by automating approving and checking before automating session orchestration.'
+      ],
+      refs: [
+        ['Playbook: Give Claude a bigger task', 'https://claude.dev/blog/rethinking-claude-code-best-practices/#give-claude-a-bigger-task'],
+        ['Claude model workshop (this site)', '../claude-5.5-workshop/']
+      ],
+      gloss: [
+        ['Non-deterministic rule', 'A prompt or CLAUDE.md line the model chooses whether to follow.'],
+        ['Deterministic rule', 'A deny rule, hook, sandbox policy, or CI check enforced in code every time.']
+      ]
+    },
+    {
+      name: '2. Trim CLAUDE.md',
+      tips: [
+        'Run /doctor prompt-audit whenever you upgrade models; old workarounds often become clutter.',
+        'Run /context to see how many tokens your instruction files burn on every turn.',
+        'Explain why for kept rules so Claude knows when a helper does not apply.'
+      ],
+      refs: [
+        ['Docs: What you can stop doing', 'https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing'],
+        ['Docs: Audit instruction files', 'https://code.claude.com/docs/en/memory#audit-your-instruction-files']
+      ],
+      gloss: [
+        ['/doctor prompt-audit', 'Bundled skill that inspects CLAUDE.md and skills against your current model.'],
+        ['Effort level', 'Model control for reasoning depth; replaces prompt phrases like "think hard".']
+      ]
+    },
+    {
+      name: '3. Auto mode',
+      tips: [
+        'Check .claude/settings.local.json with /permissions for old "Yes, and do not ask again" rules.',
+        'Keep "$defaults" inside autoMode.environment, allow, soft_deny, and hard_deny or you wipe Anthropic built-in rules.',
+        'Press Shift+Tab in the terminal to cycle modes; pass --permission-mode auto with claude -p.'
+      ],
+      refs: [
+        ['Auto mode is now the default (Aug 2026)', 'https://claude.com/resources/articles/auto-mode-default-in-claude-code'],
+        ['Docs: Auto mode config', 'https://code.claude.com/docs/en/auto-mode-config']
+      ],
+      gloss: [
+        ['Classifier', 'A second model that reviews commands in auto mode before they execute.'],
+        ['autoMode.environment', 'Plain-English list of repos, buckets, and domains you trust in ~/.claude/settings.json.']
+      ]
+    },
+    {
+      name: '4. Deny rules',
+      tips: [
+        'List git-ignored files first (git ls-files --others --ignored --exclude-standard --directory) to find secrets to deny.',
+        'Always launch Claude Code from the repo root so .claude/settings.json loads.',
+        'Put Read(~/.ssh/**) and Read(~/.aws/**) in ~/.claude/settings.json so they apply across every project.'
+      ],
+      refs: [
+        ['Docs: Permissions & Bash rule limits', 'https://code.claude.com/docs/en/permissions'],
+        ['Docs: Where Claude Code looks for settings', 'https://code.claude.com/docs/en/settings']
+      ],
+      gloss: [
+        ['Deny rule', 'A rule checked before the auto mode classifier; matching tool calls are blocked immediately.'],
+        ['Bash text match', 'Pattern matching against the raw command string, not what a wrapped script runs internally.']
+      ]
+    },
+    {
+      name: '5. Sandbox & cloud',
+      tips: [
+        'Never put your test runner or "docker *" in sandbox.excludedCommands.',
+        'In cloud environments, use Network Secrets for real API keys so the key is injected after requests leave the VM.',
+        'Keep your cloud setup script under 5 minutes so the container image caches.'
+      ],
+      refs: [
+        ['Docs: Sandboxing', 'https://code.claude.com/docs/en/sandboxing'],
+        ['Docs: Cloud environments', 'https://code.claude.com/docs/en/cloud-environments']
+      ],
+      gloss: [
+        ['Network secret', 'An API key attached by the proxy outside the cloud VM so Claude can call the API without reading the key.'],
+        ['CLAUDE_CODE_REMOTE', 'Environment variable set to "true" automatically inside cloud sessions.']
+      ]
+    },
+    {
+      name: '6. Checks first',
+      tips: [
+        'Review acceptance tests before Claude writes code; 40 lines of tests beat 800 lines of diff.',
+        'Lock acceptance tests with Edit(/tests/acceptance/**) and run git diff on that folder before merging.',
+        'Use /verify to generate a .claude/skills/verify/SKILL.md that actually runs your app.'
+      ],
+      refs: [
+        ['Docs: Run and verify your app', 'https://code.claude.com/docs/en/skills#run-and-verify-your-app'],
+        ['Evals from zero workshop (this site)', '../evals-workshop/']
+      ],
+      gloss: [
+        ['Differential test', 'Sends the same generated inputs to old and new code and compares outputs.'],
+        ['Property test', 'Generates many random inputs to try to break an invariant that must always hold.']
+      ]
+    },
+    {
+      name: '7. Stop hook & CI',
+      tips: [
+        'Always echo a non-empty line to stdout on exit 2 so a "No such file" test error does not look like a missing hook script.',
+        'Keep scripts/check.sh fast (under 2 minutes) and leave slow suites for GitHub Actions.',
+        'Enforce branch protection for admins too, because Claude pushes under your GitHub identity.'
+      ],
+      refs: [
+        ['Docs: Hooks reference', 'https://code.claude.com/docs/en/hooks'],
+        ['GitHub Docs: About CODEOWNERS', 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners']
+      ],
+      gloss: [
+        ['Stop hook', 'A command run when Claude finishes responding; exit 2 blocks stopping and returns stderr to Claude.'],
+        ['CODEOWNERS', 'GitHub file requiring specific reviewers whenever protected paths change.']
+      ]
+    },
+    {
+      name: '8. Review & threads',
+      tips: [
+        'Put "Style and naming are a Nit. Report five of those at most." in REVIEW.md to prevent overnight nit loops.',
+        'Start Claude Approvals (beta) in observe mode first and put its policy file in CODEOWNERS.',
+        'When using Project threads in the cloud, repeat key off-limits files in Project instructions and back them with CI.'
+      ],
+      refs: [
+        ['Docs: Code Review', 'https://code.claude.com/docs/en/code-review'],
+        ['Docs: Claude Code Projects', 'https://code.claude.com/docs/en/claude-projects']
+      ],
+      gloss: [
+        ['Fresh reviewer', 'A separate session reviewing the diff without the writer prior reasoning or blind spots.'],
+        ['Project thread', 'A cloud session spawned by a Projects coordinator; it skips repo .claude/settings.json hooks and deny rules.']
+      ]
+    },
+    {
+      name: '9. Ship gate',
+      tips: [
+        'Adopt layers in order: trim CLAUDE.md, audit permissions, add deny rules, wire check.sh + Stop hook + CI, then add cloud threads.',
+        'A small setup you understand beats a giant config you never test.',
+        'Break one test on purpose the first time you test on-stop.sh so you see exit 2 work.'
+      ],
+      refs: [
+        ['Playbook setup prompt', 'https://claude.dev/blog/rethinking-claude-code-best-practices/#give-claude-a-bigger-task'],
+        ['Anthropic Usage Policy', 'https://www.anthropic.com/legal/aup']
+      ],
+      gloss: [
+        ['Defense in depth', 'Stacking independent guardrails so no single bypass causes irreversible damage.'],
+        ['Observe mode', 'Running an automated approval policy in read-only logging mode before letting it approve PRs.']
+      ]
+    }
+  ];
+
+  var railBody = $('#railBody');
+  var curRail = -1;
+  function setRail(idx) {
+    if (idx === curRail || !RAIL[idx]) return;
+    curRail = idx;
+    var r = RAIL[idx];
+    railBody.classList.add('fade');
+    setTimeout(function () {
+      railBody.innerHTML =
+        '<div class="mod-name">' + esc(r.name) + '</div>' +
+        '<h3>Field tips</h3><ul>' + r.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<h3>Backing sources</h3><ul>' + r.refs.map(function (rf) {
+          var ext = /^https?:/.test(rf[1]);
+          return '<li><a href="' + esc(rf[1]) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(rf[0]) + '</a></li>';
+        }).join('') + '</ul>' +
+        '<h3>Terms in this module</h3><dl>' + r.gloss.map(function (g) { return '<dt>' + esc(g[0]) + '</dt><dd>' + esc(g[1]) + '</dd>'; }).join('') + '</dl>';
+      railBody.classList.remove('fade');
+    }, 60);
+  }
+  setRail(0);
+
+  /* ---------- Scroll-Spy & Progress ---------- */
+  var mods = $$('section.mod');
+  var navLinks = $$('#navList a');
+  var seen = { 0: true };
+  function updateProgress(activeIdx) {
+    seen[activeIdx] = true;
+    var count = Object.keys(seen).length;
+    var fill = $('#progFill');
+    if (fill) fill.style.transform = 'scaleX(' + (count / mods.length) + ')';
+    var txt = $('#progTxt');
+    if (txt) txt.textContent = count + ' of ' + mods.length + ' sections visited';
+    navLinks.forEach(function (a, i) {
+      a.classList.toggle('active', i === activeIdx);
+      a.classList.toggle('seen', !!seen[i]);
+    });
+    setRail(activeIdx);
+    if (window.wsTrack && window.wsTrack.module) window.wsTrack.module(activeIdx);
+  }
+  updateProgress(0);
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          var idx = Number(en.target.getAttribute('data-mod'));
+          if (!isNaN(idx)) updateProgress(idx);
+        }
+      });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 });
+    mods.forEach(function (m) { io.observe(m); });
+  } else {
+    mods.forEach(function (m) { m.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -506,7 +506,7 @@ window.wsTrack=(function(){
 <section class="mod" id="m5" data-mod="5">
   <div class="tick" aria-hidden="true"></div>
   <h2>5. Write the done state, not the steps</h2>
-  <p class="intro">A request that names the goal, the finish line and when to stop can run without check-ins. Build that spec below, then test it against a vague request on Northgate's buggy invoice function.</p>
+  <p class="intro">A request that names the goal, the finish line and when to stop can run without check-ins. Build that spec below, then test it against a vague request on Northgate's buggy invoice function. For enforcing done-state checks automatically in Claude Code with acceptance tests and a Stop hook, see the <a href="../claude-code-setup-workshop/#m6">Claude Code setup workshop</a>.</p>
   <div class="lab">
     <div class="lab-head"><h3>Spec builder and A/B test</h3><span class="lab-kind">Test it yourself</span></div>
     <details><summary>The buggy function the model receives</summary><pre><code id="dsBuggy"></code></pre></details>
@@ -538,7 +538,7 @@ window.wsTrack=(function(){
 <section class="mod" id="m6" data-mod="6">
   <div class="tick" aria-hidden="true"></div>
   <h2>6. Keep unattended runs going, and stop them on purpose</h2>
-  <p class="intro">Opus 5.5 and Sonnet 5.5 send progress reports that end the turn, so a loop that reads every <code>end_turn</code> as "done" quits early. Configure a harness in the simulator, then test two claims about subagents and mid-run corrections.</p>
+  <p class="intro">Opus 5.5 and Sonnet 5.5 send progress reports that end the turn, so a loop that reads every <code>end_turn</code> as "done" quits early. Configure a harness in the simulator, then test two claims about subagents and mid-run corrections. For setting up unattended Claude Code local and cloud runs with auto mode, deny rules, and hooks, see the <a href="../claude-code-setup-workshop/">Claude Code setup workshop</a>.</p>
   <div class="lab">
     <div class="lab-head"><h3>Harness simulator</h3><span class="lab-kind">Fact check (harness logic)</span></div>
     <div class="row">
