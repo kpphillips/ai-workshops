@@ -157,28 +157,32 @@ main{padding:2rem clamp(1.1rem,4vw,3rem) 5rem;min-width:0}
 .ev.q{color:var(--green);border-color:color-mix(in srgb,var(--green) 48%,var(--line));background:color-mix(in srgb,var(--green) 11%,var(--surface))}
 .ev.d{color:var(--alt);border-color:color-mix(in srgb,var(--alt) 48%,var(--line));background:color-mix(in srgb,var(--alt) 11%,var(--surface))}
 
-/* ---- Opening Visual Story Carousel (HIG-inspired, calm & spacious) ---- */
-.caro{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:1.25rem 0 1rem}
-.caro-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1.15rem;border-bottom:1px solid var(--line);background:var(--surface-2)}
-.caro-pills{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-.caro-pill{position:relative;width:28px;height:6px;border-radius:999px;border:none;background:var(--line);padding:0;cursor:pointer;overflow:hidden;transition:background .2s ease}
-.caro-pill::after{content:"";position:absolute;inset:0;background:var(--accent);border-radius:999px;transform-origin:left center;transform:scaleX(0);transition:transform .32s cubic-bezier(.22,1,.36,1)}
-.caro-pill[aria-selected="true"]::after{transform:scaleX(1)}
-.caro-pill:hover{background:var(--line-strong)}
-.caro-controls{display:flex;align-items:center;gap:.4rem}
-.caro-count{font-size:.78rem;color:var(--ink-soft);margin-right:.25rem}
-.icon-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .15s ease,background .15s ease}
-.icon-btn:hover{border-color:var(--accent);background:var(--surface-2)}
-.icon-btn svg{width:15px;height:15px}
-
-.caro-viewport{position:relative;min-height:430px;padding:1.5rem clamp(1.1rem,3vw,2rem) 1.65rem;outline:none}
-.caro-slide{display:none;opacity:0;transform:translateX(14px)}
-.caro-slide.active{display:block;animation:slideIn .32s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-.caro-visual{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.85rem;margin-bottom:1.25rem;overflow:hidden}
-.caro-visual svg{display:block;width:100%;height:auto}
-.caro-copy h2{font-size:clamp(1.28rem,2vw,1.58rem);margin:0 0 .4rem}
+/* ---- Opening Visual Story Carousel: real horizontal scroll-snap track ---- */
+:root{--spring:linear(0, 0.0256, 0.0909, 0.1811, 0.2847, 0.3926, 0.4984, 0.5976, 0.6873, 0.7659, 0.833, 0.8885, 0.9332, 0.9681, 0.9943, 1.0132, 1.0259, 1.0336, 1.0375, 1.0384, 1.0372, 1.0345, 1.031, 1.027, 1.0228, 1.0188, 1.015, 1.0116, 1.0086, 1.0061, 1.004, 1.0024, 1.0011, 1.0001, 0.9994, 0.999, 0.9987, 0.9986, 0.9985, 0.9986, 1);--spring-dur:800ms}
+.caro{position:relative;margin:1.25rem 0 1rem;--peek:84%;--gap:16px;--edge:clamp(0px,1vw,8px)}
+.caro-track{display:flex;align-items:stretch;gap:var(--gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:10px var(--edge) 14px;cursor:grab;outline:none;scroll-behavior:smooth;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 2.5%,#000 92%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 2.5%,#000 92%,transparent 100%)}
+.caro-track::-webkit-scrollbar{display:none;width:0;height:0}
+.caro-track.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.caro-track:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:14px}
+.caro-slide{position:relative;flex:0 0 var(--peek);min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(.85rem,1.8vw,1.25rem);transform:scale(var(--s,1));opacity:var(--o,1);transform-origin:center center;transition:transform .12s linear,opacity .12s linear,border-color .3s ease}
+.caro-slide.active{border-color:var(--line-strong)}
+.caro-visual{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.85rem;margin-bottom:1.15rem;overflow:hidden;transform:translateX(var(--px,0px));transition:transform .12s linear}
+.caro-visual svg{display:block;width:100%;height:auto;pointer-events:none}
+.caro-copy h2{font-size:clamp(1.25rem,2vw,1.55rem);margin:0 0 .4rem}
 .caro-copy p{color:var(--ink-soft);font-size:.98rem;margin:0;max-width:64ch}
+.caro-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.35rem .25rem 0}
+.caro-pills{display:flex;align-items:center;gap:.15rem;flex-wrap:wrap}
+.caro-pill{position:relative;width:40px;height:28px;border:none;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.caro-pill::before{content:"";position:absolute;left:4px;right:4px;top:11px;height:6px;border-radius:999px;background:var(--line-strong);opacity:.55;transition:opacity .25s ease,transform var(--spring-dur) var(--spring)}
+.caro-pill::after{content:"";position:absolute;left:4px;right:4px;top:11px;height:6px;border-radius:999px;background:var(--accent);transform-origin:left center;transform:scaleX(0);transition:transform var(--spring-dur) var(--spring)}
+.caro-pill:hover::before{opacity:1}
+.caro-pill[aria-selected="true"]::after{transform:scaleX(1)}
+.caro-meta{display:flex;align-items:center;gap:.7rem}
+.caro-hint{font-size:.8rem;color:var(--ink-faint)}
+.caro-count{font-size:.78rem;color:var(--ink-soft)}
+@media (max-width:860px){.caro{--peek:86%}}
+@media (max-width:560px){.caro{--peek:88%;--gap:12px}.caro-hint{display:none}.stat-cards{grid-template-columns:1fr}}
 
 .stat-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;padding:.35rem}
 .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:.45rem}
@@ -278,7 +282,6 @@ details.deeper .in li{margin:.35rem 0}
 
 /* ---- Right Rail ---- */
 .rail-body{transition:opacity .18s ease}
-.rail-body.fade{opacity:.25}
 .rail-mod{font-weight:700;font-size:.95rem;color:var(--ink);margin:0 0 .85rem}
 .rail-sec{margin-bottom:1.1rem}
 .rail-sec h4{font-family:var(--f-body);font-weight:700;font-size:.78rem;letter-spacing:.03em;color:var(--ink-faint);margin:0 0 .45rem}
@@ -308,13 +311,13 @@ footer p{margin:0 0 .65rem}
   .nav-foot .lbl{display:none}
   .theme-btn{width:auto}
   .rail{position:static;height:auto;border-inline-start:none;border-top:1px solid var(--line)}
-  .caro-viewport{min-height:0;padding:1rem}
 }
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .mod{opacity:1;transform:none;transition:none}
-  .caro-slide.active{animation:none;opacity:1;transform:none}
+  .caro-slide,.caro-visual{transition:none!important}
+  .caro-track{scroll-behavior:auto}
   .m-run,.m-run-slow,.m-short,.m-detour,.m-loop,.m-pulse,.m-compact,.m-shield,.m-dash{animation:none !important}
 }
 </style>
@@ -368,29 +371,10 @@ footer p{margin:0 0 .65rem}
         <p class="lead">Claude can now work on your codebase for hours without you babysitting every click. This guide turns Anthropic's December 2026 playbook into plain-English visuals, scannable decision tables, and real prompts you can paste straight into your own repo.</p>
 
         <div class="caro" id="storyCaro" role="region" aria-roledescription="carousel" aria-label="Why setup beats prompting">
-          <div class="caro-head">
-            <div class="caro-pills" role="tablist" aria-label="Story slides">
-              <button class="caro-pill" type="button" role="tab" aria-selected="true" aria-label="Slide 1: The shift" data-s="0"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Why old habits backfire" data-s="1"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 3: Three numbers worth knowing" data-s="2"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 4: What you walk away with" data-s="3"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 5: The four-part map" data-s="4"></button>
-            </div>
-            <div class="caro-controls">
-              <span class="caro-count num" id="caroCount">1 / 5</span>
-              <button class="btn sm" type="button" data-motion-toggle="#storyCaro" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
-              <button class="icon-btn" type="button" id="caroPrev" aria-label="Previous slide">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-              <button class="icon-btn" type="button" id="caroNext" aria-label="Next slide">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-          </div>
+          <div class="caro-track" id="caroTrack" tabindex="0" aria-label="Story cards. Scroll sideways, swipe, drag, or use the Left and Right arrow keys.">
 
-          <div class="caro-viewport" id="caroViewport" tabindex="0">
             <!-- Slide 1: The Shift -->
-            <div class="caro-slide active" aria-hidden="false">
+            <div class="caro-slide active" aria-roledescription="slide" aria-label="1 of 5">
               <div class="caro-visual">
                 <svg viewBox="0 0 740 250" role="img" aria-label="Comparison of a prompt-only run hitting a wall versus a configured repo gliding through Read, Edit, and Test to a green check">
                   <!-- Top track: Prompt-only -->
@@ -431,7 +415,7 @@ footer p{margin:0 0 .65rem}
             </div>
 
             <!-- Slide 2: Why Old Habits Backfire -->
-            <div class="caro-slide" aria-hidden="true">
+            <div class="caro-slide" aria-roledescription="slide" aria-label="2 of 5">
               <div class="caro-visual">
                 <svg viewBox="0 0 740 250" role="img" aria-label="All-caps prose rule fading after context compaction versus a deterministic deny rule blocking .env reads in red">
                   <!-- Top: Prose rule fades -->
@@ -464,7 +448,7 @@ footer p{margin:0 0 .65rem}
             </div>
 
             <!-- Slide 3: Three Numbers Worth Knowing -->
-            <div class="caro-slide" aria-hidden="true">
+            <div class="caro-slide" aria-roledescription="slide" aria-label="3 of 5">
               <div class="caro-visual">
                 <div class="stat-cards">
                   <div class="stat-card">
@@ -490,7 +474,7 @@ footer p{margin:0 0 .65rem}
             </div>
 
             <!-- Slide 4: What You'll Walk Away With -->
-            <div class="caro-slide" aria-hidden="true">
+            <div class="caro-slide" aria-roledescription="slide" aria-label="4 of 5">
               <div class="caro-visual">
                 <div class="outcome-grid">
                   <div class="outcome-tile">
@@ -518,7 +502,7 @@ footer p{margin:0 0 .65rem}
             </div>
 
             <!-- Slide 5: The 4-Part Map -->
-            <div class="caro-slide" aria-hidden="true">
+            <div class="caro-slide" aria-roledescription="slide" aria-label="5 of 5">
               <div class="caro-visual">
                 <div class="pillar-grid">
                   <button class="pillar-btn" type="button" data-jump="#m1">
@@ -548,8 +532,24 @@ footer p{margin:0 0 .65rem}
                 <p>Tap any pillar above to jump straight to that section, or scroll down to walk through all eight steps in order.</p>
               </div>
             </div>
+
+          </div>
+          <div class="caro-foot">
+            <div class="caro-pills" role="tablist" aria-label="Story cards">
+              <button class="caro-pill" type="button" role="tab" aria-selected="true" aria-label="Slide 1: The shift" data-s="0"></button>
+              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Why old habits backfire" data-s="1"></button>
+              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 3: Three numbers worth knowing" data-s="2"></button>
+              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 4: What you walk away with" data-s="3"></button>
+              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 5: The four-part map" data-s="4"></button>
+            </div>
+            <div class="caro-meta">
+              <span class="caro-hint">Scroll sideways or drag to explore</span>
+              <span class="caro-count num" id="caroCount" aria-live="polite">1 / 5</span>
+              <button class="btn sm" type="button" data-motion-toggle="#storyCaro" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
+            </div>
           </div>
         </div>
+
       </section>
 
       <!-- ==================== MODULE 1: THE SHIFT ==================== -->
@@ -1313,41 +1313,122 @@ Check each item against my installed Claude Code version and official docs first
   var themeBtn = $('#themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', function () { thm = thm === 'dark' ? 'light' : 'dark'; store('fg_theme', thm); applyTheme(); });
 
-  /* ---- Opening Visual Story Carousel ---- */
-  var caroIdx = 0;
+  /* ---- Opening Story Carousel: native horizontal scroll-snap caroTrack ---- */
+  var caroTrack = $('#caroTrack');
   var slides = $$('.caro-slide');
   var pills = $$('.caro-pill');
   var countEl = $('#caroCount');
-  function showSlide(i, userAction) {
-    if (!slides.length) return;
-    caroIdx = (i + slides.length) % slides.length;
-    slides.forEach(function (s, k) {
-      s.classList.toggle('active', k === caroIdx);
-      s.setAttribute('aria-hidden', String(k !== caroIdx));
-    });
-    pills.forEach(function (p, k) { p.setAttribute('aria-selected', String(k === caroIdx)); });
-    if (countEl) countEl.textContent = (caroIdx + 1) + ' / ' + slides.length;
-    if (userAction) track('carousel_slide', { slide: caroIdx + 1 });
+  var reduceMotion = false;
+  try { reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  var caroIdx = 0;
+  var rafPending = false;
+  function padLeft() { var v = parseFloat(getComputedStyle(caroTrack).scrollPaddingLeft); return isNaN(v) ? 0 : v; }
+  function slideLeft(i) {
+    var s = slides[i];
+    return s.getBoundingClientRect().left - caroTrack.getBoundingClientRect().left + caroTrack.scrollLeft - padLeft();
   }
-  var prevBtn = $('#caroPrev'), nextBtn = $('#caroNext');
-  if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(caroIdx - 1, true); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(caroIdx + 1, true); });
-  pills.forEach(function (p) {
-    p.addEventListener('click', function () { showSlide(Number(p.getAttribute('data-s')), true); });
-  });
-  var vp = $('#caroViewport');
-  if (vp) {
-    vp.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); showSlide(caroIdx + 1, true); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(caroIdx - 1, true); }
+  function nearestIndex() {
+    var best = 0, bd = Infinity;
+    for (var i = 0; i < slides.length; i++) {
+      var d = Math.abs(slideLeft(i) - caroTrack.scrollLeft);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+  function setActiveSlide(i, userAction) {
+    if (i === caroIdx && pills[i] && pills[i].getAttribute('aria-selected') === 'true') return;
+    caroIdx = i;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    pills.forEach(function (p, k) { p.setAttribute('aria-selected', String(k === i)); });
+    if (countEl) countEl.textContent = (i + 1) + ' / ' + slides.length;
+    if (userAction !== false && window.wsTrack && window.wsTrack.once) window.wsTrack.once('carousel_slide', i + 1, { slide: i + 1 });
+  }
+  function updateDepth() {
+    rafPending = false;
+    if (!caroTrack || !slides.length) return;
+    var tr = caroTrack.getBoundingClientRect();
+    var center = tr.left + tr.width / 2;
+    var span = (slides[0].getBoundingClientRect().width || 1) + 16;
+    slides.forEach(function (s) {
+      if (reduceMotion) { s.style.removeProperty('--s'); s.style.removeProperty('--o'); return; }
+      var r = s.getBoundingClientRect();
+      var d = Math.min(1, Math.abs((r.left + r.width / 2) - center) / span);
+      s.style.setProperty('--s', (1 - 0.04 * d).toFixed(4));
+      s.style.setProperty('--o', (1 - 0.38 * d).toFixed(3));
+      var vis = s.querySelector('.caro-visual');
+      if (vis) vis.style.setProperty('--px', (((r.left + r.width / 2) - center) / span * -12).toFixed(2) + 'px');
     });
-    var tx = null;
-    vp.addEventListener('touchstart', function (e) { if (e.touches && e.touches[0]) tx = e.touches[0].clientX; }, { passive: true });
-    vp.addEventListener('touchend', function (e) {
-      if (tx === null || !e.changedTouches || !e.changedTouches[0]) return;
-      var dx = e.changedTouches[0].clientX - tx; tx = null;
-      if (Math.abs(dx) > 40) showSlide(dx < 0 ? caroIdx + 1 : caroIdx - 1, true);
+    setActiveSlide(nearestIndex(), true);
+  }
+  function onTrackScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(updateDepth); else updateDepth();
+  }
+  function goTo(i, userAction) {
+    if (!slides.length) return;
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    var left = Math.max(0, slideLeft(i));
+    if (caroTrack.scrollTo) caroTrack.scrollTo({ left: left, behavior: reduceMotion ? 'auto' : 'smooth' }); else caroTrack.scrollLeft = left;
+    setActiveSlide(i, userAction);
+  }
+  if (caroTrack) {
+    caroTrack.addEventListener('scroll', onTrackScroll, { passive: true });
+    window.addEventListener('resize', onTrackScroll);
+    pills.forEach(function (p) {
+      p.addEventListener('click', function () { goTo(Number(p.getAttribute('data-s')), true); });
     });
+    caroTrack.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(nearestIndex() + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(nearestIndex() - 1, true); }
+      if (e.key === 'Home') { e.preventDefault(); goTo(0, true); }
+      if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1, true); }
+    });
+    /* Mouse click-and-drag (touch and pen use native scrolling) */
+    var drag = null, suppressClick = false;
+    caroTrack.addEventListener('pointerdown', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      if (e.button !== 0) return;
+      if (e.target.closest && e.target.closest('button, a, input')) return;
+      drag = { x: e.clientX, left: caroTrack.scrollLeft, moved: false, id: e.pointerId, lastX: e.clientX, lastT: Date.now(), v: 0 };
+    });
+    caroTrack.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 5) {
+        drag.moved = true;
+        caroTrack.classList.add('dragging');
+        try { caroTrack.setPointerCapture(drag.id); } catch (err) {}
+      }
+      if (drag.moved) {
+        var now = Date.now(), dt = Math.max(1, now - drag.lastT);
+        drag.v = (e.clientX - drag.lastX) / dt;
+        drag.lastX = e.clientX; drag.lastT = now;
+        caroTrack.scrollLeft = drag.left - dx;
+        e.preventDefault();
+      }
+    });
+    function endDrag() {
+      if (!drag) return;
+      var moved = drag.moved, v = drag.v;
+      drag = null;
+      if (!moved) return;
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 0);
+      caroTrack.classList.remove('dragging');
+      var idx = nearestIndex();
+      var w = slides[0].getBoundingClientRect().width || 1;
+      /* small fling: carry momentum into the next card */
+      if (Math.abs(v) > 0.45 && Math.abs(caroTrack.scrollLeft - slideLeft(idx)) < w * 0.5) idx += (v < 0 ? 1 : -1);
+      goTo(idx, true);
+    }
+    caroTrack.addEventListener('pointerup', endDrag);
+    caroTrack.addEventListener('pointercancel', endDrag);
+    caroTrack.addEventListener('lostpointercapture', function () { if (drag && drag.moved) endDrag(); });
+    caroTrack.addEventListener('click', function (e) { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+    caroTrack.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    setActiveSlide(0, false);
+    updateDepth();
   }
   $$('.pillar-btn').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -1422,7 +1503,7 @@ Check each item against my installed Claude Code version and official docs first
     {
       id: 'm0', title: '0. Start here',
       tips: [
-        'Use Left/Right arrow keys, the top pills, or swipe to flip through the five story cards.',
+        'Scroll sideways, swipe, or drag the story cards. The pills below jump to a card.',
         'Every diagram on this page has a Pause motion button so you can inspect it at your own pace.',
         'You do not need to memorize commands. Each module ends with a real prompt or snippet you can copy into your own repo.'
       ],
@@ -1586,16 +1667,16 @@ Check each item against my installed Claude Code version and official docs first
     if (!railBody || currentRail === id) return;
     var item = RAIL.filter(function (r) { return r.id === id; })[0] || RAIL[0];
     currentRail = item.id;
-    railBody.classList.add('fade');
-    setTimeout(function () {
-      var html = '<div class="rail-mod">' + esc(item.title) + '</div>';
-      html += '<div class="rail-sec"><h4>Field tips</h4><ul>' + item.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
-      html += '<div class="rail-sec"><h4>Primary sources</h4><ul>' + item.refs.map(function (r) { return '<li><a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.t) + '</a></li>'; }).join('') + '</ul></div>';
-      html += '<div class="rail-sec"><h4>Plain-English glossary</h4>' + item.terms.map(function (g) { return '<div class="rail-term"><strong>' + esc(g.k) + '</strong>' + esc(g.v) + '</div>'; }).join('') + '</div>';
-      railBody.innerHTML = html;
-      railBody.classList.remove('fade');
-    }, 90);
+    var html = '<div class="rail-mod">' + esc(item.title) + '</div>';
+    html += '<div class="rail-sec"><h4>Field tips</h4><ul>' + item.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    html += '<div class="rail-sec"><h4>Primary sources</h4><ul>' + item.refs.map(function (r) { return '<li><a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.t) + '</a></li>'; }).join('') + '</ul></div>';
+    html += '<div class="rail-sec"><h4>Plain-English glossary</h4>' + item.terms.map(function (g) { return '<div class="rail-term"><strong>' + esc(g.k) + '</strong>' + esc(g.v) + '</div>'; }).join('') + '</div>';
+    railBody.innerHTML = html;
+    railBody.classList.remove('fade');
+    if (!reduceRail && railBody.animate) { try { railBody.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }); } catch (e) {} }
   }
+  var reduceRail = false;
+  try { reduceRail = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
 
   /* ---- Scroll-spy + Progress + Reveal ---- */
   var mods = $$('.mod');
