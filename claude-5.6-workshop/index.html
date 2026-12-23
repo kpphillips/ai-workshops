@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Opus 5.6 &amp; Sonnet 5.6: Model Picker &amp; Prompting Playbook</title>
-<meta name="description" content="Choose the right Claude 5.6 model and learn Opus 5.6 and Sonnet 5.6 by running real prompts: model picker with honest regressions, effort sweeps, anti-over-checking CLAUDE.md rules, overcaution fixes, API and OpenRouter migration, and silent safeguard fallbacks. Independent project by Kevin Phillips.">
+<meta name="description" content="Choose the right Claude 5.6 model and learn Opus 5.6 and Sonnet 5.6 by running real prompts: model picker with honest regressions, effort sweeps, anti-over-checking CLAUDE.md rules, overcaution fixes, API and OpenRouter migration, and safeguard fallbacks and refusals. Independent project by Kevin Phillips.">
 <meta name="author" content="Kevin Phillips">
 <link rel="canonical" href="https://www.kpphillips.com/ai-workshops/claude-5.6-workshop/">
 <meta property="og:title" content="Claude Opus 5.6 &amp; Sonnet 5.6: Model Picker &amp; Prompting Playbook">
@@ -495,10 +495,10 @@ footer p{margin:0 0 .65rem}
               </div>
             </div>
 
-            <!-- Slide 4: Overcaution & silent fallbacks -->
+            <!-- Slide 4: Overcaution & safeguard fallbacks -->
             <div class="caro-slide" aria-roledescription="slide" aria-label="4 of 5">
               <div class="caro-visual">
-                <svg viewBox="0 0 740 250" role="img" aria-label="Guardrail check in the Model-Run Loop showing overcaution delays and silent fallbacks to earlier models for bio, cryptanalysis, and pretraining">
+                <svg viewBox="0 0 740 250" role="img" aria-label="Guardrail check in the Model-Run Loop showing overcaution delays and safeguard fallbacks to earlier models, which show a notice in the apps and return a refusal on the API unless fallback is configured">
                   <text x="24" y="30" fill="var(--red)" font-size="12" font-weight="700">Two quiet traps inside the Guardrail Check</text>
                   <rect x="24" y="48" width="336" height="106" rx="8" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.5"/>
                   <text x="40" y="72" fill="var(--clay)" font-size="12" font-weight="700">Trap A: Overcaution (Opus 5.6)</text>
@@ -507,20 +507,20 @@ footer p{margin:0 0 .65rem}
                   <text x="40" y="129" fill="var(--ink-soft)" font-size="10.5">writes restrictive rules into memory or skill files.</text>
 
                   <rect x="380" y="48" width="336" height="106" rx="8" fill="var(--surface)" stroke="var(--red)" stroke-width="1.5"/>
-                  <text x="396" y="72" fill="var(--red)" font-size="12" font-weight="700">Trap B: Silent model fallbacks</text>
-                  <text x="396" y="94" fill="var(--ink)" font-size="11">Requests touching bio, cryptanalysis/math, or</text>
-                  <text x="396" y="113" fill="var(--ink)" font-size="11">(Opus only) AI pretraining route to an earlier model.</text>
-                  <text x="396" y="132" fill="var(--ink-soft)" font-size="10.5" font-family="var(--f-mono)">Opus 5.6 -&gt; Opus 5 · Sonnet 5.6 -&gt; Sonnet 5.5</text>
+                  <text x="396" y="72" fill="var(--red)" font-size="12" font-weight="700">Trap B: Safeguard fallbacks</text>
+                  <text x="396" y="94" fill="var(--ink)" font-size="11">Apps &amp; Claude Code: notice + model label, not silent.</text>
+                  <text x="396" y="113" fill="var(--ink)" font-size="11">API: no auto fallback unless you opt in.</text>
+                  <text x="396" y="132" fill="var(--ink-soft)" font-size="10.5" font-family="var(--f-mono)">Else HTTP 200 + stop_reason "refusal"</text>
 
                   <rect x="24" y="172" width="692" height="52" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
                   <text x="42" y="194" fill="var(--accent)" font-size="11.5" font-weight="700">Plus API retention gate:</text>
                   <text x="200" y="194" fill="var(--ink)" font-size="11.5">Opus 5.6 requires 30-day retention unless your org has ZDR approval (otherwise 400).</text>
-                  <text x="42" y="212" fill="var(--ink-soft)" font-size="10.5">Always inspect the response model field in logs so a silent downgrade never goes unnoticed.</text>
+                  <text x="42" y="212" fill="var(--ink-soft)" font-size="10.5">On the API, check stop_reason and response.model on every call so a refusal or fallback never goes unnoticed.</text>
                 </svg>
               </div>
               <div class="caro-body">
-                <h3>4. Overcaution, silent fallbacks &amp; retention</h3>
-                <p>Opus 5.6 can quietly narrow safe tasks out of caution, and new safeguards redirect biology, cryptanalysis/math, and Opus AI-pretraining requests to earlier models (<span class="ev q">Quoted</span> &lt;0.5% bio/cyber, &lt;0.1% pretraining). Modules 5 and 8 give you the exact prompts and logging checks to stay in control.</p>
+                <h3>4. Overcaution, safeguard fallbacks &amp; retention</h3>
+                <p>Opus 5.6 can quietly narrow safe tasks out of caution, and new safeguards redirect biology, cyber, cryptanalysis/math, and Opus AI-pretraining requests to earlier models. In Claude apps and Claude Code you see a notice and the answering model is labeled; on the API, automatic fallback is off unless you opt in <span class="ev q">Quoted</span>. Anthropic reports these fallbacks in &lt;0.5% of sessions for bio/cyber and &lt;0.1% for pretraining <span class="ev q">Quoted</span>. Modules 5 and 8 give you the exact prompts and logging checks to stay in control.</p>
               </div>
             </div>
 
@@ -546,7 +546,7 @@ footer p{margin:0 0 .65rem}
               <button class="caro-pill" type="button" role="tab" aria-selected="true" aria-label="Slide 1: Same price, new rules" data-s="0"></button>
               <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Coding jumped, professional work regressed" data-s="1"></button>
               <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 3: Effort labels shifted" data-s="2"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 4: Overcaution and silent fallbacks" data-s="3"></button>
+              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 4: Overcaution and safeguard fallbacks" data-s="3"></button>
               <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 5: Eight-module map" data-s="4"></button>
             </div>
             <div class="caro-meta">
@@ -677,7 +677,8 @@ For each workflow, recommend: (a) primary model, (b) starting effort level (low/
         <details class="deeper">
           <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Full benchmark snapshot, Fast mode &amp; holiday promo</summary>
           <div class="in">
-            <p><strong>Published benchmarks (highest effort unless noted) <span class="ev q">Quoted</span>:</strong> AA Intelligence Index v5.1: Opus 5.6 <strong>65</strong>, Fable 5.2 <strong>62</strong>, GPT-6.3 Astra <strong>61</strong>, Sonnet 5.6 <strong>59</strong>, Opus 5.5 <strong>55</strong>. Terminal-Bench 4.1: Opus 5.6 <strong>73.0%</strong>, Opus 5.5 <strong>69.2%</strong>, Sonnet 5.5 <strong>68.8%</strong>, Sonnet 5.6 <strong>67.9%</strong>. Terminal-Bench-Science 0.1: Opus 5.6 <strong>79.3%</strong> vs Opus 5.5 <strong>58.7%</strong>.</p>
+            <p><strong>Published benchmarks (highest effort unless noted) <span class="ev q">Quoted</span>:</strong> AA Intelligence Index v5.1: Opus 5.6 <strong>65</strong>, Fable 5.2 <strong>62</strong>, GPT-6.3 Astra <strong>61</strong>, Sonnet 5.6 <strong>59</strong>, Opus 5.5 <strong>55</strong>. Terminal-Bench 4.1: Opus 5.6 <strong>73.0%</strong>, Opus 5.5 <strong>69.2%</strong>, Sonnet 5.5 <strong>68.8%</strong>, Sonnet 5.6 <strong>67.9%</strong>. Caveat from the system card: Opus 5.6 scored 73.0% "with safeguards enabled", and a fallback model answered <strong>15.2%</strong> of Opus 5.6's and <strong>4.8%</strong> of Sonnet 5.6's Terminal-Bench 4.1 requests <span class="ev q">Quoted</span>. Terminal-Bench-Science 0.1: Opus 5.6 <strong>79.3%</strong> vs Opus 5.5 <strong>58.7%</strong>.</p>
+            <p><strong>Day-2 independent benchmarks <span class="ev q">Quoted</span>:</strong> LiveBench 2.0 overall: Opus 5.6 <strong>#1 at 87.4%</strong>, Sonnet 5.6 <strong>82.8%</strong> (the page does not label the effort level). Artificial Analysis at max effort: Opus 5.6 averages <strong>25.9 min</strong> and <strong>199K output tokens</strong> per Intelligence Index task (<strong>$11.56</strong>/task), against an <strong>8.8 min</strong> median for comparable models. On AA-Omniscience, the Opus 5.6 hallucination rate fell to <strong>31%</strong> from <strong>50%</strong> on Opus 5.5.</p>
             <p><strong>Fast mode &amp; availability:</strong> Opus 5.6 Fast mode runs up to <strong>2.5x</strong> faster at <strong>$8 / $40</strong> per MTok (live on Google Cloud; coming soon to the Claude API) <span class="ev q">Quoted</span>. Both 5.6 models are live on Claude API, AWS Bedrock, Google Cloud, Microsoft Foundry, and OpenRouter (<code>anthropic/claude-opus-5.6</code>, <code>anthropic/claude-sonnet-5.6</code>), with retirement no sooner than Dec 21, 2027 <span class="ev q">Quoted</span>.</p>
             <p><strong>Holiday promo:</strong> Eligible paid plans get up to <strong>2x</strong> usage limits from Dec 21 through Jan 3 at 7:00 PM ET (4:00 PM PT), plus one banked reset usable by Dec 24 <span class="ev q">Quoted</span>.</p>
           </div>
@@ -785,6 +786,15 @@ Run this exact task three times on clean branches or sessions (low, medium, high
 Rule for my team: lock the lowest effort level that passes 100% of acceptance checks without noisy extra comments or unrequested refactors.</code></pre>
           <p class="try-watch"><strong>What to watch for:</strong> In Claude Code, use <code>/effort</code> (or set <code>output_config.effort</code> in the API) to compare <code>low</code> vs <code>medium</code> first. You will often keep <code>low</code> for PR review and <code>medium</code> for coding <span class="ev d">Derived</span>.</p>
         </div>
+
+        <details class="deeper">
+          <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Day-2 effort curves: CursorBench 4.1 &amp; Zapier AutomationBench</summary>
+          <div class="in">
+            <p><strong>CursorBench 4.1 <span class="ev q">Quoted</span>:</strong> Opus 5.6 scores <strong>61.0%</strong> at <code>high</code> (<strong>$3.25</strong>/task) and <strong>63.9%</strong> at <code>max</code> (<strong>$15.62</strong>/task), so max costs about <strong>4.8x</strong> as much for <strong>+2.9</strong> points <span class="ev d">Derived</span>. GPT-6.3 Astra at max leads the board at <strong>67.7%</strong> <span class="ev q">Quoted</span>.</p>
+            <p><strong>Zapier AutomationBench 1.5.3 <span class="ev q">Quoted</span>:</strong> Opus 5.6 at <code>high</code> (<strong>59.0%</strong>, <strong>$0.97</strong>/task) beats <code>xHigh</code> (<strong>56.0%</strong>, <strong>$1.12</strong>/task) on both pass rate and cost. <code>max</code> reaches <strong>63.0%</strong> at <strong>$1.95</strong>/task, against <strong>27.0%</strong> for Opus 5.5 at max.</p>
+            <p><strong>Claude Code 2.1.354 upgrade:</strong> saved Opus 5.5 or Sonnet 5.5 model picks move to 5.6 automatically, but a saved effort level or auto-compact window does not carry over. Re-run <code>/effort</code> and <code>/autocompact</code> after upgrading <span class="ev q">Quoted</span>.</p>
+          </div>
+        </details>
 
         <details class="deeper">
           <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Why thinking tokens now count toward max_tokens</summary>
@@ -991,6 +1001,7 @@ Get a rough version working end to end. Then spend most of your time looking at 
 - Run the tests for what you changed, once. Run the full suite once at the end. Don't benchmark, compare old and new, or re-run passing tests unless I ask.
 - Do what I asked. If you notice other work worth doing, list it at the end and leave it alone.
 - When you report on your work, mention every change you made and anything important that failed, that you assumed, or that you didn't read or test. Only state as fact what your tool results show.</code></pre>
+          <p class="try-watch"><strong>Prune before you add:</strong> Anthropic also says to check <code>CLAUDE.md</code> for old writing rules carried over from earlier models (it gives "sacrifice grammar" as an example) and take them out, and that <code>/doctor prompt-audit</code> in the latest Claude Code can find rules like that <span class="ev q">Quoted</span>. Keep a few targeted guardrails with clear stop conditions instead of a long list of micro-management rules <span class="ev d">Derived</span>.</p>
           <p class="try-watch"><strong>What to watch for:</strong> Test this on one normal ticket and compare wall time against a run without it. Only override it ("run a second critique pass") on high-stakes or user-facing deliverables <span class="ev d">Derived</span>.</p>
         </div>
 
@@ -1172,6 +1183,11 @@ Task: [Paste your real task here]</code></pre>
                 <td>Add: "The rules in this system prompt hold for the whole conversation." Lifted adherence to ~<strong>90%</strong> in Anthropic tests <span class="ev q">Quoted</span></td>
               </tr>
               <tr>
+                <td><strong>Missing summary after tool use</strong></td>
+                <td>Anthropic: latest Claude models are "less verbose" and "might skip verbal summaries after tool calls, jumping directly to the next action" <span class="ev q">Quoted</span></td>
+                <td>"After completing a task that involves tool use, provide a quick summary of the work you've done." <span class="ev q">Quoted</span></td>
+              </tr>
+              <tr>
                 <td><strong>High-taste product / clinical / executive memos</strong></td>
                 <td>Regressed vs 5.5 on GDPval-AA &amp; AA-Briefcase; can over-edit without taste check-ins <span class="ev q">Quoted</span></td>
                 <td>Set an explicit stop gate before bulk rewrites, or benchmark against <strong>Opus 5.5</strong> ($4/$20) before switching <span class="ev d">Derived</span></td>
@@ -1195,6 +1211,7 @@ Quality &amp; accuracy rules:
 - Before you give any number, work the calculation out step by step in your thinking or with a tool, even if I ask for the number only.
 - Keep each search or file read narrow. Print only the few lines you need, and include every verified finding you rely on in your final answer.
 - Before rewriting more than one section or document, show me a 3-bullet outline and wait for my taste check.
+- After completing a task that involves tool use, provide a quick summary of the work you've done.
 
 Deliverable: [Paste your brief, research question, or analysis task]</code></pre>
           <p class="try-watch"><strong>What to watch for:</strong> Run this side-by-side on one real executive memo or clinical/legal summary against Opus 5.5. Keep whichever model wins your own rubric <span class="ev d">Derived</span>.</p>
@@ -1204,6 +1221,7 @@ Deliverable: [Paste your brief, research question, or analysis task]</code></pre
           <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Why you should always check the system card, not just the launch post</summary>
           <div class="in">
             <p>Anthropic's Dec 21 launch blog omitted GDPval-AA and AA-Briefcase; both numbers appear only in <strong>System Card Table 8.1.A</strong>, alongside the note that both 5.6 models "scored lower than their predecessors on some evaluations of professional work and clinical tasks" <span class="ev q">Quoted</span>. Reading primary tables protects you from shipping silent regressions.</p>
+            <p><strong>Clinical results are split, not uniform:</strong> on PhysicianBench (EHR physician tasks, max effort), Opus 5.6 scored <strong>57.8%</strong>, <strong>11.0</strong> points below Opus 5.5, while Opus 5.6 ranked <strong>#1</strong> on HealthBench Professional (<strong>76.7%</strong>) <span class="ev q">Quoted</span>. Test the specific clinical or professional task you care about rather than trusting one headline score <span class="ev d">Derived</span>.</p>
           </div>
         </details>
       </section>
@@ -1277,6 +1295,11 @@ Deliverable: [Paste your brief, research question, or analysis task]</code></pre
                 <td>Verify org retention / ZDR status before routing Opus 5.6; keep Sonnet 5.6 or Opus 5.5 if blocked</td>
               </tr>
               <tr>
+                <td><strong>Claude Code 2.1.354 saved settings</strong></td>
+                <td>Saved Opus 5.5 or Sonnet 5.5 model picks move to 5.6 automatically, but "a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over" <span class="ev q">Quoted</span></td>
+                <td>After upgrading, re-run <code>/effort</code> and <code>/autocompact</code>; to go back, use <code>/model claude-opus-5-5</code></td>
+              </tr>
+              <tr>
                 <td><strong>Computer use, MCP names &amp; streaming summaries</strong></td>
                 <td>Computer use needs <code>computer_toolset_20260801</code>; MCP names with <code>:</code> return <strong>400</strong>; thinking summaries no longer stream <span class="ev q">Quoted</span></td>
                 <td>Upgrade CU toolset, sanitize MCP server names, render thinking summaries on completion (or test beta <code>display: "titles"</code>)</td>
@@ -1317,17 +1340,17 @@ Output a prioritized migration checklist with exact file paths, risk level, and 
       <!-- ==================== MODULE 8: SAFEGUARDS & FALLBACKS ==================== -->
       <section class="mod" id="m8">
         <div class="tick" aria-hidden="true"></div>
-        <h2>8. Safeguards, silent fallbacks, and retention</h2>
-        <p class="why">Opus 5.6 crossed Anthropic's CB-2 threshold for chemical/biological capability without safeguards, and for the first time biological safeguards apply to a Sonnet model too (CB-1) <span class="ev q">Quoted</span>. Instead of hard-blocking every borderline session, Anthropic added automatic routers that <strong>silently fall back to an earlier model</strong> for biology, cryptanalysis/math, and (Opus only) AI pretraining research <span class="ev q">Quoted</span>. If you do not log which model actually answered, you can silently run on a weaker model without knowing.</p>
+        <h2>8. Safeguards, fallbacks, refusals, and retention</h2>
+        <p class="why">Opus 5.6 crossed Anthropic's CB-2 threshold for chemical/biological capability without safeguards, and for the first time biological safeguards apply to a Sonnet model too (CB-1) <span class="ev q">Quoted</span>. Instead of hard-blocking every borderline session, Anthropic routes flagged requests in biology, cyber, cryptanalysis/math, and (Opus only) AI pretraining research <strong>to an earlier model</strong> <span class="ev q">Quoted</span>. That fallback is <strong>not silent in Claude apps and Claude Code</strong>: you see a notice, the response is labeled with the model that answered, and the chat stays on the older model until you switch back <span class="ev q">Quoted</span>. On the API, automatic fallback is <strong>off by default</strong>; unless you opt in and configure fallbacks, a flagged request returns <strong>HTTP 200</strong> with <code>stop_reason: "refusal"</code> and a <code>stop_details.category</code> <span class="ev q">Quoted</span>.</p>
 
         <div class="diagram-card" id="diag8">
           <div class="diagram-bar">
-            <span class="diagram-cap">Model-Run Loop: How silent safeguard routing works (and how to detect it)</span>
+            <span class="diagram-cap">Model-Run Loop: How safeguard routing works (and how to detect it)</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag8" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 220" role="img" aria-label="Diagram showing a request entering the Guardrail Check, either continuing to Claude 5.6 or silently routing to Opus 5 or Sonnet 5.5, with response.model logging detecting the swap">
-              <text x="24" y="26" fill="var(--ink-soft)" font-size="12" font-weight="600">Inspect response.model on every call so a silent fallback never hides in production</text>
+            <svg viewBox="0 0 740 220" role="img" aria-label="Diagram showing a request entering the Guardrail Check, either continuing to Claude 5.6 or being flagged, which shows a notice in the apps, returns a refusal on the API by default, or routes to an earlier model when API fallback is configured, with stop_reason and response.model checks detecting it">
+              <text x="24" y="26" fill="var(--ink-soft)" font-size="12" font-weight="600">Check stop_reason and response.model on every API call so a refusal or fallback never hides</text>
 
               <rect x="24" y="84" width="144" height="54" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
               <text x="96" y="107" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">Requested:</text>
@@ -1348,9 +1371,9 @@ Output a prioritized migration checklist with exact file paths, risk level, and 
               <text x="472" y="78" fill="var(--ink-soft)" font-size="10" font-family="var(--f-mono)">response.model == requested</text>
 
               <rect x="456" y="130" width="260" height="62" rx="8" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.5"/>
-              <text x="472" y="152" fill="var(--red)" font-size="11.5" font-weight="700">Silent fallback (&lt;0.5% / &lt;0.1%)</text>
-              <text x="472" y="170" fill="var(--ink)" font-size="10" font-family="var(--f-mono)">Opus 5.6 -&gt; Opus 5 | Sonnet -&gt; 5.5</text>
-              <text x="472" y="185" fill="var(--ink-soft)" font-size="9.5">Log mismatch + alert on downgrade</text>
+              <text x="472" y="152" fill="var(--red)" font-size="11.5" font-weight="700">Flagged by safeguard (&lt;0.5% / &lt;0.1%)</text>
+              <text x="472" y="170" fill="var(--ink)" font-size="10" font-family="var(--f-mono)">API default: 200 + refusal</text>
+              <text x="472" y="185" fill="var(--ink-soft)" font-size="9.5">Opt-in fallback: check response.model</text>
 
               <circle class="m-pulse svg-anim" cx="456" cy="161" r="5" fill="var(--red)"/>
             </svg>
@@ -1369,14 +1392,24 @@ Output a prioritized migration checklist with exact file paths, risk level, and 
                 <td>Bio/life-sciences apps must verify model identity and test fallback quality</td>
               </tr>
               <tr>
+                <td><strong>Cybersecurity</strong></td>
+                <td>Opus 5.6 falls back to <strong>Opus 4.8</strong>; Sonnet 5.6 falls back to <strong>Sonnet 5</strong> on most interfaces <span class="ev q">Quoted</span></td>
+                <td>Security teams can check fallback logs; verified organizations can apply to the Cyber Verification Program</td>
+              </tr>
+              <tr>
                 <td><strong>Cryptanalysis &amp; advanced math</strong></td>
-                <td>Covers much of cryptography, number theory, complexity theory, and quantum algorithms (&lt;<strong>0.1%</strong>) <span class="ev q">Quoted</span></td>
+                <td>Opus 5.6 usually falls back to <strong>Opus 5.5</strong>; covers much of cryptography, number theory, complexity theory, and quantum algorithms (&lt;<strong>0.1%</strong>) <span class="ev q">Quoted</span></td>
                 <td>False positives reported on Hacker News for pure math problems <span class="ev q">Quoted</span>; monitor fallback logs</td>
               </tr>
               <tr>
                 <td><strong>AI pretraining research (Opus only)</strong></td>
-                <td>Opus 5.6 redirects LLM pretraining research requests (&lt;<strong>0.1%</strong> of sessions) <span class="ev q">Quoted</span></td>
+                <td>Opus 5.6 usually falls back to <strong>Opus 5.5</strong> for LLM pretraining research requests (&lt;<strong>0.1%</strong> of sessions) <span class="ev q">Quoted</span></td>
                 <td>ML research teams working on pretraining should test Sonnet 5.6 or alternative models</td>
+              </tr>
+              <tr>
+                <td><strong>Outright blocks (no fallback)</strong></td>
+                <td>Image checks (Opus 5.6 only) block harmful images and sometimes flag harmless ones in Claude, Cowork, and Claude Code; distillation checks block requests to write out full reasoning verbatim <span class="ev q">Quoted</span></td>
+                <td>Keep reasoning in thinking blocks instead of asking the model to write it out</td>
               </tr>
               <tr>
                 <td><strong>Prompt-injection downgrade risk</strong></td>
@@ -1401,20 +1434,30 @@ Output a prioritized migration checklist with exact file paths, risk level, and 
             </button>
           </div>
           <pre id="p8"><code>// Drop-in guard for Anthropic SDK or OpenRouter responses (TypeScript / JS)
+// API default: no automatic fallback. A flagged request returns HTTP 200 with
+// stop_reason "refusal" and stop_details.category, so error handlers miss it.
+// If you opt in to fallbacks, the answering model shows up in response.model.
+// Note: a fallback model cannot read the first model's thinking blocks. The API
+// drops them, returns no error, and does not bill them.
 function auditClaudeResponse(requestedModel, response) {
   const actualModel = response.model || "unknown";
   const stopReason = response.stop_reason || response.choices?.[0]?.finish_reason || "unknown";
+  const refused = stopReason === "refusal";
+  const refusalCategory = response.stop_details?.category || null;
   const downgraded = !actualModel.includes(requestedModel.replace("anthropic/", ""));
 
+  if (refused) {
+    console.warn("[claude-5.6-audit] Safeguard refusal (HTTP 200)", { requestedModel, refusalCategory });
+  }
   if (downgraded) {
-    console.warn("[claude-5.6-audit] Silent fallback detected", { requestedModel, actualModel });
+    console.warn("[claude-5.6-audit] Fallback model answered; earlier thinking blocks may be dropped", { requestedModel, actualModel });
   }
   if (stopReason === "schema_enforcement_failed") {
     console.error("[claude-5.6-audit] Structured output schema failed", { actualModel });
   }
-  return { requestedModel, actualModel, downgraded, stopReason };
+  return { requestedModel, actualModel, downgraded, refused, refusalCategory, stopReason };
 }</code></pre>
-          <p class="try-watch"><strong>What to watch for:</strong> Log <code>downgraded: true</code> as a metric in your observability stack. For untrusted-input agents, fail closed or tighten tool permissions whenever a silent downgrade happens <span class="ev d">Derived</span>.</p>
+          <p class="try-watch"><strong>What to watch for:</strong> Log <code>refused: true</code> and <code>downgraded: true</code> as metrics in your observability stack. For untrusted-input agents, fail closed or tighten tool permissions whenever a refusal or downgrade happens. In Claude apps and Claude Code, look for the switch notice and model label, and switch back to 5.6 when you want it <span class="ev d">Derived</span>.</p>
         </div>
 
         <details class="deeper">
@@ -1444,12 +1487,12 @@ function auditClaudeResponse(requestedModel, response) {
           <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Clear overcaution traps:</strong> check <code>CLAUDE.md</code>, memory, and skill files for self-written prohibitions and use "notes as checks, not rules."</span></label>
           <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Benchmark professional-work tasks:</strong> test one executive brief, research memo, or math task against Opus 5.5 so GDPval/Briefcase regressions do not surprise you.</span></label>
           <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Lint your API / OpenRouter code for 400s:</strong> remove thinking-off flags on Sonnet 5.6, keep history append-only with thinking blocks, fix <code>nullable</code> schemas, and handle <code>schema_enforcement_failed</code>.</span></label>
-          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Log <code>response.model</code> &amp; check retention:</strong> confirm 30-day retention or ZDR approval for Opus 5.6, alert on silent safeguard fallbacks, and set a spend limit on any API key.</span></label>
+          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Log <code>response.model</code> &amp; check retention:</strong> confirm 30-day retention or ZDR approval for Opus 5.6, handle API <code>stop_reason: "refusal"</code> and fallback model changes, and set a spend limit on any API key.</span></label>
         </div>
 
         <div class="limit-box">
           <div class="limit-title">Honest limitation</div>
-          <p>This workshop reflects <strong>launch-day evidence (December 21, 2026)</strong>: Anthropic's official docs, pricing, blog, and 276-page system card, plus early third-party evals (CodeRabbit, Claire Vo) and public Hacker News and X reactions. Direct Reddit fetches returned HTTP 403 on launch day, so Reddit threads were not sampled. Because both 5.6 models showed real regressions on GDPval-AA and AA-Briefcase and community benchmarks are still settling, treat every figure here as a starting point and verify on your own tasks before migrating production traffic.</p>
+          <p>This workshop reflects <strong>early post-launch evidence (December 22, 2026)</strong>: Anthropic's official docs, pricing, blog, Help Center, Claude Code changelog, and 276-page system card, plus independent evals (CodeRabbit, Claire Vo, CursorBench, Zapier AutomationBench, Artificial Analysis, LiveBench) and public Hacker News and X reactions. Direct Reddit fetches returned HTTP 403 on launch day, so Reddit threads were not sampled. Because both 5.6 models showed real regressions on GDPval-AA and AA-Briefcase and community benchmarks are still settling, treat every figure here as a starting point and verify on your own tasks before migrating production traffic.</p>
         </div>
       </section>
 
@@ -1476,6 +1519,14 @@ function auditClaudeResponse(requestedModel, response) {
           <li><a href="https://openrouter.ai/api/v1/models" target="_blank" rel="noopener noreferrer">OpenRouter Models API (anthropic/claude-opus-5.6 &amp; sonnet-5.6)</a></li>
           <li><a href="https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review" target="_blank" rel="noopener noreferrer">CodeRabbit: Claude Opus &amp; Sonnet 5.6 Code Review Eval</a></li>
           <li><a href="https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas" target="_blank" rel="noopener noreferrer">Lenny's Newsletter / Claire Vo: Opus 5.6 &amp; Sonnet 5.6 Review</a></li>
+          <li><a href="https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models" target="_blank" rel="noopener noreferrer">Claude Help Center: Why Claude switched models in your conversation with Opus models</a></li>
+          <li><a href="https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback" target="_blank" rel="noopener noreferrer">Claude Platform Docs: Refusals and fallback</a></li>
+          <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">Claude Platform Docs: Prompting best practices (summaries after tool use)</a></li>
+          <li><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Claude Code CHANGELOG (2.1.354 migration behavior)</a></li>
+          <li><a href="https://cursor.com/cursorbench" target="_blank" rel="noopener noreferrer">CursorBench 4.1</a></li>
+          <li><a href="https://zapier.com/benchmarks/claude-opus5_6-report" target="_blank" rel="noopener noreferrer">Zapier AutomationBench 1.5.3: Claude Opus 5.6 report</a></li>
+          <li><a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Artificial Analysis: Claude Opus 5.6 and Sonnet 5.6</a></li>
+          <li><a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench 2.0</a></li>
           <li><a href="https://news.ycombinator.com/item?id=50995718" target="_blank" rel="noopener noreferrer">Hacker News launch thread (safeguards, retention &amp; developer reactions)</a></li>
         </ul>
       </div>
@@ -1486,7 +1537,7 @@ function auditClaudeResponse(requestedModel, response) {
 <footer>
   <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenRouter, Google Cloud, AWS, Microsoft, CodeRabbit, Artificial Analysis, OpenAI, or Lenny's Newsletter. Product and company names belong to their owners.</p>
   <p>Every prompt and snippet on this page works with zero API key entered here. If you run live API or OpenRouter calls in your own environment, they cost money: set a spend limit on your API key before use and follow provider terms: <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic Usage Policy</a> · <a href="https://openrouter.ai/terms" target="_blank" rel="noopener noreferrer">OpenRouter Terms</a>.</p>
-  <p>Sources verified December 21, 2026. Pricing, holiday promos, model routing, and API flags change quickly; re-check live docs before locking production architecture.</p>
+  <p>Sources verified December 22, 2026. Pricing, holiday promos, model routing, and API flags change quickly; re-check live docs before locking production architecture.</p>
   <p><a href="../">All workshops</a> · <a href="../claude-5.5-workshop/">Earlier Claude 5.5 workshop</a> · <a href="../claude-code-setup-workshop/">Claude Code setup</a> · <a href="../privacy/">Privacy</a> (cookie-free analytics; nothing you click or copy is sent as free text).</p>
 </footer>
 <script>
@@ -1710,12 +1761,14 @@ function auditClaudeResponse(requestedModel, response) {
       tips: [
         'Swipe or scroll sideways on the story cards to see the full 5.6 release delta in under two minutes.',
         'Eligible paid plans get up to 2x usage limits through Jan 3 at 7:00 PM ET plus one banked reset usable by Dec 24.',
-        'Every number on screen is tagged Quoted (primary source) or Derived (heuristic synthesized here).'
+        'Every number on screen is tagged Quoted (primary source) or Derived (heuristic synthesized here).',
+        'Safeguard fallbacks are not silent in Claude apps or Claude Code: you see a notice and the answering model is labeled.'
       ],
       refs: [
         { t: 'Anthropic: Opus 5.6 & Sonnet 5.6 announcement', u: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' },
         { t: 'Anthropic: 276-page System Card (PDF)', u: 'https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card' },
-        { t: 'Claude Platform Docs: Pricing', u: 'https://platform.claude.com/docs/en/about-claude/pricing' }
+        { t: 'Claude Platform Docs: Pricing', u: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+        { t: 'Claude Help Center: Why Claude switched models', u: 'https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models' }
       ],
       terms: [
         { k: 'Model-Run Loop', v: 'The 5-step path shared across all diagrams here: Prompt + Effort Dial -> Always-On Thinking -> Tool / Verify Loop -> Guardrail Check -> Output.' },
@@ -1728,12 +1781,15 @@ function auditClaudeResponse(requestedModel, response) {
       tips: [
         'Start everyday coding and PR reviews on Sonnet 5.6 ($2/$10) and reserve Opus 5.6 ($4/$20) for hard architecture, vision, and 3D builds.',
         'Opus 5.6 beats Fable 5.2 on AA Index (65 vs 62) and FrontierCode (57.6% vs 50.2%) at half the token price.',
-        'Do not retire Opus 5.5 for executive briefs or clinical work until you test it on your own evals.'
+        'Do not retire Opus 5.5 for executive briefs or clinical work until you test it on your own evals.',
+        'Terminal-Bench 4.1 caveat: a fallback model answered 15.2% of Opus 5.6 requests and 4.8% of Sonnet 5.6 requests (system card).',
+        'At max effort, Artificial Analysis measured 25.9 min per Opus 5.6 task vs an 8.8 min median, so budget time as well as tokens.'
       ],
       refs: [
         { t: 'Claude Platform Docs: Models overview', u: 'https://platform.claude.com/docs/en/models/overview' },
         { t: 'Claude Platform Docs: Pricing', u: 'https://platform.claude.com/docs/en/about-claude/pricing' },
-        { t: 'OpenRouter Models API (5.6 slugs)', u: 'https://openrouter.ai/api/v1/models' }
+        { t: 'LiveBench 2.0 leaderboard', u: 'https://livebench.ai/' },
+        { t: 'Artificial Analysis: Opus 5.6 & Sonnet 5.6 launch article', u: 'https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6' }
       ],
       terms: [
         { k: 'Cache read (0.05x)', v: 'Reusing a cached prompt prefix costs 5% of base input ($0.20/MTok on Opus 5.6, $0.10/MTok on Sonnet 5.6).' },
@@ -1746,12 +1802,15 @@ function auditClaudeResponse(requestedModel, response) {
       tips: [
         'Both 5.6 models now default to medium effort (Sonnet 5.5 defaulted to high). Re-test rather than reusing 5.5 settings.',
         'For PR review, try low effort first: CodeRabbit saw 73.0% bug catch at low vs noisier comments (20.3/PR) at high.',
-        'If long outputs truncate, raise max_tokens (up to 128K) because thinking tokens count toward max_tokens.'
+        'If long outputs truncate, raise max_tokens (up to 128K) because thinking tokens count toward max_tokens.',
+        'CursorBench 4.1: Opus 5.6 max costs about 4.8x high for +2.9 points. Zapier: high beats xHigh on pass rate and cost.',
+        'After Claude Code 2.1.354 moves saved 5.5 picks to 5.6, re-run /effort and /autocompact; saved values do not carry over.'
       ],
       refs: [
         { t: 'Claude Platform Docs: Effort parameter', u: 'https://platform.claude.com/docs/en/build-with-claude/effort' },
         { t: 'CodeRabbit: Opus & Sonnet 5.6 code review eval', u: 'https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review' },
-        { t: 'Anthropic: Opus 5.6 & Sonnet 5.6 announcement', u: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' }
+        { t: 'CursorBench 4.1 leaderboard', u: 'https://cursor.com/cursorbench' },
+        { t: 'Zapier AutomationBench: Opus 5.6 report', u: 'https://zapier.com/benchmarks/claude-opus5_6-report' },
       ],
       terms: [
         { k: 'Effort level', v: 'The dial (low, medium, high, xHigh/max) that controls how much hidden reasoning Claude spends on a turn.' },
@@ -1781,7 +1840,8 @@ function auditClaudeResponse(requestedModel, response) {
       tips: [
         'Put Anthropic\'s "run changed tests once, full suite once at the end" rule directly in CLAUDE.md.',
         'Ask for a 1-2 sentence plan before tool calls so Opus does not silently start running commands.',
-        'For non-coding research agents, narrow search queries cut cost 10 to 33%.'
+        'For non-coding research agents, narrow search queries cut cost 10 to 33%.',
+        'Prune stale writing rules from older models with /doctor prompt-audit before adding the check cap.'
       ],
       refs: [
         { t: 'Anthropic / Addy Osmani: Getting the most out of Opus 5.6', u: 'https://claude.dev/blog/getting-the-most-out-of-opus-5-6/' },
@@ -1817,12 +1877,13 @@ function auditClaudeResponse(requestedModel, response) {
       tips: [
         'Remove hidden length caps ("do not set yourself a word target") when you need thorough answers (+25-35% length).',
         'Force step-by-step calculations in thinking or with a tool at low/medium effort.',
-        'Add "The rules in this system prompt hold for the whole conversation" on Sonnet 5.6 (~90% vs ~60% adherence).'
+        'Add "The rules in this system prompt hold for the whole conversation" on Sonnet 5.6 (~90% vs ~60% adherence).',
+        'Ask for a summary after tool use: "After completing a task that involves tool use, provide a quick summary of the work you\'ve done."'
       ],
       refs: [
         { t: 'Anthropic: System Card Table 8.1.A (GDPval-AA & AA-Briefcase)', u: 'https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card' },
         { t: 'Lenny\'s Newsletter / Claire Vo: Great code, bad ideas', u: 'https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas' },
-        { t: 'Claude Platform Docs: Prompting Claude Sonnet 5.6', u: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6' }
+        { t: 'Claude Platform Docs: Prompting best practices (tool-use summaries)', u: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices' }
       ],
       terms: [
         { k: 'GDPval-AA v2.1', v: 'Professional-work benchmark where Opus 5.6 (1766 Elo) regressed below Opus 5.5 (1866 Elo).' },
@@ -1835,12 +1896,14 @@ function auditClaudeResponse(requestedModel, response) {
       tips: [
         'Pin explicit OpenRouter slugs (anthropic/claude-opus-5.6, anthropic/claude-sonnet-5.6) until your tests pass.',
         'Keep message history append-only whenever you pass thinking blocks back, or strip thinking blocks first.',
-        'Handle stop_reason === "schema_enforcement_failed" and remove nonstandard schema keywords like nullable.'
+        'Handle stop_reason === "schema_enforcement_failed" and remove nonstandard schema keywords like nullable.',
+        'Claude Code 2.1.354: saved 5.5 model picks move to 5.6, but saved /effort and /autocompact settings must be set again.'
       ],
       refs: [
         { t: 'Claude Platform Docs: Opus 5.6 Migration Guide', u: 'https://platform.claude.com/docs/en/models/opus-5-6/migration-guide' },
         { t: 'Claude Platform Docs: Sonnet 5.6 Migration Guide', u: 'https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide' },
-        { t: 'OpenRouter Models API', u: 'https://openrouter.ai/api/v1/models' }
+        { t: 'OpenRouter Models API', u: 'https://openrouter.ai/api/v1/models' },
+        { t: 'Claude Code CHANGELOG (2.1.354)', u: 'https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md' }
       ],
       terms: [
         { k: 'schema_enforcement_failed', v: 'New 5.6 stop reason returned when structured output generation cannot satisfy the requested JSON Schema.' },
@@ -1851,17 +1914,20 @@ function auditClaudeResponse(requestedModel, response) {
       id: 'm8',
       title: '8 · Safeguards & retention',
       tips: [
-        'Log response.model vs requestedModel on every API call so silent fallbacks to Opus 5 or Sonnet 5.5 show up immediately.',
+        'On the API, check stop_reason === "refusal" and stop_details.category, plus response.model vs requestedModel, on every call.',
+        'In Claude apps and Claude Code, fallbacks show a notice and label the answering model; the chat stays on the older model until you switch back.',
         'Verify 30-day retention or ZDR approval before sending regulated traffic to Opus 5.6.',
-        'Do not rely on 5.6 prompt-injection resistance if a request silently downgraded to an earlier model.'
+        'Do not rely on 5.6 prompt-injection resistance if a request was answered by an earlier fallback model.'
       ],
       refs: [
         { t: 'Anthropic: Opus 5.6 & Sonnet 5.6 System Card', u: 'https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card' },
         { t: 'Hacker News launch thread (safeguards & retention)', u: 'https://news.ycombinator.com/item?id=50995718' },
-        { t: 'Anthropic Usage Policy', u: 'https://www.anthropic.com/legal/aup' }
+        { t: 'Claude Help Center: Why Claude switched models', u: 'https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models' },
+        { t: 'Claude Platform Docs: Refusals and fallback', u: 'https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback' }
       ],
       terms: [
-        { k: 'Silent fallback', v: 'Automatic safeguard routing that sends bio, cryptanalysis/math, or Opus pretraining requests to Opus 5 or Sonnet 5.5.' },
+        { k: 'Safeguard fallback', v: 'Routing a flagged bio, cyber, cryptanalysis/math, or Opus pretraining request to an earlier model. Visible in the apps; opt-in on the API.' },
+        { k: 'refusal stop reason', v: 'On the API without configured fallbacks, a flagged request returns HTTP 200 with stop_reason "refusal" and stop_details.category.' },
         { k: 'ZDR (Zero Data Retention)', v: 'Enterprise approval required to use Opus 5.6 without Anthropic\'s 30-day retention policy.' }
       ]
     },
@@ -1880,7 +1946,7 @@ function auditClaudeResponse(requestedModel, response) {
       ],
       terms: [
         { k: 'Ship-gate checklist', v: 'Concrete, real-world actions replacing quizzes so every concept transfers directly into your own tools.' },
-        { k: 'Launch-day evidence', v: 'Primary docs and early third-party tests from Dec 21, 2026; always validate on your own workload.' }
+        { k: 'Early post-launch evidence', v: 'Primary docs and independent tests from Dec 21-22, 2026; always validate on your own workload.' }
       ]
     }
   ];
