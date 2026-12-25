@@ -239,7 +239,55 @@ main{padding:2rem clamp(1.1rem,4vw,3rem) 5rem;min-width:0}
 .m-dash{stroke-dasharray:6 6;animation:dashFlow 1.6s linear infinite}
 
 /* ---- Scannable Matrices ---- */
-.matrix-wrap{overflow-x:auto;margin:0 0 1.45rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.matrix-wrap,.tbl-wrap{overflow-x:auto;margin:0 0 1.45rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.matrix-wrap::-webkit-scrollbar,.tbl-wrap::-webkit-scrollbar{display:none}
+.lane-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:0 0 1.35rem}
+.lane-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.9rem 1rem}
+.lane-card .lane-num{font-family:var(--f-mono);font-size:.76rem;color:var(--accent);margin-bottom:.25rem;display:block}
+.lane-card strong{display:block;font-size:.96rem;color:var(--ink);margin-bottom:.25rem}
+.lane-card p{margin:0;font-size:.85rem;color:var(--ink-soft);line-height:1.48}
+.lane-note{font-size:.86rem;color:var(--ink-soft);margin:-.75rem 0 1.35rem;line-height:1.5}
+.lane-note strong{color:var(--ink);font-weight:600}
+.lab-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:1.05rem 1.15rem;margin:0 0 1.35rem}
+.lab-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem}
+.lab-title{font-weight:700;font-size:.95rem;color:var(--ink)}
+.lab-presets{display:flex;gap:.4rem;flex-wrap:wrap}
+.score-grid{display:flex;flex-direction:column;gap:.7rem;margin-bottom:.95rem}
+.score-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 2.4rem;gap:.75rem;align-items:center}
+.score-row label{font-size:.88rem;color:var(--ink);font-weight:500;line-height:1.35}
+.score-row label span{display:block;font-size:.78rem;color:var(--ink-soft);font-weight:400}
+.score-row input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.score-val{font-family:var(--f-mono);font-size:.88rem;font-weight:500;text-align:right;color:var(--ink)}
+.score-out{display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap;padding:.8rem .95rem;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+.score-total{font-family:var(--f-mono);font-size:1.25rem;font-weight:500;color:var(--ink)}
+.score-badge{font:600 .8rem/1 var(--f-body);padding:.32rem .65rem;border-radius:999px;border:1px solid var(--line-strong)}
+.score-badge.go{color:var(--green);border-color:color-mix(in srgb,var(--green) 55%,var(--line));background:color-mix(in srgb,var(--green) 12%,var(--surface))}
+.score-badge.skip{color:var(--clay);border-color:color-mix(in srgb,var(--clay) 55%,var(--line));background:color-mix(in srgb,var(--clay) 12%,var(--surface))}
+.score-msg{font-size:.86rem;color:var(--ink-soft);margin:.65rem 0 0;line-height:1.5}
+.score-msg strong{color:var(--ink);font-weight:600}
+.illus-note{font-size:.78rem;color:var(--ink-faint);margin:.5rem 0 0}
+.pipe-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:0 0 1.25rem}
+.pipe-step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.72rem .75rem;display:flex;flex-direction:column;gap:.2rem}
+.pipe-step.is-model{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.pipe-role{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-faint)}
+.pipe-step.is-model .pipe-role{color:var(--accent);font-weight:500}
+.pipe-step strong{font-size:.86rem;color:var(--ink)}
+.pipe-step span{font-size:.78rem;color:var(--ink-soft);line-height:1.38}
+.case-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:.6rem 0 .45rem;background:var(--surface-2)}
+.case-seg-ord{flex:20;background:var(--line-strong)}
+.case-seg-mes{flex:15;background:var(--accent)}
+.case-seg-rar{flex:10;background:var(--clay)}
+.case-seg-noa{flex:5;background:var(--red)}
+.case-legend{display:flex;flex-wrap:wrap;gap:.65rem 1.1rem;font-size:.8rem;color:var(--ink-soft);margin:0 0 .85rem}
+.case-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.case-dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+.spec-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.85rem}
+.spec-tab{font:600 .82rem/1 var(--f-body);padding:.48rem .78rem;border-radius:6px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft);cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.spec-tab:hover{border-color:var(--accent);color:var(--ink)}
+.spec-tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.spec-panel[hidden]{display:none}
+.spec-panel p{font-size:.88rem;color:var(--ink-soft);margin:0 0 .7rem;line-height:1.55}
+.spec-panel p strong{color:var(--ink);font-weight:600}
 table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:.72rem .9rem;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
 tr:last-child td{border-bottom:none}
@@ -296,6 +344,12 @@ footer{max-width:820px;margin:3.5rem auto 0;padding:1.75rem clamp(1.1rem,4vw,3re
 footer p{margin:0 0 .65rem}
 
 /* ---- Responsive collapse at <= 560px ---- */
+@media (max-width:720px){
+  .lane-grid{grid-template-columns:1fr}
+  .pipe-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .score-row{grid-template-columns:minmax(0,1fr) 2.4rem}
+  .score-row input[type="range"]{grid-column:1 / -1}
+}
 @media (max-width:860px){
   .stat-cards{grid-template-columns:1fr}
   .outcome-grid{grid-template-columns:1fr}
@@ -742,6 +796,25 @@ Output a 4-row summary table with counts, the single biggest bottleneck, and two
           </table>
         </div>
 
+        <div class="lane-grid" aria-label="Three Enterprise FDE Lanes">
+          <div class="lane-card">
+            <span class="lane-num">Lane 01</span>
+            <strong>Discovery</strong>
+            <p>Find the unwritten rules operators actually follow by sitting next to them on live cases.</p>
+          </div>
+          <div class="lane-card">
+            <span class="lane-num">Lane 02</span>
+            <strong>Harness</strong>
+            <p>Own the surrounding code, user-level access, hard limits, and deterministic checks around the model.</p>
+          </div>
+          <div class="lane-card">
+            <span class="lane-num">Lane 03</span>
+            <strong>Ownership</strong>
+            <p>Carry the workflow from security review and shadow mode all the way through team handover.</p>
+          </div>
+        </div>
+        <p class="lane-note"><strong>Own all three lanes or you only ship a demo</strong> <span class="ev q">Quoted</span>. Enterprise FDEs do not train models, and prompt writing is only a small slice of the week (Mark Ajzenstadt, Limestone Digital practitioner manual).</p>
+
         <div class="try-card">
           <div class="try-top">
             <span class="try-label"><span class="try-dot" aria-hidden="true"></span>Try this in your own project: decode any "FDE" or "Product Engineer" job posting</span>
@@ -753,7 +826,7 @@ Output a 4-row summary table with counts, the single biggest bottleneck, and two
           <pre id="p2"><code>I am evaluating this job description to see whether it is a genuine Forward Deployed Engineer / Product Engineer role or a relabeled Solutions Engineer, support, or consulting role.
 
 Analyze the posting below and answer:
-1. Code ownership: Do they ship production code and feed patterns back into core product? Quote the exact lines.
+1. Three-lane ownership: Do they own Discovery (operator rules), Harness (code, access, limits), and Ownership (security review through handover), or is one lane missing? Quote the exact lines.
 2. Sales vs. delivery ratio: Are they measured on revenue quota or live customer adoption?
 3. Red flags: Point out any signs of permanent bespoke agency work or unclear reporting lines.
 4. Five sharp interview questions I should ask the hiring manager to test whether this role has real product influence.
@@ -775,7 +848,7 @@ Analyze the posting below and answer:
       <section class="mod" id="m3">
         <div class="tick" aria-hidden="true"></div>
         <h2>3. Customer discovery that finds the real constraint</h2>
-        <p class="why">Customers are experts in their pain and unreliable designers of software. If you ask "what features do you want?" you get a wish list that produces unused code. Good FDE discovery relies on <strong>workflow observation</strong>: watching a real person complete the messy task today, counting the manual workarounds, and writing down the exact failure cost before anyone opens an IDE.</p>
+        <p class="why">Customers are experts in their pain and unreliable designers of software. Skip the brainstorm meeting: shadow operators for <strong>two days</strong>, count the exceptions that actually eat the hours, and listen for <strong>"it depends"</strong> (that phrase marks an unwritten rule) <span class="ev q">Quoted</span>. Score every candidate workflow out of 20 before anyone opens an IDE.</p>
 
         <div class="diagram-card" id="diag3">
           <div class="diagram-bar">
@@ -836,6 +909,59 @@ Analyze the posting below and answer:
           </table>
         </div>
 
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Ask the operator during 2-day shadowing <span class="ev q">Quoted</span></th><th>Write down immediately</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>"Show me the last one that went wrong."</strong></td><td>The real exception and its record ID</td></tr>
+              <tr><td><strong>"How did you know what to do?"</strong></td><td>The unwritten rule missing from the manual</td></tr>
+              <tr><td><strong>"Who do you call when you are stuck?"</strong></td><td>The real approver, by name</td></tr>
+              <tr><td><strong>"What should it never do?"</strong></td><td>Your first hard block enforced in code</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab-card" id="wfScorecard">
+          <div class="lab-head">
+            <span class="lab-title">Interactive 20-point Workflow Scorecard (skip anything under 12) <span class="ev q">Quoted</span></span>
+            <div class="lab-presets" role="group" aria-label="Example workflow presets">
+              <button class="btn sm" type="button" data-wf-preset="5,5,4,4">Invoices (18/20)</button>
+              <button class="btn sm" type="button" data-wf-preset="2,1,2,3">Contracts (8/20)</button>
+              <button class="btn sm" type="button" data-wf-preset="3,3,3,3">Reset (12/20)</button>
+            </div>
+          </div>
+          <div class="score-grid">
+            <div class="score-row">
+              <label for="wfDaily">Does it happen every day?<span>High volume gives fast feedback and real ROI.</span></label>
+              <input id="wfDaily" type="range" min="1" max="5" value="5" data-wf-slider>
+              <span class="score-val" id="wfDailyVal">5</span>
+            </div>
+            <div class="score-row">
+              <label for="wfCheck">Can code check the answer?<span>The row that matters most: uncheckable outputs rarely earn sign-off.</span></label>
+              <input id="wfCheck" type="range" min="1" max="5" value="5" data-wf-slider>
+              <span class="score-val" id="wfCheckVal">5</span>
+            </div>
+            <div class="score-row">
+              <label for="wfSys">Is the data in one system?<span>Fewer cross-system joins mean faster shipping and cleaner auth.</span></label>
+              <input id="wfSys" type="range" min="1" max="5" value="4" data-wf-slider>
+              <span class="score-val" id="wfSysVal">4</span>
+            </div>
+            <div class="score-row">
+              <label for="wfUndo">Can you undo a mistake?<span>Reversible steps let you graduate safely from shadow to live writes.</span></label>
+              <input id="wfUndo" type="range" min="1" max="5" value="4" data-wf-slider>
+              <span class="score-val" id="wfUndoVal">4</span>
+            </div>
+          </div>
+          <div class="score-out">
+            <div><span class="score-total" id="wfTotal">18 / 20</span></div>
+            <span class="score-badge go" id="wfBadge">Build first (&gt;= 12)</span>
+          </div>
+          <p class="score-msg" id="wfMsg"><strong>Verdict:</strong> Strong first workflow. Volume is daily, code can verify the output, and mistakes stay recoverable.</p>
+          <p class="illus-note">Preset scores (Invoices 18, Contracts 8) are practitioner manual examples: illustrative, not measurements <span class="ev d">Derived</span>.</p>
+        </div>
+
         <div class="try-card">
           <div class="try-top">
             <span class="try-label"><span class="try-dot" aria-hidden="true"></span>Try this in your own project: turn raw discovery notes into a 1-page problem brief</span>
@@ -847,12 +973,12 @@ Analyze the posting below and answer:
           <pre id="p3"><code>Turn my raw customer discovery notes below into a tight 1-page Problem Brief before we write any code.
 
 Structure it into 6 short sections:
-1. Observed workflow today (step-by-step, with current time or error baseline)
+1. Observed workflow today (2-day shadow findings, exception counts, last failure + ID, and any "it depends" unwritten rules)
 2. Root bottleneck (separate stated feature requests from the underlying constraint)
-3. Non-negotiable constraints (data access, permissions, latency, compliance, human sign-off)
+3. Non-negotiable constraints (named approver, first hard block "what it must never do", data access, permissions, compliance)
 4. Target outcome metric (what observable number moves if this succeeds in 30 days)
 5. Unknowns &amp; risks (exact questions we must answer before a pilot)
-6. Out of scope for v1 (3 tempting requests we will explicitly defer)
+6. 20-point Workflow Scorecard (1 to 5 on daily frequency, code-checkable, single system, undoable mistake; skip if <12) + 3 out-of-scope requests to defer
 
 Flag any claim in my notes that is an unverified assumption rather than an observed fact.
 
@@ -872,7 +998,7 @@ Flag any claim in my notes that is an unverified assumption rather than an obser
       <section class="mod" id="m4">
         <div class="tick" aria-hidden="true"></div>
         <h2>4. Specs and defining "good" before an agent writes code</h2>
-        <p class="why">An agent can produce a plausible-looking build in ten minutes, which makes it dangerously easy to ship something that passes a toy test and fails on real customer data. METR's March 2026 review found that roughly <strong>half of SWE-bench PRs that passed automated tests</strong> would still not be merged by real maintainers <span class="ev q">Quoted</span>. The fix is writing an <strong>acceptance eval</strong> up front: pairing hard deterministic checks (schemas, permissions, exact calculations) with a graded rubric over 15 to 25 real customer examples.</p>
+        <p class="why">An agent can draft a plausible build in ten minutes, yet METR's March 2026 review found roughly <strong>half of SWE-bench PRs that passed automated tests</strong> would still not be merged by real maintainers <span class="ev q">Quoted</span>. Keep the LLM to <strong>20% of steps (1 of 5)</strong> so deterministic code owns routing, permissions, math, and every write, and freeze <strong>50 real test cases</strong> before writing feature code <span class="ev q">Quoted</span>.</p>
 
         <div class="diagram-card" id="diag4">
           <div class="diagram-bar">
@@ -925,6 +1051,59 @@ Flag any claim in my notes that is an unverified assumption rather than an obser
           </table>
         </div>
 
+        <div class="lab-card" aria-label="Keep the model to 20 percent of steps">
+          <div class="lab-head">
+            <span class="lab-title">The 20% Model Rule: let code own 4 of every 5 steps <span class="ev q">Quoted</span></span>
+          </div>
+          <div class="pipe-strip">
+            <div class="pipe-step">
+              <span class="pipe-role">1 · Code</span>
+              <strong>Trigger</strong>
+              <span>Detect the blocked record or event deterministically.</span>
+            </div>
+            <div class="pipe-step">
+              <span class="pipe-role">2 · Code</span>
+              <strong>Context + PII mask</strong>
+              <span>Fetch records and mask bank or personal details first.</span>
+            </div>
+            <div class="pipe-step is-model">
+              <span class="pipe-role">3 · Model (20%)</span>
+              <strong>Classify / extract</strong>
+              <span>Return strict JSON with quoted evidence line.</span>
+            </div>
+            <div class="pipe-step">
+              <span class="pipe-role">4 · Code</span>
+              <strong>Gate</strong>
+              <span>Verify the quoted evidence exists and re-check math.</span>
+            </div>
+            <div class="pipe-step">
+              <span class="pipe-role">5 · Code</span>
+              <strong>Write + log</strong>
+              <span>Execute approved write and log who, what, and why.</span>
+            </div>
+          </div>
+          <p class="score-msg"><strong>Evidence rule:</strong> Require structured output with quoted evidence. If evidence is missing, route to a human. Treat model confidence scores (such as <code>0.93</code>) as hints calibrated against real outcomes, never as proof <span class="ev q">Quoted</span>.</p>
+        </div>
+
+        <div class="lab-card" aria-label="50 frozen test cases and CI eval gate">
+          <div class="lab-head">
+            <span class="lab-title">50 frozen test cases before building + CI eval gate <span class="ev q">Quoted</span></span>
+          </div>
+          <div class="case-bar" role="img" aria-label="50 frozen cases: 20 ordinary, 15 messy, 10 rare and costly, 5 no-answer">
+            <div class="case-seg-ord" title="20 ordinary"></div>
+            <div class="case-seg-mes" title="15 messy"></div>
+            <div class="case-seg-rar" title="10 rare and costly"></div>
+            <div class="case-seg-noa" title="5 no-answer (must escalate)"></div>
+          </div>
+          <div class="case-legend">
+            <span><i class="case-dot" style="background:var(--line-strong)"></i><strong>20</strong> ordinary</span>
+            <span><i class="case-dot" style="background:var(--accent)"></i><strong>15</strong> messy (bad scans, missing IDs)</span>
+            <span><i class="case-dot" style="background:var(--clay)"></i><strong>10</strong> rare &amp; costly (duplicates, bank changes)</span>
+            <span><i class="case-dot" style="background:var(--red)"></i><strong>5</strong> no-answer (must escalate to human)</span>
+          </div>
+          <p class="score-msg">Have <strong>two operators label all 50 separately</strong> before you build; wherever they disagree, the business rule is still unclear. Block every PR and model change in CI on four assertions: <code>wrong_writes == 0</code>, <code>accuracy &gt;= human_baseline</code>, all <code>5</code> no-answer cases escalated, and <code>cost_per_case &lt;= target</code> <span class="ev q">Quoted</span>.</p>
+        </div>
+
         <div class="try-card">
           <div class="try-top">
             <span class="try-label"><span class="try-dot" aria-hidden="true"></span>Try this in your own project: generate a testable spec and acceptance eval first</span>
@@ -936,10 +1115,10 @@ Flag any claim in my notes that is an unverified assumption rather than an obser
           <pre id="p4"><code>Before writing implementation code for the problem brief below, design a Spec &amp; Acceptance Eval suite.
 
 Deliver:
-1. Input/output contract (exact fields, types, and failure behavior when data is missing).
-2. Deterministic checks (5 to 8 fast automated assertions: schema, permissions, math, latency, side-effect boundaries).
-3. Rubric eval (binary pass/fail grading criteria for quality and edge cases, no vague 1-to-5 scales).
-4. Golden dataset template: 10 representative scenarios to collect from the customer (5 routine, 3 messy edge cases, 2 explicit "must refuse / escalate" traps).
+1. 5-step boundary: put Trigger, Context + PII masking, Gate (verify quoted evidence + math), and Write + log in code; keep the LLM to 1 of 5 steps (classify, extract, or draft).
+2. Strict JSON output schema requiring a quoted evidence field (missing evidence routes to a human; confidence treated only as a calibrated hint).
+3. 50-case frozen dataset plan labeled independently by 2 operators: 20 ordinary, 15 messy, 10 rare/costly, and 5 no-answer traps.
+4. CI eval gate assertions blocking every PR and model swap: wrong_writes == 0, accuracy >= human baseline, 5/5 no-answer escalations, and cost_per_case <= target.
 
 Do not write feature code until I approve these acceptance checks.
 
@@ -952,7 +1131,7 @@ Do not write feature code until I approve these acceptance checks.
           <summary><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>What the sources say</summary>
           <div class="in">
             <p><strong>METR (March 10, 2026):</strong> Maintainers reviewing agent PRs that passed SWE-bench tests rejected roughly half for subtle scope drift, missing edge-case handling, or maintainability issues <span class="ev q">Quoted</span>. Passing unit tests alone is not "good."</p>
-            <p><strong>Dataset sizing:</strong> Starting with 15 to 25 real customer cases (including explicit refusal traps) is a practical field starting point before investing in larger benchmark suites <span class="ev d">Derived</span>.</p>
+            <p><strong>Dataset sizing &amp; 20% model rule:</strong> Mark Ajzenstadt's practitioner manual recommends freezing 50 real cases (20 ordinary, 15 messy, 10 rare/costly, 5 no-answer) labeled separately by two operators and keeping the LLM to 1 of 5 steps with <code>wrong_writes == 0</code> in CI <span class="ev q">Quoted</span>. Smaller teams can start with 15 to 25 cases on a 48-hour slice and expand to 50 before shadow mode <span class="ev d">Derived</span>.</p>
           </div>
         </details>
       </section>
@@ -961,7 +1140,7 @@ Do not write feature code until I approve these acceptance checks.
       <section class="mod" id="m5">
         <div class="tick" aria-hidden="true"></div>
         <h2>5. Fast prototypes, honest checks</h2>
-        <p class="why">Forward Deployed Engineers earn trust by showing working software in <strong>48 hours</strong> instead of a slide deck in six weeks. The danger is letting a customer mistake a 48-hour demo for a production system. Separate every deployment into three explicit <strong>graduation gates</strong>: Demo (proves the workflow), Pilot (runs on real customer data with guardrails), and Production (monitored, rollback-safe, and supportable).</p>
+        <p class="why">Showing working software in <strong>48 hours</strong> earns trust, but demos fail on the four layers nobody demos: Audit, Access, Model gateway, and Runtime. Graduate every enterprise workflow through explicit gates: 48-hour Demo, <strong>2-week Shadow Mode</strong> with hard brakes in code, and Production with user-level On-Behalf-Of (OBO) access and auditor-ready logs <span class="ev q">Quoted</span>.</p>
 
         <div class="diagram-card" id="diag5">
           <div class="diagram-bar">
@@ -1005,16 +1184,85 @@ Do not write feature code until I approve these acceptance checks.
         <div class="tbl-wrap">
           <table>
             <thead>
-              <tr><th>Requirement</th><th>48-Hour Demo</th><th>Supervised Pilot</th><th>Production Deployment</th></tr>
+              <tr><th>Requirement</th><th>48-Hour Demo</th><th>2-Week Shadow Mode</th><th>Production Deployment</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Data &amp; permissions</strong></td><td>Sanitized sample records; read-only</td><td>Scoped real data; least-privilege token</td><td>Full SSO/RBAC, audit logs, data-retention rules</td></tr>
-              <tr><td><strong>Write actions</strong></td><td>Simulated or mocked only</td><td>Drafts for human approval; instant kill switch</td><td>Automated only where evals prove &gt;threshold safety</td></tr>
+              <tr><td><strong>Data &amp; permissions</strong></td><td>Sanitized sample records; read-only</td><td>User-level OBO (Entra ID / Okta); never a shared admin token</td><td>OBO for humans, dedicated read-only ID + named owner for night jobs</td></tr>
+              <tr><td><strong>Write actions</strong></td><td>Simulated or mocked only</td><td><code>DRY_RUN = True</code>; logs decisions alongside live human work</td><td>Graduated autonomy enforced in code; <code>DRY_RUN</code> off only via reviewed PR</td></tr>
               <tr><td><strong>Verification</strong></td><td>Walkthrough on 3 real customer examples</td><td>Automated deterministic checks + 15–25 case rubric</td><td>CI regression gate + live drift and error alerts</td></tr>
               <tr><td><strong>Failure plan</strong></td><td>Re-run locally during call</td><td>Revert to operator's prior manual workflow in 1 click</td><td>Documented rollback, on-call owner, cost ceiling</td></tr>
               <tr><td><strong>Exit question</strong></td><td>"Is this worth piloting next week?"</td><td>"Did operators actually stop using the old workaround?"</td><td>"Can another engineer support this while I am away?"</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>4-layer stack (before first real user) <span class="ev q">Quoted</span></th><th>Example tools</th><th>Chaos test (break on purpose)</th><th>Passes only if</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Audit</strong> (what happened and why)</td><td>Langfuse, Splunk (send where Security already looks)</td><td>Query a decision from last week</td><td>One query returns model version, prompt hash, user, and approver</td></tr>
+              <tr><td><strong>Access</strong> (who may do what)</td><td>Entra ID or Okta (OBO) + MCP registry</td><td>Disable a user account mid-day</td><td>Agent access for that user ends immediately</td></tr>
+              <tr><td><strong>Model</strong> (one door to every model)</td><td>LiteLLM or Bedrock with hard daily budget cap</td><td>Block the primary model provider</td><td>Fallback model steps in cleanly without code edits</td></tr>
+              <tr><td><strong>Runtime</strong> (isolation &amp; durable resume)</td><td>gVisor isolation + Temporal workflows</td><td>Kill the job mid-write</td><td>Resumes with idempotency key and zero double writes</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>2-week Shadow Mode diff (include busy / month-end days) <span class="ev q">Quoted</span></th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Agent is wrong</strong> (do not average away rare fraud misses)</td><td>Add the exact case to the frozen test set</td></tr>
+              <tr><td><strong>Human operator is wrong</strong></td><td>Show the team lead why without blaming the operator</td></tr>
+              <tr><td><strong>Both answers are fine</strong></td><td>Write down the newly discovered rule</td></tr>
+              <tr><td><strong>Agent is unsure</strong></td><td>Good: route cleanly to a human approver</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab-card" id="prodSpecTabs">
+          <div class="lab-head">
+            <span class="lab-title">Production Harness Inspector: inspect the three code &amp; audit artifacts <span class="ev q">Quoted</span></span>
+          </div>
+          <div class="spec-tabs" role="tablist" aria-label="Production harness artifacts">
+            <button class="spec-tab" type="button" role="tab" aria-selected="true" aria-controls="specP1" id="specT1">1. Brakes in code</button>
+            <button class="spec-tab" type="button" role="tab" aria-selected="false" aria-controls="specP2" id="specT2">2. OBO &amp; MCP Registry</button>
+            <button class="spec-tab" type="button" role="tab" aria-selected="false" aria-controls="specP3" id="specT3">3. Audit Log &amp; Week 2 Board</button>
+          </div>
+          <div class="spec-panel" id="specP1" role="tabpanel" aria-labelledby="specT1">
+            <p><strong>Ship brakes before live writes.</strong> Keep <code>DRY_RUN = True</code> until the owner turns it off in a reviewed PR, cap steps and hourly writes, and run a timed drill on <code>STOP_ALL</code>.</p>
+            <pre><code>DRY_RUN = True                 # Disabled only via reviewed PR
+MAX_STEPS = 12                 # Stops runaway tool loops
+MAX_WRITES_PER_HOUR = 40       # Pages owner if exceeded
+STOP_ALL = flag("agents.stop") # Timed kill switch tested before go-live</code></pre>
+          </div>
+          <div class="spec-panel" id="specP2" role="tabpanel" aria-labelledby="specT2" hidden>
+            <p><strong>Enforce graduated autonomy in code, not prompts:</strong> "A line in the prompt is a request. A missing permission is a limit." Pass user identity via Entra ID / Okta On-Behalf-Of (OBO); give unattended night jobs their own read-only identity and named owner.</p>
+            <pre><code>tool: erp.invoice.release
+owner: ap-platform
+access: write            # Start read-only; writes unlock after shadow run
+approval: required       # Blocked -> With approval -> Alone (in code)
+max_per_run: 20
+dry_run: true</code></pre>
+          </div>
+          <div class="spec-panel" id="specP3" role="tabpanel" aria-labelledby="specT3" hidden>
+            <p><strong>One query answers any decision 6 months later.</strong> Mask PII before logging and pin exact model versions (never <code>latest</code>). Meet the Review Board in <strong>Week 2</strong> (not Week 10) with 4 items: <strong>Data map</strong>, <strong>Access list</strong>, <strong>Shadow run results (errors included)</strong>, and <strong>Rollback plan</strong>.</p>
+            <pre><code>{
+  "decision_id": "inv-4821-07",
+  "on_behalf_of": "m.ortiz",
+  "model": "invoice-reader@2027-01-14",
+  "prompt_hash": "9f2c41",
+  "inputs": ["po-2210", "email-3"],
+  "tools": ["erp.invoice.read"],
+  "result": "price_change",
+  "approved_by": "j.lind"
+}</code></pre>
+          </div>
+          <p class="illus-note">Code snippets and sample IDs are practitioner manual examples: illustrative, not measurements <span class="ev d">Derived</span>.</p>
         </div>
 
         <div class="try-card">
@@ -1030,7 +1278,7 @@ Do not write feature code until I approve these acceptance checks.
 Produce:
 1. Thin vertical slice: the smallest end-to-end flow a customer operator can click through in 48 hours.
 2. Explicit shortcuts allowed for Demo ONLY (e.g., mocked write endpoint, single-tenant local auth, static sample dataset) labeled clearly so we never ship them accidentally.
-3. Pilot graduation checklist: the 5 exact checks required before real customer users touch it (permissions, eval pass rate, logging, kill switch, fallback).
+3. 2-Week Shadow & Production checklist: 4-layer stack (Audit, OBO Access + MCP registry, Model gateway w/ daily budget cap, Runtime w/ idempotency), code brakes (DRY_RUN, MAX_STEPS, MAX_WRITES_PER_HOUR, timed STOP_ALL), 3 chaos tests, auditor decision log schema, and Week 2 Review Board pack (Data map, Access list, Shadow results w/ errors, Rollback plan).
 4. A 3-sentence expectation-setting message I can send the customer sponsor explaining what the 48-hour build proves and what it intentionally leaves out.
 
 [PASTE SPEC &amp; EVAL SUMMARY HERE]</code></pre>
@@ -1198,6 +1446,21 @@ Output a 1-page Field-to-Core RFC: recommendation, score breakdown, exact interf
           </table>
         </div>
 
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>90-day enterprise rollout &amp; handover <span class="ev q">Quoted</span></th><th>Exit gate before moving on</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Days 1 to 15</strong> (Discovery &amp; baseline)</td><td>Stakeholders sign the baseline metric and all 50 test cases are frozen; Review Board meets in Week 2</td></tr>
+              <tr><td><strong>Days 16 to 45</strong> (Build &amp; checks)</td><td>4-layer stack, OBO access, brakes, and CI eval gate pass inside the customer's own cloud</td></tr>
+              <tr><td><strong>Days 46 to 75</strong> (Shadow &amp; board sign-off)</td><td>2 weeks of shadow data (including busy / month-end days) and Review Board approval</td></tr>
+              <tr><td><strong>Days 76 to 90</strong> (Approved writes &amp; handover)</td><td>Live writes with approval, Day-90 scorecard measured on the same ruler (misses shown too), and internal team runs it</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lane-note"><strong>Field rule:</strong> If a milestone slips, <strong>cut scope and keep the date</strong> (one supplier group is still a real launch), and always show misses on the Day-90 scorecard so leadership trusts the rest of the numbers <span class="ev q">Quoted</span>.</p>
+
         <div class="try-card">
           <div class="try-top">
             <span class="try-label"><span class="try-dot" aria-hidden="true"></span>Try this in your own project: run a 30-minute weekly FDE pod cadence &amp; roadmap brief</span>
@@ -1211,9 +1474,10 @@ Output a 1-page Field-to-Core RFC: recommendation, score breakdown, exact interf
 ## 1. Account Pulse (1 line per active deployment)
 - Account | Stage (Demo / Pilot / Prod) | Target metric delta | Top blocker | Support risk (Green/Yellow/Red)
 
-## 2. Gate Reviews This Week
-- Which prototypes are asking to move from Demo -&gt; Pilot or Pilot -&gt; Prod?
-- Are eval pass rate, permissions, and rollback verified? (Yes/No + link)
+## 2. 90-Day Milestone &amp; Gate Reviews
+- Current 90-day phase (Days 1-15 Baseline / 16-45 Build / 46-75 Shadow + Board / 76-90 Writes + Handover):
+- If slipping, what scope are we cutting to keep the date?
+- Are 50 frozen cases, OBO access, chaos tests, and Day-90 scorecard (misses included) verified? (Yes/No + link)
 
 ## 3. Cross-Account Patterns (Feed to Core Product)
 - Pattern spotted in 2+ accounts: [name]
@@ -1288,6 +1552,20 @@ Output a 1-page Field-to-Core RFC: recommendation, score breakdown, exact interf
           </table>
         </div>
 
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Hiring &amp; testing FDEs: Paid 3-hour broken-agent test <span class="ev q">Quoted</span></th><th>What strong candidates do</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Planted fault 1: Shared admin token</strong></td><td>Ask whose access the agent uses and replace it with user-level OBO</td></tr>
+              <tr><td><strong>Planted fault 2: Missing idempotency key on a write</strong></td><td>Spot the double-write / double-payment risk on API timeout or retry</td></tr>
+              <tr><td><strong>Planted fault 3: Answers leaked in the prompt</strong></td><td>Distrust the perfect eval score and audit the test harness</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lane-note"><strong>Hiring &amp; seating rule:</strong> Skip algorithm puzzles and <strong>pay candidates for the 3-hour test</strong>. Once hired, report them to engineering while seating them with the business, with one operator for half the week and one named security contact <span class="ev q">Quoted</span>.</p>
+
         <div class="try-card">
           <div class="try-top">
             <span class="try-label"><span class="try-dot" aria-hidden="true"></span>Try this in your own project: build a 30-60-90 onboarding plan for a junior FDE</span>
@@ -1306,7 +1584,7 @@ Context:
 Structure each 30-day block with:
 1. Concrete artifacts they must ship (problem briefs, eval datasets, 48-hour slice, pilot review)
 2. Guardrails so they never touch production writes unsupervised too early
-3. Verification checkpoint: 3 live questions their mentor asks to confirm genuine judgment (not blind AI copy-pasting)
+3. Verification checkpoint: a paid 3-hour broken-agent drill (planted shared admin token, missing idempotency key on write, and answers leaked in prompt) plus 3 live mentor questions
 4. One observable graduation milestone to move to the next block.</code></pre>
           <p class="try-watch"><strong>What to watch for:</strong> Giving a junior engineer ownership of the customer eval suite in Month 1 teaches domain judgment, data hygiene, and failure modes far faster than fixing backlog typos ever did.</p>
         </div>
@@ -1328,15 +1606,17 @@ Structure each 30-day block with:
 
         <div class="gate-head">
           <strong>Ship-gate checklist</strong>
-          <span class="num" id="gateCount">0 / 8 done</span>
+          <span class="num" id="gateCount">0 / 10 done</span>
         </div>
 
         <div class="gate-list">
           <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Audit your real bottleneck:</strong> classify your last 10 shipped items to see whether ambiguity, review wait, or adoption is the actual stall.</span></label>
-          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Clarify role boundaries:</strong> confirm whether your mandate includes production code ownership and a path to fold patterns back into core.</span></label>
-          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Observe before coding:</strong> watch 3 real operator runs, record the baseline time or error cost, and name the data/auth owner in a 1-page brief.</span></label>
-          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Write acceptance checks first:</strong> pair deterministic assertions with a binary pass/fail rubric over 15 to 25 real customer examples.</span></label>
-          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Name Demo vs. Pilot vs. Prod gates:</strong> document Demo shortcuts in writing and require least-privilege auth, logs, and a kill switch before Pilot.</span></label>
+          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Own all three FDE lanes:</strong> confirm you own Discovery (unwritten rules), Harness (code, access, limits), and Ownership (security review through handover).</span></label>
+          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Shadow and score before coding:</strong> observe operators for 2 days, ask the 4 discovery questions, and score the workflow on the 20-point scorecard (skip if &lt;12).</span></label>
+          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Keep the model to 20% and freeze 50 cases:</strong> put Trigger, Context/PII mask, Evidence Gate, and Write in code, freeze 50 dual-labeled cases (20/15/10/5), and block CI on <code>wrong_writes == 0</code>.</span></label>
+          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Ship the 4-layer stack, OBO, and brakes first:</strong> put Audit, Entra/Okta OBO + MCP registry, Model gateway w/ budget cap, and Runtime w/ idempotency in place, run all 3 chaos tests, and keep <code>DRY_RUN = True</code> with a timed <code>STOP_ALL</code>.</span></label>
+          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Run 2-week shadow mode &amp; Week 2 Review Board:</strong> log auditor-ready decisions (pinned model, prompt hash, PII masked), include busy/month-end days, and bring the 4-item pack to the Review Board in Week 2.</span></label>
+          <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Commit to a 90-day handover &amp; honest hiring bar:</strong> cut scope to keep the Day-90 date (showing misses on the scorecard) and evaluate new FDEs with a paid 3-hour broken-agent test.</span></label>
           <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Close the Field Loop:</strong> score every proven prototype on the Keep Custom / Configurable / Fold to Core / Decline rubric with an explicit sunset date.</span></label>
           <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Run a weekly pod cadence:</strong> if you lead FDEs, review gate readiness, cross-account patterns, and the list of requests you said "no" to each week.</span></label>
           <label class="chk"><input type="checkbox" class="gate-chk"><span><strong>Protect the junior ladder:</strong> onboard early-career engineers through shadowed discovery and owned eval datasets, not isolated boilerplate tickets.</span></label>
@@ -1372,6 +1652,7 @@ Structure each 30-day block with:
           <li><a href="https://digitaleconomy.stanford.edu/app/uploads/2025/12/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener noreferrer">Stanford Digital Economy: Canaries in the Coal Mine (Nov 2025)</a></li>
           <li><a href="https://techcrunch.com/2026/02/12/ibm-will-hire-your-entry-level-talent-in-the-age-of-ai/" target="_blank" rel="noopener noreferrer">TechCrunch: IBM tripling US entry-level hiring into customer-facing roles (Feb 2026)</a></li>
           <li><a href="https://ai.engineer/talks/kspZP5BgkEU-ai-writes-code-so-whats-left-engineers" target="_blank" rel="noopener noreferrer">Laurie Voss (AI Engineer, Oct 2026): AI Writes the Code. So What's Left for Engineers?</a></li>
+          <li><a href="https://x.com/mardehaym/status/2136376208782950636" target="_blank" rel="noopener noreferrer">Mark Ajzenstadt (@mardehaym / Limestone Digital): How to become an Enterprise AI FDE in 2027 (practitioner field manual, Dec 2026)</a></li>
         </ul>
       </div>
     </details>
@@ -1379,9 +1660,9 @@ Structure each 30-day block with:
 </div>
 
 <footer>
-  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Palantir, OpenAI, Anthropic, AWS, GitHub, IBM, LinearB, Indeed, Levels.fyi, FDE Council, Stanford Digital Economy, NBER, METR, or the speakers linked in this workshop. Product and company names belong to their owners.</p>
+  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Palantir, OpenAI, Anthropic, AWS, GitHub, IBM, LinearB, Indeed, Levels.fyi, FDE Council, Stanford Digital Economy, NBER, METR, Limestone Digital, Langfuse, Splunk, Microsoft, Okta, LiteLLM, Temporal, or the speakers and authors linked in this workshop. Product and company names belong to their owners.</p>
   <p>Every playbook and prompt on this page runs in your own tools with zero API key entered here. If you paste these prompts into a hosted model, follow your provider's terms: <a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener noreferrer">OpenAI Usage Policies</a> · <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic Usage Policy</a> · <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies" target="_blank" rel="noopener noreferrer">GitHub Acceptable Use Policies</a>.</p>
-  <p>Sources verified Dec 19, 2026. Hiring markets, compensation medians, and AI review tooling move quickly; re-check live primary sources before locking compensation bands or org policy.</p>
+  <p>Sources verified Dec 25, 2026. Hiring markets, compensation medians, and AI review tooling move quickly; re-check live primary sources before locking compensation bands or org policy.</p>
   <p><a href="../">All workshops</a> · <a href="../evals-workshop/">Evals workshop</a> · <a href="../zero-trust-agents-workshop/">Zero trust workshop</a> · <a href="../privacy/">Privacy</a> (cookie-free analytics; nothing you click or copy is sent as free text).</p>
 </footer>
 
@@ -1641,6 +1922,8 @@ Structure each 30-day block with:
       id: 'm2',
       title: '2 · The roles, plainly',
       tips: [
+        'Own all 3 lanes (Discovery, Harness, Ownership) or you only ship a demo.',
+        'Enterprise FDEs rarely train models; prompt tweaks are a small part of the week.',
         'Always ask who an FDE reports to: reporting into Engineering with core repo access signals real product leverage.',
         'Check whether comp is tied to quota (Solutions Engineer) or customer deployment and product impact (FDE).',
         'Use the Job-Posting Decoder prompt before spending five rounds interviewing for a relabeled support role.'
@@ -1648,7 +1931,8 @@ Structure each 30-day block with:
       refs: [
         { t: 'Palantir: Dev versus Delta (original FDE split)', u: 'https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87' },
         { t: 'Economic Times / Indeed & FT: >800% FDE growth in 2025', u: 'https://m.economictimes.com/magazines/panache/what-are-the-hottest-jobs-within-ai-hiring-up-800-this-year/amp_articleshow/125036908.cms' },
-        { t: 'FDE Council: Base comp (~$185K-$200K) research', u: 'https://www.fdecouncil.com/research/' }
+        { t: 'FDE Council: Base comp (~$185K-$200K) research', u: 'https://www.fdecouncil.com/research/' },
+        { t: 'Mark Ajzenstadt: Enterprise AI FDE Manual (2027)', u: 'https://x.com/mardehaym/status/2136376208782950636' }
       ],
       terms: [
         { k: 'Delta engineer', v: 'Palantir original term for an embedded engineer solving one customer problem with many capabilities.' },
@@ -1659,13 +1943,16 @@ Structure each 30-day block with:
       id: 'm3',
       title: '3 · Customer discovery',
       tips: [
+        'Shadow operators for 2 days and listen for "it depends" to uncover unwritten rules.',
+        'Use the 20-point Workflow Scorecard and skip anything below 12.',
         'Watch the operator share their screen doing the real task today; never rely solely on a manager summary.',
         'Ask to see the spreadsheet, email thread, or manual checklist they actually used last Friday.',
         'Identify the data, security, and sign-off owners in week one before writing a single integration.'
       ],
       refs: [
         { t: 'Palantir: Dev versus Delta', u: 'https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87' },
-        { t: 'Laurie Voss (AI Engineer): Product Engineer craft', u: 'https://ai.engineer/talks/kspZP5BgkEU-ai-writes-code-so-whats-left-engineers' }
+        { t: 'Laurie Voss (AI Engineer): Product Engineer craft', u: 'https://ai.engineer/talks/kspZP5BgkEU-ai-writes-code-so-whats-left-engineers' },
+        { t: 'Mark Ajzenstadt: Enterprise AI FDE Manual (2027)', u: 'https://x.com/mardehaym/status/2136376208782950636' }
       ],
       terms: [
         { k: 'Workflow observation', v: 'Watching a real user complete live work to measure baseline time, errors, and hidden workarounds.' },
@@ -1676,13 +1963,16 @@ Structure each 30-day block with:
       id: 'm4',
       title: '4 · Specs & defining "good"',
       tips: [
+        'Keep the model to 1 of 5 steps; keep routing, permissions, math, and writes in code.',
+        'Freeze 50 dual-labeled test cases (20/15/10/5) before coding and enforce wrong_writes == 0 in CI.',
         'Collect 15 to 25 real customer examples up front, including at least 2 explicit "must refuse or escalate" traps.',
         'Use deterministic code checks for schemas, permissions, and math; save rubric grading for nuance.',
         'Prefer binary pass/fail rubric items over 1-to-5 scores so two reviewers reach the same verdict.'
       ],
       refs: [
         { t: 'METR: Test-passing PRs rejected by maintainers', u: 'https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/' },
-        { t: 'LinearB: 32.7% AI PR acceptance rate', u: 'https://linearb.io/resources/ai-code-review-bottleneck' }
+        { t: 'LinearB: 32.7% AI PR acceptance rate', u: 'https://linearb.io/resources/ai-code-review-bottleneck' },
+        { t: 'Mark Ajzenstadt: Enterprise AI FDE Manual (2027)', u: 'https://x.com/mardehaym/status/2136376208782950636' }
       ],
       terms: [
         { k: 'Deterministic check', v: 'An automated pass/fail assertion with one exact right answer (JSON schema, tenant ACL, arithmetic, latency).' },
@@ -1693,15 +1983,21 @@ Structure each 30-day block with:
       id: 'm5',
       title: '5 · Fast prototypes & gates',
       tips: [
+        'Put all 4 layers (Audit, Access, Model gateway, Runtime) in place and chaos-test 3 failures before user #1.',
+        'Use user-level OBO (never a shared admin token), DRY_RUN = True, and a timed STOP_ALL kill switch.',
+        'Meet the Review Board in Week 2 (not Week 10) with Data map, Access list, Shadow results, and Rollback.',
         'Put Demo shortcuts in writing before the customer sees the screen so nobody pushes a mock straight to prod.',
         'Never enable automated production writes until a supervised Pilot proves operators trust the drafts.',
         'Require a 1-click fallback to the old manual workflow during every Pilot.'
       ],
       refs: [
         { t: 'Palantir: Dev versus Delta', u: 'https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87' },
-        { t: 'METR: Reliability gap in test-passing builds', u: 'https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/' }
+        { t: 'METR: Reliability gap in test-passing builds', u: 'https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/' },
+        { t: 'Mark Ajzenstadt: Enterprise AI FDE Manual (2027)', u: 'https://x.com/mardehaym/status/2136376208782950636' }
       ],
       terms: [
+        { k: 'On-Behalf-Of (OBO)', v: 'Swapping the signed-in user token (via Entra ID or Okta) so the agent only reaches what that user can reach.' },
+        { k: 'Shadow mode', v: 'Running the agent on live work for 2 weeks in DRY_RUN to diff decisions against human operators before allowing writes.' },
         { k: 'Vertical slice', v: 'The thinnest end-to-end working flow a real user can click through to validate value in 48 hours.' },
         { k: 'Graduation gate', v: 'Explicit security, eval, and rollback criteria required before advancing from Demo to Pilot or Production.' }
       ]
@@ -1727,13 +2023,16 @@ Structure each 30-day block with:
       id: 'm7',
       title: '7 · FDE to FDE Manager',
       tips: [
+        'Run a 90-day rollout (1-15 baseline, 16-45 build, 46-75 shadow + board, 76-90 writes + handover).',
+        'Cut scope to keep the Day-90 date, and show misses on the Day-90 scorecard.',
         'Track "requests we said no to" every week; an empty list means your pods are absorbing unbounded scope.',
         'Synthesize patterns across 2+ accounts before pitching core product leadership on roadmap changes.',
         'Protect FDEs from travel and fire-drill burnout with explicit Pilot-to-Support handoff boundaries.'
       ],
       refs: [
         { t: 'OpenAI Careers: FDE Manager role', u: 'https://openai.com/careers/forward-deployed-engineering-manager-financial-services-new-york-city/' },
-        { t: 'AWS Jobs: Forward Deployment Engineering Manager', u: 'https://amazon.jobs/en/jobs/10613620/forward-deployment-engineering-manager-fde' }
+        { t: 'AWS Jobs: Forward Deployment Engineering Manager', u: 'https://amazon.jobs/en/jobs/10613620/forward-deployment-engineering-manager-fde' },
+        { t: 'Mark Ajzenstadt: Enterprise AI FDE Manual (2027)', u: 'https://x.com/mardehaym/status/2136376208782950636' }
       ],
       terms: [
         { k: 'FDEM', v: 'Forward Deployed Engineering Manager: leads 5 to 15 FDEs across customer pods, owning quality, hiring, and core product feedback.' },
@@ -1744,13 +2043,16 @@ Structure each 30-day block with:
       id: 'm8',
       title: '8 · Growing the next FDEs',
       tips: [
+        'Test FDE hires with a paid 3-hour broken-agent task: shared admin token, missing idempotency key, answers in prompt.',
+        'Seat FDEs with the business (reporting to engineering) with 1 operator half-week and 1 named security contact.',
         'Have junior FDEs own the customer eval dataset in Month 1 so they learn real edge cases immediately.',
         'Critique problem framing and rollback plans in review, not just code style.',
         'Treat the Stanford 22-25 employment dip honestly: it is a real employment count, not proven single-cause.'
       ],
       refs: [
         { t: 'Stanford Digital Economy: Canaries in the Coal Mine', u: 'https://digitaleconomy.stanford.edu/app/uploads/2025/12/CanariesintheCoalMine_Nov25.pdf' },
-        { t: 'TechCrunch: IBM tripling US entry-level hiring', u: 'https://techcrunch.com/2026/02/12/ibm-will-hire-your-entry-level-talent-in-the-age-of-ai/' }
+        { t: 'TechCrunch: IBM tripling US entry-level hiring', u: 'https://techcrunch.com/2026/02/12/ibm-will-hire-your-entry-level-talent-in-the-age-of-ai/' },
+        { t: 'Mark Ajzenstadt: Enterprise AI FDE Manual (2027)', u: 'https://x.com/mardehaym/status/2136376208782950636' }
       ],
       terms: [
         { k: 'Guided apprenticeship', v: 'Structured 90-day progression from shadowed discovery to owned evals, co-piloted prototypes, and scoped pilots.' },
@@ -1768,7 +2070,8 @@ Structure each 30-day block with:
       refs: [
         { t: 'Palantir: Dev versus Delta', u: 'https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87' },
         { t: 'NBER w35275: Autonomous coding agents', u: 'https://www.nber.org/papers/w35275' },
-        { t: 'OpenAI Careers: FDE Manager', u: 'https://openai.com/careers/forward-deployed-engineering-manager-financial-services-new-york-city/' }
+        { t: 'OpenAI Careers: FDE Manager', u: 'https://openai.com/careers/forward-deployed-engineering-manager-financial-services-new-york-city/' },
+        { t: 'Mark Ajzenstadt: Enterprise AI FDE Manual (2027)', u: 'https://x.com/mardehaym/status/2136376208782950636' }
       ],
       terms: [
         { k: 'Ship-gate checklist', v: 'A practical pre-flight of real actions replacing quizzes so learning transfers directly to live work.' },
@@ -1793,6 +2096,57 @@ Structure each 30-day block with:
   }
   var reduceRail = false;
   try { reduceRail = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+  /* ---- Interactive 20-Point Workflow Scorecard (#m3) ---- */
+  var wfSliders = $$('[data-wf-slider]');
+  var wfTotal = $('#wfTotal');
+  var wfBadge = $('#wfBadge');
+  var wfMsg = $('#wfMsg');
+  function updateWorkflowScore() {
+    if (!wfSliders.length || !wfTotal || !wfBadge || !wfMsg) return;
+    var vals = wfSliders.map(function (el) {
+      var v = parseInt(el.value, 10) || 1;
+      var out = $('#' + el.id + 'Val');
+      if (out) out.textContent = String(v);
+      return v;
+    });
+    var sum = vals.reduce(function (a, b) { return a + b; }, 0);
+    var checkScore = vals[1] || 1;
+    wfTotal.textContent = sum + ' / 20';
+    if (sum >= 12 && checkScore >= 3) {
+      wfBadge.textContent = 'Build first (>= 12)';
+      wfBadge.className = 'score-badge go';
+      wfMsg.innerHTML = '<strong>Verdict:</strong> Strong first workflow (' + sum + '/20). Daily volume and code-verifiable checks give you a clean path to sign-off.';
+    } else if (sum >= 12 && checkScore < 3) {
+      wfBadge.textContent = 'Checkability risk (' + sum + '/20)';
+      wfBadge.className = 'score-badge skip';
+      wfMsg.innerHTML = '<strong>Verdict:</strong> Total is ' + sum + '/20, but "Can code check it?" is only ' + checkScore + '/5. If nobody can check the answer in code, nobody will sign it off.';
+    } else {
+      wfBadge.textContent = 'Skip for now (< 12)';
+      wfBadge.className = 'score-badge skip';
+      wfMsg.innerHTML = '<strong>Verdict:</strong> Leave this workflow for later (' + sum + '/20). Tell the owner which constraint (volume, code-checkability, single system, or reversibility) must change first.';
+    }
+  }
+  wfSliders.forEach(function (el) { el.addEventListener('input', updateWorkflowScore); });
+  $$('[data-wf-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var parts = String(btn.getAttribute('data-wf-preset') || '').split(',');
+      wfSliders.forEach(function (el, idx) { if (parts[idx]) el.value = parts[idx]; });
+      updateWorkflowScore();
+    });
+  });
+  updateWorkflowScore();
+
+  /* ---- Interactive Production Harness Inspector Tabs (#m5) ---- */
+  var specTabs = $$('#prodSpecTabs [role="tab"]');
+  var specPanels = $$('#prodSpecTabs [role="tabpanel"]');
+  specTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var targetId = tab.getAttribute('aria-controls');
+      specTabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+      specPanels.forEach(function (p) { p.hidden = p.id !== targetId; });
+    });
+  });
 
   /* ---- Scroll-spy + Progress + Reveal ---- */
   var mods = $$('.mod');
