@@ -1,0 +1,2812 @@
+<!doctype html>
+<html lang="en" data-palette="tide" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste</title>
+<meta name="description" content="Build Layer 1 of an AI-agent content factory: score viral outliers against each creator's baseline, triage posts yes or no with one-sentence reasons into corpus.jsonl, and rank fresh candidates against your growing taste file. Independent project by Kevin Phillips.">
+<meta name="author" content="Kevin Phillips">
+<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/content-discovery-loop-workshop/">
+<meta property="og:title" content="Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste">
+<meta property="og:description" content="Hands-on Field Guide workshop on Layer 1 of an AI-agent content factory: outlier scoring, yes/no triage into corpus.jsonl, corpus-aware ranking, pluggable connectors, and the 4-layer map.">
+<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/content-discovery-loop-workshop/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste">
+<meta name="twitter:description" content="Score viral outliers, build a real corpus.jsonl taste file, and run corpus-aware ranking in demo mode or live via OpenRouter.">
+<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste",
+  "description": "An interactive Field Guide workshop on building Layer 1 of an AI-agent content factory: creator-baseline outlier scoring, yes/no plus one-sentence reason triage into corpus.jsonl, corpus-aware ranking, pluggable social-data connectors, and a 4-layer factory map.",
+  "url": "https://www.kpphillips.com/ai-workshops/content-discovery-loop-workshop/",
+  "author": { "@type": "Person", "name": "Kevin Phillips" },
+  "educationalLevel": "Beginner to Intermediate",
+  "learningResourceType": "Interactive workshop",
+  "isAccessibleForFree": true
+}
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1e1f8f28-e5be-4248-a060-d36f6c30d2c1"></script>
+<script>
+/* Analytics events (Umami, cookie-free). Calls are guarded so the page runs with the script blocked.
+   Properties are fixed slugs and ids only: never typed text, keys, prompts, or outputs.
+   module {workshop, module}  copy_prompt {workshop, prompt}  lab_run {workshop, lab}
+   carousel_slide {workshop, slide}  connect_click {workshop}  connected {workshop}
+   gate_item {workshop, item}  gate_done {workshop}  ref_click {workshop, domain} */
+window.wsTrack=(function(){
+  var WS='content-discovery-loop-workshop',q=[],ready=false,seen={};
+  function send(n,p){try{var u=window.umami;if(u&&typeof u.track==='function')u.track(n,p);}catch(e){}}
+  function t(n,p){p=p||{};p.workshop=WS;if(ready)send(n,p);else q.push([n,p]);}
+  document.addEventListener('DOMContentLoaded',function(){ready=true;q.splice(0).forEach(function(a){send(a[0],a[1]);});});
+  t.once=function(n,k,p){var id=n+':'+k;if(seen[id])return;seen[id]=1;t(n,p);};
+  t.module=function(m){t.once('module',m,{module:m});};
+  t.gate=function(sel,on){var done=false;document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest(sel);if(!el||!on(el))return;
+    var all=[].slice.call(document.querySelectorAll(sel));
+    t.once('gate_item',all.indexOf(el),{item:all.indexOf(el)+1});
+    if(!done&&all.every(on)){done=true;t('gate_done');}
+  });};
+  function ref(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||!/^https?:/.test(a.href))return;
+    var h=a.hostname.replace(/^www\./,'');
+    if(h===location.hostname.replace(/^www\./,''))return;
+    t('ref_click',{domain:h});
+  }
+  document.addEventListener('click',ref);
+  document.addEventListener('auxclick',function(e){if(e.button===1)ref(e);});
+  return t;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --f-display:"Fraunces",Georgia,serif;
+  --f-body:"Public Sans",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  --spring:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+}
+html[data-palette="tide"]{--bg:#0b151e;--surface:#11202d;--surface-2:#172b3b;--ink:#e9f1f7;--ink-soft:#b7cad9;--ink-faint:#8da8bd;--line:#263c4f;--line-strong:#587892;--accent:#5bc8e8;--accent-ink:#071822;--green:#65d49c;--clay:#f0bf65;--red:#f48884;--alt:#c2a4ff}
+html[data-palette="tide"][data-theme="light"]{--bg:#f3f6f8;--surface:#ffffff;--surface-2:#e8eef2;--ink:#0e1d29;--ink-soft:#34495a;--ink-faint:#4e6376;--line:#cfd9e1;--line-strong:#6c7b88;--accent:#0a6583;--accent-ink:#ffffff;--green:#136b45;--clay:#835406;--red:#ad2a22;--alt:#5a3eae}
+html[data-palette="ember"]{--bg:#17110c;--surface:#211811;--surface-2:#2c2118;--ink:#f3ebe3;--ink-soft:#d0c2b4;--ink-faint:#ad9e8f;--line:#3b2d21;--line-strong:#896f58;--accent:#f0a34a;--accent-ink:#1c1005;--green:#72d39b;--clay:#ebc56e;--red:#f38c7d;--alt:#a3bbf2}
+html[data-palette="ember"][data-theme="light"]{--bg:#faf5ef;--surface:#ffffff;--surface-2:#f1e8dd;--ink:#24170c;--ink-soft:#4d3b2b;--ink-faint:#67533f;--line:#e2d4c3;--line-strong:#806f5d;--accent:#94490a;--accent-ink:#ffffff;--green:#1d6a42;--clay:#7a5500;--red:#aa2b20;--alt:#3a51a4}
+html[data-palette="iris"]{--bg:#120f1e;--surface:#1a1629;--surface-2:#231e36;--ink:#ece8f7;--ink-soft:#c5bedc;--ink-faint:#a39bbd;--line:#322b4b;--line-strong:#776ba5;--accent:#b99eff;--accent-ink:#150d2b;--green:#72d6a3;--clay:#e8c070;--red:#f39191;--alt:#82cbea}
+html[data-palette="iris"][data-theme="light"]{--bg:#f6f5fb;--surface:#ffffff;--surface-2:#ece9f6;--ink:#1a1530;--ink-soft:#433b63;--ink-faint:#5a537c;--line:#d9d4eb;--line-strong:#797193;--accent:#5732c4;--accent-ink:#ffffff;--green:#18693f;--clay:#785300;--red:#a8262a;--alt:#0a5f7a}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{color-scheme:dark;scroll-behavior:smooth;scrollbar-color:var(--line-strong) var(--bg)}
+html[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.68 var(--f-body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea,select{caret-color:var(--accent)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;border:2px solid var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-0.02em;line-height:1.16;margin:0 0 .7rem;color:var(--ink)}
+h1{font-size:clamp(1.85rem,3.3vw,2.6rem)}
+h2{font-size:clamp(1.4rem,2.3vw,1.88rem)}
+h3{font-size:1.1rem;margin:0 0 .4rem}
+p{margin:0 0 .95rem}
+code,pre,.mono,.num{font-family:var(--f-mono);font-size:.87em;font-variant-numeric:tabular-nums}
+code{background:var(--surface-2);padding:.1em .38em;border-radius:4px;border:1px solid var(--line)}
+pre{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;padding:.85rem 1rem;overflow-x:auto;max-width:100%;margin:.5rem 0 .85rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+svg{max-width:100%;height:auto;display:block}
+input,textarea,select,button{font-family:var(--f-body);font-variant-numeric:tabular-nums}
+
+/* Signature tick rule */
+.tick{height:10px;width:100%;background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 16px) left bottom/100% 5px no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat;margin:0 0 1rem}
+.tick.sm{height:7px;margin:0 0 .65rem}
+
+/* Three-pane shell */
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr) 316px;min-height:100vh;max-width:1520px;margin:0 auto}
+nav.nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.1rem .95rem;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.85rem}
+.back-link{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+.back-link:hover{color:var(--accent)}
+.brand{display:flex;flex-direction:column;gap:.2rem}
+.brand strong{font:700 .98rem/1.25 var(--f-body);color:var(--ink)}
+.brand small{font-size:.78rem;color:var(--ink-soft);line-height:1.35}
+.prog-wrap{display:flex;flex-direction:column;gap:.32rem}
+.prog-head{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-soft);font-weight:600}
+.prog-bar{height:5px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.prog-fill{height:100%;width:100%;background:var(--accent);transform-origin:left center;transform:scaleX(.125);transition:transform .35s ease}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
+.nav-list a{display:flex;align-items:baseline;gap:.55rem;padding:.42rem .55rem;border-radius:6px;text-decoration:none;color:var(--ink-soft);font-size:.85rem;line-height:1.3;border:1px solid transparent}
+.nav-list a .n{font-family:var(--f-mono);font-size:.74rem;color:var(--ink-faint);flex:0 0 auto}
+.nav-list a:hover{background:var(--surface-2);color:var(--ink)}
+.nav-list a.on{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong);font-weight:600}
+.nav-list a.on .n{color:var(--accent)}
+.nav-foot{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.swatches{display:flex;gap:.4rem;align-items:center}
+.swatch{width:24px;height:24px;border-radius:50%;border:2px solid var(--line-strong);cursor:pointer;padding:0;background:transparent}
+.swatch[data-p="tide"]{background:#5bc8e8}
+.swatch[data-p="ember"]{background:#f0a34a}
+.swatch[data-p="iris"]{background:#b99eff}
+.swatch[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.1)}
+.theme-btn{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font:600 .78rem/1 var(--f-body);padding:.42rem .65rem;border-radius:6px;cursor:pointer}
+.theme-btn:hover{border-color:var(--accent)}
+
+/* Main content */
+main.main{min-width:0;padding:1.6rem clamp(1rem,3vw,2.4rem) 3rem}
+.wrap{max-width:780px;margin:0 auto;min-width:0}
+header.hero{padding-bottom:1.25rem;margin-bottom:1.25rem;border-bottom:1px solid var(--line)}
+.hero-sub{font-size:1.04rem;color:var(--ink-soft);margin-bottom:.85rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.5rem .75rem;font-size:.82rem;color:var(--ink-soft);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:.3rem;font:600 .73rem/1 var(--f-body);padding:.26rem .54rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft)}
+.badge.q{border-color:var(--green);color:var(--green)}
+.badge.d{border-color:var(--alt);color:var(--alt)}
+.badge.c{border-color:var(--clay);color:var(--clay)}
+.badge.r{border-color:var(--red);color:var(--red)}
+
+/* Opening 5-slide native horizontal-scroll Visual Story Carousel */
+.caro-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.65rem;flex-wrap:wrap}
+.caro-title{font:700 .88rem/1.3 var(--f-body);color:var(--ink-soft)}
+.caro-wrap{position:relative;margin-bottom:1.8rem}
+.caro-lane{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:.25rem 0 .6rem;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.caro-lane::-webkit-scrollbar{display:none}
+.caro-lane.dragging{cursor:grabbing;scroll-snap-type:none}
+.caro-fade{pointer-events:none;position:absolute;top:0;right:0;bottom:.6rem;width:44px;background:linear-gradient(90deg,transparent,var(--bg))}
+.slide{flex:0 0 86%;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:1.15rem 1.2rem;transition:transform .35s var(--spring),opacity .3s ease;opacity:.82;transform:scale(.98);min-width:0}
+.slide.active{opacity:1;transform:scale(1);border-color:var(--accent)}
+.slide h3{font-size:1.2rem;margin-bottom:.45rem}
+.slide p{font-size:.94rem;color:var(--ink-soft);margin-bottom:.75rem}
+.slide-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.6rem 0}
+.stat-box{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:.65rem .7rem}
+.stat-box .big{font-family:var(--f-mono);font-size:1.12rem;font-weight:500;color:var(--ink);display:block;margin-bottom:.2rem}
+.stat-box span{font-size:.78rem;color:var(--ink-soft);line-height:1.35;display:block}
+.slide-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.5rem}
+.slide-map a{display:flex;align-items:baseline;gap:.45rem;padding:.42rem .55rem;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:.82rem;font-weight:500}
+.slide-map a:hover{border-color:var(--accent)}
+.slide-map a .n{font-family:var(--f-mono);font-size:.74rem;color:var(--accent)}
+.caro-pills{display:flex;align-items:center;justify-content:center;gap:.45rem;margin-top:.35rem}
+.pill{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);width:10px;height:10px;border-radius:999px;padding:0;cursor:pointer;transition:transform .4s var(--spring),background-color .2s ease}
+.pill[aria-current="true"]{background:var(--accent);border-color:var(--accent);transform:scaleX(2.4)}
+
+/* Modules */
+section.mod{padding:1.85rem 0 1.4rem;opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
+section.mod.reveal-ready{opacity:0;transform:translateY(12px)}
+section.mod.reveal-ready.in{opacity:1;transform:none}
+.mod-head{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+.mod-num{font-family:var(--f-mono);font-size:.82rem;color:var(--accent);font-weight:500}
+.why{color:var(--ink);margin-bottom:1rem}
+.def-note{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.7rem .9rem;margin:0 0 1rem;font-size:.9rem;color:var(--ink-soft)}
+.def-note strong{color:var(--ink)}
+
+/* Motion SVG diagrams */
+.diag{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.8rem .9rem;margin:1rem 0 1.15rem}
+.diag-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.55rem;flex-wrap:wrap}
+.diag-cap{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+.svg-anim{animation-duration:2.6s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.m-dash{stroke-dasharray:7 6;animation-name:dashFlow;animation-timing-function:linear}
+.m-pulse{animation-name:softPulse}
+.m-slide{animation-name:softSlide}
+.diag.paused .svg-anim,html.motion-paused .svg-anim{animation-play-state:paused !important}
+@keyframes dashFlow{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+@keyframes softPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes softSlide{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:1rem 0 1.15rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface)}
+table.mx{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+table.mx th,table.mx td{padding:.62rem .75rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.mx th{background:var(--surface-2);color:var(--ink);font-weight:700;font-size:.8rem}
+table.mx tr:last-child td{border-bottom:none}
+table.mx td{color:var(--ink-soft)}
+table.mx td strong{color:var(--ink)}
+
+/* Buttons & Controls */
+.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 .84rem/1.1 var(--f-body);padding:.5rem .85rem;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.good{background:var(--surface-2);color:var(--green);border-color:var(--green)}
+.btn.good.on{background:var(--green);color:var(--accent-ink)}
+.btn.bad{background:var(--surface-2);color:var(--red);border-color:var(--red)}
+.btn.bad.on{background:var(--red);color:var(--accent-ink)}
+.btn.sm{font-size:.76rem;padding:.34rem .62rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* Interactive Labs */
+.lab{background:var(--surface);border:1px solid var(--line-strong);border-radius:11px;padding:1.05rem 1.1rem;margin:1.1rem 0 1.2rem}
+.lab-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.65rem;padding-bottom:.55rem;border-bottom:1px solid var(--line)}
+.lab-title{font:700 .95rem/1.3 var(--f-body);color:var(--ink)}
+.lab-note{font-size:.82rem;color:var(--ink-soft);margin-bottom:.75rem}
+.ctrl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.8rem}
+.field{display:flex;flex-direction:column;gap:.28rem;min-width:0}
+.field label{font-size:.8rem;font-weight:600;color:var(--ink-soft);display:flex;justify-content:space-between;gap:.4rem}
+.field input[type="text"],.field input[type="number"],.field input[type="password"],.field textarea,.field select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:7px;padding:.48rem .65rem;font-size:.88rem}
+.field input[type="range"]{width:100%;accent-color:var(--accent)}
+.field textarea{min-height:68px;resize:vertical;line-height:1.45}
+.out{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;padding:.8rem .9rem;margin-top:.7rem;font-size:.88rem}
+.out-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.6rem}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:.55rem .65rem}
+.kpi .k{font-size:.73rem;color:var(--ink-soft);display:block;margin-bottom:.15rem}
+.kpi .v{font-family:var(--f-mono);font-size:1.05rem;font-weight:500;color:var(--ink)}
+.illus-tag{display:inline-block;font-size:.74rem;font-weight:600;color:var(--clay);margin-top:.45rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.6rem}
+
+/* Triage deck */
+.triage-card{background:var(--bg);border:1px solid var(--line-strong);border-radius:9px;padding:.85rem .95rem;margin-bottom:.75rem}
+.triage-meta{display:flex;flex-wrap:wrap;gap:.45rem .65rem;align-items:center;font-size:.78rem;color:var(--ink-soft);margin-bottom:.4rem}
+.triage-hook{font-weight:600;font-size:.96rem;color:var(--ink);margin-bottom:.35rem}
+.triage-desc{font-size:.86rem;color:var(--ink-soft);margin-bottom:.5rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}
+.chip{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft);font:500 .75rem/1.2 var(--f-body);padding:.28rem .52rem;border-radius:999px;cursor:pointer}
+.chip:hover,.chip.on{border-color:var(--accent);color:var(--ink)}
+
+/* Ranker rows */
+.rank-item{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;margin-bottom:.5rem}
+.rank-top{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.3rem}
+.rank-bar-bg{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:.3rem 0 .4rem}
+.rank-bar-fill{height:100%;width:100%;background:var(--accent);transform-origin:left center;transition:transform .3s ease}
+.rank-why{font-size:.8rem;color:var(--ink-soft)}
+
+/* 4-layer map */
+.layer-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin-bottom:.75rem}
+.layer-tab{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft);border-radius:8px;padding:.55rem .5rem;cursor:pointer;text-align:left;font-size:.8rem;font-weight:600;line-height:1.25}
+.layer-tab .ln{font-family:var(--f-mono);font-size:.72rem;color:var(--accent);display:block;margin-bottom:.15rem}
+.layer-tab[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);background:var(--bg)}
+
+/* Try-this copy card */
+.try-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.9rem 1rem;margin:1rem 0}
+.try-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.45rem}
+.try-label{font:700 .84rem/1.2 var(--f-body);color:var(--accent)}
+.try-watch{font-size:.82rem;color:var(--ink-soft);margin:.35rem 0 0}
+
+/* Closed disclosure */
+details.deeper{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.65rem .85rem;margin:.85rem 0;font-size:.86rem;color:var(--ink-soft)}
+details.deeper summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details.deeper p{margin:.55rem 0 0}
+
+/* Ship-gate checklist */
+.gate-list{list-style:none;margin:1rem 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.gate-item{display:flex;align-items:flex-start;gap:.65rem;background:var(--surface);border:1px solid var(--line-strong);border-radius:9px;padding:.72rem .85rem;cursor:pointer;user-select:none}
+.gate-item[aria-checked="true"]{border-color:var(--green)}
+.gate-box{flex:0 0 20px;width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line-strong);background:var(--bg);display:flex;align-items:center;justify-content:center;margin-top:.12rem}
+.gate-item[aria-checked="true"] .gate-box{background:var(--green);border-color:var(--green)}
+.gate-text strong{display:block;font-size:.9rem;color:var(--ink);margin-bottom:.12rem}
+.gate-text span{display:block;font-size:.82rem;color:var(--ink-soft)}
+.callout-limit{background:var(--surface-2);border:1px solid var(--clay);border-radius:10px;padding:.95rem 1.05rem;margin:1.25rem 0}
+.callout-limit .c-label{font:700 .8rem/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--clay);margin-bottom:.35rem}
+
+/* Right Rail + Connect Panel */
+aside.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.05rem .95rem;border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.85rem}
+.connect{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.78rem .85rem;transition:border-color .2s ease}
+.connect.live{border-color:var(--green)}
+.connect-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.45rem}
+.connect-top strong{font-size:.84rem;color:var(--ink)}
+.lamp{display:inline-flex;align-items:center;gap:.32rem;font-size:.74rem;font-weight:700;color:var(--ink-soft)}
+.lamp-dot{width:8px;height:8px;border-radius:50%;background:var(--clay)}
+.connect.live .lamp{color:var(--green)}
+.connect.live .lamp-dot{background:var(--green)}
+.connect-row{display:flex;gap:.35rem;margin-bottom:.4rem}
+.connect-row input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;padding:.38rem .52rem;font-size:.8rem}
+.connect-msg{font-size:.76rem;line-height:1.38;color:var(--ink-soft);margin:.25rem 0}
+.connect-msg.err{color:var(--red)}
+.connect-msg.ok{color:var(--green)}
+.connect-adv{margin-top:.4rem;font-size:.76rem;color:var(--ink-soft)}
+.connect-adv summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.connect-adv .field{margin-top:.4rem}
+.spend{font-family:var(--f-mono);font-size:.75rem;color:var(--ink-soft);margin-top:.35rem}
+
+.rail-body{font-size:.82rem;color:var(--ink-soft);transition:opacity .18s ease}
+.rail-body.fade{opacity:.35}
+.rail-body h3{font:700 .9rem/1.3 var(--f-body);letter-spacing:0;color:var(--ink);margin:0 0 .45rem}
+.rail-sec{margin-bottom:.9rem}
+.rail-sec h4{font:700 .76rem/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-faint);margin:0 0 .35rem}
+.rail-sec ul{margin:0;padding-left:1.05rem;display:flex;flex-direction:column;gap:.3rem}
+.rail-sec li{line-height:1.42}
+.all-src{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-soft)}
+.all-src summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.all-src ul{margin:.45rem 0 0;padding-left:1.05rem;display:flex;flex-direction:column;gap:.28rem}
+
+footer{max-width:1520px;margin:0 auto;padding:1.6rem clamp(1rem,3vw,2.4rem) 2.5rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-soft);background:var(--surface)}
+footer p{max-width:86ch;margin:0 0 .55rem}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .svg-anim{animation:none !important}
+  .slide,.pill,.prog-fill,.rank-bar-fill,section.mod{transition:none !important}
+}
+@media (max-width:1040px){
+  .shell{grid-template-columns:220px minmax(0,1fr)}
+  aside.rail{grid-column:1 / -1;position:static;height:auto;border-left:none;border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.nav{position:sticky;top:0;z-index:20;height:auto;padding:.65rem .85rem;border-right:none;border-bottom:1px solid var(--line);gap:.5rem}
+  .brand small{display:none}
+  .nav-list{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:.35rem;padding-bottom:.1rem}
+  .nav-list::-webkit-scrollbar{display:none}
+  .nav-list a{white-space:nowrap;padding:.32rem .55rem;font-size:.8rem}
+  .nav-foot{padding-top:.45rem;margin-top:0}
+  .slide{flex:0 0 88%;padding:.95rem 1rem}
+  .slide-stats,.slide-map,.out-grid,.ctrl-grid{grid-template-columns:1fr}
+  .layer-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.main{padding:1.1rem .85rem 2.2rem}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav" aria-label="Workshop sections">
+    <a class="back-link" href="../">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All workshops
+    </a>
+    <div class="brand">
+      <strong>Content Discovery Loop</strong>
+      <small>Layer 1 of an AI-agent content factory</small>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-head"><span>Progress</span><span id="progTxt" class="num">1 / 8</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+    <ol class="nav-list" id="navList">
+      <li><a href="#m1" class="on"><span class="n">01</span><span>Outlier scoring</span></a></li>
+      <li><a href="#m2"><span class="n">02</span><span>Yes/No triage loop</span></a></li>
+      <li><a href="#m3"><span class="n">03</span><span>Sharp reasons</span></a></li>
+      <li><a href="#m4"><span class="n">04</span><span>corpus.jsonl schema</span></a></li>
+      <li><a href="#m5"><span class="n">05</span><span>Corpus-aware ranker</span></a></li>
+      <li><a href="#m6"><span class="n">06</span><span>Any data connector</span></a></li>
+      <li><a href="#m7"><span class="n">07</span><span>4-layer factory map</span></a></li>
+      <li><a href="#m8"><span class="n">08</span><span>Ship-gate checklist</span></a></li>
+    </ol>
+    <div class="nav-foot">
+      <div class="swatches" role="group" aria-label="Color palette">
+        <button type="button" class="swatch" data-p="tide" aria-label="Tide palette" aria-pressed="true"></button>
+        <button type="button" class="swatch" data-p="ember" aria-label="Ember palette" aria-pressed="false"></button>
+        <button type="button" class="swatch" data-p="iris" aria-label="Iris palette" aria-pressed="false"></button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false">Light</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="wrap">
+      <header class="hero">
+        <h1>Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste</h1>
+        <p class="hero-sub">Stop scrolling feeds for content ideas. Score posts against each creator's own baseline, mark them yes or no with one honest sentence into <code>corpus.jsonl</code>, and run corpus-aware searches that learn your taste without hard-coded rules.</p>
+        <div class="hero-meta">
+          <span class="badge">8 modules + live labs</span>
+          <span class="badge">Demo mode by default (no key)</span>
+          <span class="badge q">Quoted: practitioner claims</span>
+          <span class="badge d">Derived: formulas &amp; demo scores</span>
+        </div>
+      </header>
+
+      <div class="caro-head">
+        <span class="caro-title">Visual story: swipe, drag, or press Left/Right keys</span>
+        <button type="button" class="btn ghost sm" id="globalMotionBtn" aria-pressed="false">Pause all motion</button>
+      </div>
+      <div class="caro-wrap" aria-label="Opening visual story">
+        <div class="caro-lane" id="caroLane" tabindex="0" role="region" aria-label="Workshop overview slides">
+          <article class="slide active" data-slide="0">
+            <h3>1. The pain: your taste is trapped in your head</h3>
+            <p>Most builders and creators hunt for content ideas by scrolling TikTok, YouTube, or X for hours. You spot a post that clicks, save it to a messy bookmark folder, and start from zero again next week.</p>
+            <svg viewBox="0 0 600 112" role="img" aria-label="Manual scrolling loop burning hours with no reusable file">
+              <rect x="8" y="14" width="166" height="84" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+              <text x="91" y="48" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="600">Scroll 4 platforms</text>
+              <text x="91" y="68" text-anchor="middle" fill="var(--ink-faint)" font-size="10.5">Hours lost every week</text>
+              <path d="M180 56 L216 56" stroke="var(--clay)" stroke-width="2" class="m-dash svg-anim"/>
+              <rect x="220" y="14" width="166" height="84" rx="8" fill="var(--surface-2)" stroke="var(--clay)"/>
+              <text x="303" y="48" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="600">Gut reaction</text>
+              <text x="303" y="68" text-anchor="middle" fill="var(--clay)" font-size="10.5">"Good idea" (never written)</text>
+              <path d="M392 56 L428 56" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
+              <rect x="432" y="14" width="160" height="84" rx="8" fill="var(--surface-2)" stroke="var(--red)"/>
+              <text x="512" y="48" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="600">Blank page Monday</text>
+              <text x="512" y="68" text-anchor="middle" fill="var(--ink-faint)" font-size="10.5">No memory for an agent</text>
+            </svg>
+          </article>
+
+          <article class="slide" data-slide="1">
+            <h3>2. Why old habits break: raw views and rigid rules</h3>
+            <p>Filtering by raw view counts mostly surfaces giant accounts whose normal posts get 500K views anyway. Writing rigid filter rules ("must have 500 bookmarks and under 45 seconds") misses why a great angle actually worked.</p>
+            <svg viewBox="0 0 600 112" role="img" aria-label="Comparing raw view sorting against creator baseline outlier detection">
+              <rect x="8" y="12" width="278" height="88" rx="8" fill="var(--surface-2)" stroke="var(--red)"/>
+              <text x="22" y="34" fill="var(--red)" font-size="11.5" font-weight="700">Old way: raw views</text>
+              <text x="22" y="56" fill="var(--ink-soft)" font-size="11">500K views on a 2M-view channel = 0.25x (underperformed)</text>
+              <text x="22" y="76" fill="var(--ink-faint)" font-size="10.5">Rewards follower count, not idea strength</text>
+              <rect x="304" y="12" width="288" height="88" rx="8" fill="var(--surface-2)" stroke="var(--green)"/>
+              <text x="318" y="34" fill="var(--green)" font-size="11.5" font-weight="700">New way: creator-baseline outlier + corpus</text>
+              <text x="318" y="56" fill="var(--ink-soft)" font-size="11">75K views on a 2.5K-median channel = 30x breakout</text>
+              <text x="318" y="76" fill="var(--green)" font-size="10.5">Then your Yes/No reasons teach the next search</text>
+            </svg>
+          </article>
+
+          <article class="slide" data-slide="2">
+            <h3>3. Three backed nuggets worth knowing</h3>
+            <p>This workshop builds on David Roberts's (@recap_david, Dec 2026) Layer 1 discovery writeup and standard channel-baseline outlier scoring (TubeMind docs).</p>
+            <div class="slide-stats">
+              <div class="stat-box">
+                <span class="big">5x+</span>
+                <span><strong>Quoted (TubeMind):</strong> comparing views to a creator's own baseline (with 5+ uploads, same format) isolates breakouts across channel sizes.</span>
+              </div>
+              <div class="stat-box">
+                <span class="big">1 file</span>
+                <span><strong>Quoted (Roberts):</strong> one <code>corpus.jsonl</code> of Yes/No + one-sentence reasons beat 18 months of hard-coded filter rules.</span>
+              </div>
+              <div class="stat-box">
+                <span class="big">Yes + No</span>
+                <span><strong>Quoted (Roberts):</strong> Nos are just as valuable as Yeses, and format (long-form vs Short) waits for Layer 2 (Scripting).</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="3">
+            <h3>4. What you will build in this workshop</h3>
+            <p>Every lab works in demo mode with zero API key using clearly labeled illustrative sample posts or posts you paste in. Add an optional OpenRouter key to score candidates with a live model.</p>
+            <div class="slide-stats">
+              <div class="stat-box">
+                <span class="big">corpus.jsonl</span>
+                <span>Triage a sample deck (or your own posts) and download a real, valid JSONL file.</span>
+              </div>
+              <div class="stat-box">
+                <span class="big">Live ranker</span>
+                <span>Watch candidate rankings shift as you add Yes and No judgments to your corpus.</span>
+              </div>
+              <div class="stat-box">
+                <span class="big">Copy kit</span>
+                <span>Grab the agent prompt, JSONL schema, connector adapter, and starter Node script.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="4">
+            <h3>5. Tappable map of all 8 modules</h3>
+            <p>Jump straight to any stage of the discovery loop or walk through in order.</p>
+            <div class="slide-map">
+              <a href="#m1"><span class="n">01</span><span>Outlier scoring calculator</span></a>
+              <a href="#m2"><span class="n">02</span><span>Yes/No triage deck + JSONL</span></a>
+              <a href="#m3"><span class="n">03</span><span>Bad vs. good reason rewriter</span></a>
+              <a href="#m4"><span class="n">04</span><span>corpus.jsonl schema builder</span></a>
+              <a href="#m5"><span class="n">05</span><span>Corpus-aware candidate ranker</span></a>
+              <a href="#m6"><span class="n">06</span><span>Pluggable connector adapters</span></a>
+              <a href="#m7"><span class="n">07</span><span>4-layer content factory map</span></a>
+              <a href="#m8"><span class="n">08</span><span>Ship-gate checklist + limits</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="caro-fade" aria-hidden="true"></div>
+        <div class="caro-pills" id="caroPills" role="tablist" aria-label="Story slides">
+          <button type="button" class="pill" data-to="0" aria-label="Slide 1" aria-current="true"></button>
+          <button type="button" class="pill" data-to="1" aria-label="Slide 2" aria-current="false"></button>
+          <button type="button" class="pill" data-to="2" aria-label="Slide 3" aria-current="false"></button>
+          <button type="button" class="pill" data-to="3" aria-label="Slide 4" aria-current="false"></button>
+          <button type="button" class="pill" data-to="4" aria-label="Slide 5" aria-current="false"></button>
+        </div>
+      </div>
+
+      <!-- ==================== MODULE 1 ==================== -->
+      <section class="mod" id="m1" data-mod="m1">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2>1. Outlier Scoring: Views vs. Creator Baseline</h2>
+          <span class="mod-num">Module 01 / 08</span>
+        </div>
+        <p class="why">Raw view counts tell you how big an account is, not whether an idea is strong. A post with 75,000 views is a quiet miss on a 1,000,000-view channel and a massive breakout on a 2,500-view channel. Comparing each post to that same creator's own recent median strips out follower size and surfaces ideas that carried themselves.</p>
+        <div class="def-note"><strong>New term: Outlier multiplier.</strong> A post's views divided by that creator's normal views for the same format (for example, Shorts compared only with Shorts, never with long-form videos). We use <code>views / creator_median_views</code> with at least 5 recent uploads <span class="badge d">Derived</span>.</div>
+
+        <div class="diag" data-diag="d1">
+          <div class="diag-bar">
+            <span class="diag-cap">Same 75,000 views, opposite signals once normalized by each creator's baseline</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 176" role="img" aria-label="Comparing 75K views on a large baseline channel versus a small baseline channel">
+            <rect x="10" y="14" width="314" height="148" rx="9" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.3"/>
+            <text x="24" y="36" fill="var(--red)" font-size="12" font-weight="700">Account A: huge baseline (1,000,000 median)</text>
+            <rect x="24" y="52" width="124" height="36" rx="6" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="86" y="74" text-anchor="middle" fill="var(--ink)" font-size="11">Post: 75,000</text>
+            <path d="M154 70 L186 70" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="190" y="52" width="120" height="36" rx="6" fill="var(--bg)" stroke="var(--red)"/>
+            <text x="250" y="74" text-anchor="middle" fill="var(--red)" font-size="11.5" font-weight="700">0.08x (Skip)</text>
+            <text x="24" y="114" fill="var(--ink-soft)" font-size="10.5">Below normal for this creator. Audience size</text>
+            <text x="24" y="132" fill="var(--ink-faint)" font-size="10.5">masked a weak hook. Raw views would fool you.</text>
+
+            <rect x="344" y="14" width="326" height="148" rx="9" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.4"/>
+            <text x="358" y="36" fill="var(--green)" font-size="12" font-weight="700">Account B: small baseline (2,500 median)</text>
+            <rect x="358" y="52" width="124" height="36" rx="6" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="420" y="74" text-anchor="middle" fill="var(--ink)" font-size="11">Post: 75,000</text>
+            <path d="M488 70 L520 70" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="524" y="52" width="132" height="36" rx="6" fill="var(--bg)" stroke="var(--green)" class="m-pulse svg-anim"/>
+            <text x="590" y="74" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">30.0x (Outlier)</text>
+            <text x="358" y="114" fill="var(--ink-soft)" font-size="10.5">The followers did not do that: the idea did.</text>
+            <text x="358" y="132" fill="var(--green)" font-size="10.5">Passes filter -> sent to human Yes/No triage.</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mx">
+            <thead>
+              <tr><th>Scoring method</th><th>Formula</th><th>What it catches</th><th>Blind spot</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Raw views</strong></td>
+                <td><code>views &gt;= N</code></td>
+                <td>High-reach posts from established accounts.</td>
+                <td>Mostly ranks follower count; misses small-channel breakouts.</td>
+              </tr>
+              <tr>
+                <td><strong>Views-to-followers</strong> <span class="badge d">Derived</span></td>
+                <td><code>views / followers</code></td>
+                <td>Quick fallback when a platform hides recent post history.</td>
+                <td>Dead or bought followers distort the denominator.</td>
+              </tr>
+              <tr>
+                <td><strong>Creator-median multiplier</strong> <span class="badge d">Derived</span></td>
+                <td><code>views / median(last 10-20 same-format posts)</code></td>
+                <td>True breakouts across accounts of any size; resists one old viral hit skewing the average.</td>
+                <td>Unreliable under 5 uploads (TubeMind docs <span class="badge q">Quoted</span>) or when mixing Shorts and long-form.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab1">
+          <div class="lab-head">
+            <span class="lab-title">Lab 1: Outlier Score Calculator</span>
+            <span class="badge d">Derived formula</span>
+          </div>
+          <p class="lab-note">Test how views, creator baseline, upload count, and your threshold slider separate true outliers from noise. Presets below are illustrative sample figures, not real accounts.</p>
+          <div class="chip-row" aria-label="Illustrative presets">
+            <button type="button" class="chip" data-l1-preset="small">Sample: small account breakout (76.4K / 1.9K)</button>
+            <button type="button" class="chip" data-l1-preset="giant">Sample: big account miss (180K / 420K)</button>
+            <button type="button" class="chip" data-l1-preset="thin">Sample: brand-new channel (42K / 3K, 3 posts)</button>
+          </div>
+          <div class="ctrl-grid">
+            <div class="field">
+              <label for="l1Views"><span>Post views</span><span id="l1ViewsVal" class="num">76,400</span></label>
+              <input type="number" id="l1Views" min="100" max="50000000" step="100" value="76400">
+            </div>
+            <div class="field">
+              <label for="l1Med"><span>Creator median views (same format)</span><span id="l1MedVal" class="num">1,900</span></label>
+              <input type="number" id="l1Med" min="50" max="10000000" step="50" value="1900">
+            </div>
+            <div class="field">
+              <label for="l1Posts"><span>Baseline post count (min 5 recommended)</span><span id="l1PostsVal" class="num">12 posts</span></label>
+              <input type="range" id="l1Posts" min="1" max="30" step="1" value="12">
+            </div>
+            <div class="field">
+              <label for="l1Thresh"><span>Outlier threshold slider</span><span id="l1ThreshVal" class="num">5.0x</span></label>
+              <input type="range" id="l1Thresh" min="2" max="20" step="0.5" value="5">
+            </div>
+          </div>
+          <div class="out" id="l1Out" aria-live="polite">
+            <div class="out-grid">
+              <div class="kpi"><span class="k">Outlier multiplier (Derived)</span><span class="v" id="l1Mult">40.2x</span></div>
+              <div class="kpi"><span class="k">Threshold status</span><span class="v" id="l1Status">PASS (queue for triage)</span></div>
+              <div class="kpi"><span class="k">Baseline reliability</span><span class="v" id="l1Conf">Solid (12 posts)</span></div>
+            </div>
+            <div id="l1Explain">This post beat the creator's median by 40.2x, well above your 5.0x gate. Send it to human Yes/No triage.</div>
+            <span class="illus-tag">Illustrative calculation, not measurements.</span>
+          </div>
+        </div>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in your own project: outlier filter prompt</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="c1Code">Copy prompt</button>
+          </div>
+          <pre id="c1Code"><code>For each candidate post in this niche, fetch the creator's last 10 to 20 posts in the SAME format (Short vs Short, long-form vs long-form, text vs text).
+1. Skip any creator with fewer than 5 scored posts in that format, or flag them as "low-baseline".
+2. Compute outlier_x = round(post_views / median(baseline_views), 2). Use median, never mean.
+3. Keep only posts with outlier_x &gt;= 5.0 (or &gt;= 3.0 in small B2B niches).
+4. Return a short list sorted by outlier_x descending, one post at a time, ready for my Yes/No + one-sentence reason.</code></pre>
+          <p class="try-watch">Watch for: agents quietly falling back to <code>mean</code> instead of <code>median</code>, or mixing Shorts and long-form videos into the same baseline.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Source notes &amp; edge cases</summary>
+          <p><strong>Quoted:</strong> TubeMind's Outlier Score docs explain that comparing views to a channel's own normal level separates idea strength from channel size, warn against mixing Shorts with long-form, and skip channels with fewer than 5 scored uploads. David Roberts (@recap_david, Dec 28, 2026) demonstrates the same intuition in his Layer 1 walkthrough: a TikTok with 76.4K views on a 1.1K-follower account and a 1.1M-view skit (reported as 1,152x that creator's usual views; practitioner claim, unverified independently).</p>
+          <p><strong>Derived:</strong> In very small B2B niches where 5x posts are rare, lowering the threshold to 3.0x still filters out average posts while keeping enough candidates to triage.</p>
+        </details>
+      </section>
+
+      <!-- ==================== MODULE 2 ==================== -->
+      <section class="mod" id="m2" data-mod="m2">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2>2. The Yes/No + Reason Triage Loop</h2>
+          <span class="mod-num">Module 02 / 08</span>
+        </div>
+        <p class="why">Outlier math only tells you that *someone* watched a post. It cannot tell you whether the post fits your audience, tone, or offer. Instead of writing 20 brittle filter rules, review one outlier at a time, mark it Yes or No with one honest sentence, and append that decision to a single file: <code>corpus.jsonl</code>.</p>
+        <div class="def-note"><strong>New term: Taste corpus.</strong> An append-only file (<code>corpus.jsonl</code>) of posts you have judged Yes or No alongside the exact reason why. Every future search reads this file first so the agent hunts for more posts like your Yeses and steers around your Nos.</div>
+
+        <div class="diag" data-diag="d2">
+          <div class="diag-bar">
+            <span class="diag-cap">One post at a time: your Yes/No + reason appends to corpus.jsonl and steers the next run</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 156" role="img" aria-label="Triage loop from outlier candidate to human yes/no decision into corpus.jsonl and back to next search">
+            <rect x="10" y="34" width="136" height="62" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="78" y="61" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="600">Outlier post</text>
+            <text x="78" y="79" text-anchor="middle" fill="var(--ink-faint)" font-size="10">1 card at a time</text>
+            <path d="M150 65 L186 65" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="190" y="24" width="176" height="82" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
+            <text x="278" y="50" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">Human triage</text>
+            <text x="278" y="70" text-anchor="middle" fill="var(--green)" font-size="10.5">Yes + 1-sentence why</text>
+            <text x="278" y="88" text-anchor="middle" fill="var(--red)" font-size="10.5">No + 1-sentence why</text>
+            <path d="M370 65 L406 65" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="410" y="24" width="128" height="82" rx="8" fill="var(--surface-2)" stroke="var(--green)" class="m-pulse svg-anim"/>
+            <text x="474" y="58" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">corpus.jsonl</text>
+            <text x="474" y="78" text-anchor="middle" fill="var(--ink-soft)" font-size="10">Append 1 line</text>
+            <path d="M542 65 L572 65" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="576" y="34" width="94" height="62" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="623" y="61" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Next search</text>
+            <text x="623" y="79" text-anchor="middle" fill="var(--accent)" font-size="10">Reads all lines</text>
+            <path d="M623 96 L623 136 L78 136 L78 100" fill="none" stroke="var(--line-strong)" stroke-width="1.5" class="m-dash svg-anim"/>
+            <text x="350" y="130" text-anchor="middle" fill="var(--ink-faint)" font-size="10">Aim for 10+ judged posts before trusting the loop (4 is a thin start)</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mx">
+            <thead>
+              <tr><th>Decision</th><th>What it teaches the agent</th><th>Common mistake</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Yes + reason</strong></td>
+                <td>Which audience pains, angles, and hooks you want more of.</td>
+                <td>Saying "Yes, it went viral" (tells the agent nothing beyond the multiplier).</td>
+              </tr>
+              <tr>
+                <td><strong>No + reason</strong></td>
+                <td>Which viral sub-topics, tones, or audiences are off-limits for your brand.</td>
+                <td>Skipping Nos completely; without Nos, the agent keeps bringing back viral topics you do not cover.</td>
+              </tr>
+              <tr>
+                <td><strong>Wrong format, right idea</strong></td>
+                <td>Mark <strong>Yes</strong> and note the angle; Layer 2 (Scripting) adapts long-form to short-form or vice versa <span class="badge q">Quoted</span>.</td>
+                <td>Rejecting a great 8-minute YouTube breakdown just because you publish 60-second Reels.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab2">
+          <div class="lab-head">
+            <span class="lab-title">Lab 2: Yes/No Triage Deck + Live <code>corpus.jsonl</code> Builder</span>
+            <span class="badge c">Illustrative sample data, not real posts or real metrics</span>
+          </div>
+          <p class="lab-note">Judge the illustrative sample posts below (all generic handles <code>@sample_creator_a</code> through <code>@sample_creator_h</code>) or paste your own post. Every decision appends a valid JSONL record live and feeds directly into Lab 5's ranker.</p>
+
+          <div class="triage-card" id="l2Card">
+            <div class="triage-meta">
+              <span class="badge" id="l2Idx">Post 1 of 8</span>
+              <span class="mono" id="l2Handle">@sample_creator_a</span>
+              <span class="badge" id="l2Plat">YouTube Short</span>
+              <span class="badge q" id="l2Ratio">18.4x baseline (illustrative)</span>
+            </div>
+            <div class="triage-hook" id="l2Hook">Loading sample post...</div>
+            <div class="triage-desc" id="l2Desc"></div>
+            <div class="field">
+              <label for="l2Reason"><span>Your one-sentence reason (audience + angle + fit)</span></label>
+              <input type="text" id="l2Reason" placeholder="Example: Yes, shows a concrete before/after workflow for solo builders that we can demo in 45 seconds.">
+            </div>
+            <div class="chip-row" id="l2QuickReasons" aria-label="Quick starter reasons"></div>
+            <div class="btn-row">
+              <button type="button" class="btn good" id="l2YesBtn">Mark Yes</button>
+              <button type="button" class="btn bad" id="l2NoBtn">Mark No</button>
+              <button type="button" class="btn ghost sm" id="l2SkipBtn">Next sample</button>
+              <button type="button" class="btn ghost sm" id="l2TogglePaste">Paste my own post</button>
+            </div>
+          </div>
+
+          <div class="triage-card" id="l2PasteBox" hidden>
+            <div class="ctrl-grid">
+              <div class="field">
+                <label for="l2CustomHandle">Creator handle</label>
+                <input type="text" id="l2CustomHandle" placeholder="@your_found_creator">
+              </div>
+              <div class="field">
+                <label for="l2CustomPlat">Platform &amp; format</label>
+                <input type="text" id="l2CustomPlat" placeholder="X post / YouTube Short / Reel">
+              </div>
+              <div class="field">
+                <label for="l2CustomViews">Post views</label>
+                <input type="number" id="l2CustomViews" value="45000" min="1">
+              </div>
+              <div class="field">
+                <label for="l2CustomMed">Creator median views</label>
+                <input type="number" id="l2CustomMed" value="5000" min="1">
+              </div>
+            </div>
+            <div class="field">
+              <label for="l2CustomHook">Post title or hook</label>
+              <input type="text" id="l2CustomHook" placeholder="Paste the headline or opening line of the post">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn sm" id="l2AddCustomBtn">Load into triage card</button>
+            </div>
+          </div>
+
+          <div class="out" id="l2Out">
+            <div class="out-grid">
+              <div class="kpi"><span class="k">Judged posts</span><span class="v" id="l2Count">0</span></div>
+              <div class="kpi"><span class="k">Yes / No split</span><span class="v" id="l2Split">0 yes / 0 no</span></div>
+              <div class="kpi"><span class="k">Corpus readiness</span><span class="v" id="l2Ready">Empty (aim for 10+)</span></div>
+            </div>
+            <pre id="l2JsonlOut"><code>// Mark at least one post Yes or No above to see corpus.jsonl build live.</code></pre>
+            <div class="btn-row">
+              <button type="button" class="btn ghost sm" id="l2CopyJsonl">Copy corpus.jsonl</button>
+              <button type="button" class="btn ghost sm" id="l2DlJsonl">Download corpus.jsonl</button>
+              <button type="button" class="btn ghost sm" id="l2LoadStarter">Load 6-post illustrative starter</button>
+              <button type="button" class="btn ghost sm" id="l2Reset">Reset corpus</button>
+            </div>
+            <span class="illus-tag">Bundled sample posts are illustrative sample data, not real posts or real metrics.</span>
+          </div>
+        </div>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in your own project: interactive triage prompt</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="c2Code">Copy prompt</button>
+          </div>
+          <pre id="c2Code"><code>Present candidate outlier posts to me ONE AT A TIME.
+For each post, show: platform, format, handle, post URL, views, creator median views, outlier_x, and a 2-sentence summary of the hook.
+Wait for my reply in the format: "yes: &lt;one-sentence reason&gt;" or "no: &lt;one-sentence reason&gt;".
+If my reason is under 8 words or just says "viral" or "boring", ask one follow-up question before saving.
+Append each approved decision as one compact JSON line to corpus.jsonl (never overwrite previous lines).</code></pre>
+          <p class="try-watch">Watch for: agents dumping all 15 posts in one wall of text instead of waiting for one-by-one judgment, or overwriting <code>corpus.jsonl</code> instead of appending.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Source notes &amp; edge cases</summary>
+          <p><strong>Quoted:</strong> In David Roberts's Dec 28, 2026 article, he reports that stopping at 4 judgments prompted Claude to warn him that 4 answers is a thin start, and recommends doing the first 10 or so. He also explicitly warns: "back up corpus.jsonl. It's the one file you can't get back."</p>
+          <p><strong>Note on background runs:</strong> While his short teaser post mentions "24/7", the full article clarifies that the free skill runs on demand when you type <code>/find-content</code>, not in the background.</p>
+        </details>
+      </section>
+
+      <!-- ==================== MODULE 3 ==================== -->
+      <section class="mod" id="m3" data-mod="m3">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2>3. Writing Reasons That Actually Tune the Search</h2>
+          <span class="mod-num">Module 03 / 08</span>
+        </div>
+        <p class="why">Your one-sentence reason is the entire steering wheel of the discovery loop. If you write "No, boring" or "Yes, went viral", the agent learns almost nothing about *why* and brings back the same misses next week. A sharp reason takes ten extra seconds and names three concrete things: who it is for, what angle worked or failed, and whether you can film or write your own version.</p>
+        <div class="def-note"><strong>New term: Three-part reason.</strong> A judgment sentence containing (1) <strong>Audience</strong> (who it targets or misses), (2) <strong>Angle</strong> (the specific hook, format, or proof), and (3) <strong>Actionability</strong> (whether you can build an original spin on it). <span class="badge d">Derived</span></div>
+
+        <div class="diag" data-diag="d3">
+          <div class="diag-bar">
+            <span class="diag-cap">Vague reasons scatter the next search; 3-part reasons tighten it around your exact lane</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 162" role="img" aria-label="Comparing vague reason producing scattered results versus three-part reason producing focused results">
+            <rect x="10" y="14" width="314" height="134" rx="9" fill="var(--surface-2)" stroke="var(--red)"/>
+            <text x="24" y="36" fill="var(--red)" font-size="11.5" font-weight="700">Vague reason: "No, it's boring"</text>
+            <circle cx="95" cy="84" r="7" fill="var(--red)" class="m-pulse svg-anim"/>
+            <circle cx="155" cy="62" r="7" fill="var(--clay)" class="m-pulse svg-anim"/>
+            <circle cx="220" cy="108" r="7" fill="var(--red)" class="m-pulse svg-anim"/>
+            <circle cx="275" cy="74" r="7" fill="var(--clay)" class="m-pulse svg-anim"/>
+            <text x="24" y="134" fill="var(--ink-faint)" font-size="10.5">Agent guesses randomly on the next search</text>
+
+            <rect x="344" y="14" width="326" height="134" rx="9" fill="var(--surface-2)" stroke="var(--green)"/>
+            <text x="358" y="36" fill="var(--green)" font-size="11.5" font-weight="700">3-part reason: audience + angle + fit</text>
+            <circle cx="510" cy="84" r="36" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="496" cy="78" r="6" fill="var(--green)" class="m-pulse svg-anim"/>
+            <circle cx="516" cy="74" r="6" fill="var(--green)" class="m-pulse svg-anim"/>
+            <circle cx="506" cy="94" r="6" fill="var(--green)" class="m-pulse svg-anim"/>
+            <circle cx="526" cy="90" r="6" fill="var(--accent)" class="m-pulse svg-anim"/>
+            <text x="358" y="134" fill="var(--green)" font-size="10.5">Agent extracts exact include/exclude rules</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mx">
+            <thead>
+              <tr><th>Weak reason (avoid)</th><th>Sharp reason (use)</th><th>Rule the agent extracts</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>"No, it's boring" <span class="badge q">Quoted</span></td>
+                <td>"No, this is for accountants, not for the people who hire them." <span class="badge q">Quoted</span></td>
+                <td>Exclude practitioner-to-practitioner jargon; keep buyer-facing problems.</td>
+              </tr>
+              <tr>
+                <td>"Yes, it went viral" <span class="badge q">Quoted</span></td>
+                <td>"Yes, the skit makes a dry topic easy to watch, and we could film our own." <span class="badge q">Quoted</span></td>
+                <td>Prioritize relatable two-person skits that explain dry financial/technical traps.</td>
+              </tr>
+              <tr>
+                <td>"No, don't like it" <span class="badge d">Derived</span></td>
+                <td>"No, it relies on celebrity drama and has no repeatable workflow our audience can try." <span class="badge d">Derived</span></td>
+                <td>Filter out news/drama commentary; favor repeatable step-by-step demos.</td>
+              </tr>
+              <tr>
+                <td>"Yes, cool tool" <span class="badge d">Derived</span></td>
+                <td>"Yes, shows a 60-second side-by-side speed test for solo developers that we can replicate." <span class="badge d">Derived</span></td>
+                <td>Boost timed before/after tool benchmarks aimed at solo builders.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab3">
+          <div class="lab-head">
+            <span class="lab-title">Lab 3: Bad Reason vs. Good Reason Rewriter</span>
+            <span class="badge d">Derived 3-part check</span>
+          </div>
+          <p class="lab-note">Pick a weak starter reason (or type your own), then add the missing parts: Audience, Angle/Hook, and Actionability. Watch the specificity score update live.</p>
+          <div class="chip-row" aria-label="Weak reason examples">
+            <button type="button" class="chip" data-l3-weak="No, it is boring">Weak: "No, it is boring"</button>
+            <button type="button" class="chip" data-l3-weak="Yes, it went viral">Weak: "Yes, it went viral"</button>
+            <button type="button" class="chip" data-l3-weak="No, wrong vibe">Weak: "No, wrong vibe"</button>
+          </div>
+          <div class="ctrl-grid">
+            <div class="field">
+              <label for="l3Dec">Decision</label>
+              <select id="l3Dec">
+                <option value="yes">Yes (want more like this)</option>
+                <option value="no">No (steer away from this)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="l3Aud">1. Audience (who is this for or not for?)</label>
+              <input type="text" id="l3Aud" value="solo founders and small-team builders">
+            </div>
+            <div class="field">
+              <label for="l3Ang">2. Angle / Hook (what worked or failed?)</label>
+              <input type="text" id="l3Ang" value="uses a 30-second before/after teardown instead of abstract advice">
+            </div>
+            <div class="field">
+              <label for="l3Act">3. Actionability (can we make our own version?)</label>
+              <input type="text" id="l3Act" value="we can film an original walkthrough on our own repo">
+            </div>
+          </div>
+          <div class="field">
+            <label for="l3Free">Or test any custom reason directly</label>
+            <input type="text" id="l3Free" placeholder="Type any reason to check how many of the 3 parts it covers...">
+          </div>
+          <div class="out" id="l3Out" aria-live="polite">
+            <div class="out-grid">
+              <div class="kpi"><span class="k">Specificity score (Derived)</span><span class="v" id="l3Score">3 / 3 parts</span></div>
+              <div class="kpi"><span class="k">Detected signals</span><span class="v" id="l3Signals">Audience, Angle, Fit</span></div>
+              <div class="kpi"><span class="k">Agent usefulness</span><span class="v" id="l3Grade">Sharp</span></div>
+            </div>
+            <div><strong>Ready for <code>corpus.jsonl</code>:</strong> <span id="l3Result"></span></div>
+            <div class="btn-row">
+              <button type="button" class="btn ghost sm" id="l3CopyBtn">Copy rewritten reason</button>
+            </div>
+            <span class="illus-tag">Heuristic check: illustrative, not measurements.</span>
+          </div>
+        </div>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in your own project: reason-coaching rule</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="c3Code">Copy rule</button>
+          </div>
+          <pre id="c3Code"><code>When I triage a post for corpus.jsonl, check my reason against 3 parts:
+1. Audience (who it is for, or who it misses)
+2. Angle or hook (why it worked or failed)
+3. Actionability (whether we can make our own original version)
+If my reason misses 2 or more parts, do NOT save it yet. Ask me one short question to sharpen it, then save the sharpened sentence.</code></pre>
+          <p class="try-watch">Watch for: keeping the coaching question to one short line so triage stays fast and does not feel like homework.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Source notes &amp; edge cases</summary>
+          <p><strong>Quoted:</strong> David Roberts (@recap_david, Dec 28, 2026) highlights reason quality as the single lever that tunes the system: "It doesn't have to be perfect. It has to be true." Both the accountant and skit examples in the matrix are quoted from his article.</p>
+        </details>
+      </section>
+
+      <!-- ==================== MODULE 4 ==================== -->
+      <section class="mod" id="m4" data-mod="m4">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2>4. Designing Your <code>corpus.jsonl</code> Schema</h2>
+          <span class="mod-num">Module 04 / 08</span>
+        </div>
+        <p class="why">Why JSON Lines (<code>.jsonl</code>) instead of a spreadsheet or one giant JSON array? Because each judgment is a single self-contained line. Your agent can append a new line without rewriting the whole file, git diffs stay clean to the exact line, and any language model or script can read it straight off disk.</p>
+        <div class="def-note"><strong>New term: JSON Lines (JSONL).</strong> A plain text file where every line is one complete, valid JSON object separated by a newline (<code>\n</code>), with no wrapping brackets and no trailing commas.</div>
+
+        <div class="diag" data-diag="d4">
+          <div class="diag-bar">
+            <span class="diag-cap">Append-only JSONL: every new judgment adds one clean line without touching earlier records</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 154" role="img" aria-label="Append-only corpus.jsonl file receiving new lines and backing up to git">
+            <rect x="12" y="16" width="440" height="122" rx="9" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="26" y="37" fill="var(--accent)" font-size="11.5" font-weight="700">corpus.jsonl (one JSON object per line)</text>
+            <rect x="26" y="48" width="412" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+            <text x="34" y="63" fill="var(--green)" font-size="10" font-family="JetBrains Mono,monospace">{"id":"p01","decision":"yes","outlier_x":18.4,"reason":"..."}</text>
+            <rect x="26" y="76" width="412" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+            <text x="34" y="91" fill="var(--red)" font-size="10" font-family="JetBrains Mono,monospace">{"id":"p02","decision":"no","outlier_x":11.2,"reason":"..."}</text>
+            <rect x="26" y="104" width="412" height="22" rx="4" fill="var(--bg)" stroke="var(--accent)" class="m-pulse svg-anim"/>
+            <text x="34" y="119" fill="var(--accent)" font-size="10" font-family="JetBrains Mono,monospace">{"id":"p03","decision":"yes","outlier_x":9.6,"reason":"..."}  &lt;- appended</text>
+            <path d="M458 77 L502 77" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="506" y="36" width="162" height="82" rx="9" fill="var(--surface-2)" stroke="var(--green)"/>
+            <text x="587" y="68" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">Back it up</text>
+            <text x="587" y="88" text-anchor="middle" fill="var(--ink-soft)" font-size="10">git commit / cloud sync</text>
+            <text x="587" y="104" text-anchor="middle" fill="var(--ink-faint)" font-size="9.5">The one file you cannot rebuild</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mx">
+            <thead>
+              <tr><th>Field</th><th>Type</th><th>Why it earns its place</th><th>Required?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>id</code>, <code>url</code></td><td>string</td><td>Deduplicates posts so the agent never asks you to judge the same link twice.</td><td><strong>Core</strong></td></tr>
+              <tr><td><code>platform</code>, <code>format</code></td><td>string</td><td>Keeps like-for-like baselines (Short vs Long-form vs Text) cleanly separated.</td><td><strong>Core</strong></td></tr>
+              <tr><td><code>views</code>, <code>creator_median</code>, <code>outlier_x</code></td><td>number</td><td>Preserves the math so you can re-audit thresholds later.</td><td><strong>Core</strong></td></tr>
+              <tr><td><code>decision</code>, <code>reason</code></td><td>"yes"|"no", string</td><td>The taste signal that drives every future search and ranker run.</td><td><strong>Core</strong></td></tr>
+              <tr><td><code>judged_at</code></td><td>ISO date</td><td>Lets you weight recent taste higher as your niche evolves.</td><td><strong>Core</strong></td></tr>
+              <tr><td><code>hook_type</code>, <code>topic_tags</code>, <code>source_connector</code></td><td>string / array</td><td>Optional metadata for grouping your swipe file or debugging a connector.</td><td>Optional</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab4">
+          <div class="lab-head">
+            <span class="lab-title">Lab 4: Interactive <code>corpus.jsonl</code> Schema Builder</span>
+            <span class="badge d">Derived schema</span>
+          </div>
+          <p class="lab-note">Toggle optional fields on or off and watch both the single-line JSONL record and the validation check update live. Keep schemas lean so your agent does not waste tokens reading unused columns.</p>
+          <div class="chip-row" id="l4Toggles" role="group" aria-label="Optional schema fields">
+            <button type="button" class="chip on" data-f="hook_type" aria-pressed="true">+ hook_type</button>
+            <button type="button" class="chip on" data-f="topic_tags" aria-pressed="true">+ topic_tags</button>
+            <button type="button" class="chip" data-f="duration_sec" aria-pressed="false">+ duration_sec</button>
+            <button type="button" class="chip" data-f="source_connector" aria-pressed="false">+ source_connector</button>
+            <button type="button" class="chip" data-f="notes" aria-pressed="false">+ notes</button>
+          </div>
+          <div class="out" id="l4Out">
+            <div class="out-grid">
+              <div class="kpi"><span class="k">Active fields</span><span class="v" id="l4FieldCount">11 fields</span></div>
+              <div class="kpi"><span class="k">Line byte size</span><span class="v" id="l4Bytes">280 B</span></div>
+              <div class="kpi"><span class="k">JSONL validity</span><span class="v" id="l4Valid">Valid 1-line JSON</span></div>
+            </div>
+            <pre id="l4SampleLine"><code></code></pre>
+            <div class="btn-row">
+              <button type="button" class="btn ghost sm" id="l4CopyLine">Copy sample JSONL line</button>
+              <button type="button" class="btn ghost sm" id="l4CopySchema">Copy JSON Schema</button>
+            </div>
+            <span class="illus-tag">Sample record uses illustrative data, not measurements.</span>
+          </div>
+        </div>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in your own project: schema &amp; backup commands</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="c4Code">Copy commands</button>
+          </div>
+          <pre id="c4Code"><code># Validate every line in corpus.jsonl is valid JSON (Node 18+)
+node -e "const fs=require('fs'); const lines=fs.readFileSync('corpus.jsonl','utf8').trim().split('\n'); lines.forEach((l,i)=>JSON.parse(l)); console.log('Valid records:', lines.length);"
+
+# Quick daily backup into git
+git add corpus.jsonl &amp;&amp; git commit -m "Update discovery corpus ($(wc -l &lt; corpus.jsonl) judged posts)"</code></pre>
+          <p class="try-watch">Watch for: raw newlines inside a pasted <code>reason</code> string breaking JSONL (always serialize with <code>JSON.stringify(record)</code>).</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Source notes &amp; edge cases</summary>
+          <p><strong>Derived:</strong> Roberts's article names <code>corpus.jsonl</code> and describes storing each post with its yes/no decision and reason, but does not publish a rigid field-by-field JSON Schema. The core + optional schema above is our derived minimal contract designed to stay readable across any connector and any LLM.</p>
+        </details>
+      </section>
+
+      <!-- ==================== MODULE 5 ==================== -->
+      <section class="mod" id="m5" data-mod="m5">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2>5. Corpus-Aware Ranking: How Your Judgments Shift the Next Search</h2>
+          <span class="mod-num">Module 05 / 08</span>
+        </div>
+        <p class="why">A corpus sitting in a folder does nothing until the next search reads it. Before your agent brings back fresh outliers, it loads <code>corpus.jsonl</code>, summarizes what your Yeses share and what your Nos rule out, and scores new candidates against *your* taste. Add even two new Nos and the ranked shortlist shifts immediately.</p>
+        <div class="def-note"><strong>New term: Corpus-aware ranking.</strong> Scoring new candidate posts by comparing their topic, audience, and hook against your labeled Yes and No examples before you ever spend time reviewing them.</div>
+
+        <div class="diag" data-diag="d5">
+          <div class="diag-bar">
+            <span class="diag-cap">Fresh candidates pass through your Yes signals (+) and No fence (-) before reaching your queue</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 166" role="img" aria-label="Corpus-aware ranker scoring fresh candidate posts against yes examples and no boundaries">
+            <rect x="10" y="22" width="152" height="122" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="86" y="45" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">corpus.jsonl</text>
+            <rect x="24" y="58" width="124" height="32" rx="5" fill="var(--bg)" stroke="var(--green)"/>
+            <text x="86" y="78" text-anchor="middle" fill="var(--green)" font-size="10.5">Yes reasons (+)</text>
+            <rect x="24" y="98" width="124" height="32" rx="5" fill="var(--bg)" stroke="var(--red)"/>
+            <text x="86" y="118" text-anchor="middle" fill="var(--red)" font-size="10.5">No reasons (-)</text>
+
+            <path d="M168 83 L214 83" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
+
+            <rect x="218" y="28" width="196" height="110" rx="9" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
+            <text x="316" y="56" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">Corpus-Aware Scorer</text>
+            <text x="316" y="78" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">Demo: keyword &amp; tag overlap</text>
+            <text x="316" y="96" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">Live: OpenRouter chat model</text>
+            <text x="316" y="118" text-anchor="middle" fill="var(--ink-faint)" font-size="9.5">Reads all Yes/No lines first</text>
+
+            <path d="M420 83 L466 83" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+
+            <rect x="470" y="22" width="200" height="122" rx="8" fill="var(--surface-2)" stroke="var(--green)"/>
+            <text x="570" y="45" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">Re-sorted Candidates</text>
+            <rect x="484" y="56" width="172" height="22" rx="4" fill="var(--bg)" stroke="var(--green)" class="m-pulse svg-anim"/>
+            <text x="492" y="71" fill="var(--green)" font-size="10">#1 Strong Yes match</text>
+            <rect x="484" y="84" width="172" height="22" rx="4" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="492" y="99" fill="var(--ink-soft)" font-size="10">#2 Borderline (review)</text>
+            <rect x="484" y="112" width="172" height="22" rx="4" fill="var(--bg)" stroke="var(--red)"/>
+            <text x="492" y="127" fill="var(--red)" font-size="10">#5 Blocked by No reason</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mx">
+            <thead>
+              <tr><th>Ranking approach</th><th>How it works</th><th>Best corpus size</th><th>Tradeoff</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lexical / tag overlap</strong> <span class="badge d">Derived (Demo)</span></td>
+                <td>Matches words and tags against Yes reasons (+) minus No reasons (-).</td>
+                <td>Any (instant, $0)</td>
+                <td>Misses synonyms and subtle tone; great as a fast zero-cost pre-filter.</td>
+              </tr>
+              <tr>
+                <td><strong>Embedding similarity</strong></td>
+                <td>Embeds reasons and candidates into vectors; computes cosine similarity.</td>
+                <td>50 to 5,000+ posts</td>
+                <td>Captures topic similarity well, but struggles with "wrong audience" nuances.</td>
+              </tr>
+              <tr>
+                <td><strong>LLM-as-ranker</strong> <span class="badge q">Quoted method</span></td>
+                <td>Feeds recent <code>corpus.jsonl</code> lines to a cheap chat model (e.g., <code>openai/gpt-5-nano</code>) to rank and explain each candidate.</td>
+                <td>10 to ~150 posts directly in context</td>
+                <td>Understands tone and audience nuance; costs pennies per run and needs a spend cap.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab5">
+          <div class="lab-head">
+            <span class="lab-title">Lab 5: Corpus-Aware Candidate Ranker (Demo + Optional Live OpenRouter)</span>
+            <span class="badge" id="l5ModeBadge">Demo mode (lexical overlap)</span>
+          </div>
+          <p class="lab-note">Scores 5 fresh illustrative candidate posts (plus any candidate you paste) against your current <code>corpus.jsonl</code> from Lab 2. If your corpus is empty, click "Use 6-post illustrative starter" or judge posts in Lab 2 first. Connect an OpenRouter key in the right rail to run live model scoring.</p>
+
+          <div class="ctrl-grid">
+            <div class="field">
+              <label for="l5AddHook">Optional: paste a fresh candidate hook to rank</label>
+              <input type="text" id="l5AddHook" placeholder="e.g., 45-second teardown showing how we cut API latency in half">
+            </div>
+            <div class="field">
+              <label for="l5AddRatio">Candidate outlier multiplier</label>
+              <input type="number" id="l5AddRatio" value="9.5" min="1" max="500" step="0.5">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" id="l5RunBtn">Rank candidates against my corpus</button>
+            <button type="button" class="btn ghost sm" id="l5AddCandBtn">Add pasted candidate</button>
+            <button type="button" class="btn ghost sm" id="l5StarterBtn">Use 6-post illustrative starter</button>
+            <button type="button" class="btn ghost sm" id="l5FlipBtn">Simulate adding 1 No on "hype news"</button>
+          </div>
+
+          <div class="out" id="l5Out" aria-live="polite">
+            <div id="l5Summary" class="lab-note">Click "Rank candidates against my corpus" to score the 5 illustrative candidates.</div>
+            <div id="l5List"></div>
+            <span class="illus-tag" id="l5Illus">Demo scores are illustrative, not measurements.</span>
+          </div>
+        </div>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in your own project: /find-content corpus-aware search prompt</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="c5Code">Copy prompt</button>
+          </div>
+          <pre id="c5Code"><code>Read corpus.jsonl from the current folder.
+1. Summarize my taste in two short lists:
+   - YES patterns (audiences, hooks, formats, and angles I approved)
+   - NO fences (topics, tones, and audiences I rejected)
+2. Using my connected social-data tool, fetch 15 recent outlier posts (outlier_x &gt;= 5.0, same-format creator median, min 5 baseline posts) that were NOT already judged in corpus.jsonl.
+3. Score each candidate 0 to 100 against my YES patterns and NO fences, citing which past corpus entry influenced the score.
+4. Present the top 5 candidates ONE AT A TIME for my Yes/No + reason triage, and append each new decision to corpus.jsonl.</code></pre>
+          <p class="try-watch">Watch for: deduplicating against existing <code>url</code> or <code>id</code> entries in <code>corpus.jsonl</code> so you never triage the same post twice.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Source notes &amp; scaling past 150 posts</summary>
+          <p><strong>Live pricing verified Dec 30, 2026:</strong> On OpenRouter (<code>https://openrouter.ai/api/v1/models</code>), <code>openai/gpt-5-nano</code> lists at <code>$0.05</code> per 1M input tokens and <code>$0.40</code> per 1M output tokens (400K context). A typical ranking call of 20 corpus lines + 5 candidates uses roughly 1,200 input tokens and 350 output tokens, costing well under $0.001 <span class="badge d">Derived</span>. Even cheaper open-weight chat models such as <code>meta-llama/llama-3.1-8b-instruct</code> ($0.02/$0.04 per M) are selectable in the Connect panel's Advanced settings.</p>
+          <p><strong>Scaling tip:</strong> Once <code>corpus.jsonl</code> passes ~150 lines, keep the newest 50 Yeses and 50 Nos in context or pre-filter with embeddings before sending to the LLM ranker.</p>
+        </details>
+      </section>
+
+      <!-- ==================== MODULE 6 ==================== -->
+      <section class="mod" id="m6" data-mod="m6">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2>6. Plugging In Any Social-Data Connector</h2>
+          <span class="mod-num">Module 06 / 08</span>
+        </div>
+        <p class="why">An AI model cannot browse live TikTok, Instagram, or YouTube view counts on its own. It needs a social-data connector. The trick is keeping your <code>corpus.jsonl</code> completely decoupled from any single vendor: every connector simply hands your loop the same normalized post fields, so you can swap connectors without losing a single judgment.</p>
+        <div class="def-note"><strong>New term: Normalized post record.</strong> A small, vendor-neutral JSON shape (<code>id</code>, <code>url</code>, <code>platform</code>, <code>format</code>, <code>handle</code>, <code>views</code>, <code>baseline_views</code>, <code>text</code>) that any API, MCP server, or manual paste converts into before outlier scoring runs.</div>
+
+        <div class="diag" data-diag="d6">
+          <div class="diag-bar">
+            <span class="diag-cap">Vendor-neutral bus: swap APIs or MCP connectors freely while keeping one corpus.jsonl</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 166" role="img" aria-label="Multiple social data connectors feeding a normalized post adapter into corpus.jsonl">
+            <rect x="10" y="14" width="168" height="28" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="94" y="32" text-anchor="middle" fill="var(--ink)" font-size="10.5">YouTube Data API v3</text>
+            <rect x="10" y="48" width="168" height="28" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="94" y="66" text-anchor="middle" fill="var(--ink)" font-size="10.5">X API v2</text>
+            <rect x="10" y="82" width="168" height="28" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="94" y="100" text-anchor="middle" fill="var(--ink)" font-size="10.5">TubeAlfred / Klint MCP</text>
+            <rect x="10" y="116" width="168" height="28" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="94" y="134" text-anchor="middle" fill="var(--ink)" font-size="10.5">Manual paste / CSV</text>
+
+            <path d="M182 28 L244 76 M182 62 L244 80 M182 96 L244 86 M182 130 L244 92" stroke="var(--accent)" stroke-width="1.6" class="m-dash svg-anim"/>
+
+            <rect x="248" y="44" width="174" height="78" rx="9" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
+            <text x="335" y="74" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">Normalizer</text>
+            <text x="335" y="94" text-anchor="middle" fill="var(--ink-soft)" font-size="10">Same 8 JSON fields</text>
+            <text x="335" y="110" text-anchor="middle" fill="var(--ink-faint)" font-size="9.5">Respects API rate limits</text>
+
+            <path d="M426 83 L474 83" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+
+            <rect x="478" y="44" width="192" height="78" rx="9" fill="var(--surface-2)" stroke="var(--green)"/>
+            <text x="574" y="74" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">Your Discovery Loop</text>
+            <text x="574" y="94" text-anchor="middle" fill="var(--ink-soft)" font-size="10">Outlier math + corpus.jsonl</text>
+            <text x="574" y="110" text-anchor="middle" fill="var(--ink-faint)" font-size="9.5">Zero vendor lock-in</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mx">
+            <thead>
+              <tr><th>Connector option</th><th>Platforms</th><th>Access model</th><th>Compliance &amp; fit note</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>YouTube Data API v3</strong></td>
+                <td>YouTube (Long-form + Shorts)</td>
+                <td>Official Google API (quota units, API key / OAuth)</td>
+                <td>First-party, stable, respects Google API Terms; clean view + channel history lookup.</td>
+              </tr>
+              <tr>
+                <td><strong>X API v2</strong></td>
+                <td>X (Posts + long-form articles)</td>
+                <td>Official X Developer API (tiered access)</td>
+                <td>First-party, exposes <code>public_metrics</code> (impressions, likes, bookmarks) under X Developer Policy.</td>
+              </tr>
+              <tr>
+                <td><strong>TubeAlfred (MCP)</strong></td>
+                <td>YouTube</td>
+                <td>MCP research connector</td>
+                <td>Useful for YouTube metadata, transcript moments, and channel context inside MCP-aware agents.</td>
+              </tr>
+              <tr>
+                <td><strong>Klint AI (MCP)</strong></td>
+                <td>TikTok, Instagram, YouTube, X, Reddit</td>
+                <td>Third-party paid/credit MCP connector (founded by David Roberts <span class="badge q">Quoted</span>)</td>
+                <td>One multi-platform option among several; Roberts discloses founder bias and notes any connector works. Review platform terms before relying on third-party aggregation.</td>
+              </tr>
+              <tr>
+                <td><strong>Manual paste / CSV</strong></td>
+                <td>Any platform</td>
+                <td>$0, zero API setup</td>
+                <td>Best way to build your first 10 to 20 <code>corpus.jsonl</code> entries before paying for any connector.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab6">
+          <div class="lab-head">
+            <span class="lab-title">Lab 6: Connector Adapter &amp; Compliance Selector</span>
+            <span class="badge">Vendor-neutral</span>
+          </div>
+          <p class="lab-note">Choose a social-data source to inspect its normalized adapter snippet, rate-limit guard, and platform-terms checklist.</p>
+          <div class="chip-row" id="l6Choices" role="group" aria-label="Connector options">
+            <button type="button" class="chip on" data-conn="youtube" aria-pressed="true">YouTube Data API v3</button>
+            <button type="button" class="chip" data-conn="xapi" aria-pressed="false">X API v2</button>
+            <button type="button" class="chip" data-conn="tubealfred" aria-pressed="false">TubeAlfred (MCP)</button>
+            <button type="button" class="chip" data-conn="klint" aria-pressed="false">Klint AI (MCP)</button>
+            <button type="button" class="chip" data-conn="manual" aria-pressed="false">Manual Paste / CSV</button>
+          </div>
+          <div class="out" id="l6Out" aria-live="polite">
+            <div id="l6Meta" class="lab-note"></div>
+            <pre id="l6Code"><code></code></pre>
+            <div class="btn-row">
+              <button type="button" class="btn ghost sm" id="l6CopyBtn">Copy adapter snippet</button>
+            </div>
+            <span class="illus-tag">Illustrative starter snippet; verify current endpoint quotas and terms before production use.</span>
+          </div>
+        </div>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in your own project: starter Node.js outlier scorer (<code>score-outliers.mjs</code>)</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="c6Code">Copy script</button>
+          </div>
+          <pre id="c6Code"><code>// score-outliers.mjs (Node 18+, zero dependencies)
+// Usage: node score-outliers.mjs candidates.json 5.0
+import fs from "node:fs";
+
+const [file = "candidates.json", minXArg = "5.0"] = process.argv.slice(2);
+const minX = Number(minXArg);
+const posts = JSON.parse(fs.readFileSync(file, "utf8"));
+
+function median(nums) {
+  const s = [...nums].sort((a, b) =&gt; a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+const existing = new Set(
+  fs.existsSync("corpus.jsonl")
+    ? fs.readFileSync("corpus.jsonl", "utf8").trim().split("\n").filter(Boolean).map((l) =&gt; JSON.parse(l).url)
+    : []
+);
+
+const outliers = posts
+  .filter((p) =&gt; !existing.has(p.url) &amp;&amp; Array.isArray(p.baseline_views) &amp;&amp; p.baseline_views.length &gt;= 5)
+  .map((p) =&gt; {
+    const med = median(p.baseline_views);
+    const outlier_x = med &gt; 0 ? Number((p.views / med).toFixed(2)) : 0;
+    return { ...p, creator_median: med, outlier_x };
+  })
+  .filter((p) =&gt; p.outlier_x &gt;= minX)
+  .sort((a, b) =&gt; b.outlier_x - a.outlier_x);
+
+console.log(JSON.stringify(outliers.slice(0, 10), null, 2));</code></pre>
+          <p class="try-watch">Watch for: keeping API keys in environment variables (never hardcoded or committed to git) and using official APIs under each platform's developer terms.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Platform terms &amp; scraping guidance</summary>
+          <p>Always prefer official platform APIs (YouTube Data API v3, X API v2) or explicit data exports over unauthorized HTML scraping. Unauthorized scraping can violate platform Terms of Service, trigger account or IP blocks, and break silently whenever a site changes its markup. Keeping your normalizer separate from <code>corpus.jsonl</code> means a connector change never wipes out your taste history.</p>
+        </details>
+      </section>
+
+      <!-- ==================== MODULE 7 ==================== -->
+      <section class="mod" id="m7" data-mod="m7">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2>7. Where Layer 1 Fits: The 4-Layer Content Factory Map</h2>
+          <span class="mod-num">Module 07 / 08</span>
+        </div>
+        <p class="why">Discovery is only Layer 1 of the factory. Once a proven outlier earns a Yes in <code>corpus.jsonl</code>, three downstream layers turn it into finished work: Scripting (Layer 2), Production (Layer 3), and Distribution (Layer 4). Each layer feeds the next, so a bad idea at Layer 1 produces a polished video nobody watches, and skipping human approval gates lets off-brand posts publish themselves.</p>
+        <div class="def-note"><strong>New term: Human approval gate.</strong> A mandatory pause between layers where a person approves the idea, script, cut, or publish queue before the next agent runs. Never auto-publish without a human check.</div>
+
+        <div class="diag" data-diag="d7">
+          <div class="diag-bar">
+            <span class="diag-cap">The 4-layer factory: Layer 1 (Discovery) is the foundation; human gates sit between every handoff</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 146" role="img" aria-label="Four-layer content factory pipeline from Discovery to Scripting to Production to Distribution with human gates">
+            <rect x="8" y="24" width="136" height="72" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="76" y="52" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">1. Discovery</text>
+            <text x="76" y="72" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">Outliers + corpus.jsonl</text>
+            <path d="M148 60 L176 60" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+            <circle cx="162" cy="60" r="8" fill="var(--bg)" stroke="var(--green)" stroke-width="1.6" class="m-pulse svg-anim"/>
+            <text x="162" y="114" text-anchor="middle" fill="var(--green)" font-size="9">Gate 1</text>
+
+            <rect x="180" y="24" width="136" height="72" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="248" y="52" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">2. Scripting</text>
+            <text x="248" y="72" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">Your spin + voice</text>
+            <path d="M320 60 L348 60" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+            <circle cx="334" cy="60" r="8" fill="var(--bg)" stroke="var(--green)" stroke-width="1.6"/>
+            <text x="334" y="114" text-anchor="middle" fill="var(--green)" font-size="9">Gate 2</text>
+
+            <rect x="352" y="24" width="136" height="72" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="420" y="52" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">3. Production</text>
+            <text x="420" y="72" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">Film / edit / render</text>
+            <path d="M492 60 L520 60" stroke="var(--clay)" stroke-width="2" class="m-dash svg-anim"/>
+            <circle cx="506" cy="60" r="8" fill="var(--bg)" stroke="var(--clay)" stroke-width="1.6"/>
+            <text x="506" y="114" text-anchor="middle" fill="var(--clay)" font-size="9">Gate 3</text>
+
+            <rect x="524" y="24" width="148" height="72" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
+            <text x="598" y="52" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">4. Distribution</text>
+            <text x="598" y="72" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">Schedule + measure</text>
+            <text x="340" y="136" text-anchor="middle" fill="var(--ink-faint)" font-size="10">This workshop builds Layer 1 in full; Layers 2 to 4 are a map for what comes next</text>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table class="mx">
+            <thead>
+              <tr><th>Layer</th><th>Job</th><th>Handoff artifact</th><th>Human approval gate</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Discovery</strong> (this workshop)</td>
+                <td>Find creator-baseline outliers and learn your taste.</td>
+                <td><code>corpus.jsonl</code> (approved Yeses)</td>
+                <td><strong>Required:</strong> Yes/No + one-sentence reason on every post.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Scripting</strong></td>
+                <td>Turn a Yes concept into an original script in your voice and target format.</td>
+                <td><code>scripts/&lt;id&gt;.md</code></td>
+                <td><strong>Required:</strong> verify originality, factual accuracy, and voice before filming.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Production</strong></td>
+                <td>Record, edit, caption, and render the asset (video, post, or thread).</td>
+                <td><code>renders/&lt;id&gt;.mp4</code></td>
+                <td><strong>Required:</strong> watch full cut for pacing, audio, and claim accuracy.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Distribution</strong></td>
+                <td>Adapt titles/thumbnails per platform, schedule, and log real performance.</td>
+                <td><code>publish-queue/</code> + results log</td>
+                <td><strong>Mandatory one-way door:</strong> human approves final publish (never blind auto-post).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab7">
+          <div class="lab-head">
+            <span class="lab-title">Lab 7: Interactive 4-Layer Factory &amp; Human-Gate Map</span>
+            <span class="badge">Short map</span>
+          </div>
+          <p class="lab-note">Select any layer to inspect its handoff contract, human checkpoint, and what breaks if you remove the human from that step.</p>
+          <div class="layer-tabs" id="l7Tabs" role="group" aria-label="Content factory layers">
+            <button type="button" class="layer-tab" data-layer="1" aria-pressed="true"><span class="ln">Layer 01</span>Discovery</button>
+            <button type="button" class="layer-tab" data-layer="2" aria-pressed="false"><span class="ln">Layer 02</span>Scripting</button>
+            <button type="button" class="layer-tab" data-layer="3" aria-pressed="false"><span class="ln">Layer 03</span>Production</button>
+            <button type="button" class="layer-tab" data-layer="4" aria-pressed="false"><span class="ln">Layer 04</span>Distribution</button>
+          </div>
+          <div class="out" id="l7Out" aria-live="polite"></div>
+        </div>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in your own project: 4-layer folder contract</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="c7Code">Copy layout</button>
+          </div>
+          <pre id="c7Code"><code>content-factory/
+  corpus.jsonl            # Layer 1: backed-up taste file (Yes/No + reasons)
+  connectors/             # Layer 1: vendor-neutral fetchers (YouTube, X, manual)
+  scripts/                # Layer 2: human-approved original drafts
+  renders/                # Layer 3: edited videos / assets awaiting review
+  publish-queue/          # Layer 4: human-approved posts ready to schedule
+  results.jsonl           # Feedback loop: your own published post metrics</code></pre>
+          <p class="try-watch">Watch for: never letting Layer 2 copy another creator's script verbatim; carry over the *angle* and build your own original examples.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Source notes on Roberts's 4-layer stack</summary>
+          <p><strong>Quoted:</strong> David Roberts (@recap_david, Dec 28, 2026) describes his 4-layer video factory as Discovery (Claude + Klint AI), Scripting (Claude + Neon), Production (Claude + Hyperframes), and Distribution (posting everywhere), and reports over 1.4M views across his last 36 Reels and 35,000+ Instagram followers (practitioner claims, unverified independently). His Dec 28 article covers only Layer 1 in depth, with Layers 2 to 4 left for future parts.</p>
+        </details>
+      </section>
+
+      <!-- ==================== MODULE 8 ==================== -->
+      <section class="mod" id="m8" data-mod="m8">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2>8. Ship-Gate Checklist &amp; Honest Limitations</h2>
+          <span class="mod-num">Module 08 / 08</span>
+        </div>
+        <p class="why">No quiz here: your labs and your <code>corpus.jsonl</code> are the real test. Tap through these 8 concrete setup checks as you wire up your own discovery loop.</p>
+
+        <ul class="gate-list" id="gateList" role="list">
+          <li class="gate-item" role="checkbox" tabindex="0" aria-checked="false">
+            <span class="gate-box" aria-hidden="true"></span>
+            <span class="gate-text"><strong>1. Baseline rule set to creator median (min 5 same-format posts)</strong><span>Never sort by raw views or average views across mixed formats.</span></span>
+          </li>
+          <li class="gate-item" role="checkbox" tabindex="0" aria-checked="false">
+            <span class="gate-box" aria-hidden="true"></span>
+            <span class="gate-text"><strong>2. At least 10 posts triaged one by one (both Yes and No)</strong><span>Four entries is a thin start; include real Nos so the agent knows your boundaries.</span></span>
+          </li>
+          <li class="gate-item" role="checkbox" tabindex="0" aria-checked="false">
+            <span class="gate-box" aria-hidden="true"></span>
+            <span class="gate-text"><strong>3. Every reason names audience, angle, and actionability</strong><span>No "boring" or "went viral" entries left in <code>corpus.jsonl</code>.</span></span>
+          </li>
+          <li class="gate-item" role="checkbox" tabindex="0" aria-checked="false">
+            <span class="gate-box" aria-hidden="true"></span>
+            <span class="gate-text"><strong>4. <code>corpus.jsonl</code> validated as 1-line JSON per record and backed up</strong><span>Committed to git or synced to cloud storage so you never lose your taste file.</span></span>
+          </li>
+          <li class="gate-item" role="checkbox" tabindex="0" aria-checked="false">
+            <span class="gate-box" aria-hidden="true"></span>
+            <span class="gate-text"><strong>5. Deduplication enabled on post URL or ID</strong><span>Your agent checks existing lines before showing you a candidate twice.</span></span>
+          </li>
+          <li class="gate-item" role="checkbox" tabindex="0" aria-checked="false">
+            <span class="gate-box" aria-hidden="true"></span>
+            <span class="gate-text"><strong>6. Compliant social-data connector separated behind a normalizer</strong><span>Using official APIs (YouTube Data API v3, X API v2) or manual paste with keys in env vars.</span></span>
+          </li>
+          <li class="gate-item" role="checkbox" tabindex="0" aria-checked="false">
+            <span class="gate-box" aria-hidden="true"></span>
+            <span class="gate-text"><strong>7. Spend cap set on any live LLM API key</strong><span>If using OpenRouter for live ranking, set a hard dollar cap on the key before running.</span></span>
+          </li>
+          <li class="gate-item" role="checkbox" tabindex="0" aria-checked="false">
+            <span class="gate-box" aria-hidden="true"></span>
+            <span class="gate-text"><strong>8. Human approval gates kept between Discovery, Scripting, and Publishing</strong><span>Original spin required at Layer 2; zero blind auto-publishing at Layer 4.</span></span>
+          </li>
+        </ul>
+
+        <div class="callout-limit">
+          <div class="c-label">One honest limitation (stay calibrated, not hyped)</div>
+          <p><strong>Outlier hunting only sees what already worked.</strong> By design, a discovery loop looks backward at hooks and topics that already broke out. If you feed 100% of your calendar from outliers, your content drifts toward crowded trends and you stop inventing original ideas that have no precedent yet. Keep at least 20% to 30% of your slots for original bets from your own experience.</p>
+          <p style="margin-bottom:0"><strong>Platform terms also change.</strong> Third-party scrapers can break overnight or violate platform Terms of Service. Treat every data connector as replaceable, stick to official APIs where available, and guard <code>corpus.jsonl</code> as the durable asset you actually own.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="rail" aria-label="Live API Connect and contextual notes">
+    <div class="connect" id="connectPanel">
+      <div class="connect-top">
+        <strong>Optional Live Ranker</strong>
+        <span class="lamp" id="lampTxt"><span class="lamp-dot" aria-hidden="true"></span>Demo mode</span>
+      </div>
+      <div class="connect-row">
+        <input type="password" id="apiKeyInput" placeholder="sk-or-v1-... (OpenRouter key)" autocomplete="off" aria-label="OpenRouter API key">
+        <button type="button" class="btn sm" id="connectBtn">Connect</button>
+      </div>
+      <p class="connect-msg" id="connectMsg">No key needed: every lab teaches in Demo mode. Add an OpenRouter key (memory-only, never stored) to score Lab 5 with a real model.</p>
+      <div class="spend" id="spendTxt">Session estimate: $0.0000 (0 live calls)</div>
+      <details class="connect-adv">
+        <summary>Advanced settings &amp; why OpenRouter</summary>
+        <p style="margin:.35rem 0">OpenAI and Anthropic block direct browser requests via CORS. OpenRouter supports browser CORS and lets you set a hard spend cap per key.</p>
+        <div class="field">
+          <label for="apiEndpoint">Gateway endpoint</label>
+          <input type="text" id="apiEndpoint" value="https://openrouter.ai/api/v1/chat/completions">
+        </div>
+        <div class="field">
+          <label for="defModel">Default model (verified Dec 30, 2026)</label>
+          <select id="defModel"></select>
+        </div>
+      </details>
+    </div>
+
+    <div class="tick sm" aria-hidden="true"></div>
+    <div class="rail-body" id="railBody" aria-live="polite"></div>
+
+    <details class="all-src">
+      <summary>All sources &amp; policies</summary>
+      <ul>
+        <li><a href="https://x.com/recap_david/status/2137579922625319042" target="_blank" rel="noopener">David Roberts (@recap_david), Layer 1 Video Factory article (Dec 28, 2026)</a></li>
+        <li><a href="https://x.com/recap_david/status/2138275113438957782" target="_blank" rel="noopener">David Roberts (@recap_david), Content Factory post (Dec 30, 2026)</a></li>
+        <li><a href="https://tubemind.io/docs/outlier-score" target="_blank" rel="noopener">TubeMind Docs: Outlier Score and Multiplier Explained</a></li>
+        <li><a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter Live Model Pricing</a></li>
+        <li><a href="https://developer.x.com/en/developer-terms/policy" target="_blank" rel="noopener">X Developer Policy</a></li>
+        <li><a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Services Terms of Service</a></li>
+      </ul>
+    </details>
+  </aside>
+</div>
+
+<footer>
+  <p><strong>Independent project by Kevin Phillips.</strong> Not affiliated with, endorsed by, or sponsored by X Corp., YouTube / Google, OpenRouter, Klint AI, TubeMind, Anthropic, or OpenAI. All sample posts in Labs 1, 2, and 5 use generic handles and illustrative figures, not real accounts or measured benchmarks.</p>
+  <p><strong>Live API cost &amp; platform terms notice:</strong> Optional live scoring in Lab 5 makes paid API calls through your own OpenRouter key; set a hard spend limit on your key before connecting. Keys stay in page memory only and clear on reload. When connecting social-data sources in your own project, use official APIs and follow each platform's developer terms: <a href="https://developer.x.com/en/developer-terms/policy" target="_blank" rel="noopener">X Developer Policy</a>, <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Terms</a>, <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter Terms</a>, <a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener">OpenAI Usage Policies</a>, and <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Acceptable Use Policy</a>.</p>
+  <p><a href="../">All workshops</a> &middot; <a href="../privacy/">Privacy &amp; analytics</a></p>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function fireEvt(name, props) {
+    try { if (window.wsTrack) window.wsTrack(name, props); } catch (e) {}
+  }
+
+  /* ---- 1. Theme & Mode Persistence (independent keys) ---- */
+  var root = document.documentElement;
+  var swatches = document.querySelectorAll('.swatch');
+  var themeBtn = $('themeBtn');
+
+  function applyPalette(p, save) {
+    var valid = (p === 'tide' || p === 'ember' || p === 'iris') ? p : 'tide';
+    root.setAttribute('data-palette', valid);
+    for (var i = 0; i < swatches.length; i++) {
+      swatches[i].setAttribute('aria-pressed', swatches[i].getAttribute('data-p') === valid ? 'true' : 'false');
+    }
+    if (save) { try { localStorage.setItem('fg_palette', valid); } catch (e) {} }
+  }
+
+  function applyMode(m, save) {
+    var light = (m === 'light');
+    root.setAttribute('data-theme', light ? 'light' : 'dark');
+    if (themeBtn) {
+      themeBtn.textContent = light ? 'Dark' : 'Light';
+      themeBtn.setAttribute('aria-pressed', light ? 'true' : 'false');
+    }
+    if (save) { try { localStorage.setItem('fg_theme', light ? 'light' : 'dark'); } catch (e) {} }
+  }
+
+  try {
+    applyPalette(localStorage.getItem('fg_palette') || 'tide', false);
+    applyMode(localStorage.getItem('fg_theme') || 'dark', false);
+  } catch (e) {
+    applyPalette('tide', false);
+    applyMode('dark', false);
+  }
+
+  for (var si = 0; si < swatches.length; si++) {
+    swatches[si].addEventListener('click', function () {
+      applyPalette(this.getAttribute('data-p'), true);
+    });
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyMode(cur, true);
+    });
+  }
+
+  /* ---- 2. Global & Per-Diagram Motion Toggles ---- */
+  var globalMotionBtn = $('globalMotionBtn');
+  if (globalMotionBtn) {
+    globalMotionBtn.addEventListener('click', function () {
+      var paused = root.classList.toggle('motion-paused');
+      this.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      this.textContent = paused ? 'Resume all motion' : 'Pause all motion';
+    });
+  }
+  var diagBtns = document.querySelectorAll('.diag-toggle');
+  for (var di = 0; di < diagBtns.length; di++) {
+    diagBtns[di].addEventListener('click', function () {
+      var box = this.closest('.diag');
+      if (!box) return;
+      var p = box.classList.toggle('paused');
+      this.setAttribute('aria-pressed', p ? 'true' : 'false');
+      this.textContent = p ? 'Play' : 'Pause';
+    });
+  }
+
+  /* ---- 3. Opening 5-Slide Native Horizontal-Scroll Carousel ---- */
+  var caroLane = $('caroLane');
+  var pills = document.querySelectorAll('#caroPills .pill');
+  var slides = caroLane ? caroLane.querySelectorAll('.slide') : [];
+  var activeSlide = 0;
+
+  function setSlideUI(idx) {
+    activeSlide = Math.max(0, Math.min(slides.length - 1, idx));
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle('active', i === activeSlide);
+    }
+    for (var j = 0; j < pills.length; j++) {
+      pills[j].setAttribute('aria-current', j === activeSlide ? 'true' : 'false');
+    }
+    fireEvt('carousel_slide', { slide: activeSlide + 1 });
+  }
+
+  function scrollToSlide(idx) {
+    if (!caroLane || !slides[idx]) return;
+    var left = slides[idx].offsetLeft;
+    if (typeof caroLane.scrollTo === 'function') {
+      caroLane.scrollTo({ left: left, behavior: 'smooth' });
+    } else {
+      caroLane.scrollLeft = left;
+    }
+    setSlideUI(idx);
+  }
+
+  for (var pi = 0; pi < pills.length; pi++) {
+    pills[pi].addEventListener('click', function () {
+      scrollToSlide(Number(this.getAttribute('data-to')) || 0);
+    });
+  }
+
+  if (caroLane) {
+    var scrollTimer = null;
+    caroLane.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        var best = 0;
+        var bestDist = Infinity;
+        for (var i = 0; i < slides.length; i++) {
+          var d = Math.abs(slides[i].offsetLeft - caroLane.scrollLeft);
+          if (d < bestDist) { bestDist = d; best = i; }
+        }
+        if (best !== activeSlide) setSlideUI(best);
+      }, 60);
+    });
+    caroLane.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); scrollToSlide(activeSlide + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToSlide(activeSlide - 1); }
+    });
+    var dragOn = false, dragX = 0, dragScroll = 0;
+    caroLane.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      dragOn = true; dragX = e.clientX; dragScroll = caroLane.scrollLeft;
+      caroLane.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!dragOn) return;
+      caroLane.scrollLeft = dragScroll - (e.clientX - dragX);
+    });
+    window.addEventListener('pointerup', function () {
+      if (!dragOn) return;
+      dragOn = false;
+      caroLane.classList.remove('dragging');
+    });
+  }
+
+  /* ---- 4. 1-Click Copy Helper ---- */
+  function copyText(text, btn, slug) {
+    var orig = btn.textContent;
+    function done() {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = orig; }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      done();
+    }
+    fireEvt('copy_prompt', { prompt: slug || 'card' });
+  }
+
+  var copyBtns = document.querySelectorAll('.copy-btn');
+  for (var ci = 0; ci < copyBtns.length; ci++) {
+    copyBtns[ci].addEventListener('click', function () {
+      var targetId = this.getAttribute('data-copy-id');
+      var el = $(targetId);
+      if (el) copyText(el.textContent, this, targetId);
+    });
+  }
+
+  /* ---- 5. Contextual Right Rail (RAIL array + Scroll-Spy) ---- */
+  var RAIL = [
+    {
+      id: 'm1',
+      title: '01: Outlier Scoring',
+      tips: [
+        'Use the median of the creator\'s last 10 to 20 posts, never the mean (one old viral video skews the mean).',
+        'Keep formats separate: Shorts vs Shorts, long-form vs long-form, text vs text.',
+        'Require at least 5 baseline posts before trusting a high multiplier.'
+      ],
+      refs: [
+        { label: 'TubeMind: Outlier Score Docs', url: 'https://tubemind.io/docs/outlier-score' },
+        { label: 'David Roberts: Layer 1 Article (Dec 28, 2026)', url: 'https://x.com/recap_david/status/2137579922625319042' }
+      ],
+      glossary: [
+        { term: 'Outlier multiplier', def: 'Post views divided by that same creator\'s normal (median) views in the same format.' },
+        { term: 'Baseline count', def: 'Number of recent posts used to estimate what is normal for a creator.' }
+      ]
+    },
+    {
+      id: 'm2',
+      title: '02: Yes/No Triage Loop',
+      tips: [
+        'Review one post at a time so your reasons stay specific instead of rushing a batch.',
+        'Mark Nos deliberately: a viral post in the wrong sub-topic is a high-value boundary.',
+        'Aim for 10+ judged posts before expecting strong pattern lift (4 is a thin start).'
+      ],
+      refs: [
+        { label: 'David Roberts: Layer 1 Triage Walkthrough', url: 'https://x.com/recap_david/status/2137579922625319042' }
+      ],
+      glossary: [
+        { term: 'Taste corpus', def: 'Your append-only corpus.jsonl file of Yes/No judgments and one-sentence reasons.' },
+        { term: 'Swipe file', def: 'The filtered subset of corpus.jsonl rows marked Yes.' }
+      ]
+    },
+    {
+      id: 'm3',
+      title: '03: Writing Sharp Reasons',
+      tips: [
+        'Name who it is for (or not for) so the agent separates buyers from peers.',
+        'Name the hook or angle (e.g. timed demo, two-person skit, teardown) instead of "good".',
+        'Note whether you can film or write an original spin.'
+      ],
+      refs: [
+        { label: 'David Roberts: Bad vs Good Reason Examples', url: 'https://x.com/recap_david/status/2137579922625319042' }
+      ],
+      glossary: [
+        { term: 'Three-part reason', def: 'A single sentence covering Audience, Angle/Hook, and Actionability.' }
+      ]
+    },
+    {
+      id: 'm4',
+      title: '04: corpus.jsonl Schema',
+      tips: [
+        'Keep one valid JSON object per line with no raw newlines inside strings.',
+        'Always store url or id so future searches deduplicate automatically.',
+        'Commit corpus.jsonl to git or cloud backup after every triage session.'
+      ],
+      refs: [
+        { label: 'JSON Lines Specification', url: 'https://jsonlines.org/' },
+        { label: 'David Roberts: Backup corpus.jsonl warning', url: 'https://x.com/recap_david/status/2137579922625319042' }
+      ],
+      glossary: [
+        { term: 'JSONL', def: 'Plain-text format where every line is an independent JSON object separated by \n.' }
+      ]
+    },
+    {
+      id: 'm5',
+      title: '05: Corpus-Aware Ranker',
+      tips: [
+        'Demo mode uses transparent keyword/tag overlap ($0, zero key) so you can see why scores move.',
+        'Live mode calls OpenRouter (default openai/gpt-5-nano at $0.05/$0.40 per M, verified Dec 30, 2026).',
+        'OpenAI and Anthropic block browser CORS; OpenRouter supports direct browser calls with key spend caps.'
+      ],
+      refs: [
+        { label: 'OpenRouter Live Model Pricing', url: 'https://openrouter.ai/models' },
+        { label: 'OpenRouter Terms', url: 'https://openrouter.ai/terms' }
+      ],
+      glossary: [
+        { term: 'Corpus-aware ranking', def: 'Scoring fresh outliers against your saved Yes patterns and No fences before triage.' }
+      ]
+    },
+    {
+      id: 'm6',
+      title: '06: Social-Data Connectors',
+      tips: [
+        'Keep your normalizer separate from corpus.jsonl so you can swap connectors anytime.',
+        'Prefer official APIs (YouTube Data API v3, X API v2) and follow developer rate limits.',
+        'Start with manual paste for your first 10 posts before paying for any connector.'
+      ],
+      refs: [
+        { label: 'YouTube API Services Terms', url: 'https://developers.google.com/youtube/terms/api-services-terms-of-service' },
+        { label: 'X Developer Policy', url: 'https://developer.x.com/en/developer-terms/policy' }
+      ],
+      glossary: [
+        { term: 'Normalized post record', def: 'A vendor-neutral JSON shape that any API, MCP server, or CSV converts into.' }
+      ]
+    },
+    {
+      id: 'm7',
+      title: '07: 4-Layer Factory Map',
+      tips: [
+        'Discovery feeds Scripting; a weak idea at Layer 1 wastes editing time at Layer 3.',
+        'Carry over the angle or structure, never copy another creator\'s script.',
+        'Keep Layer 4 (Publishing) behind a mandatory human approval gate.'
+      ],
+      refs: [
+        { label: 'David Roberts: 4-Layer Factory Overview', url: 'https://x.com/recap_david/status/2137579922625319042' },
+        { label: 'David Roberts: Content Factory Post (Dec 30, 2026)', url: 'https://x.com/recap_david/status/2138275113438957782' }
+      ],
+      glossary: [
+        { term: 'Human approval gate', def: 'A required pause between agent layers where a person signs off before the next step.' }
+      ]
+    },
+    {
+      id: 'm8',
+      title: '08: Ship-Gate & Limits',
+      tips: [
+        'Reserve 20% to 30% of your calendar for original ideas with no outlier precedent.',
+        'Audit your connector compliance whenever a platform updates its developer terms.',
+        'Re-read your oldest corpus.jsonl lines quarterly to prune taste you have outgrown.'
+      ],
+      refs: [
+        { label: 'X Developer Policy', url: 'https://developer.x.com/en/developer-terms/policy' },
+        { label: 'YouTube API Terms', url: 'https://developers.google.com/youtube/terms/api-services-terms-of-service' }
+      ],
+      glossary: [
+        { term: 'Backward-looking bias', def: 'The tendency of outlier discovery to surface already-crowded angles rather than new categories.' }
+      ]
+    }
+  ];
+
+  var railBody = $('railBody');
+  var navLinks = document.querySelectorAll('#navList a');
+  var progTxt = $('progTxt');
+  var progFill = $('progFill');
+  var currentModId = '';
+
+  function renderRail(modId) {
+    if (!railBody || modId === currentModId) return;
+    currentModId = modId;
+    var entry = RAIL[0];
+    var idx = 0;
+    for (var i = 0; i < RAIL.length; i++) {
+      if (RAIL[i].id === modId) { entry = RAIL[i]; idx = i; break; }
+    }
+    var html = '<h3>' + entry.title + '</h3>';
+    html += '<div class="rail-sec"><h4>Field tips</h4><ul>';
+    for (var t = 0; t < entry.tips.length; t++) html += '<li>' + entry.tips[t] + '</li>';
+    html += '</ul></div>';
+    html += '<div class="rail-sec"><h4>References</h4><ul>';
+    for (var r = 0; r < entry.refs.length; r++) {
+      html += '<li><a href="' + entry.refs[r].url + '" target="_blank" rel="noopener">' + entry.refs[r].label + '</a></li>';
+    }
+    html += '</ul></div>';
+    html += '<div class="rail-sec"><h4>Glossary</h4><ul>';
+    for (var g = 0; g < entry.glossary.length; g++) {
+      html += '<li><strong>' + entry.glossary[g].term + ':</strong> ' + entry.glossary[g].def + '</li>';
+    }
+    html += '</ul></div>';
+    railBody.innerHTML = html;
+
+    for (var n = 0; n < navLinks.length; n++) {
+      navLinks[n].classList.toggle('on', navLinks[n].getAttribute('href') === '#' + entry.id);
+    }
+    if (progTxt) progTxt.textContent = (idx + 1) + ' / ' + RAIL.length;
+    if (progFill) progFill.style.transform = 'scaleX(' + ((idx + 1) / RAIL.length).toFixed(4) + ')';
+    fireEvt('module', { module: entry.id });
+  }
+
+  renderRail('m1');
+
+  var modEls = document.querySelectorAll('section.mod');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add('in');
+          renderRail(entries[i].target.id);
+        }
+      }
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 });
+    for (var mi = 0; mi < modEls.length; mi++) {
+      modEls[mi].classList.add('reveal-ready');
+      io.observe(modEls[mi]);
+    }
+    if (modEls[0]) modEls[0].classList.add('in');
+  }
+
+  /* ---- 6. Standard OpenRouter Connect Panel (key in memory only) ---- */
+  var MODELS = [
+    { id: 'openai/gpt-5-nano', label: 'openai/gpt-5-nano ($0.05 / $0.40 per M)', inM: 0.05, outM: 0.40 },
+    { id: 'meta-llama/llama-3.1-8b-instruct', label: 'meta-llama/llama-3.1-8b-instruct ($0.02 / $0.04 per M)', inM: 0.02, outM: 0.04 },
+    { id: 'openai/gpt-oss-20b', label: 'openai/gpt-oss-20b ($0.03 / $0.13 per M)', inM: 0.03, outM: 0.13 }
+  ];
+  var defModelSel = $('defModel');
+  if (defModelSel) {
+    for (var mo = 0; mo < MODELS.length; mo++) {
+      var opt = document.createElement('option');
+      opt.value = MODELS[mo].id;
+      opt.textContent = MODELS[mo].label;
+      if (mo === 0) opt.selected = true;
+      defModelSel.appendChild(opt);
+    }
+  }
+
+  var liveApiKey = '';
+  var sessionCost = 0;
+  var sessionCalls = 0;
+  var connectPanel = $('connectPanel');
+  var apiKeyInput = $('apiKeyInput');
+  var connectBtn = $('connectBtn');
+  var connectMsg = $('connectMsg');
+  var lampTxt = $('lampTxt');
+  var spendTxt = $('spendTxt');
+  var l5ModeBadge = $('l5ModeBadge');
+
+  function setConnectMsg(txt, cls) {
+    if (!connectMsg) return;
+    connectMsg.textContent = txt;
+    connectMsg.className = 'connect-msg' + (cls ? ' ' + cls : '');
+  }
+
+  function updateSpend(addCost) {
+    sessionCost += addCost;
+    sessionCalls += 1;
+    if (spendTxt) {
+      spendTxt.textContent = 'Session estimate: $' + sessionCost.toFixed(4) + ' (' + sessionCalls + ' live call' + (sessionCalls === 1 ? '' : 's') + ')';
+    }
+  }
+
+  function setLiveState(on) {
+    if (connectPanel) connectPanel.classList.toggle('live', on);
+    if (lampTxt) lampTxt.innerHTML = '<span class="lamp-dot" aria-hidden="true"></span>' + (on ? 'Live (OpenRouter)' : 'Demo mode');
+    if (connectBtn) connectBtn.textContent = on ? 'Disconnect' : 'Connect';
+    if (l5ModeBadge) {
+      l5ModeBadge.textContent = on ? 'Live mode (OpenRouter)' : 'Demo mode (lexical overlap)';
+      l5ModeBadge.className = on ? 'badge q' : 'badge';
+    }
+  }
+
+  function handleConnect() {
+    fireEvt('connect_click');
+    if (liveApiKey) {
+      liveApiKey = '';
+      setLiveState(false);
+      setConnectMsg('Disconnected. Back in Demo mode; key cleared from memory.', '');
+      return;
+    }
+    var raw = apiKeyInput ? apiKeyInput.value.trim() : '';
+    if (!raw) {
+      setConnectMsg('No key entered. Paste an OpenRouter key (starts with sk-or-v1-) or stay in free Demo mode.', 'err');
+      return;
+    }
+    if (raw.indexOf('sk-ant-') === 0 || (raw.indexOf('sk-') === 0 && raw.indexOf('sk-or-') !== 0)) {
+      setConnectMsg('That looks like a direct OpenAI or Anthropic key, which browsers block via CORS. Create a spend-capped key at openrouter.ai/keys (starts with sk-or-v1-).', 'err');
+      return;
+    }
+    if (raw.length < 16) {
+      setConnectMsg('Key looks too short. Copy the full key from openrouter.ai/keys and set a spend cap first.', 'err');
+      return;
+    }
+    liveApiKey = raw;
+    if (apiKeyInput) apiKeyInput.value = '';
+    setLiveState(true);
+    setConnectMsg('Connected in page memory only (never saved to storage). Lab 5 will now score via OpenRouter.', 'ok');
+    fireEvt('connected');
+  }
+
+  if (connectBtn) connectBtn.addEventListener('click', handleConnect);
+  if (apiKeyInput) {
+    apiKeyInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); handleConnect(); }
+    });
+  }
+
+  /* ---- 7. Lab 1: Outlier Score Calculator ---- */
+  function updateLab1() {
+    var views = Math.max(1, Number($('l1Views').value) || 0);
+    var med = Math.max(1, Number($('l1Med').value) || 1);
+    var posts = Math.max(1, Number($('l1Posts').value) || 1);
+    var thresh = Math.max(1, Number($('l1Thresh').value) || 5);
+    var mult = views / med;
+
+    $('l1ViewsVal').textContent = views.toLocaleString();
+    $('l1MedVal').textContent = med.toLocaleString();
+    $('l1PostsVal').textContent = posts + ' post' + (posts === 1 ? '' : 's');
+    $('l1ThreshVal').textContent = thresh.toFixed(1) + 'x';
+    $('l1Mult').textContent = mult.toFixed(1) + 'x';
+
+    var lowBase = posts < 5;
+    var pass = mult >= thresh;
+    $('l1Conf').textContent = lowBase ? 'Low (< 5 posts)' : 'Solid (' + posts + ' posts)';
+    $('l1Conf').style.color = lowBase ? 'var(--clay)' : 'var(--green)';
+
+    if (pass && !lowBase) {
+      $('l1Status').textContent = 'PASS (queue for triage)';
+      $('l1Status').style.color = 'var(--green)';
+      $('l1Explain').textContent = 'This post beat the creator\'s same-format median by ' + mult.toFixed(1) + 'x (above your ' + thresh.toFixed(1) + 'x gate) across ' + posts + ' baseline posts. Send it to human Yes/No triage.';
+    } else if (pass && lowBase) {
+      $('l1Status').textContent = 'CAUTION (thin baseline)';
+      $('l1Status').style.color = 'var(--clay)';
+      $('l1Explain').textContent = 'Multiplier is ' + mult.toFixed(1) + 'x, but the creator only has ' + posts + ' scored posts. Treat as low-confidence until they have at least 5 same-format uploads.';
+    } else {
+      $('l1Status').textContent = 'SKIP (below ' + thresh.toFixed(1) + 'x)';
+      $('l1Status').style.color = 'var(--red)';
+      $('l1Explain').textContent = 'At ' + mult.toFixed(1) + 'x of the creator\'s normal views, this post did not clear your ' + thresh.toFixed(1) + 'x outlier gate. Skip it so your triage queue stays clean.';
+    }
+  }
+
+  ['l1Views', 'l1Med', 'l1Posts', 'l1Thresh'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', function () { updateLab1(); fireEvt('lab_run', { lab: 'lab1_outlier' }); });
+  });
+
+  var l1Presets = document.querySelectorAll('[data-l1-preset]');
+  for (var lp = 0; lp < l1Presets.length; lp++) {
+    l1Presets[lp].addEventListener('click', function () {
+      var k = this.getAttribute('data-l1-preset');
+      if (k === 'small') { $('l1Views').value = 76400; $('l1Med').value = 1900; $('l1Posts').value = 14; }
+      else if (k === 'giant') { $('l1Views').value = 180000; $('l1Med').value = 420000; $('l1Posts').value = 20; }
+      else if (k === 'thin') { $('l1Views').value = 42000; $('l1Med').value = 3000; $('l1Posts').value = 3; }
+      updateLab1();
+      fireEvt('lab_run', { lab: 'lab1_preset' });
+    });
+  }
+  updateLab1();
+
+  /* ---- 8. Lab 2: Yes/No Triage Deck + Live corpus.jsonl ---- */
+  var SAMPLE_DECK = [
+    {
+      id: 'sample_01',
+      url: 'https://example.invalid/sample/01',
+      platform: 'YouTube',
+      format: 'Short',
+      handle: '@sample_creator_a',
+      views: 92000,
+      creator_median: 5000,
+      outlier_x: 18.4,
+      hook: 'Side-by-side 45-second teardown: why a 12-line SQL index cut checkout load time from 4.2s to 0.3s',
+      desc: 'Walks through a real latency bug with a live screen recording and one concrete fix solo builders can repeat.',
+      tags: ['teardown', 'workflow', 'demo', 'solo-builders', 'performance'],
+      quickYes: 'Yes, concrete before/after technical teardown for solo builders that we can film on our own stack.',
+      quickNo: 'No, too deep in database internals for our non-coding business audience.'
+    },
+    {
+      id: 'sample_02',
+      url: 'https://example.invalid/sample/02',
+      platform: 'X',
+      format: 'Text post',
+      handle: '@sample_creator_b',
+      views: 148000,
+      creator_median: 11000,
+      outlier_x: 13.5,
+      hook: 'Breaking hype thread: 7 "AI will replace every job by Friday" predictions from billionaire podcasts',
+      desc: 'Engagement-bait commentary reacting to podcast clips with no workflow, code, or actionable takeaway.',
+      tags: ['hype', 'news', 'drama', 'predictions'],
+      quickYes: 'Yes, strong contrarian hook if we rewrite it around measured workplace data.',
+      quickNo: 'No, pure hype news and drama with zero repeatable workflow our builders can use.'
+    },
+    {
+      id: 'sample_03',
+      url: 'https://example.invalid/sample/03',
+      platform: 'YouTube',
+      format: 'Long-form (8m)',
+      handle: '@sample_creator_c',
+      views: 64000,
+      creator_median: 6800,
+      outlier_x: 9.4,
+      hook: '3 invoice-automation mistakes that quietly double-bill small agency clients',
+      desc: 'Calm 8-minute breakdown using a checklist and real spreadsheet structure. Easily adaptable into a 60-second Short.',
+      tags: ['checklist', 'mistakes', 'small-business', 'automation', 'workflow'],
+      quickYes: 'Yes, sharp small-business automation mistake checklist; long-form here, easy to adapt into a 60s Short in Layer 2.',
+      quickNo: 'No, agency billing is outside our niche even though the checklist structure is solid.'
+    },
+    {
+      id: 'sample_04',
+      url: 'https://example.invalid/sample/04',
+      platform: 'Instagram',
+      format: 'Reel',
+      handle: '@sample_creator_d',
+      views: 215000,
+      creator_median: 14000,
+      outlier_x: 15.4,
+      hook: 'Two-person skit: founder asks for "a quick AI feature" while the engineer draws the real eval and cost bill',
+      desc: 'Humorous 40-second skit making a dry engineering tradeoff easy for non-technical buyers to grasp.',
+      tags: ['skit', 'tradeoff', 'founders', 'cost', 'relatable'],
+      quickYes: 'Yes, relatable skit that makes a dry AI cost tradeoff easy for founders to watch, and we can film our own.',
+      quickNo: 'No, we do not film comedy skits; we stick to screen-recorded demos.'
+    },
+    {
+      id: 'sample_05',
+      url: 'https://example.invalid/sample/05',
+      platform: 'TikTok',
+      format: 'Short',
+      handle: '@sample_creator_e',
+      views: 54000,
+      creator_median: 4200,
+      outlier_x: 12.9,
+      hook: 'Crypto memecoin bot setup that promises passive income while you sleep',
+      desc: 'Fast-cut hype video pushing an unproven trading bot to retail crypto traders.',
+      tags: ['crypto', 'hype', 'trading', 'passive-income'],
+      quickYes: 'Yes, only if reframed as a scam-debunking teardown.',
+      quickNo: 'No, crypto trading hype is off-limits for our brand and targets the wrong audience.'
+    },
+    {
+      id: 'sample_06',
+      url: 'https://example.invalid/sample/06',
+      platform: 'YouTube',
+      format: 'Short',
+      handle: '@sample_creator_f',
+      views: 88000,
+      creator_median: 7500,
+      outlier_x: 11.7,
+      hook: 'I tested 3 prompt-caching configs on the exact same 20-page PDF and logged every penny',
+      desc: 'Clean benchmark table with reproducible steps and honest caveats for builders watching API spend.',
+      tags: ['benchmark', 'cost', 'demo', 'workflow', 'solo-builders'],
+      quickYes: 'Yes, reproducible cost benchmark for builders with clear numbers we can test on our own docs.',
+      quickNo: 'No, too narrow on prompt caching for a general audience.'
+    },
+    {
+      id: 'sample_07',
+      url: 'https://example.invalid/sample/07',
+      platform: 'X',
+      format: 'Article',
+      handle: '@sample_creator_g',
+      views: 112000,
+      creator_median: 12500,
+      outlier_x: 9.0,
+      hook: 'Why our 4-person team deleted 60% of our agent prompts and replaced them with 3 shell checks',
+      desc: 'Concrete before/after engineering post-mortem showing how deterministic checks beat prompt bloat.',
+      tags: ['teardown', 'workflow', 'checklist', 'solo-builders', 'agents'],
+      quickYes: 'Yes, practical agent post-mortem for builders showing code checks beating prompt bloat, easy to adapt.',
+      quickNo: 'No, too developer-heavy for beginners who do not use the terminal.'
+    },
+    {
+      id: 'sample_08',
+      url: 'https://example.invalid/sample/08',
+      platform: 'Instagram',
+      format: 'Reel',
+      handle: '@sample_creator_h',
+      views: 134000,
+      creator_median: 18000,
+      outlier_x: 7.4,
+      hook: 'Day in the life of a luxury workspace desk tour with zero mention of actual work',
+      desc: 'Aesthetic b-roll desk tour with music; high reach but no teachable concept.',
+      tags: ['lifestyle', 'aesthetic', 'vlog', 'hype'],
+      quickYes: 'Yes, good visual pacing reference for b-roll transitions.',
+      quickNo: 'No, pure lifestyle aesthetic with no teachable workflow or problem solved for our audience.'
+    }
+  ];
+
+  var deckIndex = 0;
+  var customCard = null;
+  var corpus = [];
+
+  function currentCard() {
+    return customCard || SAMPLE_DECK[deckIndex % SAMPLE_DECK.length];
+  }
+
+  function renderTriageCard() {
+    var c = currentCard();
+    $('l2Idx').textContent = customCard ? 'Custom pasted post' : ('Sample ' + ((deckIndex % SAMPLE_DECK.length) + 1) + ' of ' + SAMPLE_DECK.length);
+    $('l2Handle').textContent = c.handle;
+    $('l2Plat').textContent = c.platform + ' (' + c.format + ')';
+    $('l2Ratio').textContent = c.outlier_x.toFixed(1) + 'x baseline (' + c.views.toLocaleString() + ' / ' + c.creator_median.toLocaleString() + ')';
+    $('l2Hook').textContent = c.hook;
+    $('l2Desc').textContent = c.desc || 'Pasted by you for triage.';
+    $('l2Reason').value = '';
+
+    var qr = $('l2QuickReasons');
+    qr.innerHTML = '';
+    if (c.quickYes) {
+      var b1 = document.createElement('button');
+      b1.type = 'button'; b1.className = 'chip';
+      b1.textContent = 'Fill sharp Yes reason';
+      b1.addEventListener('click', function () { $('l2Reason').value = c.quickYes; });
+      qr.appendChild(b1);
+    }
+    if (c.quickNo) {
+      var b2 = document.createElement('button');
+      b2.type = 'button'; b2.className = 'chip';
+      b2.textContent = 'Fill sharp No reason';
+      b2.addEventListener('click', function () { $('l2Reason').value = c.quickNo; });
+      qr.appendChild(b2);
+    }
+  }
+
+  function corpusToJsonl() {
+    return corpus.map(function (r) { return JSON.stringify(r); }).join('\n');
+  }
+
+  function renderCorpusOutput() {
+    var yesN = 0, noN = 0;
+    for (var i = 0; i < corpus.length; i++) {
+      if (corpus[i].decision === 'yes') yesN++; else noN++;
+    }
+    $('l2Count').textContent = String(corpus.length);
+    $('l2Split').textContent = yesN + ' yes / ' + noN + ' no';
+    if (corpus.length === 0) {
+      $('l2Ready').textContent = 'Empty (aim for 10+)';
+      $('l2Ready').style.color = 'var(--ink-soft)';
+      $('l2JsonlOut').textContent = '// Mark at least one post Yes or No above to see corpus.jsonl build live.';
+    } else if (corpus.length < 4) {
+      $('l2Ready').textContent = 'Thin start (< 4)';
+      $('l2Ready').style.color = 'var(--clay)';
+      $('l2JsonlOut').textContent = corpusToJsonl();
+    } else if (corpus.length < 10) {
+      $('l2Ready').textContent = 'Growing (' + corpus.length + ' / 10)';
+      $('l2Ready').style.color = 'var(--accent)';
+      $('l2JsonlOut').textContent = corpusToJsonl();
+    } else {
+      $('l2Ready').textContent = 'Ready (' + corpus.length + ' posts)';
+      $('l2Ready').style.color = 'var(--green)';
+      $('l2JsonlOut').textContent = corpusToJsonl();
+    }
+  }
+
+  function judgeCurrent(decision) {
+    var c = currentCard();
+    var reason = $('l2Reason').value.trim();
+    if (!reason) {
+      reason = decision === 'yes' ? (c.quickYes || 'Yes, strong actionable angle for our audience.') : (c.quickNo || 'No, wrong audience or off-brand topic.');
+    }
+    var rec = {
+      id: c.id,
+      url: c.url,
+      platform: c.platform,
+      format: c.format,
+      handle: c.handle,
+      views: c.views,
+      creator_median: c.creator_median,
+      outlier_x: c.outlier_x,
+      decision: decision,
+      reason: reason.replace(/[\r\n]+/g, ' '),
+      tags: c.tags || [],
+      judged_at: '2026-12-30'
+    };
+    var replaced = false;
+    for (var i = 0; i < corpus.length; i++) {
+      if (corpus[i].id === rec.id) { corpus[i] = rec; replaced = true; break; }
+    }
+    if (!replaced) corpus.push(rec);
+    customCard = null;
+    deckIndex = (deckIndex + 1) % SAMPLE_DECK.length;
+    renderTriageCard();
+    renderCorpusOutput();
+    fireEvt('lab_run', { lab: 'lab2_triage_' + decision });
+  }
+
+  function loadStarterCorpus() {
+    corpus = [
+      { id: SAMPLE_DECK[0].id, url: SAMPLE_DECK[0].url, platform: SAMPLE_DECK[0].platform, format: SAMPLE_DECK[0].format, handle: SAMPLE_DECK[0].handle, views: SAMPLE_DECK[0].views, creator_median: SAMPLE_DECK[0].creator_median, outlier_x: SAMPLE_DECK[0].outlier_x, decision: 'yes', reason: SAMPLE_DECK[0].quickYes, tags: SAMPLE_DECK[0].tags, judged_at: '2026-12-30' },
+      { id: SAMPLE_DECK[1].id, url: SAMPLE_DECK[1].url, platform: SAMPLE_DECK[1].platform, format: SAMPLE_DECK[1].format, handle: SAMPLE_DECK[1].handle, views: SAMPLE_DECK[1].views, creator_median: SAMPLE_DECK[1].creator_median, outlier_x: SAMPLE_DECK[1].outlier_x, decision: 'no', reason: SAMPLE_DECK[1].quickNo, tags: SAMPLE_DECK[1].tags, judged_at: '2026-12-30' },
+      { id: SAMPLE_DECK[2].id, url: SAMPLE_DECK[2].url, platform: SAMPLE_DECK[2].platform, format: SAMPLE_DECK[2].format, handle: SAMPLE_DECK[2].handle, views: SAMPLE_DECK[2].views, creator_median: SAMPLE_DECK[2].creator_median, outlier_x: SAMPLE_DECK[2].outlier_x, decision: 'yes', reason: SAMPLE_DECK[2].quickYes, tags: SAMPLE_DECK[2].tags, judged_at: '2026-12-30' },
+      { id: SAMPLE_DECK[4].id, url: SAMPLE_DECK[4].url, platform: SAMPLE_DECK[4].platform, format: SAMPLE_DECK[4].format, handle: SAMPLE_DECK[4].handle, views: SAMPLE_DECK[4].views, creator_median: SAMPLE_DECK[4].creator_median, outlier_x: SAMPLE_DECK[4].outlier_x, decision: 'no', reason: SAMPLE_DECK[4].quickNo, tags: SAMPLE_DECK[4].tags, judged_at: '2026-12-30' },
+      { id: SAMPLE_DECK[5].id, url: SAMPLE_DECK[5].url, platform: SAMPLE_DECK[5].platform, format: SAMPLE_DECK[5].format, handle: SAMPLE_DECK[5].handle, views: SAMPLE_DECK[5].views, creator_median: SAMPLE_DECK[5].creator_median, outlier_x: SAMPLE_DECK[5].outlier_x, decision: 'yes', reason: SAMPLE_DECK[5].quickYes, tags: SAMPLE_DECK[5].tags, judged_at: '2026-12-30' },
+      { id: SAMPLE_DECK[7].id, url: SAMPLE_DECK[7].url, platform: SAMPLE_DECK[7].platform, format: SAMPLE_DECK[7].format, handle: SAMPLE_DECK[7].handle, views: SAMPLE_DECK[7].views, creator_median: SAMPLE_DECK[7].creator_median, outlier_x: SAMPLE_DECK[7].outlier_x, decision: 'no', reason: SAMPLE_DECK[7].quickNo, tags: SAMPLE_DECK[7].tags, judged_at: '2026-12-30' }
+    ];
+    renderCorpusOutput();
+  }
+
+  $('l2YesBtn').addEventListener('click', function () { judgeCurrent('yes'); });
+  $('l2NoBtn').addEventListener('click', function () { judgeCurrent('no'); });
+  $('l2SkipBtn').addEventListener('click', function () {
+    customCard = null;
+    deckIndex = (deckIndex + 1) % SAMPLE_DECK.length;
+    renderTriageCard();
+  });
+  $('l2TogglePaste').addEventListener('click', function () {
+    var box = $('l2PasteBox');
+    box.hidden = !box.hidden;
+  });
+  $('l2AddCustomBtn').addEventListener('click', function () {
+    var h = $('l2CustomHandle').value.trim() || '@pasted_creator';
+    var p = $('l2CustomPlat').value.trim() || 'Pasted post';
+    var v = Math.max(1, Number($('l2CustomViews').value) || 10000);
+    var m = Math.max(1, Number($('l2CustomMed').value) || 2000);
+    var hk = $('l2CustomHook').value.trim() || 'Custom pasted post for triage';
+    customCard = {
+      id: 'custom_' + (corpus.length + 1),
+      url: 'https://example.invalid/custom/' + (corpus.length + 1),
+      platform: p,
+      format: 'Custom',
+      handle: h,
+      views: v,
+      creator_median: m,
+      outlier_x: Number((v / m).toFixed(1)),
+      hook: hk,
+      desc: 'Added by you from the paste form.',
+      tags: hk.toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; }).slice(0, 5)
+    };
+    $('l2PasteBox').hidden = true;
+    renderTriageCard();
+    fireEvt('lab_run', { lab: 'lab2_custom_paste' });
+  });
+  $('l2CopyJsonl').addEventListener('click', function () {
+    var txt = corpusToJsonl() || '// Corpus is empty';
+    copyText(txt, this, 'l2_jsonl');
+  });
+  $('l2DlJsonl').addEventListener('click', function () {
+    var txt = corpusToJsonl();
+    if (!txt) { loadStarterCorpus(); txt = corpusToJsonl(); }
+    try {
+      var blob = new Blob([txt + '\n'], { type: 'application/x-ndjson' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'corpus.jsonl';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+    } catch (e) {}
+    fireEvt('lab_run', { lab: 'lab2_download' });
+  });
+  $('l2LoadStarter').addEventListener('click', function () {
+    loadStarterCorpus();
+    fireEvt('lab_run', { lab: 'lab2_starter' });
+  });
+  $('l2Reset').addEventListener('click', function () {
+    corpus = [];
+    renderCorpusOutput();
+  });
+
+  renderTriageCard();
+  renderCorpusOutput();
+
+  /* ---- 9. Lab 3: Bad Reason vs Good Reason Rewriter ---- */
+  function scoreReasonText(txt) {
+    var low = txt.toLowerCase();
+    var hasAud = /(for |audience|founder|builder|buyer|client|beginner|developer|owner|accountant|people who|team|niche|customer)/.test(low);
+    var hasAng = /(skit|teardown|before\/after|checklist|benchmark|demo|hook|story|drama|hype|clickbait|mistake|step-by-step|workflow|walkthrough|jargon|dry topic|news)/.test(low);
+    var hasAct = /(we can|we could|film|adapt|replicate|build our|make our|repeat|off-limits|do not|don\'t|not our|wrong|original|spin)/.test(low);
+    var parts = [];
+    if (hasAud) parts.push('Audience');
+    if (hasAng) parts.push('Angle');
+    if (hasAct) parts.push('Fit');
+    return { count: parts.length, parts: parts };
+  }
+
+  function updateLab3() {
+    var free = $('l3Free').value.trim();
+    var sentence = '';
+    if (free) {
+      sentence = free;
+    } else {
+      var dec = $('l3Dec').value === 'yes' ? 'Yes' : 'No';
+      var aud = $('l3Aud').value.trim();
+      var ang = $('l3Ang').value.trim();
+      var act = $('l3Act').value.trim();
+      var bits = [];
+      if (aud) bits.push((dec === 'Yes' ? 'targets ' : 'misses ') + aud);
+      if (ang) bits.push(ang);
+      if (act) bits.push(act);
+      sentence = dec + ', ' + (bits.join('; ') || 'add audience, angle, and fit') + '.';
+    }
+    var sc = scoreReasonText(sentence);
+    $('l3Score').textContent = sc.count + ' / 3 parts';
+    $('l3Signals').textContent = sc.parts.length ? sc.parts.join(', ') : 'None detected';
+    if (sc.count >= 3) {
+      $('l3Grade').textContent = 'Sharp';
+      $('l3Grade').style.color = 'var(--green)';
+    } else if (sc.count === 2) {
+      $('l3Grade').textContent = 'Usable (add 1 part)';
+      $('l3Grade').style.color = 'var(--clay)';
+    } else {
+      $('l3Grade').textContent = 'Too vague';
+      $('l3Grade').style.color = 'var(--red)';
+    }
+    $('l3Result').textContent = sentence;
+  }
+
+  ['l3Dec', 'l3Aud', 'l3Ang', 'l3Act', 'l3Free'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', function () { updateLab3(); fireEvt('lab_run', { lab: 'lab3_rewriter' }); });
+  });
+  var l3Weaks = document.querySelectorAll('[data-l3-weak]');
+  for (var lw = 0; lw < l3Weaks.length; lw++) {
+    l3Weaks[lw].addEventListener('click', function () {
+      $('l3Free').value = this.getAttribute('data-l3-weak');
+      updateLab3();
+    });
+  }
+  $('l3CopyBtn').addEventListener('click', function () {
+    copyText($('l3Result').textContent, this, 'lab3_reason');
+  });
+  updateLab3();
+
+  /* ---- 10. Lab 4: Interactive corpus.jsonl Schema Builder ---- */
+  var l4Opt = { hook_type: true, topic_tags: true, duration_sec: false, source_connector: false, notes: false };
+
+  function buildLab4Record() {
+    var rec = {
+      id: 'sample_01',
+      url: 'https://example.invalid/sample/01',
+      platform: 'YouTube',
+      format: 'Short',
+      handle: '@sample_creator_a',
+      views: 92000,
+      creator_median: 5000,
+      outlier_x: 18.4,
+      decision: 'yes',
+      reason: 'Yes, concrete before/after teardown for solo builders that we can film on our own stack.',
+      judged_at: '2026-12-30'
+    };
+    if (l4Opt.hook_type) rec.hook_type = 'before_after_teardown';
+    if (l4Opt.topic_tags) rec.topic_tags = ['performance', 'sql', 'solo-builders'];
+    if (l4Opt.duration_sec) rec.duration_sec = 45;
+    if (l4Opt.source_connector) rec.source_connector = 'youtube_data_api_v3';
+    if (l4Opt.notes) rec.notes = 'Adapt into 45s screen recording with our own benchmark.';
+    return rec;
+  }
+
+  function updateLab4() {
+    var rec = buildLab4Record();
+    var line = JSON.stringify(rec);
+    var keys = Object.keys(rec);
+    $('l4FieldCount').textContent = keys.length + ' fields';
+    $('l4Bytes').textContent = line.length + ' B';
+    var ok = line.indexOf('\n') === -1;
+    $('l4Valid').textContent = ok ? 'Valid 1-line JSON' : 'Invalid (newline)';
+    $('l4Valid').style.color = ok ? 'var(--green)' : 'var(--red)';
+    $('l4SampleLine').textContent = line;
+  }
+
+  var l4Btns = document.querySelectorAll('#l4Toggles .chip');
+  for (var l4i = 0; l4i < l4Btns.length; l4i++) {
+    l4Btns[l4i].addEventListener('click', function () {
+      var f = this.getAttribute('data-f');
+      l4Opt[f] = !l4Opt[f];
+      this.classList.toggle('on', l4Opt[f]);
+      this.setAttribute('aria-pressed', l4Opt[f] ? 'true' : 'false');
+      updateLab4();
+      fireEvt('lab_run', { lab: 'lab4_schema' });
+    });
+  }
+  $('l4CopyLine').addEventListener('click', function () {
+    copyText($('l4SampleLine').textContent, this, 'lab4_line');
+  });
+  $('l4CopySchema').addEventListener('click', function () {
+    var rec = buildLab4Record();
+    var props = {};
+    Object.keys(rec).forEach(function (k) {
+      var v = rec[k];
+      props[k] = { type: Array.isArray(v) ? 'array' : typeof v };
+    });
+    var schema = {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      title: 'ContentDiscoveryCorpusRecord',
+      type: 'object',
+      required: ['id', 'url', 'platform', 'format', 'handle', 'views', 'creator_median', 'outlier_x', 'decision', 'reason', 'judged_at'],
+      properties: props
+    };
+    copyText(JSON.stringify(schema, null, 2), this, 'lab4_schema');
+  });
+  updateLab4();
+
+  /* ---- 11. Lab 5: Corpus-Aware Candidate Ranker (Demo + Live OpenRouter) ---- */
+  var CANDIDATES = [
+    {
+      id: 'cand_1',
+      handle: '@sample_cand_1',
+      platform: 'YouTube Short',
+      outlier_x: 14.2,
+      hook: '60-second before/after benchmark: cutting LLM eval cost by 70% for solo builders with a local cache',
+      tags: ['benchmark', 'cost', 'workflow', 'solo-builders', 'teardown', 'demo']
+    },
+    {
+      id: 'cand_2',
+      handle: '@sample_cand_2',
+      platform: 'X Post',
+      outlier_x: 19.6,
+      hook: 'Viral hype news: leaked rumor says 50% of startups will shut down next month (drama thread)',
+      tags: ['hype', 'news', 'drama', 'predictions']
+    },
+    {
+      id: 'cand_3',
+      handle: '@sample_cand_3',
+      platform: 'YouTube (9m)',
+      outlier_x: 11.1,
+      hook: '5 onboarding automation mistakes small businesses make and the simple checklist that fixes them',
+      tags: ['mistakes', 'checklist', 'small-business', 'automation', 'workflow']
+    },
+    {
+      id: 'cand_4',
+      handle: '@sample_cand_4',
+      platform: 'TikTok Short',
+      outlier_x: 16.8,
+      hook: 'Passive-income crypto trading bot setup promising 10x returns overnight',
+      tags: ['crypto', 'hype', 'trading', 'passive-income']
+    },
+    {
+      id: 'cand_5',
+      handle: '@sample_cand_5',
+      platform: 'Instagram Reel',
+      outlier_x: 8.7,
+      hook: 'Minimalist aesthetic desk tour with new neon lights (no workflow shown)',
+      tags: ['lifestyle', 'aesthetic', 'vlog']
+    }
+  ];
+
+  var STOP = { the:1, and:1, for:1, with:1, that:1, this:1, from:1, our:1, can:1, not:1, are:1, you:1, your:1, into:1, own:1, has:1, but:1, yes:1, out:1, who:1, how:1, why:1 };
+  function tokenize(str) {
+    return String(str || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOP[w]; });
+  }
+
+  function rankDemo(activeCorpus) {
+    var yesW = {}, noW = {};
+    for (var i = 0; i < activeCorpus.length; i++) {
+      var r = activeCorpus[i];
+      var toks = tokenize(r.reason).concat(r.tags || []);
+      var map = r.decision === 'yes' ? yesW : noW;
+      for (var t = 0; t < toks.length; t++) map[toks[t]] = (map[toks[t]] || 0) + 1;
+    }
+    return CANDIDATES.map(function (c) {
+      var toks = tokenize(c.hook).concat(c.tags || []);
+      var posHits = [], negHits = [], score = 50;
+      var seen = {};
+      for (var k = 0; k < toks.length; k++) {
+        var w = toks[k];
+        if (seen[w]) continue;
+        seen[w] = 1;
+        if (yesW[w]) { score += 11 * yesW[w]; posHits.push(w); }
+        if (noW[w]) { score -= 14 * noW[w]; negHits.push(w); }
+      }
+      score += Math.min(10, Math.round(c.outlier_x * 0.4));
+      score = Math.max(0, Math.min(100, score));
+      var why = [];
+      if (posHits.length) why.push('Matched Yes signals: ' + posHits.slice(0, 4).join(', '));
+      if (negHits.length) why.push('Penalized by No signals: ' + negHits.slice(0, 4).join(', '));
+      if (!why.length) why.push('Neutral match (no overlapping terms in current corpus)');
+      return { cand: c, score: score, why: why.join(' | ') };
+    }).sort(function (a, b) { return b.score - a.score; });
+  }
+
+  function renderRankList(rows, summaryTxt, illusTxt) {
+    $('l5Summary').textContent = summaryTxt;
+    $('l5Illus').textContent = illusTxt;
+    var box = $('l5List');
+    box.innerHTML = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var item = document.createElement('div');
+      item.className = 'rank-item';
+      var col = r.score >= 65 ? 'var(--green)' : (r.score <= 35 ? 'var(--red)' : 'var(--clay)');
+      item.innerHTML =
+        '<div class="rank-top">' +
+          '<strong>#' + (i + 1) + ' ' + r.cand.handle + ' (' + r.cand.platform + ', ' + r.cand.outlier_x.toFixed(1) + 'x)</strong>' +
+          '<span class="mono" style="color:' + col + ';font-weight:600">' + r.score + ' / 100</span>' +
+        '</div>' +
+        '<div style="font-size:.88rem;color:var(--ink);margin-bottom:.25rem"></div>' +
+        '<div class="rank-bar-bg"><div class="rank-bar-fill" style="background:' + col + ';transform:scaleX(' + (r.score / 100).toFixed(3) + ')"></div></div>' +
+        '<div class="rank-why"></div>';
+      item.children[1].textContent = r.cand.hook;
+      item.children[3].textContent = r.why;
+      box.appendChild(item);
+    }
+  }
+
+  function runLab5() {
+    if (corpus.length === 0) loadStarterCorpus();
+    fireEvt('lab_run', { lab: liveApiKey ? 'lab5_live' : 'lab5_demo' });
+
+    if (!liveApiKey) {
+      var rows = rankDemo(corpus);
+      renderRankList(
+        rows,
+        'Demo mode: ranked ' + CANDIDATES.length + ' candidates against ' + corpus.length + ' corpus.jsonl records using lexical/tag overlap (Derived).',
+        'Demo scores are illustrative, not measurements.'
+      );
+      return;
+    }
+
+    var endpoint = ($('apiEndpoint') && $('apiEndpoint').value.trim()) || 'https://openrouter.ai/api/v1/chat/completions';
+    var modelId = (defModelSel && defModelSel.value) || 'openai/gpt-5-nano';
+    var modelObj = MODELS[0];
+    for (var m = 0; m < MODELS.length; m++) { if (MODELS[m].id === modelId) modelObj = MODELS[m]; }
+
+    $('l5RunBtn').disabled = true;
+    $('l5Summary').textContent = 'Calling OpenRouter (' + modelId + ') with your ' + corpus.length + ' corpus records...';
+
+    var sysPrompt = 'You rank candidate social posts against a user corpus.jsonl of Yes/No judgments. Return ONLY a JSON array of objects: [{"id":"...","score":0-100,"why":"one short sentence citing which corpus Yes or No drove the score"}]. No markdown fences.';
+    var userPrompt = 'CORPUS:\n' + corpusToJsonl() + '\n\nCANDIDATES:\n' + JSON.stringify(CANDIDATES.map(function (c) {
+      return { id: c.id, handle: c.handle, platform: c.platform, outlier_x: c.outlier_x, hook: c.hook };
+    }));
+
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + liveApiKey,
+        'HTTP-Referer': location.origin || 'https://www.kpphillips.com',
+        'X-Title': 'Content Discovery Loop Workshop'
+      },
+      body: JSON.stringify({
+        model: modelId,
+        temperature: 0.2,
+        messages: [
+          { role: 'system', content: sysPrompt },
+          { role: 'user', content: userPrompt }
+        ]
+      })
+    }).then(function (res) {
+      return res.json().then(function (data) { return { ok: res.ok, status: res.status, data: data }; });
+    }).then(function (out) {
+      $('l5RunBtn').disabled = false;
+      if (!out.ok) {
+        var errMsg = (out.data && out.data.error && out.data.error.message) || ('HTTP ' + out.status);
+        setConnectMsg('OpenRouter request failed (' + errMsg + '). Check your key or spend cap, or disconnect for Demo mode.', 'err');
+        return;
+      }
+      var usage = out.data.usage || {};
+      var inTok = usage.prompt_tokens || 900;
+      var outTok = usage.completion_tokens || 250;
+      var cost = (inTok / 1e6) * modelObj.inM + (outTok / 1e6) * modelObj.outM;
+      updateSpend(cost);
+
+      var rawText = (out.data.choices && out.data.choices[0] && out.data.choices[0].message && out.data.choices[0].message.content) || '[]';
+      var fenceRe = new RegExp('\x60\x60\x60json|\x60\x60\x60', 'g');
+      var clean = rawText.replace(fenceRe, '').trim();
+      var parsed = [];
+      try { parsed = JSON.parse(clean); } catch (e) { parsed = []; }
+      if (!Array.isArray(parsed) || !parsed.length) {
+        var fallback = rankDemo(corpus);
+        renderRankList(fallback, 'Model returned non-JSON; fell back to Demo lexical overlap.', 'Fallback demo scores are illustrative, not measurements.');
+        return;
+      }
+      var byId = {};
+      for (var p = 0; p < parsed.length; p++) byId[parsed[p].id] = parsed[p];
+      var liveRows = CANDIDATES.map(function (c) {
+        var r = byId[c.id] || { score: 50, why: 'No score returned by model.' };
+        return { cand: c, score: Math.max(0, Math.min(100, Number(r.score) || 0)), why: String(r.why || '') };
+      }).sort(function (a, b) { return b.score - a.score; });
+
+      renderRankList(
+        liveRows,
+        'Live OpenRouter (' + modelId + '): ranked ' + CANDIDATES.length + ' candidates against ' + corpus.length + ' corpus records (est. $' + cost.toFixed(5) + ').',
+        'Live model output over illustrative sample candidates.'
+      );
+    }).catch(function () {
+      $('l5RunBtn').disabled = false;
+      setConnectMsg('Network error reaching OpenRouter. Check your connection or disconnect to use Demo mode.', 'err');
+    });
+  }
+
+  $('l5RunBtn').addEventListener('click', runLab5);
+  $('l5StarterBtn').addEventListener('click', function () {
+    loadStarterCorpus();
+    runLab5();
+  });
+  $('l5AddCandBtn').addEventListener('click', function () {
+    var hk = $('l5AddHook').value.trim();
+    if (!hk) return;
+    var rx = Math.max(1, Number($('l5AddRatio').value) || 8.0);
+    CANDIDATES.push({
+      id: 'cand_user_' + (CANDIDATES.length + 1),
+      handle: '@pasted_candidate',
+      platform: 'Custom',
+      outlier_x: rx,
+      hook: hk,
+      tags: tokenize(hk).slice(0, 6)
+    });
+    $('l5AddHook').value = '';
+    runLab5();
+  });
+  $('l5FlipBtn').addEventListener('click', function () {
+    if (corpus.length === 0) loadStarterCorpus();
+    corpus.push({
+      id: 'sim_no_hype_' + (corpus.length + 1),
+      url: 'https://example.invalid/sim/hype',
+      platform: 'X',
+      format: 'Text post',
+      handle: '@sample_creator_b',
+      views: 120000,
+      creator_median: 10000,
+      outlier_x: 12.0,
+      decision: 'no',
+      reason: 'No, viral hype news and rumor drama threads are off-limits for our builder audience.',
+      tags: ['hype', 'news', 'drama', 'rumor'],
+      judged_at: '2026-12-30'
+    });
+    renderCorpusOutput();
+    runLab5();
+  });
+  loadStarterCorpus();
+  runLab5();
+
+  /* ---- 12. Lab 6: Connector Adapter & Compliance Selector ---- */
+  var CONNECTORS = {
+    youtube: {
+      meta: 'Official Google API. Fetch channel uploads playlist, pull viewCount for last 15 same-format videos (Shorts vs Long-form via duration), and normalize. Respect YouTube API Terms and daily quota units.',
+      code: '// Normalize YouTube Data API v3 item -> standard post record\n' +
+        'export function normalizeYouTube(video, channelBaselineViews) {\n' +
+        '  return {\n' +
+        '    id: "yt_" + video.id,\n' +
+        '    url: "https://www.youtube.com/watch?v=" + video.id,\n' +
+        '    platform: "YouTube",\n' +
+        '    format: video.durationSec <= 60 ? "Short" : "Long-form",\n' +
+        '    handle: video.channelTitle,\n' +
+        '    views: Number(video.statistics.viewCount || 0),\n' +
+        '    baseline_views: channelBaselineViews, // min 5 same-format uploads\n' +
+        '    text: video.snippet.title\n' +
+        '  };\n' +
+        '}'
+    },
+    xapi: {
+      meta: 'Official X API v2. Request tweet.fields=public_metrics,created_at and expansions=author_id. Compute median impression_count over the author\'s last 10 to 20 non-repost posts. Follow X Developer Policy.',
+      code: '// Normalize X API v2 post -> standard post record\n' +
+        'export function normalizeXPost(post, authorHandle, authorBaselineImpressions) {\n' +
+        '  return {\n' +
+        '    id: "x_" + post.id,\n' +
+        '    url: "https://x.com/" + authorHandle + "/status/" + post.id,\n' +
+        '    platform: "X",\n' +
+        '    format: post.article ? "Article" : "Text post",\n' +
+        '    handle: "@" + authorHandle,\n' +
+        '    views: Number(post.public_metrics?.impression_count || 0),\n' +
+        '    baseline_views: authorBaselineImpressions,\n' +
+        '    text: post.text.slice(0, 240)\n' +
+        '  };\n' +
+        '}'
+    },
+    tubealfred: {
+      meta: 'MCP YouTube research connector. Useful inside MCP-capable agents to pull YouTube metadata, channel baselines, and transcript moments without writing raw REST pagination.',
+      code: '// Agent instruction for TubeAlfred MCP -> normalized candidates.json\n' +
+        '1. Use TubeAlfred channel & video search to collect 15 recent videos in our niche.\n' +
+        '2. For each channel, fetch its last 10 same-format uploads to compute creator_median.\n' +
+        '3. Output normalized JSON records (id, url, platform, format, handle, views, baseline_views, text)\n' +
+        '   and pass them to score-outliers.mjs before human triage.'
+    },
+    klint: {
+      meta: 'Third-party multi-platform MCP connector (TikTok, Instagram, YouTube, X, Reddit; founded by David Roberts). One option among several; keep your corpus.jsonl independent and review platform terms.',
+      code: '// Agent instruction for any multi-platform MCP connector (e.g., Klint)\n' +
+        '1. Query the connector for recent niche posts across target platforms.\n' +
+        '2. Normalize every returned item into { id, url, platform, format, handle, views, baseline_views, text }.\n' +
+        '3. Deduplicate against existing corpus.jsonl URLs.\n' +
+        '4. Present only posts with outlier_x >= 5.0 one at a time for Yes/No + reason.'
+    },
+    manual: {
+      meta: 'Zero API setup, $0 cost, 100% compliant. Best way to build your first 10 to 20 corpus.jsonl lines while you validate whether the discovery loop fits your workflow.',
+      code: '// Manual paste starter (candidates.json)\n' +
+        '[\n' +
+        '  {\n' +
+        '    "id": "manual_01",\n' +
+        '    "url": "https://www.youtube.com/watch?v=REPLACE_ID",\n' +
+        '    "platform": "YouTube",\n' +
+        '    "format": "Short",\n' +
+        '    "handle": "@creator_you_found",\n' +
+        '    "views": 62000,\n' +
+        '    "baseline_views": [3200, 4100, 2900, 5000, 3800],\n' +
+        '    "text": "Paste the exact title or opening hook here"\n' +
+        '  }\n' +
+        ']'
+    }
+  };
+
+  function renderLab6(key) {
+    var c = CONNECTORS[key] || CONNECTORS.youtube;
+    $('l6Meta').textContent = c.meta;
+    $('l6Code').textContent = c.code;
+  }
+
+  var l6Btns = document.querySelectorAll('#l6Choices .chip');
+  for (var c6i = 0; c6i < l6Btns.length; c6i++) {
+    l6Btns[c6i].addEventListener('click', function () {
+      var k = this.getAttribute('data-conn');
+      for (var j = 0; j < l6Btns.length; j++) {
+        var on = l6Btns[j] === this;
+        l6Btns[j].classList.toggle('on', on);
+        l6Btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      renderLab6(k);
+      fireEvt('lab_run', { lab: 'lab6_' + k });
+    });
+  }
+  $('l6CopyBtn').addEventListener('click', function () {
+    copyText($('l6Code').textContent, this, 'lab6_adapter');
+  });
+  renderLab6('youtube');
+
+  /* ---- 13. Lab 7: 4-Layer Factory & Human-Gate Map ---- */
+  var LAYERS = {
+    '1': {
+      name: 'Layer 1: Discovery (built in this workshop)',
+      input: 'Niche seed accounts + normalized post metrics + existing corpus.jsonl',
+      output: 'Approved Yes rows in corpus.jsonl (proven angles with your one-sentence reason)',
+      gate: 'Human marks every outlier Yes or No with a 3-part reason.',
+      skipRisk: 'Without this gate, raw viral junk (wrong audience, hype drama) floods Layers 2 to 4.'
+    },
+    '2': {
+      name: 'Layer 2: Scripting (short map)',
+      input: 'One approved Yes from corpus.jsonl + your own examples, voice guide, and target format',
+      output: 'Original script in scripts/<id>.md (adapting long-form to Short or text as needed)',
+      gate: 'Human verifies originality (no copied lines), factual accuracy, and voice.',
+      skipRisk: 'Skipping review risks derivative scripts, hallucinated numbers, or robotic tone.'
+    },
+    '3': {
+      name: 'Layer 3: Production (short map)',
+      input: 'Approved script + your recording, screen captures, or code-driven render templates',
+      output: 'Finished video/post asset in renders/<id>.mp4',
+      gate: 'Human watches the full cut for pacing, audio clarity, captions, and visual errors.',
+      skipRisk: 'Auto-rendered cuts with wrong captions or awkward jump-cuts damage audience trust.'
+    },
+    '4': {
+      name: 'Layer 4: Distribution (short map)',
+      input: 'Approved asset + platform-specific title, thumbnail, and schedule slot',
+      output: 'Published post + real performance metrics logged to results.jsonl',
+      gate: 'Mandatory one-way door: human clicks approve before anything posts publicly.',
+      skipRisk: 'Blind auto-posting is irreversible; one off-brand or inaccurate post hurts your reputation.'
+    }
+  };
+
+  function renderLab7(num) {
+    var l = LAYERS[num] || LAYERS['1'];
+    $('l7Out').innerHTML =
+      '<div style="font-weight:700;color:var(--ink);margin-bottom:.45rem">' + l.name + '</div>' +
+      '<p style="margin:0 0 .35rem"><strong>Input:</strong> ' + l.input + '</p>' +
+      '<p style="margin:0 0 .35rem"><strong>Output:</strong> ' + l.output + '</p>' +
+      '<p style="margin:0 0 .35rem;color:var(--green)"><strong>Human approval gate:</strong> ' + l.gate + '</p>' +
+      '<p style="margin:0;color:var(--clay)"><strong>If you skip the human gate:</strong> ' + l.skipRisk + '</p>';
+  }
+
+  var l7Tabs = document.querySelectorAll('#l7Tabs .layer-tab');
+  for (var l7i = 0; l7i < l7Tabs.length; l7i++) {
+    l7Tabs[l7i].addEventListener('click', function () {
+      var n = this.getAttribute('data-layer');
+      for (var j = 0; j < l7Tabs.length; j++) {
+        l7Tabs[j].setAttribute('aria-pressed', l7Tabs[j] === this ? 'true' : 'false');
+      }
+      renderLab7(n);
+      fireEvt('lab_run', { lab: 'lab7_layer_' + n });
+    });
+  }
+  renderLab7('1');
+
+  /* ---- 14. Module 8: Ship-Gate Checklist (zero quiz) ---- */
+  var CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var gateItems = document.querySelectorAll('#gateList .gate-item');
+
+  function toggleGate(el) {
+    var on = el.getAttribute('aria-checked') !== 'true';
+    el.setAttribute('aria-checked', on ? 'true' : 'false');
+    var box = el.querySelector('.gate-box');
+    if (box) box.innerHTML = on ? CHECK_SVG : '';
+  }
+
+  for (var gi = 0; gi < gateItems.length; gi++) {
+    gateItems[gi].addEventListener('click', function () { toggleGate(this); });
+    gateItems[gi].addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleGate(this); }
+    });
+  }
+  if (window.wsTrack && typeof window.wsTrack.gate === 'function') {
+    window.wsTrack.gate('#gateList .gate-item', function (el) {
+      return el.getAttribute('aria-checked') === 'true';
+    });
+  }
+})();
+</script>
+</body>
+</html>
