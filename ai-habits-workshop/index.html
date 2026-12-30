@@ -1,0 +1,2059 @@
+<!doctype html>
+<html lang="en" data-palette="tide" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Habits That Separate Good AI Work From Slop</title>
+<meta name="description" content="Practice six evidence-backed habits for getting sharper work from ChatGPT, Claude, Grok, and coding agents: 10x targets, cross-family review, premise attacks, binary checklists, two-way door trust ladders, and writing your own thinking. Independent project by Kevin Phillips.">
+<meta name="author" content="Kevin Phillips">
+<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/ai-habits-workshop/">
+<meta property="og:title" content="Six Habits That Separate Good AI Work From Slop">
+<meta property="og:description" content="Six hands-on habits for everyday AI chat users with a toggleable Coding Track for coding agents. Demo mode by default, optional OpenRouter live labs.">
+<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/ai-habits-workshop/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Six Habits That Separate Good AI Work From Slop">
+<meta name="twitter:description" content="Six practical habits for everyday AI users and coding-agent builders, backed by primary sources and hands-on labs.">
+<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Six Habits That Separate Good AI Work From Slop",
+  "description": "A visual Field Guide workshop covering six habits for getting strong results from AI chat tools and coding agents: ambitious 10x targets, cross-family hostile review, premise attacks, binary checklists, two-way vs one-way door trust ladders, and writing your own thinking.",
+  "url": "https://www.kpphillips.com/ai-workshops/ai-habits-workshop/",
+  "author": { "@type": "Person", "name": "Kevin Phillips" },
+  "educationalLevel": "Beginner to Intermediate",
+  "learningResourceType": "Interactive workshop",
+  "isAccessibleForFree": true
+}
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="1e1f8f28-e5be-4248-a060-d36f6c30d2c1"></script>
+<script>
+/* Analytics events (Umami, cookie-free). Calls are no-ops if blocked.
+   Properties are fixed slugs and ids only: never typed text, keys, prompts, or outputs.
+   module {workshop, module}  copy_prompt {workshop, prompt}  lab_run {workshop, lab}
+   carousel_slide {workshop, slide}  connect_click {workshop}  connected {workshop}
+   gate_item {workshop, item}  gate_done {workshop}  ref_click {workshop, domain} */
+window.wsTrack=(function(){
+  var WS='ai-habits-workshop',q=[],ready=false,seen={};
+  function send(n,p){try{var u=window.umami;if(u&&typeof u.track==='function')u.track(n,p);}catch(e){}}
+  function t(n,p){p=p||{};p.workshop=WS;if(ready)send(n,p);else q.push([n,p]);}
+  document.addEventListener('DOMContentLoaded',function(){ready=true;q.splice(0).forEach(function(a){send(a[0],a[1]);});});
+  t.once=function(n,k,p){var id=n+':'+k;if(seen[id])return;seen[id]=1;t(n,p);};
+  t.module=function(m){t.once('module',m,{module:m});};
+  t.gate=function(sel,on){var done=false;document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest(sel);if(!el||!on(el))return;
+    var all=[].slice.call(document.querySelectorAll(sel));
+    t.once('gate_item',all.indexOf(el),{item:all.indexOf(el)+1});
+    if(!done&&all.every(on)){done=true;t('gate_done');}
+  });};
+  function ref(e){
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||!/^https?:/.test(a.href))return;
+    var h=a.hostname.replace(/^www\./,'');
+    if(h===location.hostname.replace(/^www\./,''))return;
+    t('ref_click',{domain:h});
+  }
+  document.addEventListener('click',ref);
+  document.addEventListener('auxclick',function(e){if(e.button===1)ref(e);});
+  return t;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --f-display:"Fraunces",Georgia,serif;
+  --f-body:"Public Sans",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
+  --spring:linear(0,0.009,0.035 2.1%,0.141,0.281 6.7%,0.723 12.9%,0.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,0.991,0.977 51%,0.974 53.8%,0.975 57.1%,0.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+}
+html[data-palette="tide"]{--bg:#0b151e;--surface:#11202d;--surface-2:#172b3b;--ink:#e9f1f7;--ink-soft:#b7cad9;--ink-faint:#8da8bd;--line:#263c4f;--line-strong:#587892;--accent:#5bc8e8;--accent-ink:#071822;--green:#65d49c;--clay:#f0bf65;--red:#f48884;--alt:#c2a4ff}
+html[data-palette="tide"][data-theme="light"]{--bg:#f3f6f8;--surface:#ffffff;--surface-2:#e8eef2;--ink:#0e1d29;--ink-soft:#34495a;--ink-faint:#4e6376;--line:#cfd9e1;--line-strong:#6c7b88;--accent:#0a6583;--accent-ink:#ffffff;--green:#136b45;--clay:#835406;--red:#ad2a22;--alt:#5a3eae}
+html[data-palette="ember"]{--bg:#17110c;--surface:#211811;--surface-2:#2c2118;--ink:#f3ebe3;--ink-soft:#d0c2b4;--ink-faint:#ad9e8f;--line:#3b2d21;--line-strong:#896f58;--accent:#f0a34a;--accent-ink:#1c1005;--green:#72d39b;--clay:#ebc56e;--red:#f38c7d;--alt:#a3bbf2}
+html[data-palette="ember"][data-theme="light"]{--bg:#faf5ef;--surface:#ffffff;--surface-2:#f1e8dd;--ink:#24170c;--ink-soft:#4d3b2b;--ink-faint:#67533f;--line:#e2d4c3;--line-strong:#806f5d;--accent:#94490a;--accent-ink:#ffffff;--green:#1d6a42;--clay:#7a5500;--red:#aa2b20;--alt:#3a51a4}
+html[data-palette="iris"]{--bg:#120f1e;--surface:#1a1629;--surface-2:#231e36;--ink:#ece8f7;--ink-soft:#c5bedc;--ink-faint:#a39bbd;--line:#322b4b;--line-strong:#776ba5;--accent:#b99eff;--accent-ink:#150d2b;--green:#72d6a3;--clay:#e8c070;--red:#f39191;--alt:#82cbea}
+html[data-palette="iris"][data-theme="light"]{--bg:#f6f5fb;--surface:#ffffff;--surface-2:#ece9f6;--ink:#1a1530;--ink-soft:#433b63;--ink-faint:#5a537c;--line:#d9d4eb;--line-strong:#797193;--accent:#5732c4;--accent-ink:#ffffff;--green:#18693f;--clay:#785300;--red:#a8262a;--alt:#0a5f7a}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{color-scheme:dark;scroll-behavior:smooth;scrollbar-color:var(--line-strong) var(--bg)}
+html[data-theme="light"]{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.68 var(--f-body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--accent);color:var(--accent-ink)}
+input,textarea,select{caret-color:var(--accent)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:6px;border:2px solid var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-0.02em;line-height:1.16;margin:0 0 .7rem;color:var(--ink)}
+h1{font-size:clamp(1.9rem,3.4vw,2.65rem)}
+h2{font-size:clamp(1.42rem,2.3vw,1.9rem)}
+h3{font-size:1.1rem;margin:0 0 .4rem}
+p{margin:0 0 .95rem}
+code,pre,.mono,.num{font-family:var(--f-mono);font-size:.87em;font-variant-numeric:tabular-nums}
+code{background:var(--surface-2);padding:.1em .38em;border-radius:4px;border:1px solid var(--line)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.95rem 1.05rem;overflow:auto;margin:0;line-height:1.55;font-size:.82rem;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+pre code{background:none;padding:0;border:none;font-size:1em}
+
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr) 310px;min-height:100vh;max-width:1520px;margin:0 auto}
+nav.nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.2rem 1rem;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.85rem}
+.back-link{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+.back-link:hover{color:var(--accent)}
+.brand{font-family:var(--f-display);font-weight:600;font-size:1.05rem;letter-spacing:-0.02em;color:var(--ink);line-height:1.2}
+.brand small{display:block;font:500 .78rem/1.35 var(--f-body);color:var(--ink-soft);margin-top:.2rem}
+.prog-wrap{display:flex;flex-direction:column;gap:.35rem}
+.prog-meta{display:flex;justify-content:space-between;font-size:.76rem;color:var(--ink-soft)}
+.meter{height:6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.meter span{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0.08);transition:transform .35s var(--spring)}
+.tick{height:8px;width:100%;background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 12px);opacity:.65;border-top:1px solid var(--line)}
+
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:.25rem;padding:.22rem;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.mode-btn{appearance:none;border:0;background:transparent;color:var(--ink-soft);font:600 .76rem/1.2 var(--f-body);padding:.42rem .4rem;border-radius:6px;cursor:pointer;text-align:center}
+.mode-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
+.nav-list a{display:flex;align-items:baseline;gap:.55rem;padding:.42rem .55rem;border-radius:6px;text-decoration:none;color:var(--ink-soft);font-size:.86rem;line-height:1.3;border:1px solid transparent}
+.nav-list a .n{font-family:var(--f-mono);font-size:.74rem;color:var(--ink-faint);flex:0 0 auto}
+.nav-list a:hover{background:var(--surface-2);color:var(--ink)}
+.nav-list a.on{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong);font-weight:600}
+.nav-list a.on .n{color:var(--accent)}
+
+.nav-foot{margin-top:auto;padding-top:.75rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.swatches{display:flex;gap:.4rem;align-items:center}
+.swatch{width:24px;height:24px;border-radius:50%;border:2px solid var(--line-strong);cursor:pointer;padding:0;background:transparent;position:relative}
+.swatch[data-p="tide"]{background:#5bc8e8}
+.swatch[data-p="ember"]{background:#f0a34a}
+.swatch[data-p="iris"]{background:#b99eff}
+.swatch[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.1)}
+.theme-btn{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font:600 .78rem/1 var(--f-body);padding:.42rem .65rem;border-radius:6px;cursor:pointer}
+.theme-btn:hover{border-color:var(--accent)}
+
+main.main{min-width:0;padding:1.6rem clamp(1rem,3vw,2.4rem) 3rem}
+.wrap{max-width:780px;margin:0 auto;min-width:0}
+header.hero{padding-bottom:1.25rem;margin-bottom:1.25rem;border-bottom:1px solid var(--line)}
+.hero-sub{font-size:1.05rem;color:var(--ink-soft);margin-bottom:.85rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.55rem 1rem;font-size:.82rem;color:var(--ink-soft);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:.3rem;font:600 .73rem/1 var(--f-body);padding:.26rem .52rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft)}
+.badge.q{border-color:var(--green);color:var(--green)}
+.badge.d{border-color:var(--alt);color:var(--alt)}
+.badge.c{border-color:var(--clay);color:var(--clay)}
+.badge.r{border-color:var(--red);color:var(--red)}
+
+/* Opening 5-slide native horizontal-scroll Visual Story Carousel */
+.caro-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.65rem;flex-wrap:wrap}
+.caro-title{font:700 .88rem/1.3 var(--f-body);color:var(--ink-soft)}
+.caro-wrap{position:relative;margin-bottom:1.8rem}
+.caro-lane{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:.25rem 0 .6rem;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.caro-lane::-webkit-scrollbar{display:none}
+.caro-lane.dragging{cursor:grabbing;scroll-snap-type:none}
+.caro-fade{pointer-events:none;position:absolute;top:0;right:0;bottom:.6rem;width:44px;background:linear-gradient(90deg,transparent,var(--bg))}
+.slide{flex:0 0 86%;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:1.15rem 1.2rem;transition:transform .35s var(--spring),opacity .3s ease;opacity:.82;transform:scale(.98);min-width:0}
+.slide.active{opacity:1;transform:scale(1);border-color:var(--accent)}
+.slide h3{font-size:1.22rem;margin-bottom:.45rem}
+.slide p{font-size:.94rem;color:var(--ink-soft);margin-bottom:.75rem}
+.slide-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.6rem 0}
+.stat-box{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:.65rem .7rem}
+.stat-box .big{font-family:var(--f-mono);font-size:1.18rem;font-weight:500;color:var(--ink);display:block;margin-bottom:.2rem}
+.stat-box span{font-size:.78rem;color:var(--ink-soft);line-height:1.35;display:block}
+.slide-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.5rem}
+.map-chip{display:flex;align-items:center;gap:.45rem;padding:.45rem .6rem;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);text-decoration:none;color:var(--ink);font-size:.82rem;font-weight:600}
+.map-chip:hover{border-color:var(--accent);color:var(--accent)}
+.map-chip .n{font-family:var(--f-mono);font-size:.74rem;color:var(--accent)}
+.caro-pills{display:flex;gap:.45rem;align-items:center;justify-content:center;margin-top:.55rem}
+.pill{width:24px;height:8px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);padding:0;cursor:pointer;transition:transform .35s var(--spring),background-color .2s}
+.pill[aria-selected="true"]{background:var(--accent);border-color:var(--accent);transform:scaleX(1.45)}
+
+/* Modules */
+section.mod{padding:1.65rem 0 2rem;scroll-margin-top:1rem;opacity:1;transform:none;transition:opacity .45s ease,transform .45s var(--spring)}
+section.mod.pre-reveal{opacity:0;transform:translateY(10px)}
+section.mod.revealed{opacity:1;transform:none}
+.mod-head{margin-top:.9rem;margin-bottom:.85rem}
+.mod-num{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);font-weight:500;margin-right:.45rem}
+.why{font-size:1.01rem;color:var(--ink);max-width:68ch}
+
+/* Diagram card */
+.diag{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.85rem;margin:1.1rem 0}
+.diag-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem;flex-wrap:wrap}
+.diag-cap{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+.diag svg{display:block;width:100%;height:auto;max-width:100%}
+.paused .svg-anim{animation-play-state:paused !important}
+@keyframes dashFlow{to{stroke-dashoffset:-28}}
+@keyframes pulseDot{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes slideBar{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+.m-dash{stroke-dasharray:6 6;animation:dashFlow 2.4s linear infinite}
+.m-pulse{transform-box:fill-box;transform-origin:center;animation:pulseDot 2.2s ease-in-out infinite}
+.m-slide{animation:slideBar 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .svg-anim,.m-dash,.m-pulse,.m-slide{animation:none !important}
+  .slide,.pill,.meter span,section.mod,.connect{transition:none !important}
+}
+
+/* Visible scannable matrix */
+.tbl-wrap{overflow-x:auto;max-width:100%;margin:1rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.89rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.62rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface-2);font-weight:700;color:var(--ink);font-size:.82rem}
+tr:last-child td{border-bottom:none}
+td strong{color:var(--ink)}
+
+/* Interactive labs */
+.lab{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:1rem 1.05rem;margin:1.15rem 0}
+.lab-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.65rem;flex-wrap:wrap}
+.lab-title{font:700 .95rem/1.3 var(--f-body);color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.65rem;font-size:.83rem;color:var(--ink-soft)}
+.field span{font-weight:600}
+input[type="text"],input[type="url"],input[type="password"],input[type="number"],textarea,select{
+  background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;
+  padding:.5rem .65rem;font:400 .88rem/1.45 var(--f-body);font-variant-numeric:tabular-nums;max-width:100%
+}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.grow{flex:1 1 160px;min-width:0}
+.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 .83rem/1.1 var(--f-body);padding:.52rem .85rem;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.sm{padding:.36rem .62rem;font-size:.78rem}
+.out{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.8rem .9rem;margin-top:.75rem;font-size:.88rem;line-height:1.58;font-variant-numeric:tabular-nums}
+.out-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.45rem;flex-wrap:wrap;font-size:.78rem;color:var(--ink-soft)}
+.out-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.out-col{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:.7rem .8rem;min-width:0}
+.out-col h4{font:700 .82rem/1.3 var(--f-body);margin:0 0 .35rem;color:var(--ink)}
+.pill-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.65rem}
+.chip-btn{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft);font:600 .76rem/1.2 var(--f-body);padding:.32rem .6rem;border-radius:999px;cursor:pointer}
+.chip-btn[aria-pressed="true"],.chip-btn:hover{border-color:var(--accent);color:var(--ink)}
+.chip-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+
+/* Door sorter */
+.door-list{display:flex;flex-direction:column;gap:.55rem;margin:.6rem 0}
+.door-item{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;display:flex;flex-direction:column;gap:.45rem}
+.door-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.door-label{font-weight:600;font-size:.9rem;color:var(--ink)}
+.door-btns{display:flex;gap:.35rem}
+.door-fb{font-size:.82rem;color:var(--ink-soft);margin:0}
+.door-fb.ok{color:var(--green)}
+.door-fb.warn{color:var(--clay)}
+
+/* Coding track panel */
+details.coding-panel{margin:1rem 0;border:1px solid var(--line-strong);border-radius:9px;background:color-mix(in srgb,var(--alt) 9%,var(--surface));padding:.75rem .9rem}
+details.coding-panel summary{cursor:pointer;font:700 .88rem/1.3 var(--f-body);color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+details.coding-panel summary::-webkit-details-marker{display:none}
+.coding-body{margin-top:.7rem;font-size:.9rem;color:var(--ink-soft)}
+.coding-body p{margin-bottom:.6rem}
+
+/* Try this copy card */
+.try-card{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.9rem 1rem;margin:1rem 0}
+.try-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem;flex-wrap:wrap}
+.try-label{font:700 .86rem/1.3 var(--f-body);color:var(--ink)}
+.watch-line{font-size:.83rem;color:var(--ink-soft);margin:.6rem 0 0}
+
+/* Closed deeper disclosure */
+details.deeper{margin:.85rem 0 0;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:.65rem .85rem}
+details.deeper summary{cursor:pointer;font:600 .84rem/1.3 var(--f-body);color:var(--ink-soft)}
+details.deeper .deeper-body{margin-top:.65rem;font-size:.86rem;color:var(--ink-soft)}
+
+/* Callout (tinted surface + 1px border, never >1px border-left) */
+.note{background:color-mix(in srgb,var(--clay) 10%,var(--surface));border:1px solid var(--line-strong);border-radius:9px;padding:.85rem .95rem;margin:1rem 0;font-size:.9rem;color:var(--ink)}
+.note strong{display:block;margin-bottom:.25rem;font-size:.85rem;color:var(--clay)}
+
+/* Ship-gate checklist */
+.gate-list{list-style:none;margin:1rem 0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.gate-item{display:flex;align-items:flex-start;gap:.65rem;padding:.75rem .85rem;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);cursor:pointer;text-align:left;width:100%;color:var(--ink);font:400 .91rem/1.45 var(--f-body)}
+.gate-item[aria-pressed="true"]{border-color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--surface))}
+.gate-box{flex:0 0 20px;width:20px;height:20px;border-radius:5px;border:1.5px solid var(--line-strong);display:inline-flex;align-items:center;justify-content:center;margin-top:.1rem;background:var(--bg)}
+.gate-item[aria-pressed="true"] .gate-box{border-color:var(--green);background:var(--green);color:var(--accent-ink)}
+.gate-status{font-size:.84rem;color:var(--ink-soft);margin-top:.5rem}
+
+/* Sticky right rail + Connect panel */
+aside.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.2rem 1rem;border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.85rem}
+.connect{border:1px solid var(--line-strong);border-radius:10px;padding:.8rem;background:var(--surface-2);transition:background-color .3s,border-color .3s}
+.connect.live{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--surface))}
+.connect h2{font:700 .92rem/1.2 var(--f-body);letter-spacing:0;margin:0}
+.lamp-row{display:flex;align-items:center;gap:.45rem;justify-content:space-between;margin-bottom:.45rem}
+.lamp{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:600;color:var(--ink-soft)}
+.lamp i{width:9px;height:9px;border-radius:50%;background:var(--ink-faint);display:inline-block}
+.connect.live .lamp i{background:var(--green)}
+.connect .msg{font-size:.78rem;color:var(--ink-soft);margin:0 0 .5rem;line-height:1.4}
+.connect .msg.err{color:var(--red)}
+.connect .row{margin-bottom:.45rem;gap:.35rem}
+.connect input[type="password"]{flex:1 1 110px;width:100%;min-width:0;padding:.38rem .5rem;font-size:.8rem}
+.connect select{width:100%;padding:.35rem .5rem;font-size:.8rem}
+.spend{font-size:.78rem;color:var(--ink-soft);display:flex;align-items:center;justify-content:space-between;gap:.35rem;flex-wrap:wrap;margin-bottom:.35rem}
+.spend input{width:4.4rem;padding:.2rem .35rem;font-size:.78rem}
+.connect details{margin-top:.35rem;font-size:.78rem;color:var(--ink-soft)}
+.connect details summary{cursor:pointer;font-weight:600}
+
+.rail-body{font-size:.85rem;color:var(--ink-soft);transition:opacity .2s ease}
+.rail-body h3{font:700 .9rem/1.3 var(--f-body);letter-spacing:0;color:var(--ink);margin:0 0 .45rem}
+.rail-sec{margin-bottom:.9rem}
+.rail-sec h4{font:700 .76rem/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-faint);margin:0 0 .35rem}
+.rail-sec ul{margin:0;padding-left:1.05rem;display:flex;flex-direction:column;gap:.3rem}
+.rail-sec li{line-height:1.42}
+.all-src{margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-soft)}
+.all-src summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.all-src ul{margin:.45rem 0 0;padding-left:1.05rem;display:flex;flex-direction:column;gap:.28rem}
+
+footer{max-width:1520px;margin:0 auto;padding:1.6rem clamp(1rem,3vw,2.4rem) 2.5rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-soft);background:var(--surface)}
+footer p{max-width:86ch;margin:0 0 .55rem}
+
+/* Responsive collapse only at <= 1040px (rail moves below) and <= 560px (compact top bar) */
+@media (max-width:1040px){
+  .shell{grid-template-columns:220px minmax(0,1fr)}
+  aside.rail{grid-column:1 / -1;position:static;height:auto;border-left:none;border-top:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.nav{position:sticky;top:0;z-index:20;height:auto;padding:.65rem .85rem;border-right:none;border-bottom:1px solid var(--line);gap:.5rem}
+  .brand small{display:none}
+  .nav-list{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:.35rem;padding-bottom:.1rem}
+  .nav-list::-webkit-scrollbar{display:none}
+  .nav-list a{white-space:nowrap;padding:.32rem .55rem;font-size:.8rem}
+  .nav-foot{padding-top:.45rem;margin-top:0}
+  .slide{flex:0 0 88%;padding:.95rem 1rem}
+  .slide-stats{grid-template-columns:1fr}
+  .slide-map{grid-template-columns:1fr}
+  .out-grid{grid-template-columns:1fr}
+  main.main{padding:1.1rem .85rem 2.2rem}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="nav" aria-label="Workshop sections">
+    <a class="back-link" href="../">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All workshops
+    </a>
+    <div class="brand">Six AI Habits<small>Everyday chat + Coding track</small></div>
+    <div class="prog-wrap">
+      <div class="prog-meta"><span>Progress</span><span class="num" id="progPct">14%</span></div>
+      <div class="meter" aria-hidden="true"><span id="progBar"></span></div>
+    </div>
+    <div class="mode-switch" role="group" aria-label="Workshop audience view">
+      <button type="button" class="mode-btn" id="viewChatBtn" aria-pressed="true">Everyday chat</button>
+      <button type="button" class="mode-btn" id="viewCodeBtn" aria-pressed="false">Coding track</button>
+    </div>
+    <ul class="nav-list" id="navList">
+      <li><a href="#m1" class="on"><span class="n">01</span>Aim 10x, not 10%</a></li>
+      <li><a href="#m2"><span class="n">02</span>Verify across models</a></li>
+      <li><a href="#m3"><span class="n">03</span>Attack the premise</a></li>
+      <li><a href="#m4"><span class="n">04</span>Binary checks</a></li>
+      <li><a href="#m5"><span class="n">05</span>Trust ladder</a></li>
+      <li><a href="#m6"><span class="n">06</span>Write your own thinking</a></li>
+      <li><a href="#m7"><span class="n">07</span>15-minute ship gate</a></li>
+    </ul>
+    <div class="nav-foot">
+      <div class="swatches" role="group" aria-label="Color palette">
+        <button type="button" class="swatch" data-p="tide" aria-label="Tide palette" aria-pressed="true"></button>
+        <button type="button" class="swatch" data-p="ember" aria-label="Ember palette" aria-pressed="false"></button>
+        <button type="button" class="swatch" data-p="iris" aria-label="Iris palette" aria-pressed="false"></button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-pressed="false">Light</button>
+    </div>
+  </nav>
+
+  <main class="main" id="mainContent">
+    <div class="wrap">
+      <header class="hero">
+        <h1>Six Habits That Separate Good AI Work From Slop</h1>
+        <p class="hero-sub">You already have access to the same models as the strongest practitioners. What changes the output is not secret phrasing. It is six repeatable habits you can run in ChatGPT, Claude, Grok, or a coding agent today.</p>
+        <div class="hero-meta">
+          <span class="badge">Everyday chat + Coding track</span>
+          <span class="badge q">Quoted = primary source</span>
+          <span class="badge d">Derived = computed here</span>
+          <span>Demo mode by default; optional OpenRouter key in the rail.</span>
+        </div>
+      </header>
+
+      <section aria-label="Visual story overview">
+        <div class="caro-head">
+          <span class="caro-title">Swipe or drag through the 5-card overview</span>
+          <button type="button" class="btn ghost sm" id="globalMotionBtn" aria-pressed="false">Pause motion</button>
+        </div>
+        <div class="caro-wrap">
+          <div class="caro-lane" id="storyCaro" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Workshop visual story">
+            <article class="slide active" data-slide="1">
+              <h3>1. Same model, wildly different results</h3>
+              <p>Two people open the exact same AI tool. One gets a generic, polite wall of text they have to rewrite from scratch. The other ships work they can actually stand behind. The difference is almost never a magic prompt template.</p>
+              <p>Most people treat AI like a polite intern they ask for small tweaks, then trust the first confident draft. Strong practitioners treat AI like a fast power tool that needs a bold target, a skeptical second opinion, and hard yes-or-no checks.</p>
+            </article>
+            <article class="slide" data-slide="2">
+              <h3>2. Why ordinary chat habits produce slop</h3>
+              <p>Four quiet traps wreck output before you notice: timid 10% asks that keep a broken design intact, asking the same model to grade its own work, automating a messy process without questioning the premise, and pasting long vague wishes instead of binary checks.</p>
+              <p>Fix the habits around the model and even a cheap chat-tier model produces sharper work than a frontier model driven on autopilot.</p>
+            </article>
+            <article class="slide" data-slide="3">
+              <h3>3. Three backed numbers worth knowing</h3>
+              <div class="slide-stats">
+                <div class="stat-box">
+                  <span class="big">~70%</span>
+                  <span>Daily AI tokens spent on verification rather than drafting <span class="badge q">Quoted</span> (Lauren Tan, AI Engineer CODE 2026).</span>
+                </div>
+                <div class="stat-box">
+                  <span class="big">11.0% to 7.0%</span>
+                  <span>Surgical complications across 8 hospitals using a 19-item binary checklist <span class="badge q">Quoted</span> (Haynes et al., NEJM 2009).</span>
+                </div>
+                <div class="stat-box">
+                  <span class="big">319 workers</span>
+                  <span>936 GenAI work examples: higher trust in AI correlated with less critical thinking <span class="badge q">Quoted</span> (Lee et al., CHI 2025).</span>
+                </div>
+              </div>
+            </article>
+            <article class="slide" data-slide="4">
+              <h3>4. What you will walk away able to do</h3>
+              <p>By the end of this page you will have rewritten a timid request into a 10x target, compared a same-model review against a rival model family, built a premise-attack prompt, exported a reusable binary checklist, sorted two-way vs one-way doors, and practiced keeping final thinking in your own hands.</p>
+              <p>Flip the <strong>Coding track</strong> switch in the nav (or open any module's Coding Track panel) to see the agent-specific version for <code>CLAUDE.md</code>, tests, and permissions.</p>
+            </article>
+            <article class="slide" data-slide="5">
+              <h3>5. Map of the workshop</h3>
+              <p>Jump straight to any habit or work through them in order:</p>
+              <div class="slide-map">
+                <a class="map-chip" href="#m1"><span class="n">01</span>Aim 10x, not 10%</a>
+                <a class="map-chip" href="#m2"><span class="n">02</span>Verify across models</a>
+                <a class="map-chip" href="#m3"><span class="n">03</span>Attack the premise</a>
+                <a class="map-chip" href="#m4"><span class="n">04</span>Binary checks</a>
+                <a class="map-chip" href="#m5"><span class="n">05</span>Trust ladder</a>
+                <a class="map-chip" href="#m6"><span class="n">06</span>Write your thinking</a>
+                <a class="map-chip" href="#m7"><span class="n">07</span>15-minute ship gate</a>
+              </div>
+            </article>
+          </div>
+          <div class="caro-fade" aria-hidden="true"></div>
+          <div class="caro-pills" role="tablist" aria-label="Story slides">
+            <button type="button" class="pill" role="tab" aria-label="Slide 1" aria-selected="true" data-go="0"></button>
+            <button type="button" class="pill" role="tab" aria-label="Slide 2" aria-selected="false" data-go="1"></button>
+            <button type="button" class="pill" role="tab" aria-label="Slide 3" aria-selected="false" data-go="2"></button>
+            <button type="button" class="pill" role="tab" aria-label="Slide 4" aria-selected="false" data-go="3"></button>
+            <button type="button" class="pill" role="tab" aria-label="Slide 5" aria-selected="false" data-go="4"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 1 -->
+      <section class="mod" id="m1" aria-labelledby="m1-h">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2 id="m1-h"><span class="mod-num">01</span>Aim 10x, Not 10%</h2>
+        </div>
+        <p class="why">When AI hands back a bland draft, most people blame their phrasing and ask for a small polish. Google X head Astro Teller argued in 2013 that making something 10x better is often easier than making it 10% better, because a 10% goal traps you inside the old assumptions while a 10x goal forces a fresh design. SpaceXSI engineer Lauren Tan puts the AI version bluntly: your prompts should feel a little delusional.</p>
+
+        <div class="diag" data-diag="d1">
+          <div class="diag-bar">
+            <span class="diag-cap">10% polish stays inside the old box; a 10x target breaks it open</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 185" role="img" aria-label="Comparison of a 10 percent incremental prompt loop versus a 10x ambitious target prompt">
+            <rect x="12" y="18" width="290" height="148" rx="10" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.3"/>
+            <text x="28" y="42" fill="var(--clay)" font-size="12" font-weight="700">10% incremental ask</text>
+            <rect x="28" y="56" width="258" height="44" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2"/>
+            <text x="40" y="75" fill="var(--ink-soft)" font-size="11">"Tighten this paragraph a bit"</text>
+            <text x="40" y="91" fill="var(--ink-faint)" font-size="10">Keeps weak structure + swaps adjectives</text>
+            <path d="M54 128 L254 128" stroke="var(--clay)" stroke-width="2" class="m-dash svg-anim"/>
+            <circle cx="154" cy="128" r="6" fill="var(--clay)" class="m-slide svg-anim"/>
+            <text x="28" y="152" fill="var(--ink-faint)" font-size="10.5">Result: cautious patch, same ceiling</text>
+
+            <path d="M312 92 L356 92" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
+            <polygon points="356,87 366,92 356,97" fill="var(--accent)"/>
+
+            <rect x="372" y="18" width="296" height="148" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="388" y="42" fill="var(--accent)" font-size="12" font-weight="700">10x ambitious target</text>
+            <rect x="388" y="56" width="264" height="44" rx="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.2"/>
+            <text x="400" y="75" fill="var(--ink)" font-size="11">"Cut half the steps; keep full outcome"</text>
+            <text x="400" y="91" fill="var(--green)" font-size="10">Forces first-principles redesign</text>
+            <rect x="388" y="116" width="264" height="18" rx="9" fill="var(--bg)" stroke="var(--line)"/>
+            <rect x="390" y="118" width="180" height="14" rx="7" fill="var(--green)" class="m-pulse svg-anim"/>
+            <text x="388" y="152" fill="var(--green)" font-size="10.5">Even 40% of a 10x plan beats 100% of a tweak</text>
+          </svg>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Timid 10% ask</th><th>Ambitious 10x target</th><th>Why the model behaves differently</th></tr></thead>
+            <tbody>
+              <tr><td>"Make this weekly report sound cleaner."</td><td>"Cut this 2-page report to 5 scannable lines a busy executive can act on in 30 seconds."</td><td>Removes the option to keep filler sentences; forces prioritization.</td></tr>
+              <tr><td>"Suggest a few improvements to our onboarding email."</td><td>"Redesign onboarding so a new user gets their first win in under 3 minutes without reading a manual."</td><td>Breaks the assumption that onboarding must be a wall of email text.</td></tr>
+              <tr><td>"Speed up this slow function slightly."</td><td>"Find the 3 structural bottlenecks and propose an approach that cuts runtime by 10x, noting tradeoffs."</td><td>Stops micro-edits and pushes the model to inspect data flow and algorithms.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab1">
+          <div class="lab-top">
+            <span class="lab-title">Lab 1: 10% vs 10x Target Rewriter</span>
+            <span class="badge d" id="lab1Mode">Demo mode</span>
+          </div>
+          <div class="pill-row" role="group" aria-label="Preset scenarios">
+            <button type="button" class="chip-btn" data-l1-preset="report" aria-pressed="true">Status report</button>
+            <button type="button" class="chip-btn" data-l1-preset="proposal" aria-pressed="false">Client proposal</button>
+            <button type="button" class="chip-btn" data-l1-preset="study" aria-pressed="false">Learning a topic</button>
+          </div>
+          <label class="field">
+            <span>Your timid 10% request</span>
+            <input type="text" id="l1Timid" value="Tighten up my weekly project update email so it reads a little better.">
+          </label>
+          <label class="field">
+            <span>Your 10x ambitious target</span>
+            <textarea id="l1Bold">Cut my weekly update by 70% while making every blocker, owner, and decision needed obvious in 20 seconds. Drop any sentence that does not change a decision.</textarea>
+          </label>
+          <div class="row">
+            <button type="button" class="btn" id="l1Run">Compare 10% vs 10x</button>
+            <button type="button" class="btn ghost sm" id="l1Copy">Copy 10x prompt</button>
+          </div>
+          <div class="out" id="l1Out" aria-live="polite">
+            <div class="out-head"><span>Comparison output</span><span class="badge c">Illustrative, not measurements</span></div>
+            <div class="out-grid">
+              <div class="out-col">
+                <h4>10% output (typical polish)</h4>
+                <p>Polishes transitions and replaces a few weak verbs, leaving the same 4-paragraph structure and burying the two decisions you actually need by Friday.</p>
+              </div>
+              <div class="out-col">
+                <h4>10x output (forced redesign)</h4>
+                <p>Throws out the narrative format and returns a 3-row table: <strong>Shipped</strong>, <strong>Blocked (needs your yes/no)</strong>, and <strong>Next milestone</strong>, cutting read time from 2 minutes to 15 seconds.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="coding-panel" data-coding-panel>
+          <summary>Coding track: 10x prompts for coding agents <span class="badge d">Agents</span></summary>
+          <div class="coding-body">
+            <p>In a coding agent (Claude Code, Cursor, Codex), timid asks like "clean up this module" produce shallow renames. Instead, state a bold architectural target with an objective constraint: "Cut build time from 45s to under 5s without changing test outputs," or "Turn the last 5 production bugs in git log into automated regression checks."</p>
+            <p>You can always scale back an ambitious plan after inspecting the diff; you rarely scale up a timid patch.</p>
+          </div>
+        </details>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in your own chat</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="try1">Copy prompt</button>
+          </div>
+          <pre id="try1">Before you rewrite my draft, ignore small wording tweaks. Give me a 10x version of this goal: cut half the length or half the steps while keeping the real outcome intact. Show me what old assumptions we have to throw away to hit that bar.
+
+My current draft or workflow:
+[PASTE HERE]</pre>
+          <p class="watch-line"><strong>Watch for:</strong> the model should challenge your current structure instead of swapping adjectives. If it only paraphrases, tighten the constraint ("cut 50% of steps").</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Sources and caveats for Habit 1</summary>
+          <div class="deeper-body">
+            <p><strong>Astro Teller (2013):</strong> <a href="https://www.wired.com/2013/02/moonshots-matter-heres-how-to-make-them-happen/" target="_blank" rel="noopener">WIRED, "10X Is Easier Than 10 Percent"</a> argues 10% incrementalism locks teams into existing assumptions.</p>
+            <p><strong>Lauren Tan (2026):</strong> <a href="https://poteto.fyi/en/prompts/prompts-should-feel-a-little-delusional/" target="_blank" rel="noopener">"Prompts should feel a little delusional"</a> (X post, Nov 28, 2026) frames lack of ambition as a primary user anti-pattern. Note: this is practitioner advice, not a controlled lab study.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 2 -->
+      <section class="mod" id="m2" aria-labelledby="m2-h">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2 id="m2-h"><span class="mod-num">02</span>Spend Most of Your Effort Checking (Across Model Families)</h2>
+        </div>
+        <p class="why">Generating a first draft is now cheap; catching subtle errors is the real work. At AI Engineer CODE 2026, Lauren Tan cited a fellow engineer spending roughly 70% of daily AI tokens on verification and noted her own usage matches <span class="badge q">Quoted</span>. Meanwhile, peer-reviewed research by Panickssery, Bowman, and Feng (NeurIPS 2024) showed that LLMs recognize and favor their own outputs, which is why asking the same model to grade itself quietly grades on a curve.</p>
+
+        <div class="diag" data-diag="d2">
+          <div class="diag-bar">
+            <span class="diag-cap">Same-model self-check (self-preference bias) vs rival model family as hostile reviewer</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 195" role="img" aria-label="Diagram comparing same-model self-review with cross-family hostile review">
+            <rect x="12" y="14" width="656" height="32" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
+            <rect x="16" y="18" width="194" height="24" rx="4" fill="var(--accent)"/>
+            <text x="113" y="34" text-anchor="middle" fill="var(--accent-ink)" font-size="11" font-weight="700">~30% Drafting</text>
+            <rect x="214" y="18" width="450" height="24" rx="4" fill="var(--green)"/>
+            <text x="439" y="34" text-anchor="middle" fill="var(--accent-ink)" font-size="11" font-weight="700">~70% Verification &amp; Stress-Testing (Quoted, Tan 2026)</text>
+
+            <rect x="12" y="62" width="305" height="118" rx="9" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.3"/>
+            <text x="26" y="84" fill="var(--red)" font-size="12" font-weight="700">Same model family grades itself</text>
+            <rect x="26" y="96" width="112" height="36" rx="6" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="82" y="118" text-anchor="middle" fill="var(--ink)" font-size="11">Model A Draft</text>
+            <path d="M142 114 L182 114" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="186" y="96" width="116" height="36" rx="6" fill="var(--bg)" stroke="var(--red)"/>
+            <text x="244" y="118" text-anchor="middle" fill="var(--red)" font-size="11">Model A Judge</text>
+            <text x="26" y="156" fill="var(--ink-soft)" font-size="10.5">Shared blind spots + self-preference bias</text>
+            <text x="26" y="170" fill="var(--ink-faint)" font-size="10">(Panickssery et al., NeurIPS 2024)</text>
+
+            <rect x="336" y="62" width="332" height="118" rx="9" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.4"/>
+            <text x="350" y="84" fill="var(--green)" font-size="12" font-weight="700">Rival model family acts as hostile reviewer</text>
+            <rect x="350" y="96" width="112" height="36" rx="6" fill="var(--bg)" stroke="var(--accent)"/>
+            <text x="406" y="118" text-anchor="middle" fill="var(--ink)" font-size="11">Model A Draft</text>
+            <path d="M466 114 L516 114" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+            <circle cx="491" cy="114" r="4.5" fill="var(--green)" class="m-pulse svg-anim"/>
+            <rect x="520" y="96" width="132" height="36" rx="6" fill="var(--bg)" stroke="var(--green)"/>
+            <text x="586" y="118" text-anchor="middle" fill="var(--green)" font-size="11">Model B Critique</text>
+            <text x="350" y="156" fill="var(--ink-soft)" font-size="10.5">Clean context, different vendor, assumes flaws exist</text>
+            <text x="350" y="170" fill="var(--ink-faint)" font-size="10">You decide which critiques actually hold up</text>
+          </svg>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Review method</th><th>Blind spot</th><th>When it is enough</th></tr></thead>
+            <tbody>
+              <tr><td><strong>"Double-check this" in the same chat</strong></td><td>High. Model defends its own prior tokens and misses its own leaps.</td><td>Low-stakes typo or formatting check only.</td></tr>
+              <tr><td><strong>Fresh chat, same model family</strong></td><td>Medium. Clears conversation history, but shares training taste and self-preference.</td><td>Quick structural pass when no second model is handy.</td></tr>
+              <tr><td><strong>Fresh chat, different model family</strong></td><td>Lowest among AI checks. Different vendor catches unsupported claims and missing steps.</td><td>Anything public, expensive, or hard to undo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab2">
+          <div class="lab-top">
+            <span class="lab-title">Lab 2: Same-Model vs Cross-Family Hostile Reviewer</span>
+            <span class="badge d" id="lab2Mode">Demo mode</span>
+          </div>
+          <label class="field">
+            <span>Draft to stress-test (edit or use this sample pitch)</span>
+            <textarea id="l2Draft">We should switch our 12-person team to a new project tool next Monday. It looks faster in the demo, saves everyone hours every week, and migrating our old tasks should only take an afternoon.</textarea>
+          </label>
+          <div class="row" style="margin-bottom:.65rem">
+            <label class="field grow" style="margin:0">
+              <span>Drafting model family</span>
+              <select id="l2DraftModel"></select>
+            </label>
+            <label class="field grow" style="margin:0">
+              <span>Hostile reviewer model (pick a rival vendor)</span>
+              <select id="l2RevModel"></select>
+            </label>
+          </div>
+          <p id="l2VendorWarn" class="door-fb warn" style="margin-bottom:.55rem" hidden>Same vendor selected for both slots. Pick a different model family for the hostile reviewer to reduce self-preference bias.</p>
+          <div class="row">
+            <button type="button" class="btn" id="l2Run">Run hostile review</button>
+            <button type="button" class="btn ghost sm" id="l2Copy">Copy hostile-review prompt</button>
+          </div>
+          <div class="out" id="l2Out" aria-live="polite">
+            <div class="out-head"><span>Reviewer comparison</span><span class="badge c">Illustrative, not measurements</span></div>
+            <div class="out-grid">
+              <div class="out-col">
+                <h4>Same-chat self-check (generous)</h4>
+                <p>"Clear and concise proposal! You might consider adding a link to the demo and mentioning training resources so the team feels supported."</p>
+              </div>
+              <div class="out-col">
+                <h4>Cross-family hostile reviewer (sharp)</h4>
+                <p><strong>1. Unverified claim:</strong> "saves everyone hours every week" has zero baseline data.<br><strong>2. Migration risk:</strong> Moving 12 people's active tasks and permissions in one afternoon ignores broken links and integrations.<br><strong>3. Missing rollback:</strong> No pilot group and no fallback if Monday stalls.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="coding-panel" data-coding-panel>
+          <summary>Coding track: Verification loops &amp; rival reviewer agents <span class="badge d">Agents</span></summary>
+          <div class="coding-body">
+            <p>Claude Code creator Boris Cherny noted in Jan 2026 that giving an agent a way to verify its work (tests, bash checks, browser/simulator runs) lifts output quality <strong>2 to 3x</strong> <span class="badge q">Quoted, practitioner estimate</span>. Pair deterministic checks (unit tests, typecheck, linter) with a fresh reviewer session on a different model family to inspect the diff for edge cases before you merge.</p>
+            <p>Related deep dive: <a href="../evals-workshop/">Evals Workshop</a> covers grading harnesses in detail.</p>
+          </div>
+        </details>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this in a rival model (fresh chat)</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="try2">Copy prompt</button>
+          </div>
+          <pre id="try2">Act as a skeptical reviewer who had no part in writing this. Assume the draft below has real flaws.
+List only concrete problems:
+1. Claims with no evidence or numbers to back them up
+2. Logical leaps or hidden assumptions
+3. Missing steps that would break in real life
+Do not praise the draft and do not rewrite it yet.
+
+Draft to critique:
+[PASTE DRAFT HERE]</pre>
+          <p class="watch-line"><strong>Watch for:</strong> specific line-level objections you can accept or reject yourself. Ignore generic tone advice.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Sources and caveats for Habit 2</summary>
+          <div class="deeper-body">
+            <p><strong>Panickssery, Bowman, &amp; Feng (2024):</strong> <a href="https://arxiv.org/abs/2404.13076" target="_blank" rel="noopener">arXiv:2404.13076 / NeurIPS 2024</a>, "LLM Evaluators Recognize and Favor Their Own Generations," demonstrates a linear link between self-recognition and self-preference bias.</p>
+            <p><strong>Lauren Tan (2026):</strong> <a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener">AI Engineer CODE 2026 keynote</a> (~70% daily token split on verification, citing Cindy and her own practice).</p>
+            <p><strong>Boris Cherny (2026):</strong> <a href="https://www.infoq.com/news/2026/01/claude-code-creator-workflow/" target="_blank" rel="noopener">InfoQ summary</a> and <a href="https://the-ai-record.com/passages/anthropic-give-claude-way-to-verify-its-work-2026/" target="_blank" rel="noopener">Jan 2, 2026 X thread archive</a> (2 to 3x quality lift from verification loops; first-party practitioner estimate from Anthropic, not an independent trial).</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 3 -->
+      <section class="mod" id="m3" aria-labelledby="m3-h">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2 id="m3-h"><span class="mod-num">03</span>Attack the Premise Before You Draft</h2>
+        </div>
+        <p class="why">A great review only checks whether a draft followed your brief. It cannot rescue a weak starting idea. In her AI Engineer CODE 2026 keynote, Lauren Tan framed this as the garden principle: AI generates straight from what sits at its input, so automating a broken loop just produces slop faster. Before you generate a single paragraph or line of code, force the model to attack whether your plan will actually get the outcome you want.</p>
+
+        <div class="diag" data-diag="d3">
+          <div class="diag-bar">
+            <span class="diag-cap">Without a premise gate, AI accelerates a weak idea; with a gate, you pivot before spending effort</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 185" role="img" aria-label="Flow showing weak premise producing faster slop versus premise attack gate catching flaws early">
+            <rect x="12" y="18" width="656" height="68" rx="8" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.2"/>
+            <text x="26" y="38" fill="var(--red)" font-size="11.5" font-weight="700">No premise check (garden principle in reverse)</text>
+            <rect x="26" y="47" width="142" height="28" rx="5" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="97" y="65" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">Weak premise</text>
+            <path d="M172 61 L230 61" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="234" y="47" width="166" height="28" rx="5" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="317" y="65" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">Polished AI draft</text>
+            <path d="M404 61 L462 61" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="466" y="47" width="186" height="28" rx="5" fill="var(--bg)" stroke="var(--red)"/>
+            <text x="559" y="65" text-anchor="middle" fill="var(--red)" font-size="10.5">Polished dead end</text>
+
+            <rect x="12" y="102" width="656" height="72" rx="8" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.3"/>
+            <text x="26" y="122" fill="var(--green)" font-size="11.5" font-weight="700">Attack the premise first</text>
+            <rect x="26" y="132" width="142" height="30" rx="5" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="97" y="151" text-anchor="middle" fill="var(--ink)" font-size="10.5">Rough idea</text>
+            <path d="M172 147 L230 147" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="234" y="132" width="166" height="30" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="317" y="151" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">Premise Attack Gate</text>
+            <circle cx="394" cy="136" r="4.5" fill="var(--accent)" class="m-pulse svg-anim"/>
+            <path d="M404 147 L462 147" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="466" y="132" width="186" height="30" rx="5" fill="var(--bg)" stroke="var(--green)"/>
+            <text x="559" y="151" text-anchor="middle" fill="var(--green)" font-size="10.5">Fix plan, then draft</text>
+          </svg>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>What people usually ask</th><th>Attack-the-premise version</th><th>What it catches early</th></tr></thead>
+            <tbody>
+              <tr><td>"Write a launch email for our new feature."</td><td>"Why would a busy user ignore this feature? Name 3 reasons our value claim fails before writing a word."</td><td>Weak positioning or wrong audience before you spend hours polishing copy.</td></tr>
+              <tr><td>"Build a 6-step approval workflow for expenses."</td><td>"Assume this workflow is over-engineered. What is the simplest way to prevent bad spend without slowing everyone down?"</td><td>Unnecessary bureaucracy that AI would happily automate for you.</td></tr>
+              <tr><td>"Help me prepare slides for this strategy pitch."</td><td>"Argue the strongest case against my recommendation. What single data point would disprove it?"</td><td>The exact question a stakeholder will ask in minute three.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab3">
+          <div class="lab-top">
+            <span class="lab-title">Lab 3: Premise-Attack Prompt Builder</span>
+            <span class="badge d" id="lab3Mode">Demo mode</span>
+          </div>
+          <label class="field">
+            <span>What are you about to build, write, or propose?</span>
+            <input type="text" id="l3Idea" value="A 10-part email newsletter teaching busy managers how to use AI tools.">
+          </label>
+          <div class="row" style="margin-bottom:.65rem">
+            <label class="field grow" style="margin:0">
+              <span>Who is it for?</span>
+              <input type="text" id="l3Who" value="Non-technical team leads with 15 minutes a week">
+            </label>
+            <label class="field grow" style="margin:0">
+              <span>What outcome proves it worked?</span>
+              <input type="text" id="l3Win" value="They apply at least one habit at work">
+            </label>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="l3Run">Attack this premise</button>
+            <button type="button" class="btn ghost sm" id="l3Copy">Copy generated prompt</button>
+          </div>
+          <div class="out" id="l3Out" aria-live="polite">
+            <div class="out-head"><span>Premise-attack critique</span><span class="badge c">Illustrative, not measurements</span></div>
+            <p style="margin:0"><strong>1. Format mismatch:</strong> People with 15 minutes a week rarely finish a 10-part email series; drop-off after email 2 is predictable.<br><strong>2. Passive learning trap:</strong> Reading an email feels productive without creating a work habit.<br><strong>3. Simpler alternative:</strong> One single-page checklist with one 5-minute task per week beats 10 essays.</p>
+          </div>
+        </div>
+
+        <details class="coding-panel" data-coding-panel>
+          <summary>Coding track: Weed the repo before scaling agents <span class="badge d">Agents</span></summary>
+          <div class="coding-body">
+            <p>In Lauren Tan's garden analogy, your codebase is one of the agent's biggest inputs. A deprecated workaround left in the repo looks like the official pattern, so agents copy it everywhere. Run an architecture / premise critique before code generation, and delete dead patterns so future runs inherit clean examples.</p>
+          </div>
+        </details>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this before your next big draft</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="try3">Copy prompt</button>
+          </div>
+          <pre id="try3">Do not draft anything yet. Attack the premise of my plan below:
+1. What is the most likely reason this fails to get the outcome I want?
+2. Which assumption am I treating as a fact without evidence?
+3. What simpler approach gets 80% of the result with half the effort?
+
+My plan:
+[DESCRIBE GOAL, AUDIENCE, AND SUCCESS METRIC]</pre>
+          <p class="watch-line"><strong>Watch for:</strong> at least one objection that makes you pause. If the model agrees too quickly, reply: "Take the opposite side and argue against doing this at all."</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Sources and caveats for Habit 3</summary>
+          <div class="deeper-body">
+            <p><strong>Lauren Tan (2026):</strong> <a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener">AI Engineer CODE 2026, "All Code Is Slop (Except Mine)"</a> ("don't automate a bad loop" and the garden analogy for cleaning inputs).</p>
+            <p><strong>Armin Ronacher (2026):</strong> <a href="https://ai.engineer/talks/JNexz3Tbiu8-build-workshop-before-software-factory" target="_blank" rel="noopener">AI Engineer, "Build the Workshop Before the Software Factory"</a> emphasizes that engineering judgment means spotting a bad approach even when an agent satisfies the literal prompt.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 4 -->
+      <section class="mod" id="m4" aria-labelledby="m4-h">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2 id="m4-h"><span class="mod-num">04</span>Replace Vague Rules With Binary Checks (And Prune Old Ones)</h2>
+        </div>
+        <p class="why">When AI drifts off course, most people paste a longer essay begging it to "write clearly" and "avoid fluff." Vague adjectives mean different things on every run. Medicine proved why concrete yes-or-no checks beat general reminders: when Haynes et al. (NEJM 2009) tested the World Health Organization's 19-item Surgical Safety Checklist across 8 hospitals, inpatient complications dropped from 11.0% to 7.0% and deaths dropped from 1.5% to 0.8% <span class="badge q">Quoted</span>. Pair binary checks with one four-word habit before big tasks: have the model restate your goal in its own words and list its assumptions first.</p>
+
+        <div class="diag" data-diag="d4">
+          <div class="diag-bar">
+            <span class="diag-cap">Fuzzy prose drifts on every run; binary yes/no checks hold steady and stay short</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 185" role="img" aria-label="Comparison of vague prose instructions drifting versus concrete binary yes/no checklist checks">
+            <rect x="12" y="18" width="306" height="148" rx="9" fill="var(--surface-2)" stroke="var(--clay)" stroke-width="1.3"/>
+            <text x="26" y="40" fill="var(--clay)" font-size="12" font-weight="700">Vague 40-line prose prompt</text>
+            <text x="26" y="64" fill="var(--ink-soft)" font-size="10.5">"Keep the writing sharp and punchy"</text>
+            <text x="26" y="84" fill="var(--ink-soft)" font-size="10.5">"Sound natural, not robotic"</text>
+            <text x="26" y="104" fill="var(--ink-soft)" font-size="10.5">"Be thorough but concise"</text>
+            <line x1="26" y1="130" x2="294" y2="130" stroke="var(--line-strong)" stroke-width="2"/>
+            <circle cx="150" cy="130" r="6" fill="var(--clay)" class="m-slide svg-anim"/>
+            <text x="26" y="154" fill="var(--ink-faint)" font-size="10">No pass/fail line; drifts differently each chat</text>
+
+            <rect x="336" y="18" width="332" height="148" rx="9" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.4"/>
+            <text x="350" y="40" fill="var(--green)" font-size="12" font-weight="700">Binary yes/no checks + restate first</text>
+            <rect x="350" y="54" width="304" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+            <text x="360" y="69" fill="var(--ink)" font-size="10.5">1. Restate goal + top 3 assumptions? [YES/NO]</text>
+            <rect x="350" y="82" width="304" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+            <text x="360" y="97" fill="var(--ink)" font-size="10.5">2. Opening line names reader + offer? [YES/NO]</text>
+            <rect x="350" y="110" width="304" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+            <text x="360" y="125" fill="var(--ink)" font-size="10.5">3. Every number cites source or "est."? [YES/NO]</text>
+            <circle cx="642" cy="65" r="4" fill="var(--green)" class="m-pulse svg-anim"/>
+            <text x="350" y="154" fill="var(--green)" font-size="10">Prune rules when newer models stop needing them</text>
+          </svg>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Vague wish (fails)</th><th>Binary yes/no check (holds)</th><th>Why it works</th></tr></thead>
+            <tbody>
+              <tr><td>"Keep it concise."</td><td>"Total length is under 180 words and each bullet is one sentence."</td><td>You and the model can count words and sentences with zero guesswork.</td></tr>
+              <tr><td>"Use exact terminology."</td><td>"Name the specific method (e.g., exponential easing, not 'smoothly floats') and define any new term once."</td><td>Exact vocabulary narrows the search space immediately.</td></tr>
+              <tr><td>"Make sure you understand me."</td><td>"Before starting, restate my goal in your own words and list your top 3 assumptions."</td><td>Catches a wrong mental model in 10 seconds before drafting starts.</td></tr>
+              <tr><td>"Keep adding rules forever."</td><td>"When a new model generation ships, delete rules the model now follows by default."</td><td>Armin Ronacher measured corrections dropping from 8.5 to 3.9 per 100 prompts across 2026 models <span class="badge q">Quoted</span>; stale rules waste context.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab4">
+          <div class="lab-top">
+            <span class="lab-title">Lab 4: Vague-to-Binary Checklist &amp; Skill Exporter</span>
+            <span class="badge d">Interactive builder</span>
+          </div>
+          <p style="font-size:.86rem;color:var(--ink-soft);margin-bottom:.65rem">Toggle the checks you want in your reusable instruction block, add one custom yes/no rule, and copy the clean skill block into your chat custom instructions or project folder.</p>
+          <div class="pill-row" role="group" aria-label="Binary check toggles">
+            <button type="button" class="chip-btn" data-l4-check="restate" aria-pressed="true">Restate goal + 3 assumptions first</button>
+            <button type="button" class="chip-btn" data-l4-check="wordcap" aria-pressed="true">Under 200 words, no filler intro</button>
+            <button type="button" class="chip-btn" data-l4-check="cite" aria-pressed="true">Label every figure Quoted or Estimated</button>
+            <button type="button" class="chip-btn" data-l4-check="vocab" aria-pressed="false">Ask for exact terms instead of hand-waving</button>
+            <button type="button" class="chip-btn" data-l4-check="prune" aria-pressed="false">Review &amp; prune note (next model upgrade)</button>
+          </div>
+          <div class="row" style="margin-bottom:.65rem">
+            <label class="field grow" style="margin:0">
+              <span>Add your own binary yes/no check</span>
+              <input type="text" id="l4Custom" placeholder="Example: Ends with one concrete next step and an owner?">
+            </label>
+            <button type="button" class="btn ghost sm" id="l4Add" style="align-self:flex-end">Add check</button>
+          </div>
+          <div class="out" id="l4OutWrap">
+            <div class="out-head">
+              <span>Reusable instructions / skill block (<span class="num" id="l4Count">3</span> checks <span class="badge d">Derived</span>)</span>
+              <button type="button" class="btn sm" id="l4Copy">Copy skill block</button>
+            </div>
+            <pre id="l4Export"></pre>
+          </div>
+        </div>
+
+        <details class="coding-panel" data-coding-panel>
+          <summary>Coding track: Move rules from prose into executable checks <span class="badge d">Agents</span></summary>
+          <div class="coding-body">
+            <p>Lauren Tan's trust pyramid puts codebase interfaces, types, linters, and tests ahead of prose warnings in <code>CLAUDE.md</code> or <code>AGENTS.md</code>. Keep instruction files short, binary, and testable; move recurring mistakes into a lint rule or unit test; and prune old prompt workarounds whenever a new model generation arrives.</p>
+            <p>Related deep dive: <a href="../claude-code-setup-workshop/">Claude Code Setup Workshop</a> and <a href="../skills-workshop/">Skills Workshop</a>.</p>
+          </div>
+        </details>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this 4-word pre-flight check</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="try4">Copy prompt</button>
+          </div>
+          <pre id="try4">Before you start, explain my goal back to me in your own words and list your top 3 assumptions. Wait for my yes before you draft anything.
+
+Here is what I need:
+[DESCRIBE TASK]</pre>
+          <p class="watch-line"><strong>Watch for:</strong> hidden assumptions you never noticed you left out. Fixing one assumption here saves three full rewrites.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Sources and caveats for Habit 4</summary>
+          <div class="deeper-body">
+            <p><strong>Haynes et al. (NEJM 2009):</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/19144931/" target="_blank" rel="noopener">PubMed 19144931</a>, 19-item WHO Surgical Safety Checklist across 8 hospitals (3,733 patients before, 3,955 after): inpatient complications 11.0% to 7.0% (P&lt;0.001), death rate 1.5% to 0.8% (P=0.003). Used here as an evidence-backed analogy for why short binary checks beat vague reminders.</p>
+            <p><strong>Lauren Tan (2026):</strong> <a href="https://poteto.fyi/en/prompts/have-the-agent-restate-your-goal-in-its-own-words/" target="_blank" rel="noopener">"Have the agent restate your goal in its own words"</a> and <a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener">AI Engineer CODE 2026</a> (executable checks over prose).</p>
+            <p><strong>Armin Ronacher (2026):</strong> <a href="https://ai.engineer/talks/JNexz3Tbiu8-build-workshop-before-software-factory" target="_blank" rel="noopener">AI Engineer talk</a> (Mar to Nov 2026 Pi sessions: corrections per 100 prompts fell 8.5 to 3.9, Esc aborts fell 13.1 to 7.2 as models improved, making old prompting crutches unnecessary).</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 5 -->
+      <section class="mod" id="m5" aria-labelledby="m5-h">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2 id="m5-h"><span class="mod-num">05</span>Climb the Trust Ladder (Two-Way vs One-Way Doors)</h2>
+        </div>
+        <p class="why">Handing an AI agent full autonomy on day one is the fastest way to burn money or break something public. In his 2015 Amazon Shareholder Letter, Jeff Bezos split decisions into Type 1 one-way doors (hard or impossible to undo) and Type 2 two-way doors (easy to reverse) <span class="badge q">Quoted</span>. Climb three rungs in order: do the task by hand alongside AI first, package the failure points into one narrow skill with a check, and automate only two-way doors while keeping human approval on every one-way door.</p>
+
+        <div class="diag" data-diag="d5">
+          <div class="diag-bar">
+            <span class="diag-cap">Three rungs of earned trust, with a hard human gate before any one-way door</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 185" role="img" aria-label="Three-step trust ladder separating reversible two-way doors from irreversible one-way doors requiring human approval">
+            <rect x="14" y="108" width="166" height="58" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.3"/>
+            <text x="26" y="130" fill="var(--accent)" font-size="11.5" font-weight="700">Rung 1: By hand</text>
+            <text x="26" y="148" fill="var(--ink-soft)" font-size="10">Run with AI manually;</text>
+            <text x="26" y="160" fill="var(--ink-soft)" font-size="10">spot every failure mode</text>
+
+            <path d="M184 128 L216 96" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
+
+            <rect x="220" y="64" width="174" height="58" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
+            <text x="232" y="86" fill="var(--accent)" font-size="11.5" font-weight="700">Rung 2: Narrow skill</text>
+            <text x="232" y="104" fill="var(--ink-soft)" font-size="10">Save rules + binary check;</text>
+            <text x="232" y="116" fill="var(--ink-soft)" font-size="10">human still triggers it</text>
+
+            <path d="M398 84 L430 56" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+
+            <rect x="434" y="16" width="232" height="64" rx="8" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.5"/>
+            <text x="446" y="38" fill="var(--green)" font-size="11.5" font-weight="700">Rung 3: Automate two-way doors</text>
+            <text x="446" y="56" fill="var(--ink-soft)" font-size="10">Drafts, summaries, local tests:</text>
+            <text x="446" y="70" fill="var(--green)" font-size="10">reversible in one click</text>
+
+            <rect x="434" y="100" width="232" height="68" rx="8" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.5"/>
+            <text x="446" y="122" fill="var(--red)" font-size="11.5" font-weight="700">Human Gate: One-way doors</text>
+            <text x="446" y="140" fill="var(--ink-soft)" font-size="10">Send email, delete data, charge card,</text>
+            <text x="446" y="154" fill="var(--red)" font-size="10">publish or deploy: approve by hand</text>
+            <circle cx="650" cy="118" r="5" fill="var(--red)" class="m-pulse svg-anim"/>
+          </svg>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Door type</th><th>Everyday chat examples</th><th>Coding agent examples</th><th>Right autonomy level</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Two-way door (Type 2)</strong></td><td>Drafting an outline, summarizing notes, brainstorming options, formatting a table.</td><td>Reading files, running local tests, editing a feature branch, generating a diff.</td><td>Safe to automate once Rungs 1 and 2 pass reliably.</td></tr>
+              <tr><td><strong>One-way door (Type 1)</strong></td><td>Sending an email to clients, publishing a post, deleting files, paying an invoice.</td><td>Force-pushing <code>main</code>, running database migrations, deploying to prod, sending webhooks.</td><td>AI prepares the payload; a human approves every execution.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab5">
+          <div class="lab-top">
+            <span class="lab-title">Lab 5: Two-Way vs One-Way Door Sorter &amp; Permission Policy</span>
+            <span class="badge d">Interactive sorter</span>
+          </div>
+          <p style="font-size:.86rem;color:var(--ink-soft);margin-bottom:.55rem">Classify each task below. Every choice explains the right trust rung and updates your copyable approval policy.</p>
+          <div class="door-list" id="doorList"></div>
+          <div class="out" id="l5Out">
+            <div class="out-head">
+              <span>Sorted: <span class="num" id="l5Score">0</span> / 6 tasks <span class="badge d">Derived</span></span>
+              <button type="button" class="btn ghost sm" id="l5Copy">Copy approval policy</button>
+            </div>
+            <pre id="l5Policy"></pre>
+          </div>
+        </div>
+
+        <details class="coding-panel" data-coding-panel>
+          <summary>Coding track: Allowlists &amp; human gates in code, not prompts <span class="badge d">Agents</span></summary>
+          <div class="coding-body">
+            <p>Boris Cherny notes he almost never skips permissions outside a sandbox; instead, he allowlists safe two-way commands (like <code>test</code>, <code>build</code>, <code>lint</code>) via <code>/permissions</code> and keeps manual approval on anything destructive or external. A sentence in a prompt is a polite request; a missing permission is a real limit.</p>
+            <p>Related deep dive: <a href="../zero-trust-agents-workshop/">Zero Trust Agents Workshop</a>.</p>
+          </div>
+        </details>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this boundary header for any agent or workflow</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="try5">Copy prompt</button>
+          </div>
+          <pre id="try5">Autonomy rules for this task:
+- Two-way doors (you may do freely): read context, draft text, propose plans, run local checks.
+- One-way doors (STOP and show me the exact preview for approval first): sending any message/email, deleting or overwriting final files, spending money, or publishing anything externally.</pre>
+          <p class="watch-line"><strong>Watch for:</strong> if you use a tool with real connectors (email, calendar, Git), enforce the one-way gate in tool permissions, not only in prompt text.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Sources and caveats for Habit 5</summary>
+          <div class="deeper-body">
+            <p><strong>Jeff Bezos (2016):</strong> <a href="https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm" target="_blank" rel="noopener">Amazon 2015 Letter to Shareholders (SEC EDGAR EX-99.1)</a> defines Type 1 (one-way door, irreversible) and Type 2 (two-way door, reversible) decisions.</p>
+            <p><strong>Boris Cherny (2026):</strong> <a href="https://www.infoq.com/news/2026/01/claude-code-creator-workflow/" target="_blank" rel="noopener">InfoQ profile</a> on using explicit command allowlists rather than blanket auto-approve.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 6 -->
+      <section class="mod" id="m6" aria-labelledby="m6-h">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2 id="m6-h"><span class="mod-num">06</span>Keep Writing Your Own Final Thinking</h2>
+        </div>
+        <p class="why">Outsource your own reasoning to AI and your taste quietly erodes. In a CHI 2025 survey by Microsoft Research and Carnegie Mellon University (Lee et al.) covering 319 knowledge workers and 936 real GenAI work examples, higher confidence in GenAI was associated with less critical thinking, while higher self-confidence in the task was associated with more <span class="badge q">Quoted</span>. Lauren Tan keeps one hard rule even while running multiple agents: writing is a form of thinking, so never let AI write your final argument for you.</p>
+
+        <div class="diag" data-diag="d6">
+          <div class="diag-bar">
+            <span class="diag-cap">Hand AI the research and stress-testing; keep the thesis and final sentences in your own head</span>
+            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+          </div>
+          <svg viewBox="0 0 680 185" role="img" aria-label="Loop comparing cognitive offloading where taste erodes versus human-authored thinking stress-tested by AI">
+            <rect x="12" y="18" width="306" height="148" rx="9" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.3"/>
+            <text x="26" y="40" fill="var(--red)" font-size="12" font-weight="700">Offload final thinking</text>
+            <rect x="26" y="56" width="122" height="34" rx="5" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="87" y="77" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">AI writes thesis</text>
+            <path d="M152 73 L178 73" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
+            <rect x="182" y="56" width="122" height="34" rx="5" fill="var(--bg)" stroke="var(--red)"/>
+            <text x="243" y="77" text-anchor="middle" fill="var(--red)" font-size="10.5">You skim &amp; ship</text>
+            <text x="26" y="116" fill="var(--ink-soft)" font-size="10.5">Cognitive effort drops (Lee et al., CHI 2025)</text>
+            <text x="26" y="136" fill="var(--ink-faint)" font-size="10.5">Taste erodes; Habits 1 to 5 lose their compass</text>
+
+            <rect x="336" y="18" width="332" height="148" rx="9" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.4"/>
+            <text x="350" y="40" fill="var(--green)" font-size="12" font-weight="700">Write first, then let AI stress-test</text>
+            <rect x="350" y="56" width="136" height="34" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
+            <text x="418" y="77" text-anchor="middle" fill="var(--ink)" font-size="10.5">You write 3-line core</text>
+            <path d="M490 73 L518 73" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
+            <circle cx="504" cy="73" r="4" fill="var(--green)" class="m-pulse svg-anim"/>
+            <rect x="522" y="56" width="132" height="34" rx="5" fill="var(--bg)" stroke="var(--green)"/>
+            <text x="588" y="77" text-anchor="middle" fill="var(--green)" font-size="10.5">AI finds weak spots</text>
+            <text x="350" y="116" fill="var(--ink-soft)" font-size="10.5">You catch where your own argument breaks</text>
+            <text x="350" y="136" fill="var(--green)" font-size="10.5">Judgment stays sharp enough to evaluate AI</text>
+          </svg>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Great to hand to AI</th><th>Keep in your own hands</th><th>Why the split matters</th></tr></thead>
+            <tbody>
+              <tr><td>Gathering background facts, summarizing long transcripts, formatting tables.</td><td>Your core thesis, final memo, strategy decision, and public voice.</td><td>Writing exposes gaps in your own logic that skimming an AI draft hides.</td></tr>
+              <tr><td>Generating counterarguments, edge cases, and opposing viewpoints.</td><td>Deciding which counterarguments are real and what tradeoff you accept.</td><td>If you cannot tell good from bad, hostile reviews become noise.</td></tr>
+              <tr><td>Transcribing rough notes or organizing scattered links.</td><td>Synthesizing what you actually believe after reading the evidence.</td><td>Taste is a muscle: like a forklift at the gym, offloading the lift leaves you no stronger.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="lab" id="lab6">
+          <div class="lab-top">
+            <span class="lab-title">Lab 6: Write-It-Yourself First Scratchpad</span>
+            <span class="badge d" id="lab6Mode">Demo mode</span>
+          </div>
+          <p style="font-size:.86rem;color:var(--ink-soft);margin-bottom:.55rem">Write 2 or 3 plain sentences of your own argument first (about any work decision, pitch, or memo). Only after you write your own words does the lab generate a "stress-test without rewriting" prompt.</p>
+          <label class="field">
+            <span>Your own 2 to 3 sentence core argument (write it yourself)</span>
+            <textarea id="l6Mine" placeholder="Write your own plain-English argument here first (at least 15 words)..."></textarea>
+          </label>
+          <div class="row">
+            <button type="button" class="btn" id="l6Run">Stress-test my thinking (do not rewrite)</button>
+            <button type="button" class="btn ghost sm" id="l6Sample">Load sample starter to edit</button>
+            <button type="button" class="btn ghost sm" id="l6Copy">Copy stress-test prompt</button>
+          </div>
+          <div class="out" id="l6Out" aria-live="polite">
+            <div class="out-head"><span>Your word count: <span class="num" id="l6Words">0</span> words <span class="badge d">Derived</span></span><span class="badge c">Illustrative, not measurements</span></div>
+            <p id="l6Body" style="margin:0">Write at least 15 words of your own argument above, then click <strong>Stress-test my thinking</strong>. Keeping the first draft human is the whole point of Habit 6.</p>
+          </div>
+        </div>
+
+        <details class="coding-panel" data-coding-panel>
+          <summary>Coding track: Write the design spec &amp; invariants yourself <span class="badge d">Agents</span></summary>
+          <div class="coding-body">
+            <p>In Armin Ronacher's "The Coming Loop" and AI Engineer talk, he warns that code written entirely without your attention tends to be overly defensive, locally reasoned, and missing strong invariants. Write the one-page design note, data model, and key invariants yourself before letting an agent generate implementation code.</p>
+          </div>
+        </details>
+
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-label">Try this "critique, do not rewrite" prompt</span>
+            <button type="button" class="btn ghost sm copy-btn" data-copy-id="try6">Copy prompt</button>
+          </div>
+          <pre id="try6">Read my short draft below. Do NOT rewrite it for me.
+Instead, tell me:
+1. Which sentence is the weakest link in my reasoning?
+2. What question would a smart skeptic ask after reading this?
+3. Where am I being vague about a tradeoff?
+
+My own draft:
+[PASTE YOUR OWN 3 TO 5 SENTENCES]</pre>
+          <p class="watch-line"><strong>Watch for:</strong> the model will often try to hand you a "polished version" anyway. Keep the line "Do NOT rewrite it for me" so you do the rewriting yourself.</p>
+        </div>
+
+        <details class="deeper">
+          <summary>Sources and caveats for Habit 6</summary>
+          <div class="deeper-body">
+            <p><strong>Lee et al. (CHI 2025, Microsoft Research &amp; CMU):</strong> <a href="https://dl.acm.org/doi/full/10.1145/3706598.3713778" target="_blank" rel="noopener">DOI 10.1145/3706598.3713778</a>, survey of 319 knowledge workers across 936 GenAI work examples. Note: this is self-reported survey data, not a longitudinal test of skill decay, so treat it as a strong behavioral warning rather than proof of permanent cognitive loss.</p>
+            <p><strong>Lauren Tan (2026):</strong> <a href="https://poteto.fyi/en/prompts/writing-is-thinking-so-never-let-agents-write-for-you/" target="_blank" rel="noopener">"Writing is thinking, so never let agents write for you"</a>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- MODULE 7: SHIP GATE CHECKLIST + HONEST LIMITATION -->
+      <section class="mod" id="m7" aria-labelledby="m7-h">
+        <div class="tick" aria-hidden="true"></div>
+        <div class="mod-head">
+          <h2 id="m7-h"><span class="mod-num">07</span>Your 15-Minute Ship-Gate Checklist</h2>
+        </div>
+        <p class="why">No quiz here. Tap each item as you actually apply it to one real task this week. Finishing all six turns this page into a working habit loop.</p>
+
+        <div class="gate-list" role="group" aria-label="Six AI habits ship-gate checklist">
+          <button type="button" class="gate-item" aria-pressed="false" data-gate="1">
+            <span class="gate-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Habit 1 (10x target):</strong> Pick one recurring task and push the prompt 10x harder instead of asking for a 10% polish.</span>
+          </button>
+          <button type="button" class="gate-item" aria-pressed="false" data-gate="2">
+            <span class="gate-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Habit 2 (Cross-family review):</strong> Send your next important draft into a fresh chat on a rival model family as a hostile reviewer.</span>
+          </button>
+          <button type="button" class="gate-item" aria-pressed="false" data-gate="3">
+            <span class="gate-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Habit 3 (Attack the premise):</strong> Before drafting your next plan, ask AI for 3 reasons the premise itself might fail.</span>
+          </button>
+          <button type="button" class="gate-item" aria-pressed="false" data-gate="4">
+            <span class="gate-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Habit 4 (Binary checks):</strong> Save a short yes/no checklist with "restate my goal in your own words" and schedule a prune on the next model upgrade.</span>
+          </button>
+          <button type="button" class="gate-item" aria-pressed="false" data-gate="5">
+            <span class="gate-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Habit 5 (Trust ladder):</strong> Keep automation on two-way doors only, and put explicit human approval in front of every one-way door.</span>
+          </button>
+          <button type="button" class="gate-item" aria-pressed="false" data-gate="6">
+            <span class="gate-box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.8 9.2L10 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Habit 6 (Write your own thinking):</strong> Write your next key argument or design note yourself first, and use AI only to stress-test it.</span>
+          </button>
+        </div>
+        <p class="gate-status" id="gateStatus" role="status">0 of 6 habits checked off.</p>
+
+        <div class="note">
+          <strong>One honest limitation</strong>
+          These six habits multiply the domain judgment you already bring to the keyboard; they cannot replace mastery in a field where you do not yet know what great work looks like. If you cannot tell whether a hostile reviewer caught a real flaw or invented a plausible-sounding distraction, slow down and check with a human expert or a real-world test before shipping.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="rail" aria-label="Live labs and contextual module notes">
+    <section class="connect" id="connect" aria-labelledby="connectTitle">
+      <div class="lamp-row">
+        <h2 id="connectTitle">Live labs (optional)</h2>
+        <span class="lamp" id="lamp"><i aria-hidden="true"></i><span id="lampText">Demo</span></span>
+      </div>
+      <p class="msg" id="connectMsg" role="status">Demo mode: every lab works with zero key using illustrative outputs.</p>
+      <div class="row">
+        <input type="password" id="keyIn" autocomplete="off" placeholder="OpenRouter key (sk-or-...)" aria-label="OpenRouter API key">
+        <button class="btn sm" id="connectBtn" type="button">Connect</button>
+        <button class="btn ghost sm" id="disconnectBtn" type="button" hidden>Disconnect</button>
+      </div>
+      <div class="row">
+        <label class="field grow" style="margin:0">
+          <span>Default live model</span>
+          <select id="defModel"></select>
+        </label>
+      </div>
+      <div class="spend">
+        <span>Session spend <b class="num" id="spendVal">$0.0000</b> <span class="badge d">Derived</span></span>
+        <label>Cap $<input type="number" id="budgetIn" min="0.1" step="0.25" value="1" aria-label="Session spend cap in dollars"></label>
+      </div>
+      <details>
+        <summary>Advanced &amp; why OpenRouter</summary>
+        <label class="field" style="margin-top:.45rem">
+          <span>Endpoint (Chat Completions)</span>
+          <input type="url" id="endpointIn" value="https://openrouter.ai/api/v1/chat/completions">
+        </label>
+        <label class="field">
+          <span>Model slug prefix (optional)</span>
+          <input type="text" id="prefixIn" value="">
+        </label>
+        <p class="msg" style="margin:0">OpenAI and Anthropic block direct browser API calls via CORS. OpenRouter accepts browser calls and lets Lab 2 call two different model families with one key. Your key lives in page memory only (never localStorage or cookies) and clears on reload.</p>
+      </details>
+    </section>
+
+    <div class="tick" aria-hidden="true"></div>
+    <div class="rail-body" id="railBody" aria-live="polite"></div>
+
+    <details class="all-src">
+      <summary>All primary sources</summary>
+      <ul id="allSources"></ul>
+    </details>
+  </aside>
+</div>
+
+<footer>
+  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, xAI, Google, OpenRouter, SpaceX, Amazon, or any researcher or practitioner named here. Product names belong to their respective owners.</p>
+  <p>Optional live labs call paid models through your own OpenRouter key and cost real money. Set a spend limit at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> before connecting. Use is subject to <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter's Terms</a>, <a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener">OpenAI's Usage Policies</a>, <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic's Usage Policy</a>, <a href="https://policies.google.com/terms/generative-ai/use-policy" target="_blank" rel="noopener">Google's Generative AI Prohibited Use Policy</a>, and <a href="https://x.ai/legal/acceptable-use-policy" target="_blank" rel="noopener">xAI's Acceptable Use Policy</a>.</p>
+  <p>Facts and OpenRouter model pricing verified against primary sources on December 30, 2026. Prices and model availability change; re-check before relying on them.</p>
+  <p><a href="../privacy/">Privacy</a>: this page uses cookie-free Umami analytics and collects no personal data, typed prompts, or API keys.</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Verified OpenRouter models (Dec 30, 2026 live API pricing, USD / 1M tokens) ---- */
+  var MODELS = [
+    { id: 'openai/gpt-5-nano', label: 'GPT-5 Nano (OpenAI, $0.05/$0.40)', vendor: 'openai', inM: 0.05, outM: 0.40 },
+    { id: 'google/gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash Lite (Google, $0.10/$0.40)', vendor: 'google', inM: 0.10, outM: 0.40 },
+    { id: 'anthropic/claude-haiku-5.5', label: 'Claude Haiku 5.5 (Anthropic, $0.10/$0.50)', vendor: 'anthropic', inM: 0.10, outM: 0.50 },
+    { id: 'x-ai/grok-4.3', label: 'Grok 4.3 (xAI, $1.25/$2.50)', vendor: 'x-ai', inM: 1.25, outM: 2.50 }
+  ];
+
+  /* Memory-only API key (never written to localStorage, sessionStorage, or cookies) */
+  var apiKey = '';
+  var sessionSpend = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function findModel(id) {
+    for (var i = 0; i < MODELS.length; i++) {
+      if (MODELS[i].id === id) return MODELS[i];
+    }
+    return MODELS[0];
+  }
+  function fireEvt(name, props) {
+    if (window.wsTrack) window.wsTrack(name, props || {});
+  }
+
+  /* ---- Palette & Light/Dark persistence (independent keys) ---- */
+  var rootEl = document.documentElement;
+  function applyPalette(p) {
+    var valid = (p === 'tide' || p === 'ember' || p === 'iris') ? p : 'tide';
+    rootEl.setAttribute('data-palette', valid);
+    try { localStorage.setItem('fg_palette', valid); } catch (e) {}
+    var btns = document.querySelectorAll('.swatch');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-p') === valid ? 'true' : 'false');
+    }
+  }
+  function applyMode(m) {
+    var valid = (m === 'light' || m === 'dark') ? m : 'dark';
+    rootEl.setAttribute('data-theme', valid);
+    try { localStorage.setItem('fg_theme', valid); } catch (e) {}
+    var tb = $('themeBtn');
+    if (tb) {
+      tb.textContent = valid === 'light' ? 'Dark' : 'Light';
+      tb.setAttribute('aria-pressed', valid === 'light' ? 'true' : 'false');
+    }
+  }
+  try {
+    applyPalette(localStorage.getItem('fg_palette') || 'tide');
+    applyMode(localStorage.getItem('fg_theme') || 'dark');
+  } catch (e) {
+    applyPalette('tide');
+    applyMode('dark');
+  }
+  var swatches = document.querySelectorAll('.swatch');
+  for (var sIdx = 0; sIdx < swatches.length; sIdx++) {
+    swatches[sIdx].addEventListener('click', function () {
+      applyPalette(this.getAttribute('data-p'));
+    });
+  }
+  var themeBtn = $('themeBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var cur = rootEl.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyMode(cur);
+    });
+  }
+
+  /* ---- Everyday chat vs Coding track synchronized toggle ---- */
+  var codingMode = false;
+  function setCodingMode(on) {
+    codingMode = !!on;
+    var cb = $('viewChatBtn'), kb = $('viewCodeBtn');
+    if (cb) cb.setAttribute('aria-pressed', codingMode ? 'false' : 'true');
+    if (kb) kb.setAttribute('aria-pressed', codingMode ? 'true' : 'false');
+    var panels = document.querySelectorAll('[data-coding-panel]');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].open = codingMode;
+    }
+    try { localStorage.setItem('fg_aihabits_coding', codingMode ? '1' : '0'); } catch (e) {}
+  }
+  if ($('viewChatBtn')) $('viewChatBtn').addEventListener('click', function () { setCodingMode(false); });
+  if ($('viewCodeBtn')) $('viewCodeBtn').addEventListener('click', function () { setCodingMode(true); });
+  try { if (localStorage.getItem('fg_aihabits_coding') === '1') setCodingMode(true); } catch (e) {}
+
+  /* ---- Motion Play/Pause toggles ---- */
+  var globalPaused = false;
+  function setDiagPaused(diagEl, paused) {
+    diagEl.classList.toggle('paused', paused);
+    var btn = diagEl.querySelector('.diag-toggle');
+    if (btn) {
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btn.textContent = paused ? 'Play' : 'Pause';
+    }
+  }
+  var diagBtns = document.querySelectorAll('.diag-toggle');
+  for (var dIdx = 0; dIdx < diagBtns.length; dIdx++) {
+    diagBtns[dIdx].addEventListener('click', function () {
+      var d = this.closest('.diag');
+      if (d) setDiagPaused(d, !d.classList.contains('paused'));
+    });
+  }
+  var gmBtn = $('globalMotionBtn');
+  if (gmBtn) {
+    gmBtn.addEventListener('click', function () {
+      globalPaused = !globalPaused;
+      gmBtn.setAttribute('aria-pressed', globalPaused ? 'true' : 'false');
+      gmBtn.textContent = globalPaused ? 'Resume motion' : 'Pause motion';
+      var diags = document.querySelectorAll('.diag');
+      for (var i = 0; i < diags.length; i++) setDiagPaused(diags[i], globalPaused);
+    });
+  }
+
+  /* ---- Opening 5-slide native horizontal-scroll carousel ---- */
+  var caroLane = $('storyCaro');
+  var slides = caroLane ? [].slice.call(caroLane.querySelectorAll('.slide')) : [];
+  var pills = [].slice.call(document.querySelectorAll('.pill'));
+  var curSlide = 0;
+  function markSlide(idx, userAction) {
+    idx = Math.max(0, Math.min(slides.length - 1, idx));
+    curSlide = idx;
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle('active', i === idx);
+    }
+    for (var j = 0; j < pills.length; j++) {
+      pills[j].setAttribute('aria-selected', j === idx ? 'true' : 'false');
+    }
+    if (userAction && window.wsTrack && window.wsTrack.once) {
+      window.wsTrack.once('carousel_slide', idx + 1, { slide: idx + 1 });
+    }
+  }
+  function goToSlide(idx) {
+    if (!caroLane || !slides[idx]) return;
+    markSlide(idx, true);
+    if (typeof caroLane.scrollTo === 'function') {
+      caroLane.scrollTo({ left: slides[idx].offsetLeft, behavior: 'smooth' });
+    }
+  }
+  for (var pIdx = 0; pIdx < pills.length; pIdx++) {
+    pills[pIdx].addEventListener('click', function () {
+      goToSlide(parseInt(this.getAttribute('data-go'), 10) || 0);
+    });
+  }
+  if (caroLane) {
+    caroLane.addEventListener('scroll', function () {
+      var left = caroLane.scrollLeft;
+      var best = 0, bestDist = Infinity;
+      for (var i = 0; i < slides.length; i++) {
+        var dist = Math.abs(slides[i].offsetLeft - left);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      }
+      if (best !== curSlide) markSlide(best, true);
+    }, { passive: true });
+    caroLane.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goToSlide(curSlide + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(curSlide - 1); }
+    });
+    var dragOn = false, dragX = 0, dragScroll = 0;
+    caroLane.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      dragOn = true; dragX = e.clientX; dragScroll = caroLane.scrollLeft;
+      caroLane.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!dragOn) return;
+      caroLane.scrollLeft = dragScroll - (e.clientX - dragX);
+    });
+    window.addEventListener('pointerup', function () {
+      if (!dragOn) return;
+      dragOn = false;
+      caroLane.classList.remove('dragging');
+    });
+  }
+
+  /* ---- 1-click Copy helper ---- */
+  function copyText(text, btn, slug) {
+    var orig = btn.textContent;
+    function done() {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = orig; }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      done();
+    }
+    fireEvt('copy_prompt', { prompt: slug || 'card' });
+  }
+  var copyBtns = document.querySelectorAll('.copy-btn');
+  for (var cIdx = 0; cIdx < copyBtns.length; cIdx++) {
+    copyBtns[cIdx].addEventListener('click', function () {
+      var targetId = this.getAttribute('data-copy-id');
+      var el = $(targetId);
+      if (el) copyText(el.textContent, this, targetId);
+    });
+  }
+
+  /* ---- Populate Model Dropdowns + Connect Panel ---- */
+  function fillSelect(sel, defaultId) {
+    if (!sel) return;
+    sel.innerHTML = '';
+    for (var i = 0; i < MODELS.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = MODELS[i].id;
+      opt.textContent = MODELS[i].label;
+      if (MODELS[i].id === defaultId) opt.selected = true;
+      sel.appendChild(opt);
+    }
+  }
+  fillSelect($('defModel'), 'openai/gpt-5-nano');
+  fillSelect($('l2DraftModel'), 'openai/gpt-5-nano');
+  fillSelect($('l2RevModel'), 'anthropic/claude-haiku-5.5');
+
+  function setConnectMsg(text, isErr) {
+    var m = $('connectMsg');
+    if (!m) return;
+    m.textContent = text;
+    m.classList.toggle('err', !!isErr);
+  }
+  function updateModeBadges() {
+    var live = !!apiKey;
+    var conn = $('connect');
+    if (conn) conn.classList.toggle('live', live);
+    if ($('lampText')) $('lampText').textContent = live ? 'Live' : 'Demo';
+    if ($('connectBtn')) $('connectBtn').hidden = live;
+    if ($('disconnectBtn')) $('disconnectBtn').hidden = !live;
+    var ids = ['lab1Mode', 'lab2Mode', 'lab3Mode', 'lab6Mode'];
+    for (var i = 0; i < ids.length; i++) {
+      var b = $(ids[i]);
+      if (b) {
+        b.textContent = live ? 'Live OpenRouter' : 'Demo mode';
+        b.className = live ? 'badge q' : 'badge d';
+      }
+    }
+  }
+  function addSpend(modelId, promptTok, compTok) {
+    var m = findModel(modelId);
+    var cost = (promptTok * m.inM + compTok * m.outM) / 1000000;
+    sessionSpend += cost;
+    if ($('spendVal')) $('spendVal').textContent = '$' + sessionSpend.toFixed(4);
+  }
+
+  function handleConnect() {
+    fireEvt('connect_click', {});
+    var inp = $('keyIn');
+    var val = inp ? inp.value.trim() : '';
+    if (!val) {
+      setConnectMsg('Enter an OpenRouter key (starts with sk-or-). Get one at openrouter.ai/keys, or leave blank for demo mode.', true);
+      return;
+    }
+    if (val.indexOf('sk-or-') !== 0) {
+      setConnectMsg('Key should start with sk-or- (OpenRouter key). Direct OpenAI/Anthropic keys fail CORS in browsers.', true);
+      return;
+    }
+    apiKey = val;
+    if (inp) inp.value = '';
+    updateModeBadges();
+    setConnectMsg('Connected in page memory only. Reloading clears the key. Live labs now call OpenRouter.', false);
+    fireEvt('connected', {});
+  }
+  if ($('connectBtn')) $('connectBtn').addEventListener('click', handleConnect);
+  if ($('keyIn')) {
+    $('keyIn').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); handleConnect(); }
+    });
+  }
+  if ($('disconnectBtn')) {
+    $('disconnectBtn').addEventListener('click', function () {
+      apiKey = '';
+      updateModeBadges();
+      setConnectMsg('Disconnected. Key cleared from memory. Labs are back in demo mode.', false);
+    });
+  }
+
+  async function callOpenRouter(modelId, systemPrompt, userPrompt) {
+    var budget = parseFloat($('budgetIn') ? $('budgetIn').value : '1') || 1;
+    if (sessionSpend >= budget) {
+      throw new Error('Session spend reached your $' + budget.toFixed(2) + ' cap. Raise the cap in the rail or disconnect to use demo mode.');
+    }
+    var endpoint = ($('endpointIn') && $('endpointIn').value.trim()) || 'https://openrouter.ai/api/v1/chat/completions';
+    var prefix = ($('prefixIn') && $('prefixIn').value.trim()) || '';
+    var fullSlug = prefix && modelId.indexOf(prefix) !== 0 ? prefix + modelId : modelId;
+    var resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey,
+        'HTTP-Referer': location.href,
+        'X-Title': 'Six AI Habits Workshop'
+      },
+      body: JSON.stringify({
+        model: fullSlug,
+        max_tokens: 360,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt }
+        ]
+      })
+    });
+    if (!resp.ok) {
+      if (resp.status === 401) throw new Error('401 Unauthorized: OpenRouter rejected this key. Disconnect and paste a valid sk-or- key.');
+      if (resp.status === 402) throw new Error('402 Payment Required: add credits or raise your key spend limit at openrouter.ai/keys.');
+      if (resp.status === 429) throw new Error('429 Rate limited: wait a moment or pick another model in the rail.');
+      throw new Error('OpenRouter HTTP ' + resp.status + ': check endpoint and model slug in Advanced.');
+    }
+    var data = await resp.json();
+    var text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    var usage = data && data.usage ? data.usage : { prompt_tokens: 180, completion_tokens: 180 };
+    addSpend(modelId, usage.prompt_tokens || 180, usage.completion_tokens || 180);
+    return text || 'Empty response from model.';
+  }
+
+  /* ---- Lab 1: 10% vs 10x Target Rewriter ---- */
+  var L1_PRESETS = {
+    report: {
+      timid: 'Tighten up my weekly project update email so it reads a little better.',
+      bold: 'Cut my weekly update by 70% while making every blocker, owner, and decision needed obvious in 20 seconds. Drop any sentence that does not change a decision.',
+      demoTimid: 'Polishes transitions and replaces a few weak verbs, leaving the same 4-paragraph narrative and burying the two decisions you actually need by Friday.',
+      demoBold: 'Throws out the narrative format and returns a 3-row table: Shipped, Blocked (needs your yes/no), and Next milestone, cutting read time from 2 minutes to 15 seconds.'
+    },
+    proposal: {
+      timid: 'Make my client proposal sound more persuasive and professional.',
+      bold: 'Cut this proposal to one page where the buyer can see the exact problem, price, timeline, and 2 main risks in 60 seconds without a sales call.',
+      demoTimid: 'Adds corporate polish ("leveraging synergies", "excited to partner") while keeping vague deliverables and hiding the timeline on page 4.',
+      demoBold: 'Leads with a 4-line scope box (Deliverable, Fixed Price, First Milestone Date, Biggest Risk + Mitigation) so the buyer can say yes or flag a real objection immediately.'
+    },
+    study: {
+      timid: 'Summarize this technical topic for me in plain English.',
+      bold: 'Teach me this topic 10x faster: give me one everyday analogy, 3 concrete failure modes to watch for, and one 5-minute exercise I can run right now.',
+      demoTimid: 'Returns a smooth encyclopedia overview that feels easy to read and fades from memory five minutes later.',
+      demoBold: 'Gives one crisp mental model, shows where beginners actually break things, and hands you a 5-minute drill you can test immediately.'
+    }
+  };
+  var l1ActivePreset = 'report';
+  var l1Presets = document.querySelectorAll('[data-l1-preset]');
+  for (var i1 = 0; i1 < l1Presets.length; i1++) {
+    l1Presets[i1].addEventListener('click', function () {
+      var k = this.getAttribute('data-l1-preset');
+      l1ActivePreset = k;
+      for (var j = 0; j < l1Presets.length; j++) {
+        l1Presets[j].setAttribute('aria-pressed', l1Presets[j].getAttribute('data-l1-preset') === k ? 'true' : 'false');
+      }
+      if ($('l1Timid')) $('l1Timid').value = L1_PRESETS[k].timid;
+      if ($('l1Bold')) $('l1Bold').value = L1_PRESETS[k].bold;
+    });
+  }
+  if ($('l1Copy')) {
+    $('l1Copy').addEventListener('click', function () {
+      copyText($('l1Bold') ? $('l1Bold').value : '', this, 'lab1_10x');
+    });
+  }
+  if ($('l1Run')) {
+    $('l1Run').addEventListener('click', async function () {
+      fireEvt('lab_run', { lab: 'lab1_10x' });
+      var timid = ($('l1Timid') && $('l1Timid').value.trim()) || L1_PRESETS.report.timid;
+      var bold = ($('l1Bold') && $('l1Bold').value.trim()) || L1_PRESETS.report.bold;
+      var out = $('l1Out');
+      if (!apiKey) {
+        var p = L1_PRESETS[l1ActivePreset] || L1_PRESETS.report;
+        var customNote = (bold !== p.bold) ? ' Your custom 10x constraint pushes the model to discard the default template and optimize directly for the constraint you named.' : '';
+        out.innerHTML = '<div class="out-head"><span>Comparison output</span><span class="badge c">Illustrative, not measurements</span></div>' +
+          '<div class="out-grid"><div class="out-col"><h4>10% output (typical polish)</h4><p>' + esc(p.demoTimid) + '</p></div>' +
+          '<div class="out-col"><h4>10x output (forced redesign)</h4><p>' + esc(p.demoBold + customNote) + '</p></div></div>';
+        return;
+      }
+      this.disabled = true;
+      out.innerHTML = '<div class="out-head"><span>Calling OpenRouter...</span><span class="badge q">Live</span></div><p>Running both prompts side-by-side...</p>';
+      try {
+        var mId = $('defModel') ? $('defModel').value : 'openai/gpt-5-nano';
+        var res = await Promise.all([
+          callOpenRouter(mId, 'Answer concisely in under 90 words.', timid),
+          callOpenRouter(mId, 'Answer concisely in under 90 words. Challenge old assumptions to hit the 10x bar.', bold)
+        ]);
+        out.innerHTML = '<div class="out-head"><span>Live output (' + esc(mId) + ')</span><span class="badge q">Live API</span></div>' +
+          '<div class="out-grid"><div class="out-col"><h4>10% response</h4><p>' + esc(res[0]) + '</p></div>' +
+          '<div class="out-col"><h4>10x response</h4><p>' + esc(res[1]) + '</p></div></div>';
+      } catch (err) {
+        out.innerHTML = '<div class="out-head"><span>Live call stopped</span><span class="badge r">Error</span></div><p>' + esc(err.message || String(err)) + '</p>';
+      } finally {
+        this.disabled = false;
+      }
+    });
+  }
+
+  /* ---- Lab 2: Same-Model vs Cross-Family Hostile Reviewer ---- */
+  function checkL2Vendors() {
+    var dId = $('l2DraftModel') ? $('l2DraftModel').value : 'openai/gpt-5-nano';
+    var rId = $('l2RevModel') ? $('l2RevModel').value : 'anthropic/claude-haiku-5.5';
+    var warn = $('l2VendorWarn');
+    if (warn) warn.hidden = (findModel(dId).vendor !== findModel(rId).vendor);
+  }
+  if ($('l2DraftModel')) $('l2DraftModel').addEventListener('change', checkL2Vendors);
+  if ($('l2RevModel')) $('l2RevModel').addEventListener('change', checkL2Vendors);
+  checkL2Vendors();
+
+  if ($('l2Copy')) {
+    $('l2Copy').addEventListener('click', function () {
+      var draft = ($('l2Draft') && $('l2Draft').value.trim()) || '';
+      var prompt = 'Act as a skeptical reviewer from a different team. Assume this draft has flaws. List 3 concrete weak claims, hidden assumptions, or missing steps. Do not praise or rewrite it.\n\nDraft:\n' + draft;
+      copyText(prompt, this, 'lab2_hostile');
+    });
+  }
+  if ($('l2Run')) {
+    $('l2Run').addEventListener('click', async function () {
+      fireEvt('lab_run', { lab: 'lab2_hostile' });
+      var draft = ($('l2Draft') && $('l2Draft').value.trim()) || '';
+      var dId = $('l2DraftModel') ? $('l2DraftModel').value : 'openai/gpt-5-nano';
+      var rId = $('l2RevModel') ? $('l2RevModel').value : 'anthropic/claude-haiku-5.5';
+      var sameVendor = findModel(dId).vendor === findModel(rId).vendor;
+      var out = $('l2Out');
+      if (!apiKey) {
+        out.innerHTML = '<div class="out-head"><span>Reviewer comparison (' + esc(findModel(dId).vendor) + ' vs ' + esc(findModel(rId).vendor) + ')</span><span class="badge c">Illustrative, not measurements</span></div>' +
+          '<div class="out-grid"><div class="out-col"><h4>Same-chat self-check</h4><p>"Clear and energetic plan! Consider adding a short FAQ and thanking the team for their flexibility during the switch."</p></div>' +
+          '<div class="out-col"><h4>' + (sameVendor ? 'Same-vendor reviewer (higher bias risk)' : 'Cross-family hostile reviewer') + '</h4>' +
+          '<p><strong>1. Unverified claim:</strong> "saves everyone hours every week" cites zero baseline timing.<br><strong>2. Underestimated cost:</strong> Migrating active tasks, permissions, and integrations for 12 people rarely finishes in one afternoon.<br><strong>3. No rollback:</strong> Missing a 2-person pilot and a clear fallback if Monday stalls.</p></div></div>';
+        return;
+      }
+      this.disabled = true;
+      out.innerHTML = '<div class="out-head"><span>Calling two OpenRouter models...</span><span class="badge q">Live</span></div><p>Comparing polite self-check against hostile reviewer...</p>';
+      try {
+        var res = await Promise.all([
+          callOpenRouter(dId, 'Briefly review this draft in 2 to 3 sentences as a helpful editor.', draft),
+          callOpenRouter(rId, 'Act as a hostile reviewer who assumes this draft has flaws. List 3 concrete weak claims, logical leaps, or missing steps. No praise, under 110 words.', draft)
+        ]);
+        out.innerHTML = '<div class="out-head"><span>Live comparison</span><span class="badge q">Live API</span></div>' +
+          '<div class="out-grid"><div class="out-col"><h4>Polite check (' + esc(dId) + ')</h4><p>' + esc(res[0]) + '</p></div>' +
+          '<div class="out-col"><h4>Hostile review (' + esc(rId) + ')</h4><p>' + esc(res[1]) + '</p></div></div>';
+      } catch (err) {
+        out.innerHTML = '<div class="out-head"><span>Live call stopped</span><span class="badge r">Error</span></div><p>' + esc(err.message || String(err)) + '</p>';
+      } finally {
+        this.disabled = false;
+      }
+    });
+  }
+
+  /* ---- Lab 3: Premise-Attack Prompt Builder ---- */
+  function buildL3Prompt() {
+    var idea = ($('l3Idea') && $('l3Idea').value.trim()) || 'my proposed project';
+    var who = ($('l3Who') && $('l3Who').value.trim()) || 'my target readers';
+    var win = ($('l3Win') && $('l3Win').value.trim()) || 'a measurable result';
+    return 'Do not draft anything yet. Attack the premise of this plan:\n' +
+      '- Plan: ' + idea + '\n' +
+      '- Audience: ' + who + '\n' +
+      '- Success metric: ' + win + '\n\n' +
+      'Give me: (1) the #1 reason this fails to reach the metric, (2) the biggest unverified assumption, and (3) a simpler alternative that gets 80% of the outcome in half the effort.';
+  }
+  if ($('l3Copy')) {
+    $('l3Copy').addEventListener('click', function () {
+      copyText(buildL3Prompt(), this, 'lab3_premise');
+    });
+  }
+  if ($('l3Run')) {
+    $('l3Run').addEventListener('click', async function () {
+      fireEvt('lab_run', { lab: 'lab3_premise' });
+      var prompt = buildL3Prompt();
+      var idea = ($('l3Idea') && $('l3Idea').value.trim()) || 'this plan';
+      var who = ($('l3Who') && $('l3Who').value.trim()) || 'the audience';
+      var out = $('l3Out');
+      if (!apiKey) {
+        out.innerHTML = '<div class="out-head"><span>Premise-attack critique</span><span class="badge c">Illustrative, not measurements</span></div>' +
+          '<p style="margin:0"><strong>1. Likely failure mode:</strong> Building "' + esc(idea.slice(0, 90)) + '" assumes ' + esc(who.slice(0, 60)) + ' have the time and urgency to consume it end-to-end.<br>' +
+          '<strong>2. Hidden assumption:</strong> That more polished content equals behavior change. Most readers nod and return to old habits.<br>' +
+          '<strong>3. Simpler alternative:</strong> Ship one small concrete checklist or working template first, measure whether anyone uses it once, and expand only what gets used.</p>';
+        return;
+      }
+      this.disabled = true;
+      out.innerHTML = '<div class="out-head"><span>Calling OpenRouter...</span><span class="badge q">Live</span></div><p>Attacking your premise...</p>';
+      try {
+        var mId = $('defModel') ? $('defModel').value : 'openai/gpt-5-nano';
+        var ans = await callOpenRouter(mId, 'Be direct and skeptical. Under 130 words.', prompt);
+        out.innerHTML = '<div class="out-head"><span>Live premise attack (' + esc(mId) + ')</span><span class="badge q">Live API</span></div><p style="margin:0">' + esc(ans) + '</p>';
+      } catch (err) {
+        out.innerHTML = '<div class="out-head"><span>Live call stopped</span><span class="badge r">Error</span></div><p>' + esc(err.message || String(err)) + '</p>';
+      } finally {
+        this.disabled = false;
+      }
+    });
+  }
+
+  /* ---- Lab 4: Vague-to-Binary Checklist & Skill Exporter ---- */
+  var L4_ITEMS = {
+    restate: '[ ] Pre-flight: Restate my goal in your own words and list your top 3 assumptions before drafting? (YES/NO)',
+    wordcap: '[ ] Length: Output stays under 200 words with zero filler greeting or closing? (YES/NO)',
+    cite: '[ ] Evidence: Every number names its primary source or is explicitly marked Estimated? (YES/NO)',
+    vocab: '[ ] Vocabulary: Uses exact domain terms instead of vague adjectives, defining any new term once? (YES/NO)',
+    prune: '[ ] Maintenance: Review date set to prune rules newer models already follow by default? (YES/NO)'
+  };
+  var l4CustomList = [];
+  function renderL4() {
+    var lines = ['# Reusable AI Checklist (Binary YES/NO Checks)'];
+    var btns = document.querySelectorAll('[data-l4-check]');
+    var count = 0;
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('aria-pressed') === 'true') {
+        var k = btns[i].getAttribute('data-l4-check');
+        if (L4_ITEMS[k]) { lines.push(L4_ITEMS[k]); count++; }
+      }
+    }
+    for (var j = 0; j < l4CustomList.length; j++) {
+      lines.push('[ ] Custom: ' + l4CustomList[j] + ' (YES/NO)');
+      count++;
+    }
+    if (count === 0) lines.push('(Toggle at least one check above to build your skill block.)');
+    if ($('l4Count')) $('l4Count').textContent = String(count);
+    if ($('l4Export')) $('l4Export').textContent = lines.join('\n');
+  }
+  var l4Btns = document.querySelectorAll('[data-l4-check]');
+  for (var i4 = 0; i4 < l4Btns.length; i4++) {
+    l4Btns[i4].addEventListener('click', function () {
+      var on = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', on ? 'false' : 'true');
+      renderL4();
+    });
+  }
+  if ($('l4Add')) {
+    $('l4Add').addEventListener('click', function () {
+      var inp = $('l4Custom');
+      var txt = inp ? inp.value.trim() : '';
+      if (!txt) return;
+      l4CustomList.push(txt);
+      inp.value = '';
+      renderL4();
+      fireEvt('lab_run', { lab: 'lab4_binary' });
+    });
+  }
+  if ($('l4Copy')) {
+    $('l4Copy').addEventListener('click', function () {
+      copyText($('l4Export') ? $('l4Export').textContent : '', this, 'lab4_skill');
+    });
+  }
+  renderL4();
+
+  /* ---- Lab 5: Two-Way vs One-Way Door Sorter ---- */
+  var DOORS = [
+    { id: 'd1', task: 'Draft 3 subject-line options for a newsletter', ans: 'two', why: 'Two-way door: local text you can delete in one click. Safe to automate at Rung 3.' },
+    { id: 'd2', task: 'Send an email announcement to 500 customers', ans: 'one', why: 'One-way door: once sent, you cannot unsend it. Keep human approval before send.' },
+    { id: 'd3', task: 'Summarize your meeting transcript into action items', ans: 'two', why: 'Two-way door: read-only synthesis. Safe to automate once Rung 2 checks hold.' },
+    { id: 'd4', task: 'Delete old client folders from shared cloud storage', ans: 'one', why: 'One-way door: destructive write with real recovery risk. Require explicit confirmation.' },
+    { id: 'd5', task: 'Run local unit tests and typecheck on a feature branch', ans: 'two', why: 'Two-way door: reversible local verification. Allowlist in coding-agent permissions.' },
+    { id: 'd6', task: 'Merge and deploy a database migration to production', ans: 'one', why: 'One-way door: affects live users and data. Prepare the PR automatically; approve by hand.' }
+  ];
+  var doorChoices = {};
+  function renderDoorPolicy() {
+    var sorted = 0, twoList = [], oneList = [];
+    for (var i = 0; i < DOORS.length; i++) {
+      var d = DOORS[i];
+      if (doorChoices[d.id]) sorted++;
+      if (d.ans === 'two') twoList.push('- ' + d.task);
+      else oneList.push('- ' + d.task);
+    }
+    if ($('l5Score')) $('l5Score').textContent = String(sorted);
+    var pol = 'AUTO-ALLOW (Two-way doors, reversible):\n' + twoList.join('\n') +
+      '\n\nREQUIRE HUMAN APPROVAL (One-way doors, irreversible):\n' + oneList.join('\n');
+    if ($('l5Policy')) $('l5Policy').textContent = pol;
+  }
+  var dl = $('doorList');
+  if (dl) {
+    for (var i5 = 0; i5 < DOORS.length; i5++) {
+      (function (item) {
+        var row = document.createElement('div');
+        row.className = 'door-item';
+        row.innerHTML = '<div class="door-top"><span class="door-label">' + esc(item.task) + '</span>' +
+          '<div class="door-btns">' +
+          '<button type="button" class="chip-btn" data-door="' + item.id + '" data-pick="two" aria-pressed="false">Two-way</button>' +
+          '<button type="button" class="chip-btn" data-door="' + item.id + '" data-pick="one" aria-pressed="false">One-way</button>' +
+          '</div></div><p class="door-fb" id="fb-' + item.id + '">Choose Two-way (reversible) or One-way (needs human gate).</p>';
+        dl.appendChild(row);
+      })(DOORS[i5]);
+    }
+    dl.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-door]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-door');
+      var pick = btn.getAttribute('data-pick');
+      doorChoices[id] = pick;
+      var siblings = dl.querySelectorAll('[data-door="' + id + '"]');
+      for (var s = 0; s < siblings.length; s++) {
+        siblings[s].setAttribute('aria-pressed', siblings[s].getAttribute('data-pick') === pick ? 'true' : 'false');
+      }
+      var item = DOORS.filter(function (x) { return x.id === id; })[0];
+      var fb = $('fb-' + id);
+      if (fb && item) {
+        var right = (pick === item.ans);
+        fb.className = 'door-fb ' + (right ? 'ok' : 'warn');
+        fb.textContent = (right ? 'Spot on. ' : 'Reconsider: ') + item.why;
+      }
+      renderDoorPolicy();
+      fireEvt('lab_run', { lab: 'lab5_doors' });
+    });
+  }
+  if ($('l5Copy')) {
+    $('l5Copy').addEventListener('click', function () {
+      copyText($('l5Policy') ? $('l5Policy').textContent : '', this, 'lab5_policy');
+    });
+  }
+  renderDoorPolicy();
+
+  /* ---- Lab 6: Write-It-Yourself First Scratchpad ---- */
+  function countWords(s) {
+    var trimmed = s.trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+  }
+  function updateL6Words() {
+    var txt = $('l6Mine') ? $('l6Mine').value : '';
+    if ($('l6Words')) $('l6Words').textContent = String(countWords(txt));
+  }
+  if ($('l6Mine')) $('l6Mine').addEventListener('input', updateL6Words);
+  if ($('l6Sample')) {
+    $('l6Sample').addEventListener('click', function () {
+      if ($('l6Mine')) {
+        $('l6Mine').value = 'We should pause adding new features for two weeks and fix the three onboarding bugs that cause half of new users to quit on day one. Shipping more features onto a leaky first impression just wastes marketing spend.';
+        updateL6Words();
+      }
+    });
+  }
+  function buildL6Prompt(txt) {
+    return 'Read my own draft below. Do NOT rewrite it for me.\nTell me: (1) my weakest logical link, (2) the sharpest objection a skeptical reader will raise, and (3) one vague claim I should tighten myself.\n\nMy draft:\n' + txt;
+  }
+  if ($('l6Copy')) {
+    $('l6Copy').addEventListener('click', function () {
+      var txt = ($('l6Mine') && $('l6Mine').value.trim()) || '[PASTE YOUR OWN 3 SENTENCES HERE]';
+      copyText(buildL6Prompt(txt), this, 'lab6_stresstest');
+    });
+  }
+  if ($('l6Run')) {
+    $('l6Run').addEventListener('click', async function () {
+      fireEvt('lab_run', { lab: 'lab6_thinking' });
+      var txt = ($('l6Mine') && $('l6Mine').value.trim()) || '';
+      var wc = countWords(txt);
+      updateL6Words();
+      var body = $('l6Body');
+      if (wc < 15) {
+        if (body) body.textContent = 'Write at least 15 words of your own argument first (currently ' + wc + ' words), or tap "Load sample starter to edit" and tweak it into your own words.';
+        return;
+      }
+      if (!apiKey) {
+        if (body) {
+          body.innerHTML = '<strong>Stress-test questions for your ' + wc + '-word draft (not rewritten):</strong><br>' +
+            '1. <em>Weakest link:</em> Which claim in your draft currently relies on a hunch instead of a number you can point to?<br>' +
+            '2. <em>Skeptic objection:</em> What is the opportunity cost of doing this right now instead of the default path?<br>' +
+            '3. <em>Your edit:</em> Tighten one sentence yourself before sharing it.';
+        }
+        return;
+      }
+      this.disabled = true;
+      if (body) body.textContent = 'Calling OpenRouter to stress-test your draft without rewriting it...';
+      try {
+        var mId = $('defModel') ? $('defModel').value : 'openai/gpt-5-nano';
+        var ans = await callOpenRouter(mId, 'Critique the user draft concisely in under 120 words. NEVER rewrite their draft.', buildL6Prompt(txt));
+        if (body) body.textContent = ans;
+      } catch (err) {
+        if (body) body.textContent = 'Live call stopped: ' + (err.message || String(err));
+      } finally {
+        this.disabled = false;
+      }
+    });
+  }
+
+  /* ---- Module 7: Ship-gate checklist ---- */
+  var gateBtns = document.querySelectorAll('.gate-item');
+  function updateGateStatus() {
+    var done = 0;
+    for (var i = 0; i < gateBtns.length; i++) {
+      if (gateBtns[i].getAttribute('aria-pressed') === 'true') done++;
+    }
+    var st = $('gateStatus');
+    if (st) st.textContent = done + ' of ' + gateBtns.length + ' habits checked off' + (done === gateBtns.length ? '. Ready to run on real work.' : '.');
+  }
+  for (var gIdx = 0; gIdx < gateBtns.length; gIdx++) {
+    gateBtns[gIdx].addEventListener('click', function () {
+      var on = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', on ? 'false' : 'true');
+      updateGateStatus();
+    });
+  }
+  if (window.wsTrack && window.wsTrack.gate) {
+    window.wsTrack.gate('.gate-item', function (el) { return el.getAttribute('aria-pressed') === 'true'; });
+  }
+
+  /* ---- Contextual Right Rail (RAIL array + scroll-spy) ---- */
+  var RAIL = [
+    {
+      id: 'm1',
+      title: '01: Aim 10x, not 10%',
+      tips: [
+        'Pause 5 seconds before hitting Send: if your ask is a small polish, raise the target.',
+        'Pair a bold goal with one clear constraint ("keep full outcome", "under 30 seconds to read").',
+        'Even 40% of a 10x redesign usually beats 100% of a polite tweak.'
+      ],
+      refs: [
+        { label: 'Astro Teller: 10X Is Easier Than 10 Percent (WIRED, 2013)', url: 'https://www.wired.com/2013/02/moonshots-matter-heres-how-to-make-them-happen/' },
+        { label: 'Lauren Tan: Prompts should feel a little delusional (2026)', url: 'https://poteto.fyi/en/prompts/prompts-should-feel-a-little-delusional/' }
+      ],
+      terms: [
+        '10x target: a goal big enough that the existing design cannot stretch to fit it, forcing a fresh approach.'
+      ]
+    },
+    {
+      id: 'm2',
+      title: '02: Verify across models',
+      tips: [
+        'Never treat "double-check this" in the same chat as an independent review.',
+        'Open a fresh chat in a rival model family and instruct it to assume flaws exist.',
+        'Coding track: deterministic tests + a rival-family diff reviewer catch far more than prose review alone.'
+      ],
+      refs: [
+        { label: 'Panickssery et al.: LLM self-preference bias (NeurIPS 2024)', url: 'https://arxiv.org/abs/2404.13076' },
+        { label: 'Lauren Tan: All Code Is Slop (AI Engineer CODE 2026)', url: 'https://ai.engineer/code/2026/talks/lauren-tan' },
+        { label: 'Boris Cherny: Claude Code verification loops (InfoQ, 2026)', url: 'https://www.infoq.com/news/2026/01/claude-code-creator-workflow/' }
+      ],
+      terms: [
+        'Self-preference bias: an LLM evaluator scoring its own model family higher than equally good outputs from other models.'
+      ]
+    },
+    {
+      id: 'm3',
+      title: '03: Attack the premise',
+      tips: [
+        'Ask "why would this fail?" before asking for a single draft paragraph.',
+        'If the model agrees too politely, tell it to argue the exact opposite side.',
+        'Coding track: remove deprecated workarounds from the repo so agents stop copying them.'
+      ],
+      refs: [
+        { label: 'Lauren Tan: Garden principle & bad loops (AI Engineer 2026)', url: 'https://ai.engineer/code/2026/talks/lauren-tan' },
+        { label: 'Armin Ronacher: Build the Workshop Before the Software Factory (2026)', url: 'https://ai.engineer/talks/JNexz3Tbiu8-build-workshop-before-software-factory' }
+      ],
+      terms: [
+        'Garden principle: AI output mirrors the quality of its inputs; automating a flawed process just scales slop.'
+      ]
+    },
+    {
+      id: 'm4',
+      title: '04: Binary checks',
+      tips: [
+        'Replace "keep it sharp" with a countable yes/no check.',
+        'Start complex tasks with "restate my goal in your own words and list your top 3 assumptions."',
+        'Delete old prompt crutches whenever a newer model generation stops needing them.'
+      ],
+      refs: [
+        { label: 'Haynes et al.: WHO Surgical Safety Checklist (NEJM, 2009)', url: 'https://pubmed.ncbi.nlm.nih.gov/19144931/' },
+        { label: 'Lauren Tan: Restate your goal in its own words (2026)', url: 'https://poteto.fyi/en/prompts/have-the-agent-restate-your-goal-in-its-own-words/' },
+        { label: 'Armin Ronacher: Fewer corrections across 2026 models', url: 'https://ai.engineer/talks/JNexz3Tbiu8-build-workshop-before-software-factory' }
+      ],
+      terms: [
+        'Binary check: a pass/fail rule that two readers (or code) can grade the exact same way.'
+      ]
+    },
+    {
+      id: 'm5',
+      title: '05: Trust ladder',
+      tips: [
+        'Climb Rung 1 (by hand) and Rung 2 (narrow skill + check) before automating anything.',
+        'Automate reversible two-way doors; put human approval on every one-way door.',
+        'Coding track: enforce boundaries with tool permissions and allowlists, not prompt sentences alone.'
+      ],
+      refs: [
+        { label: 'Jeff Bezos: 2015 Amazon Shareholder Letter (SEC EDGAR)', url: 'https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm' },
+        { label: 'Boris Cherny: /permissions allowlists (InfoQ, 2026)', url: 'https://www.infoq.com/news/2026/01/claude-code-creator-workflow/' }
+      ],
+      terms: [
+        'One-way door (Type 1): an irreversible action (sending, deleting, paying, deploying) that requires human approval.'
+      ]
+    },
+    {
+      id: 'm6',
+      title: '06: Write your own thinking',
+      tips: [
+        'Draft your own 3-sentence core thesis before opening a chat.',
+        'Tell AI explicitly: "Do NOT rewrite this; only point out weak links."',
+        'Coding track: write the data model and invariants yourself before code generation.'
+      ],
+      refs: [
+        { label: 'Lee et al.: GenAI & Critical Thinking (Microsoft Research & CMU, CHI 2025)', url: 'https://dl.acm.org/doi/full/10.1145/3706598.3713778' },
+        { label: 'Lauren Tan: Writing is thinking (2026)', url: 'https://poteto.fyi/en/prompts/writing-is-thinking-so-never-let-agents-write-for-you/' }
+      ],
+      terms: [
+        'Cognitive offloading: handing mental judgment to a tool until your own ability to evaluate quality weakens.'
+      ]
+    },
+    {
+      id: 'm7',
+      title: '07: Ship-gate checklist',
+      tips: [
+        'Apply one habit to a real task today instead of trying to overhaul every workflow at once.',
+        'Remember the limitation: habits multiply domain judgment, they do not invent it.',
+        'Check related workshops: Evals, Claude Code Setup, and Zero Trust Agents.'
+      ],
+      refs: [
+        { label: 'Latent Space: Deep Dive with Lauren Tan & Matt Palmer (Dec 2026)', url: 'https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/' },
+        { label: 'OpenRouter live models & pricing', url: 'https://openrouter.ai/models' }
+      ],
+      terms: [
+        'Ship gate: a concrete action checklist you complete on real work, replacing trivia quizzes.'
+      ]
+    }
+  ];
+
+  var curRailId = '';
+  function renderRail(id) {
+    if (id === curRailId) return;
+    curRailId = id;
+    var item = RAIL.filter(function (r) { return r.id === id; })[0] || RAIL[0];
+    var rb = $('railBody');
+    if (!rb) return;
+    var html = '<h3>' + esc(item.title) + '</h3>' +
+      '<div class="rail-sec"><h4>Field tips</h4><ul>' +
+      item.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+      '</ul></div>' +
+      '<div class="rail-sec"><h4>Backing sources</h4><ul>' +
+      item.refs.map(function (r) { return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.label) + '</a></li>'; }).join('') +
+      '</ul></div>' +
+      '<div class="rail-sec"><h4>Plain-English term</h4><ul>' +
+      item.terms.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') +
+      '</ul></div>';
+    rb.innerHTML = html;
+  }
+
+  /* Populate collapsed All Primary Sources list */
+  var allSrcEl = $('allSources');
+  if (allSrcEl) {
+    var seenUrl = {}, allItems = [];
+    for (var rIdx = 0; rIdx < RAIL.length; rIdx++) {
+      for (var rf = 0; rf < RAIL[rIdx].refs.length; rf++) {
+        var ref = RAIL[rIdx].refs[rf];
+        if (!seenUrl[ref.url]) {
+          seenUrl[ref.url] = 1;
+          allItems.push('<li><a href="' + esc(ref.url) + '" target="_blank" rel="noopener">' + esc(ref.label) + '</a></li>');
+        }
+      }
+    }
+    allSrcEl.innerHTML = allItems.join('');
+  }
+
+  /* ---- Scroll-spy + progress meter + authored module reveal ---- */
+  var mods = [].slice.call(document.querySelectorAll('section.mod'));
+  var navLinks = [].slice.call(document.querySelectorAll('#navList a'));
+  function setActiveMod(id) {
+    var idx = 0;
+    for (var i = 0; i < navLinks.length; i++) {
+      var on = navLinks[i].getAttribute('href') === '#' + id;
+      navLinks[i].classList.toggle('on', on);
+      if (on) idx = i;
+    }
+    var pct = Math.round(((idx + 1) / Math.max(1, mods.length)) * 100);
+    if ($('progPct')) $('progPct').textContent = pct + '%';
+    if ($('progBar')) $('progBar').style.transform = 'scaleX(' + (pct / 100).toFixed(2) + ')';
+    renderRail(id);
+    if (window.wsTrack && window.wsTrack.module) window.wsTrack.module(id);
+  }
+
+  renderRail('m1');
+  if (typeof IntersectionObserver !== 'undefined') {
+    var spy = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add('revealed');
+          setActiveMod(entries[i].target.id);
+        }
+      }
+    }, { rootMargin: '-18% 0px -60% 0px', threshold: 0.01 });
+    for (var mIdx = 0; mIdx < mods.length; mIdx++) spy.observe(mods[mIdx]);
+  }
+})();
+</script>
+</body>
+</html>
