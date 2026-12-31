@@ -322,10 +322,286 @@ footer p{max-width:86ch;margin:0 0 .55rem}
   .out-grid{grid-template-columns:1fr}
   main.main{padding:1.1rem .85rem 2.2rem}
 }
+
+/* === Hook-first Carousel Band & Breakout Visuals (v0.5.0) === */
+.shell{display:grid;grid-template-columns:208px minmax(0,1fr) 280px;min-height:100vh;max-width:1520px;margin:0 auto}
+.hero-band{grid-column:1 / -1;grid-row:1;background:var(--bg);border-bottom:1px solid var(--line);padding:1.15rem clamp(1rem,2.4vw,2rem) 1.6rem}
+.hero-band-inner{max-width:1280px;margin:0 auto;min-width:0}
+nav.nav{grid-column:1;grid-row:2;position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.05rem .85rem;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.8rem}
+main.main{grid-column:2;grid-row:2;min-width:0;padding:1.4rem clamp(.85rem,1.6vw,1.35rem) 3rem}
+aside.rail{grid-column:3;grid-row:2;position:sticky;top:0;height:100vh;overflow-y:auto}
+.wrap{max-width:928px;margin:0 auto;min-width:0}
+.mod > .tick,.mod > .mod-head,.mod > .why,.mod > .tbl-wrap,.mod > .lab,.mod > .try-card,.mod > details.deeper,.mod > .coding-box,.mod > .gate-list,.mod > .limit-box,.mod > .diag:not(.wide),.mod > p,.mod > .note{max-width:780px;margin-left:auto;margin-right:auto}
+.diag.wide{width:100%;max-width:928px;margin:1.25rem auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden}
+.diag.wide .diag-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1.05rem;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:.92rem;font-weight:600;color:var(--ink);flex-wrap:wrap}
+.diag.wide .diag-bar .btn,.diag.wide .diag-bar button,.diag.wide .diag-bar .badge{font-size:.875rem}
+.diag.wide .diag-body{padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:1rem;font-size:.95rem;line-height:1.48;color:var(--ink)}
+.diag.wide .diag-body *{font-size:max(.875rem, 14px)}
+.diag.wide .v-foot{font-size:.875rem;color:var(--ink-soft);margin:0}
+
+header.hero{padding-bottom:.85rem;margin-bottom:.85rem;border-bottom:1px solid var(--line)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+header.hero h1{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:0 0 .35rem;line-height:1.14}
+.hero-sub{font-size:.98rem;color:var(--ink-soft);margin:0 0 .5rem;max-width:78ch}
+
+/* Full-width Hook Carousel */
+.hero-band .caro-wrap{position:relative;margin-top:.25rem}
+.hero-band .caro-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.55rem;flex-wrap:wrap}
+.hero-band .caro-title{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+.hero-band .caro-lane{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:.2rem 0 .65rem;cursor:grab}
+.hero-band .caro-lane::-webkit-scrollbar{display:none}
+.hero-band .caro-lane.dragging{cursor:grabbing;scroll-snap-type:none}
+.hero-band .caro-fade{pointer-events:none;position:absolute;top:2.4rem;right:0;bottom:2.1rem;width:48px;background:linear-gradient(90deg,transparent,var(--bg))}
+.hero-band .slide{flex:0 0 86%;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:2rem 2.35rem;min-height:550px;display:flex;flex-direction:column;justify-content:space-between;gap:1.15rem;transition:transform .35s var(--spring),opacity .3s ease;opacity:.88;transform:scale(.985);min-width:0}
+.hero-band .slide.active{opacity:1;transform:scale(1);border-color:var(--accent)}
+.hero-band .slide h3{font-family:var(--f-display);font-weight:600;letter-spacing:-0.025em;line-height:1.06;font-size:clamp(2.5rem,5vw,4.5rem);margin:0 0 .55rem;color:var(--ink);max-width:16ch}
+.hero-band .slide-body,.hero-band .slide-note,.hero-band .slide-vis,.hero-band .slide-vis *{font-size:clamp(1rem,1.25vw,1.1875rem);line-height:1.38}
+.hero-band .slide-body{margin:0;color:var(--ink-soft);max-width:52ch}
+.hero-band .slide-note{margin:0;color:var(--ink-soft)}
+.hero-band .slide.s-hook{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hero-band .slide.s-hook h3,.hero-band .slide.s-hook .slide-body{color:var(--accent-ink)}
+.hero-band .slide.s-hook .slide-vis{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;padding:1.15rem 1.35rem}
+.hero-band .slide.s-interrupt{background:var(--surface-2);border-color:var(--green)}
+.hero-band .slide.s-cta{background:var(--surface-2);border-color:var(--accent)}
+
+/* Slide visuals */
+.s-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.s-pane{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem}
+.s-pane.win{border-color:var(--green)}
+.s-pane.miss{border-color:var(--red)}
+.s-pane.acc{border-color:var(--accent)}
+.s-head-row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;font-weight:700}
+.s-big{font-family:var(--f-mono);font-weight:700;font-size:clamp(2.5rem,5vw,4.5rem) !important;line-height:1 !important}
+.s-big.g{color:var(--green)}
+.s-big.r{color:var(--red)}
+.s-big.a{color:var(--accent)}
+.s-bar-track{height:18px;border-radius:999px;background:var(--bg);border:1px solid var(--line-strong);overflow:hidden;display:flex}
+.s-bar-seg{height:100%;transform-origin:left center}
+.s-bar-seg.draft{background:var(--line-strong)}
+.s-bar-seg.check{background:var(--green);animation:pulseBar 3.2s ease-in-out infinite}
+.s-bar-seg.miss{background:var(--red)}
+@keyframes pulseBar{0%,100%{opacity:1}50%{opacity:.78}}
+body.motion-paused .s-bar-seg.check,body.motion-paused .v-anim{animation:none !important}
+.s-row{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.s-tag-g{color:var(--green);font-weight:700}
+.s-tag-r{color:var(--red);font-weight:700}
+.s-code{font-family:var(--f-mono);background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;padding:.8rem .95rem;display:flex;flex-direction:column;gap:.35rem}
+.s5-actions{display:flex;flex-direction:column;gap:.9rem}
+.s5-cta{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:.75rem 1.35rem;border-radius:10px;border:1px solid var(--accent)}
+.s5-cta:hover{opacity:.92}
+.hero-band .slide-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.hero-band .slide-map a{display:flex;align-items:center;gap:.45rem;padding:.55rem .65rem;min-height:44px;border-radius:8px;background:var(--surface);border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);font-weight:600}
+.hero-band .slide-map a:hover{border-color:var(--accent)}
+.hero-band .slide-map .n{font-family:var(--f-mono);color:var(--accent)}
+.hero-band .caro-pills{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.4rem}
+
+/* Module breakout visual primitives (all >=14px on mobile) */
+.v-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.v-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.v-card{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:1rem 1.05rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.v-card.good{border-color:var(--green)}
+.v-card.bad{border-color:var(--red)}
+.v-card.warn{border-color:var(--clay)}
+.v-card.acc{border-color:var(--accent)}
+.v-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:700;color:var(--ink);flex-wrap:wrap}
+.v-chip{display:inline-flex;align-items:center;padding:.2rem .55rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);font-weight:700;color:var(--ink)}
+.v-chip.g{border-color:var(--green);color:var(--green)}
+.v-chip.r{border-color:var(--red);color:var(--red)}
+.v-chip.c{border-color:var(--clay);color:var(--clay)}
+.v-chip.a{border-color:var(--accent);color:var(--accent)}
+.v-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.v-list li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.v-metric{font-family:var(--f-mono);font-size:2rem !important;font-weight:700;line-height:1.05;color:var(--green)}
+.v-metric.a{color:var(--accent)}
+.v-metric.r{color:var(--red)}
+.v-bar-row{display:grid;grid-template-columns:165px minmax(0,1fr) 72px;gap:.65rem;align-items:center}
+.v-bar-bg{height:16px;background:var(--bg);border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.v-bar-fill{height:100%;border-radius:999px;transform-origin:left center}
+.v-bar-fill.g{background:var(--green)}
+.v-bar-fill.r{background:var(--red)}
+.v-bar-fill.a{background:var(--accent)}
+.v-bar-fill.c{background:var(--clay)}
+.v-anim{animation:pulseBar 3.2s ease-in-out infinite}
+.v-ladder{display:flex;flex-direction:column;gap:.75rem}
+.v-rung{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.85rem 1rem;display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:.75rem;align-items:center}
+.v-rung.g{border-color:var(--green)}
+.v-rung.c{border-color:var(--clay)}
+.v-rung.r{border-color:var(--red)}
+.v-mono{font-family:var(--f-mono)}
+
+@media (prefers-reduced-motion:reduce){
+  .s-bar-seg.check,.v-anim{animation:none !important}
+}
+@media (max-width:1040px){
+  .shell{grid-template-columns:208px minmax(0,1fr)}
+  aside.rail{grid-column:1 / -1;grid-row:3;position:static;height:auto;border-left:none;border-top:1px solid var(--line)}
+  .hero-band .slide-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v-tri{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.nav{grid-column:1;grid-row:1;position:sticky;top:0;z-index:20;height:auto;padding:.55rem .85rem;border-right:none;border-bottom:1px solid var(--line);gap:.4rem}
+  .hero-band{grid-column:1;grid-row:2;padding:.85rem 0 1rem}
+  .hero-band-inner header.hero,.hero-band-inner .caro-head,.hero-band-inner .caro-pills{padding-inline:.85rem}
+  .hero-band .caro-lane{padding:.2rem .85rem .6rem;scroll-padding-inline:.85rem}
+  .hero-band .caro-fade{width:28px}
+  main.main{grid-column:1;grid-row:3;padding:1.1rem .85rem 2.2rem}
+  aside.rail{grid-column:1;grid-row:4}
+  .hero-top .back-link{display:none}
+  .hero-band .slide{flex:0 0 88vw;min-height:520px;padding:1.05rem .95rem;gap:.7rem;justify-content:flex-start}
+  .hero-band .slide .s-pane{padding:.7rem .8rem;gap:.4rem}
+  .hero-band .slide.s-hook .slide-vis{padding:.75rem .85rem}
+  .hero-band .slide h3{max-width:none}
+  .s-split,.v-split,.v-tri{grid-template-columns:1fr}
+  .v-bar-row{grid-template-columns:minmax(0,1fr) 72px;gap:.35rem .5rem}
+  .v-bar-bg{grid-column:1 / -1;order:3}
+  .v-rung{grid-template-columns:1fr;gap:.45rem}
+  .hero-band .slide-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
 <div class="shell">
+  <section class="hero-band" aria-label="Workshop overview and hook story">
+    <div class="hero-band-inner">
+      <header class="hero">
+        <div class="hero-top">
+          <a class="back-link" href="../">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            All workshops
+          </a>
+          <div class="hero-meta">
+            <span class="badge">Everyday chat + Coding track</span>
+            <span class="badge q">Quoted = primary source</span>
+            <span class="badge d">Derived = computed here</span>
+            <span class="badge">Demo mode by default</span>
+          </div>
+        </div>
+        <h1>Six Habits That Separate Good AI Work From Slop</h1>
+        <p class="hero-sub">You already have the same models as top practitioners. What changes the output is six repeatable habits you can run in ChatGPT, Claude, Grok, or a coding agent today.</p>
+      </header>
+
+      <div class="caro-wrap" aria-label="Visual story overview">
+        <div class="caro-head">
+          <span class="caro-title">Swipe, drag, or press Left/Right keys</span>
+          <button type="button" class="btn ghost sm" id="globalMotionBtn" aria-pressed="false">Pause motion</button>
+        </div>
+        <div class="caro-lane" id="storyCaro" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Workshop visual story">
+          <article class="slide s-hook active" data-slide="1">
+            <div>
+              <h3>Spend 70% checking, not prompting.</h3>
+              <p class="slide-body">Drafting is cheap. The gap between slop and strong work is verification.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s-split">
+                <div class="s-pane miss">
+                  <div class="s-head-row"><span>Autopilot chat</span><span class="s-big r">15%</span></div>
+                  <div class="s-bar-track"><div class="s-bar-seg draft" style="width:85%"></div><div class="s-bar-seg miss" style="width:15%"></div></div>
+                  <span class="slide-note">85% drafting, quick skim at the end. Illustrative, not measurements.</span>
+                </div>
+                <div class="s-pane win">
+                  <div class="s-head-row"><span>Practitioner split</span><span class="s-big g">~70%</span></div>
+                  <div class="s-bar-track"><div class="s-bar-seg draft" style="width:30%"></div><div class="s-bar-seg check" style="width:70%"></div></div>
+                  <span class="slide-note">Quoted: Lauren Tan reports ~70% of daily AI tokens go to verification (AI Engineer CODE 2026).</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="2">
+            <div>
+              <h3>Same model. Same plan. Total slop.</h3>
+              <p class="slide-body">Timid 10% asks and self-grading drafts fail quietly. One habit breaks the loop.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s-split">
+                <div class="s-pane miss">
+                  <strong>Autopilot habits</strong>
+                  <div class="s-row"><span>Ask for a 10% tweak</span><span class="s-tag-r">Keeps old flaws</span></div>
+                  <div class="s-row"><span>Same model grades itself</span><span class="s-tag-r">Self-bias</span></div>
+                  <div class="s-row"><span>Long vague style wishes</span><span class="s-tag-r">Drifts</span></div>
+                </div>
+                <div class="s-pane acc">
+                  <strong>Practitioner habits</strong>
+                  <div class="s-row"><span>Set a 10x target</span><span class="s-tag-g">Breaks box</span></div>
+                  <div class="s-row"><span>Rival family attacks draft</span><span class="s-tag-g">Catches bugs</span></div>
+                  <div class="s-row"><span>Short yes/no checks</span><span class="s-tag-g">Repeatable</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide s-interrupt" data-slide="3">
+            <div>
+              <h3>Never let a model grade itself.</h3>
+              <p class="slide-body">Models favor their own phrasing. Hand the draft to a rival family instead.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s-split">
+                <div class="s-pane win">
+                  <div class="s-head-row"><span>Binary checklist drop</span><span class="s-big g">11% to 7%</span></div>
+                  <span>Quoted: surgical complications across 8 hospitals using 19 yes/no checks (Haynes et al., NEJM 2009).</span>
+                </div>
+                <div class="s-pane acc">
+                  <div class="s-head-row"><span>Self-preference bias</span><span class="s-big a">Rival check</span></div>
+                  <span>Quoted: LLM judges systematically prefer their own outputs (Panickssery et al., NeurIPS 2024). Next: test the idea before drafting.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="4">
+            <div>
+              <h3>Swap vague wishes for yes/no checks.</h3>
+              <p class="slide-body">Fuzzy prose drifts on every run. Binary rules stay short and verifiable.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s-split">
+                <div class="s-pane miss">
+                  <strong>Vague wish (fails silently)</strong>
+                  <div class="s-code"><span>"Make this clear, sharp, concise, and executive-ready with strong tone."</span></div>
+                </div>
+                <div class="s-pane win">
+                  <strong>Binary check (pass or fail)</strong>
+                  <div class="s-code"><span>[ ] Every number names a source</span><span>[ ] Under 180 words total</span><span>[ ] Zero filler opening lines</span></div>
+                </div>
+              </div>
+              <p class="slide-note" style="margin-top:.7rem">Quoted: across 319 workers and 936 GenAI tasks, higher trust in AI meant less critical thinking (Lee et al., CHI 2025).</p>
+            </div>
+          </article>
+
+          <article class="slide s-cta" data-slide="5">
+            <div>
+              <h3>Practice all six habits right here.</h3>
+              <p class="slide-body">Works in everyday chat or coding agents. Demo mode runs free with no key.</p>
+            </div>
+            <div class="slide-vis s5-actions">
+              <a class="s5-cta" href="#m1">Start Habit 1: Aim 10x</a>
+              <div class="slide-map">
+                <a class="map-chip" href="#m1"><span class="n">01</span>Aim 10x</a>
+                <a class="map-chip" href="#m2"><span class="n">02</span>Rival review</a>
+                <a class="map-chip" href="#m3"><span class="n">03</span>Premise gate</a>
+                <a class="map-chip" href="#m4"><span class="n">04</span>Binary checks</a>
+                <a class="map-chip" href="#m5"><span class="n">05</span>Trust ladder</a>
+                <a class="map-chip" href="#m6"><span class="n">06</span>Own thinking</a>
+                <a class="map-chip" href="#m7"><span class="n">07</span>Ship gate</a>
+              </div>
+              <p class="slide-note">Sources on slides: Lauren Tan (2026), Panickssery et al. (2024), Haynes et al. (2009), Lee et al. (2025).</p>
+            </div>
+          </article>
+        </div>
+        <div class="caro-fade" aria-hidden="true"></div>
+        <div class="caro-pills" role="tablist" aria-label="Story slides">
+          <button type="button" class="pill" role="tab" aria-label="Slide 1" aria-selected="true" data-go="0"></button>
+          <button type="button" class="pill" role="tab" aria-label="Slide 2" aria-selected="false" data-go="1"></button>
+          <button type="button" class="pill" role="tab" aria-label="Slide 3" aria-selected="false" data-go="2"></button>
+          <button type="button" class="pill" role="tab" aria-label="Slide 4" aria-selected="false" data-go="3"></button>
+          <button type="button" class="pill" role="tab" aria-label="Slide 5" aria-selected="false" data-go="4"></button>
+        </div>
+      </div>
+    </div>
+  </section>
   <nav class="nav" aria-label="Workshop sections">
     <a class="back-link" href="../">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -361,81 +637,6 @@ footer p{max-width:86ch;margin:0 0 .55rem}
 
   <main class="main" id="mainContent">
     <div class="wrap">
-      <header class="hero">
-        <h1>Six Habits That Separate Good AI Work From Slop</h1>
-        <p class="hero-sub">You already have access to the same models as the strongest practitioners. What changes the output is not secret phrasing. It is six repeatable habits you can run in ChatGPT, Claude, Grok, or a coding agent today.</p>
-        <div class="hero-meta">
-          <span class="badge">Everyday chat + Coding track</span>
-          <span class="badge q">Quoted = primary source</span>
-          <span class="badge d">Derived = computed here</span>
-          <span>Demo mode by default; optional OpenRouter key in the rail.</span>
-        </div>
-      </header>
-
-      <section aria-label="Visual story overview">
-        <div class="caro-head">
-          <span class="caro-title">Swipe or drag through the 5-card overview</span>
-          <button type="button" class="btn ghost sm" id="globalMotionBtn" aria-pressed="false">Pause motion</button>
-        </div>
-        <div class="caro-wrap">
-          <div class="caro-lane" id="storyCaro" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Workshop visual story">
-            <article class="slide active" data-slide="1">
-              <h3>1. Same model, wildly different results</h3>
-              <p>Two people open the exact same AI tool. One gets a generic, polite wall of text they have to rewrite from scratch. The other ships work they can actually stand behind. The difference is almost never a magic prompt template.</p>
-              <p>Most people treat AI like a polite intern they ask for small tweaks, then trust the first confident draft. Strong practitioners treat AI like a fast power tool that needs a bold target, a skeptical second opinion, and hard yes-or-no checks.</p>
-            </article>
-            <article class="slide" data-slide="2">
-              <h3>2. Why ordinary chat habits produce slop</h3>
-              <p>Four quiet traps wreck output before you notice: timid 10% asks that keep a broken design intact, asking the same model to grade its own work, automating a messy process without questioning the premise, and pasting long vague wishes instead of binary checks.</p>
-              <p>Fix the habits around the model and even a cheap chat-tier model produces sharper work than a frontier model driven on autopilot.</p>
-            </article>
-            <article class="slide" data-slide="3">
-              <h3>3. Three backed numbers worth knowing</h3>
-              <div class="slide-stats">
-                <div class="stat-box">
-                  <span class="big">~70%</span>
-                  <span>Daily AI tokens spent on verification rather than drafting <span class="badge q">Quoted</span> (Lauren Tan, AI Engineer CODE 2026).</span>
-                </div>
-                <div class="stat-box">
-                  <span class="big">11.0% to 7.0%</span>
-                  <span>Surgical complications across 8 hospitals using a 19-item binary checklist <span class="badge q">Quoted</span> (Haynes et al., NEJM 2009).</span>
-                </div>
-                <div class="stat-box">
-                  <span class="big">319 workers</span>
-                  <span>936 GenAI work examples: higher trust in AI correlated with less critical thinking <span class="badge q">Quoted</span> (Lee et al., CHI 2025).</span>
-                </div>
-              </div>
-            </article>
-            <article class="slide" data-slide="4">
-              <h3>4. What you will walk away able to do</h3>
-              <p>By the end of this page you will have rewritten a timid request into a 10x target, compared a same-model review against a rival model family, built a premise-attack prompt, exported a reusable binary checklist, sorted two-way vs one-way doors, and practiced keeping final thinking in your own hands.</p>
-              <p>Flip the <strong>Coding track</strong> switch in the nav (or open any module's Coding Track panel) to see the agent-specific version for <code>CLAUDE.md</code>, tests, and permissions.</p>
-            </article>
-            <article class="slide" data-slide="5">
-              <h3>5. Map of the workshop</h3>
-              <p>Jump straight to any habit or work through them in order:</p>
-              <div class="slide-map">
-                <a class="map-chip" href="#m1"><span class="n">01</span>Aim 10x, not 10%</a>
-                <a class="map-chip" href="#m2"><span class="n">02</span>Verify across models</a>
-                <a class="map-chip" href="#m3"><span class="n">03</span>Attack the premise</a>
-                <a class="map-chip" href="#m4"><span class="n">04</span>Binary checks</a>
-                <a class="map-chip" href="#m5"><span class="n">05</span>Trust ladder</a>
-                <a class="map-chip" href="#m6"><span class="n">06</span>Write your thinking</a>
-                <a class="map-chip" href="#m7"><span class="n">07</span>15-minute ship gate</a>
-              </div>
-            </article>
-          </div>
-          <div class="caro-fade" aria-hidden="true"></div>
-          <div class="caro-pills" role="tablist" aria-label="Story slides">
-            <button type="button" class="pill" role="tab" aria-label="Slide 1" aria-selected="true" data-go="0"></button>
-            <button type="button" class="pill" role="tab" aria-label="Slide 2" aria-selected="false" data-go="1"></button>
-            <button type="button" class="pill" role="tab" aria-label="Slide 3" aria-selected="false" data-go="2"></button>
-            <button type="button" class="pill" role="tab" aria-label="Slide 4" aria-selected="false" data-go="3"></button>
-            <button type="button" class="pill" role="tab" aria-label="Slide 5" aria-selected="false" data-go="4"></button>
-          </div>
-        </div>
-      </section>
-
       <!-- MODULE 1 -->
       <section class="mod" id="m1" aria-labelledby="m1-h">
         <div class="tick" aria-hidden="true"></div>
@@ -444,33 +645,29 @@ footer p{max-width:86ch;margin:0 0 .55rem}
         </div>
         <p class="why">When AI hands back a bland draft, most people blame their phrasing and ask for a small polish. Google X head Astro Teller argued in 2013 that making something 10x better is often easier than making it 10% better, because a 10% goal traps you inside the old assumptions while a 10x goal forces a fresh design. SpaceXSI engineer Lauren Tan puts the AI version bluntly: your prompts should feel a little delusional.</p>
 
-        <div class="diag" data-diag="d1">
-          <div class="diag-bar">
-            <span class="diag-cap">10% polish stays inside the old box; a 10x target breaks it open</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+        <div class="diag wide" data-diag="d1">
+          <div class="diag-bar"><span>Before vs. After: 10% polish stays inside the old box; a 10x target forces a new mechanism</span><span class="badge d">Illustrative</span></div>
+          <div class="diag-body">
+            <div class="v-split">
+              <div class="v-card bad">
+                <div class="v-head"><span>10% polish ask</span><span class="v-chip r">Old box intact</span></div>
+                <ul class="v-list">
+                  <li><span>Prompt</span><span class="v-mono">"Tighten this weekly email"</span></li>
+                  <li><span>What AI does</span><span>Polishes sentences, keeps broken format</span></li>
+                  <li><span>Bottleneck</span><span class="v-chip r">Still takes 90 min</span></li>
+                </ul>
+              </div>
+              <div class="v-card good">
+                <div class="v-head"><span>10x target ask</span><span class="v-chip g">Breaks constraint</span></div>
+                <ul class="v-list">
+                  <li><span>Prompt</span><span class="v-mono">"Cut prep from 90m to 5m"</span></li>
+                  <li><span>What AI does</span><span>Exposes dead steps, proposes a template</span></li>
+                  <li><span>Bottleneck</span><span class="v-chip g">Mechanism redesigned</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="v-foot">Quoted principle: Astro Teller (Google X) argues 10x goals are often easier than 10% goals because they force you to question assumptions instead of competing inside the old box. Labels above are illustrative, not measurements.</p>
           </div>
-          <svg viewBox="0 0 680 185" role="img" aria-label="Comparison of a 10 percent incremental prompt loop versus a 10x ambitious target prompt">
-            <rect x="12" y="18" width="290" height="148" rx="10" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.3"/>
-            <text x="28" y="42" fill="var(--clay)" font-size="12" font-weight="700">10% incremental ask</text>
-            <rect x="28" y="56" width="258" height="44" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2"/>
-            <text x="40" y="75" fill="var(--ink-soft)" font-size="11">"Tighten this paragraph a bit"</text>
-            <text x="40" y="91" fill="var(--ink-faint)" font-size="10">Keeps weak structure + swaps adjectives</text>
-            <path d="M54 128 L254 128" stroke="var(--clay)" stroke-width="2" class="m-dash svg-anim"/>
-            <circle cx="154" cy="128" r="6" fill="var(--clay)" class="m-slide svg-anim"/>
-            <text x="28" y="152" fill="var(--ink-faint)" font-size="10.5">Result: cautious patch, same ceiling</text>
-
-            <path d="M312 92 L356 92" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
-            <polygon points="356,87 366,92 356,97" fill="var(--accent)"/>
-
-            <rect x="372" y="18" width="296" height="148" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
-            <text x="388" y="42" fill="var(--accent)" font-size="12" font-weight="700">10x ambitious target</text>
-            <rect x="388" y="56" width="264" height="44" rx="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.2"/>
-            <text x="400" y="75" fill="var(--ink)" font-size="11">"Cut half the steps; keep full outcome"</text>
-            <text x="400" y="91" fill="var(--green)" font-size="10">Forces first-principles redesign</text>
-            <rect x="388" y="116" width="264" height="18" rx="9" fill="var(--bg)" stroke="var(--line)"/>
-            <rect x="390" y="118" width="180" height="14" rx="7" fill="var(--green)" class="m-pulse svg-anim"/>
-            <text x="388" y="152" fill="var(--green)" font-size="10.5">Even 40% of a 10x plan beats 100% of a tweak</text>
-          </svg>
         </div>
 
         <div class="tbl-wrap">
@@ -558,39 +755,27 @@ My current draft or workflow:
         </div>
         <p class="why">Generating a first draft is now cheap; catching subtle errors is the real work. At AI Engineer CODE 2026, Lauren Tan cited a fellow engineer spending roughly 70% of daily AI tokens on verification and noted her own usage matches <span class="badge q">Quoted</span>. Meanwhile, peer-reviewed research by Panickssery, Bowman, and Feng (NeurIPS 2024) showed that LLMs recognize and favor their own outputs, which is why asking the same model to grade itself quietly grades on a curve.</p>
 
-        <div class="diag" data-diag="d2">
-          <div class="diag-bar">
-            <span class="diag-cap">Same-model self-check (self-preference bias) vs rival model family as hostile reviewer</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+        <div class="diag wide" data-diag="d2">
+          <div class="diag-bar"><span>Token split &amp; rival review: why cross-family checking beats self-grading</span><span class="badge q">Quoted sources</span></div>
+          <div class="diag-body">
+            <div class="v-split">
+              <div class="v-card acc">
+                <div class="v-head"><span>Where tokens actually go</span><span class="v-metric a">~70%</span></div>
+                <div class="v-bar-row"><span>Drafting</span><div class="v-bar-bg"><div class="v-bar-fill a" style="width:30%"></div></div><span class="v-mono">~30%</span></div>
+                <div class="v-bar-row"><span>Verification</span><div class="v-bar-bg"><div class="v-bar-fill g v-anim" style="width:70%"></div></div><span class="v-mono">~70%</span></div>
+                <p class="v-foot">Quoted: Lauren Tan, AI Engineer CODE 2026.</p>
+              </div>
+              <div class="v-card good">
+                <div class="v-head"><span>Self-check vs. Rival family</span><span class="v-chip g">Cross-family</span></div>
+                <ul class="v-list">
+                  <li><span>Same model grades itself</span><span class="v-chip r">Self-preference bias</span></li>
+                  <li><span>Rival family attacks draft</span><span class="v-chip g">Fresh priors</span></li>
+                  <li><span>Role for reviewer</span><span class="v-mono">Hostile editor</span></li>
+                </ul>
+                <p class="v-foot">Quoted: Panickssery et al., NeurIPS 2024 (LLM evaluators favor their own outputs).</p>
+              </div>
+            </div>
           </div>
-          <svg viewBox="0 0 680 195" role="img" aria-label="Diagram comparing same-model self-review with cross-family hostile review">
-            <rect x="12" y="14" width="656" height="32" rx="6" fill="var(--surface-2)" stroke="var(--line)"/>
-            <rect x="16" y="18" width="194" height="24" rx="4" fill="var(--accent)"/>
-            <text x="113" y="34" text-anchor="middle" fill="var(--accent-ink)" font-size="11" font-weight="700">~30% Drafting</text>
-            <rect x="214" y="18" width="450" height="24" rx="4" fill="var(--green)"/>
-            <text x="439" y="34" text-anchor="middle" fill="var(--accent-ink)" font-size="11" font-weight="700">~70% Verification &amp; Stress-Testing (Quoted, Tan 2026)</text>
-
-            <rect x="12" y="62" width="305" height="118" rx="9" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.3"/>
-            <text x="26" y="84" fill="var(--red)" font-size="12" font-weight="700">Same model family grades itself</text>
-            <rect x="26" y="96" width="112" height="36" rx="6" fill="var(--bg)" stroke="var(--line-strong)"/>
-            <text x="82" y="118" text-anchor="middle" fill="var(--ink)" font-size="11">Model A Draft</text>
-            <path d="M142 114 L182 114" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="186" y="96" width="116" height="36" rx="6" fill="var(--bg)" stroke="var(--red)"/>
-            <text x="244" y="118" text-anchor="middle" fill="var(--red)" font-size="11">Model A Judge</text>
-            <text x="26" y="156" fill="var(--ink-soft)" font-size="10.5">Shared blind spots + self-preference bias</text>
-            <text x="26" y="170" fill="var(--ink-faint)" font-size="10">(Panickssery et al., NeurIPS 2024)</text>
-
-            <rect x="336" y="62" width="332" height="118" rx="9" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.4"/>
-            <text x="350" y="84" fill="var(--green)" font-size="12" font-weight="700">Rival model family acts as hostile reviewer</text>
-            <rect x="350" y="96" width="112" height="36" rx="6" fill="var(--bg)" stroke="var(--accent)"/>
-            <text x="406" y="118" text-anchor="middle" fill="var(--ink)" font-size="11">Model A Draft</text>
-            <path d="M466 114 L516 114" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-            <circle cx="491" cy="114" r="4.5" fill="var(--green)" class="m-pulse svg-anim"/>
-            <rect x="520" y="96" width="132" height="36" rx="6" fill="var(--bg)" stroke="var(--green)"/>
-            <text x="586" y="118" text-anchor="middle" fill="var(--green)" font-size="11">Model B Critique</text>
-            <text x="350" y="156" fill="var(--ink-soft)" font-size="10.5">Clean context, different vendor, assumes flaws exist</text>
-            <text x="350" y="170" fill="var(--ink-faint)" font-size="10">You decide which critiques actually hold up</text>
-          </svg>
         </div>
 
         <div class="tbl-wrap">
@@ -686,35 +871,24 @@ Draft to critique:
         </div>
         <p class="why">A great review only checks whether a draft followed your brief. It cannot rescue a weak starting idea. In her AI Engineer CODE 2026 keynote, Lauren Tan framed this as the garden principle: AI generates straight from what sits at its input, so automating a broken loop just produces slop faster. Before you generate a single paragraph or line of code, force the model to attack whether your plan will actually get the outcome you want.</p>
 
-        <div class="diag" data-diag="d3">
-          <div class="diag-bar">
-            <span class="diag-cap">Without a premise gate, AI accelerates a weak idea; with a gate, you pivot before spending effort</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+        <div class="diag wide" data-diag="d3">
+          <div class="diag-bar"><span>Two paths: drafting immediately vs. attacking the premise first</span><span class="badge d">Derived · Illustrative</span></div>
+          <div class="diag-body">
+            <div class="v-split">
+              <div class="v-card bad">
+                <div class="v-head"><span>Skip the premise gate</span><span class="v-chip r">High rework cost</span></div>
+                <div class="v-bar-row"><span>Fast draft</span><div class="v-bar-bg"><div class="v-bar-fill c" style="width:35%"></div></div><span class="v-mono">15 min</span></div>
+                <div class="v-bar-row"><span>Flaw found late</span><div class="v-bar-bg"><div class="v-bar-fill r" style="width:100%"></div></div><span class="v-mono">Full redo</span></div>
+                <p class="v-foot">AI accelerates a weak framing so smoothly you only notice after shipping.</p>
+              </div>
+              <div class="v-card good">
+                <div class="v-head"><span>Attack premise before drafting</span><span class="v-chip g">Cheap pivot</span></div>
+                <div class="v-bar-row"><span>3 hostile Qs</span><div class="v-bar-bg"><div class="v-bar-fill g" style="width:15%"></div></div><span class="v-mono">3 min</span></div>
+                <div class="v-bar-row"><span>Sharp draft</span><div class="v-bar-bg"><div class="v-bar-fill g" style="width:45%"></div></div><span class="v-mono">1 pass</span></div>
+                <p class="v-foot">Illustrative time split, not measurements. Ask what makes the idea fail before writing.</p>
+              </div>
+            </div>
           </div>
-          <svg viewBox="0 0 680 185" role="img" aria-label="Flow showing weak premise producing faster slop versus premise attack gate catching flaws early">
-            <rect x="12" y="18" width="656" height="68" rx="8" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.2"/>
-            <text x="26" y="38" fill="var(--red)" font-size="11.5" font-weight="700">No premise check (garden principle in reverse)</text>
-            <rect x="26" y="47" width="142" height="28" rx="5" fill="var(--bg)" stroke="var(--line-strong)"/>
-            <text x="97" y="65" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">Weak premise</text>
-            <path d="M172 61 L230 61" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="234" y="47" width="166" height="28" rx="5" fill="var(--bg)" stroke="var(--line-strong)"/>
-            <text x="317" y="65" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">Polished AI draft</text>
-            <path d="M404 61 L462 61" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="466" y="47" width="186" height="28" rx="5" fill="var(--bg)" stroke="var(--red)"/>
-            <text x="559" y="65" text-anchor="middle" fill="var(--red)" font-size="10.5">Polished dead end</text>
-
-            <rect x="12" y="102" width="656" height="72" rx="8" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.3"/>
-            <text x="26" y="122" fill="var(--green)" font-size="11.5" font-weight="700">Attack the premise first</text>
-            <rect x="26" y="132" width="142" height="30" rx="5" fill="var(--bg)" stroke="var(--line-strong)"/>
-            <text x="97" y="151" text-anchor="middle" fill="var(--ink)" font-size="10.5">Rough idea</text>
-            <path d="M172 147 L230 147" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="234" y="132" width="166" height="30" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>
-            <text x="317" y="151" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">Premise Attack Gate</text>
-            <circle cx="394" cy="136" r="4.5" fill="var(--accent)" class="m-pulse svg-anim"/>
-            <path d="M404 147 L462 147" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="466" y="132" width="186" height="30" rx="5" fill="var(--bg)" stroke="var(--green)"/>
-            <text x="559" y="151" text-anchor="middle" fill="var(--green)" font-size="10.5">Fix plan, then draft</text>
-          </svg>
         </div>
 
         <div class="tbl-wrap">
@@ -796,32 +970,32 @@ My plan:
         </div>
         <p class="why">When AI drifts off course, most people paste a longer essay begging it to "write clearly" and "avoid fluff." Vague adjectives mean different things on every run. Medicine proved why concrete yes-or-no checks beat general reminders: when Haynes et al. (NEJM 2009) tested the World Health Organization's 19-item Surgical Safety Checklist across 8 hospitals, inpatient complications dropped from 11.0% to 7.0% and deaths dropped from 1.5% to 0.8% <span class="badge q">Quoted</span>. Pair binary checks with one four-word habit before big tasks: have the model restate your goal in its own words and list its assumptions first.</p>
 
-        <div class="diag" data-diag="d4">
-          <div class="diag-bar">
-            <span class="diag-cap">Fuzzy prose drifts on every run; binary yes/no checks hold steady and stay short</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+        <div class="diag wide" data-diag="d4">
+          <div class="diag-bar"><span>Annotated rule comparison: fuzzy prose drifts; binary yes/no checks hold steady</span><span class="badge q">Quoted outcome</span></div>
+          <div class="diag-body">
+            <div class="v-split">
+              <div class="v-card bad">
+                <div class="v-head"><span>Fuzzy prose instruction</span><span class="v-chip r">Uncheckable</span></div>
+                <ul class="v-list">
+                  <li><span>"Be clear and concise"</span><span class="v-chip r">Vague</span></li>
+                  <li><span>"Sound executive"</span><span class="v-chip r">Drifts</span></li>
+                  <li><span>"Include key details"</span><span class="v-chip r">No pass/fail</span></li>
+                </ul>
+              </div>
+              <div class="v-card good">
+                <div class="v-head"><span>Binary yes/no checklist</span><span class="v-chip g">Pass or Fail</span></div>
+                <ul class="v-list">
+                  <li><span>[ ] Every number names a source</span><span class="v-chip g">Binary</span></li>
+                  <li><span>[ ] Total length under 180 words</span><span class="v-chip g">Binary</span></li>
+                  <li><span>[ ] Zero filler opener sentences</span><span class="v-chip g">Binary</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="v-card acc">
+              <div class="v-head"><span>Real-world anchor: WHO 19-item binary surgical checklist</span><span class="v-metric">11.0% to 7.0%</span></div>
+              <p class="v-foot">Quoted: Haynes et al., New England Journal of Medicine (2009), across 8 hospitals worldwide. Short binary checks beat long essays.</p>
+            </div>
           </div>
-          <svg viewBox="0 0 680 185" role="img" aria-label="Comparison of vague prose instructions drifting versus concrete binary yes/no checklist checks">
-            <rect x="12" y="18" width="306" height="148" rx="9" fill="var(--surface-2)" stroke="var(--clay)" stroke-width="1.3"/>
-            <text x="26" y="40" fill="var(--clay)" font-size="12" font-weight="700">Vague 40-line prose prompt</text>
-            <text x="26" y="64" fill="var(--ink-soft)" font-size="10.5">"Keep the writing sharp and punchy"</text>
-            <text x="26" y="84" fill="var(--ink-soft)" font-size="10.5">"Sound natural, not robotic"</text>
-            <text x="26" y="104" fill="var(--ink-soft)" font-size="10.5">"Be thorough but concise"</text>
-            <line x1="26" y1="130" x2="294" y2="130" stroke="var(--line-strong)" stroke-width="2"/>
-            <circle cx="150" cy="130" r="6" fill="var(--clay)" class="m-slide svg-anim"/>
-            <text x="26" y="154" fill="var(--ink-faint)" font-size="10">No pass/fail line; drifts differently each chat</text>
-
-            <rect x="336" y="18" width="332" height="148" rx="9" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.4"/>
-            <text x="350" y="40" fill="var(--green)" font-size="12" font-weight="700">Binary yes/no checks + restate first</text>
-            <rect x="350" y="54" width="304" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
-            <text x="360" y="69" fill="var(--ink)" font-size="10.5">1. Restate goal + top 3 assumptions? [YES/NO]</text>
-            <rect x="350" y="82" width="304" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
-            <text x="360" y="97" fill="var(--ink)" font-size="10.5">2. Opening line names reader + offer? [YES/NO]</text>
-            <rect x="350" y="110" width="304" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
-            <text x="360" y="125" fill="var(--ink)" font-size="10.5">3. Every number cites source or "est."? [YES/NO]</text>
-            <circle cx="642" cy="65" r="4" fill="var(--green)" class="m-pulse svg-anim"/>
-            <text x="350" y="154" fill="var(--green)" font-size="10">Prune rules when newer models stop needing them</text>
-          </svg>
         </div>
 
         <div class="tbl-wrap">
@@ -903,37 +1077,28 @@ Here is what I need:
         </div>
         <p class="why">Handing an AI agent full autonomy on day one is the fastest way to burn money or break something public. In his 2015 Amazon Shareholder Letter, Jeff Bezos split decisions into Type 1 one-way doors (hard or impossible to undo) and Type 2 two-way doors (easy to reverse) <span class="badge q">Quoted</span>. Climb three rungs in order: do the task by hand alongside AI first, package the failure points into one narrow skill with a check, and automate only two-way doors while keeping human approval on every one-way door.</p>
 
-        <div class="diag" data-diag="d5">
-          <div class="diag-bar">
-            <span class="diag-cap">Three rungs of earned trust, with a hard human gate before any one-way door</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+        <div class="diag wide" data-diag="d5">
+          <div class="diag-bar"><span>Three-rung trust ladder: automate two-way doors, gate one-way doors</span><span class="badge q">Bezos framing</span></div>
+          <div class="diag-body">
+            <div class="v-ladder">
+              <div class="v-rung g">
+                <span class="v-chip g">Rung 1 · Read</span>
+                <span><strong>Research, drafts, and local diffs.</strong> Zero external side effects; easy to discard and rerun.</span>
+                <span class="v-chip g">Auto-OK</span>
+              </div>
+              <div class="v-rung c">
+                <span class="v-chip c">Rung 2 · Two-way</span>
+                <span><strong>Reversible writes with rollback</strong> (feature branch, staging deploy, draft ticket). Undo takes seconds.</span>
+                <span class="v-chip c">Checked auto</span>
+              </div>
+              <div class="v-rung r">
+                <span class="v-chip r">Rung 3 · One-way</span>
+                <span><strong>Irreversible actions</strong> (sending customer email, deleting data, charging cards, merging to prod).</span>
+                <span class="v-chip r">Human gate</span>
+              </div>
+            </div>
+            <p class="v-foot">Quoted distinction: Jeff Bezos (1997 / 2015 shareholder letters) separates reversible Type 2 (two-way) doors from irreversible Type 1 (one-way) doors.</p>
           </div>
-          <svg viewBox="0 0 680 185" role="img" aria-label="Three-step trust ladder separating reversible two-way doors from irreversible one-way doors requiring human approval">
-            <rect x="14" y="108" width="166" height="58" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.3"/>
-            <text x="26" y="130" fill="var(--accent)" font-size="11.5" font-weight="700">Rung 1: By hand</text>
-            <text x="26" y="148" fill="var(--ink-soft)" font-size="10">Run with AI manually;</text>
-            <text x="26" y="160" fill="var(--ink-soft)" font-size="10">spot every failure mode</text>
-
-            <path d="M184 128 L216 96" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
-
-            <rect x="220" y="64" width="174" height="58" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
-            <text x="232" y="86" fill="var(--accent)" font-size="11.5" font-weight="700">Rung 2: Narrow skill</text>
-            <text x="232" y="104" fill="var(--ink-soft)" font-size="10">Save rules + binary check;</text>
-            <text x="232" y="116" fill="var(--ink-soft)" font-size="10">human still triggers it</text>
-
-            <path d="M398 84 L430 56" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-
-            <rect x="434" y="16" width="232" height="64" rx="8" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.5"/>
-            <text x="446" y="38" fill="var(--green)" font-size="11.5" font-weight="700">Rung 3: Automate two-way doors</text>
-            <text x="446" y="56" fill="var(--ink-soft)" font-size="10">Drafts, summaries, local tests:</text>
-            <text x="446" y="70" fill="var(--green)" font-size="10">reversible in one click</text>
-
-            <rect x="434" y="100" width="232" height="68" rx="8" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.5"/>
-            <text x="446" y="122" fill="var(--red)" font-size="11.5" font-weight="700">Human Gate: One-way doors</text>
-            <text x="446" y="140" fill="var(--ink-soft)" font-size="10">Send email, delete data, charge card,</text>
-            <text x="446" y="154" fill="var(--red)" font-size="10">publish or deploy: approve by hand</text>
-            <circle cx="650" cy="118" r="5" fill="var(--red)" class="m-pulse svg-anim"/>
-          </svg>
         </div>
 
         <div class="tbl-wrap">
@@ -998,33 +1163,29 @@ Here is what I need:
         </div>
         <p class="why">Outsource your own reasoning to AI and your taste quietly erodes. In a CHI 2025 survey by Microsoft Research and Carnegie Mellon University (Lee et al.) covering 319 knowledge workers and 936 real GenAI work examples, higher confidence in GenAI was associated with less critical thinking, while higher self-confidence in the task was associated with more <span class="badge q">Quoted</span>. Lauren Tan keeps one hard rule even while running multiple agents: writing is a form of thinking, so never let AI write your final argument for you.</p>
 
-        <div class="diag" data-diag="d6">
-          <div class="diag-bar">
-            <span class="diag-cap">Hand AI the research and stress-testing; keep the thesis and final sentences in your own head</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+        <div class="diag wide" data-diag="d6">
+          <div class="diag-bar"><span>Ownership split: delegate preparation to AI, keep final judgment in your own head</span><span class="badge q">CHI 2025</span></div>
+          <div class="diag-body">
+            <div class="v-split">
+              <div class="v-card acc">
+                <div class="v-head"><span>Hand to AI</span><span class="v-chip a">Leverage</span></div>
+                <ul class="v-list">
+                  <li><span>Gathering sources &amp; examples</span><span class="v-chip a">Delegate</span></li>
+                  <li><span>Counter-arguments &amp; stress tests</span><span class="v-chip a">Delegate</span></li>
+                  <li><span>Structure options &amp; copy edits</span><span class="v-chip a">Delegate</span></li>
+                </ul>
+              </div>
+              <div class="v-card good">
+                <div class="v-head"><span>Keep in your own head</span><span class="v-chip g">Your craft</span></div>
+                <ul class="v-list">
+                  <li><span>Core thesis &amp; trade-off calls</span><span class="v-chip g">You own</span></li>
+                  <li><span>What to leave out and why</span><span class="v-chip g">You own</span></li>
+                  <li><span>Final sentences with your name on them</span><span class="v-chip g">You own</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="v-foot">Quoted: Lee et al., CHI 2025 (319 knowledge workers, 936 GenAI tasks) found higher confidence in AI correlated with less critical thinking.</p>
           </div>
-          <svg viewBox="0 0 680 185" role="img" aria-label="Loop comparing cognitive offloading where taste erodes versus human-authored thinking stress-tested by AI">
-            <rect x="12" y="18" width="306" height="148" rx="9" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.3"/>
-            <text x="26" y="40" fill="var(--red)" font-size="12" font-weight="700">Offload final thinking</text>
-            <rect x="26" y="56" width="122" height="34" rx="5" fill="var(--bg)" stroke="var(--line-strong)"/>
-            <text x="87" y="77" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">AI writes thesis</text>
-            <path d="M152 73 L178 73" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="182" y="56" width="122" height="34" rx="5" fill="var(--bg)" stroke="var(--red)"/>
-            <text x="243" y="77" text-anchor="middle" fill="var(--red)" font-size="10.5">You skim &amp; ship</text>
-            <text x="26" y="116" fill="var(--ink-soft)" font-size="10.5">Cognitive effort drops (Lee et al., CHI 2025)</text>
-            <text x="26" y="136" fill="var(--ink-faint)" font-size="10.5">Taste erodes; Habits 1 to 5 lose their compass</text>
-
-            <rect x="336" y="18" width="332" height="148" rx="9" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.4"/>
-            <text x="350" y="40" fill="var(--green)" font-size="12" font-weight="700">Write first, then let AI stress-test</text>
-            <rect x="350" y="56" width="136" height="34" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.4"/>
-            <text x="418" y="77" text-anchor="middle" fill="var(--ink)" font-size="10.5">You write 3-line core</text>
-            <path d="M490 73 L518 73" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-            <circle cx="504" cy="73" r="4" fill="var(--green)" class="m-pulse svg-anim"/>
-            <rect x="522" y="56" width="132" height="34" rx="5" fill="var(--bg)" stroke="var(--green)"/>
-            <text x="588" y="77" text-anchor="middle" fill="var(--green)" font-size="10.5">AI finds weak spots</text>
-            <text x="350" y="116" fill="var(--ink-soft)" font-size="10.5">You catch where your own argument breaks</text>
-            <text x="350" y="136" fill="var(--green)" font-size="10.5">Judgment stays sharp enough to evaluate AI</text>
-          </svg>
         </div>
 
         <div class="tbl-wrap">
