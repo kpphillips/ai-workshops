@@ -210,6 +210,38 @@ footer p{max-width:900px;margin:0 auto .5rem}
 @media (prefers-reduced-motion:reduce){
  .js .mod,.js .mod.in{transform:none;transition:none}
 }
+
+/* ---- Format v2 ---- */
+.hook{font-size:1.2rem;line-height:1.45;color:var(--ink);max-width:44ch;margin:0 0 1.1rem;font-weight:500}
+.mod>h1+.hook,.mod>h2+.hook{margin-top:-.1rem}
+.takeaway{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:baseline;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:var(--r);padding:.65rem .9rem;margin:1rem 0}
+.takeaway b{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+.takeaway span{font-size:1rem}
+details.deeper{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:.8rem 0}
+details.deeper>summary{cursor:pointer;padding:.6rem .9rem;font-weight:600;font-size:.92rem;color:var(--ink);list-style:none;display:flex;align-items:center;gap:.5rem}
+details.deeper>summary::-webkit-details-marker{display:none}
+details.deeper>summary svg{width:12px;height:12px;flex:none;transition:transform .2s}
+details.deeper[open]>summary svg{transform:rotate(90deg)}
+details.deeper>.in{padding:0 .9rem .7rem;font-size:.92rem}
+.v2chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .4rem}
+.v2chip{all:unset;box-sizing:border-box;cursor:pointer;padding:.3rem .7rem;border:1px solid var(--line-strong);border-radius:999px;font-size:.84rem;font-weight:600;color:var(--ink);background:var(--surface);transition:background-color .15s,border-color .15s}
+.v2chip:hover{background:var(--surface-2)}
+.v2chip[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.v2chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.v2-hide{position:absolute!important;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.rowsel.v2row{grid-template-columns:1fr}
+.v2sel{display:block;min-width:0}
+.ways-out{margin-top:.5rem}
+@media (max-width:560px){
+ .nav{padding:.8rem 1rem;gap:.5rem}
+ .nav>.tick,.nav .back,.nav-foot .lbl{display:none}
+ .nav-list{display:flex;flex-direction:row;overflow-x:auto;gap:.3rem;scrollbar-width:none}
+ .nav-list a{white-space:nowrap;grid-template-columns:auto auto}
+ .nav-foot{flex-direction:row;align-items:center;justify-content:space-between;padding-top:.5rem;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+ details.deeper>summary svg,.v2chip{transition:none}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1e1f8f28-e5be-4248-a060-d36f6c30d2c1"></script>
 <script>
@@ -224,7 +256,7 @@ window.wsTrack=(function(){
   document.addEventListener('DOMContentLoaded',function(){ready=true;q.splice(0).forEach(function(a){send(a[0],a[1]);});});
   t.once=function(n,k,p){var id=n+':'+k;if(seen[id])return;seen[id]=1;t(n,p);};
   t.module=function(m){t.once('module',m,{module:m});};
-  t.labs=function(map){document.addEventListener('click',function(e){
+  t.labs=function(map){document.addEventListener('click',function(e){if(window.__v2quiet)return;
     if(!e.target.closest)return;
     Object.keys(map).forEach(function(s){
       if(!e.target.closest(s))return;
@@ -284,254 +316,197 @@ window.wsTrack=(function(){
 
 <main id="main">
 <div class="content">
-
-<section class="mod" id="m0" data-mod="0">
-  <div class="tick" aria-hidden="true"></div>
-  <h1>Task routing</h1>
-  <p class="lead">A router chooses which model answers a request: RouteLLM trains that choice between a strong model and a weak model on human preference data, and FrugalGPT's cascade calls models in sequence and stops when a score says the generation is reliable enough. Halden Instruments, a fictional internal IT queue, is the running example; its tickets are text, and it is not a product.</p>
-  <div class="legend" aria-label="Evidence labels">
-    <span><span class="tag q">Quoted</span> a figure or requirement from the linked paper or docs</span>
-    <span><span class="tag d">Derived</span> arithmetic from numbers shown on this page</span>
-    <span><span class="tag i">Illustrative</span> a simulation, not a measurement</span>
-    <span><span class="tag t">Your run</span> a live catalog read or a live model request</span>
-    <span><span class="tag c">Convention</span> a label this page assigns for the case</span>
-  </div>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag q">Quoted</span> Four ways a request can meet a model, from the sources named in the last column. Halden is not in those sources.</caption>
-    <thead><tr><th scope="col">Mechanism</th><th scope="col">What the source says happens</th><th scope="col">Source</th></tr></thead>
-    <tbody>
-      <tr><td>One model</td><td>The request goes to a single model. FrugalGPT's Figure 1 calls this the standard usage.</td><td><a href="https://arxiv.org/abs/2305.05176" target="_blank" rel="noopener noreferrer">FrugalGPT</a></td></tr>
-      <tr><td>Predictive router</td><td>A function picks one model before generation. RouteLLM picks a strong or a weak model. RouterBench calls this predictive routing.</td><td><a href="https://arxiv.org/abs/2406.18665" target="_blank" rel="noopener noreferrer">RouteLLM</a>, <a href="https://arxiv.org/abs/2403.12031" target="_blank" rel="noopener noreferrer">RouterBench</a></td></tr>
-      <tr><td>Quality cascade</td><td>Models are queried in order. A generation is returned when its score meets that step's threshold. Otherwise the next model is queried.</td><td><a href="https://arxiv.org/abs/2305.05176" target="_blank" rel="noopener noreferrer">FrugalGPT</a></td></tr>
-      <tr><td>Error fallback</td><td>If the current model returns an error, the next model id in the list is tried. Listed errors include context length, moderation, rate limits, and downtime.</td><td><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks" target="_blank" rel="noopener noreferrer">OpenRouter model fallbacks</a></td></tr>
-    </tbody>
-  </table></div>
-  <p class="cap"><span class="tag d">Derived</span> One request, then a router, then one of three tiers. The three tiers are this page's case, not a split from the papers. Papers cited here often use two models.</p>
-  <canvas class="fig" id="archCanvas" data-h="168" role="img" aria-label="A ticket goes to a router, which selects one of three tiers: small, mid, or strong."></canvas>
-  <div class="lab">
-    <div class="lab-head"><h2>Place each description</h2><span class="lab-kind">Sorter</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Choose a bin, then read the source placement beside yours. Nothing is scored.</p>
-    <div id="whatRows"></div>
-    <div class="row"><button class="btn" id="whatRun" type="button">Show placements</button></div>
-    <div class="out" id="whatOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m1" data-mod="1">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Task classification</h2>
-  <p class="lead">RouteLLM learns which of two models a preference label would pick, and Hybrid LLM trains a BERT-style encoder to score whether the small model's answer will be close enough to the large model's. The four Halden ticket types below carry labels this page assigned for the case; those labels are not a result from either paper.</p>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag c">Convention</span> Page labels for Halden Instruments. Password reset goes to the small tier, hardware requests to the mid tier, and outage reports and security incidents to the strong tier.</caption>
-    <thead><tr><th scope="col">Ticket type</th><th scope="col">Page tier</th><th scope="col">Example text on this page</th></tr></thead>
-    <tbody>
-      <tr><td>Password reset</td><td>Small</td><td>Reset my SSO password. The account is j.okonkwo.</td></tr>
-      <tr><td>Hardware request</td><td>Mid</td><td>Request a replacement laptop. The dock failed.</td></tr>
-      <tr><td>Outage report</td><td>Strong</td><td>VPN is down for the whole finance floor.</td></tr>
-      <tr><td>Security incident</td><td>Strong</td><td>A staff member forwarded a payroll spreadsheet to an external address.</td></tr>
-    </tbody>
-  </table></div>
-  <div class="lab">
-    <div class="lab-head"><h3>Sort tickets onto tiers</h3><span class="lab-kind">Sorter</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Place each ticket, then read this page's tier beside yours.</p>
-    <div id="tierRows"></div>
-    <div class="row"><button class="btn" id="tierRun" type="button">Show placements</button></div>
-    <div class="out" id="tierOut" aria-live="polite"></div>
-  </div>
-  <div class="lab">
-    <div class="lab-head"><h3>Ask one model for a label</h3><span class="lab-kind">Live, optional</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Demo mode sends nothing. Connect sends the selected ticket text, and not this page's tier, to the model in the list.</p>
-    <div class="tbl-wrap"><table>
-      <caption class="cap"><span class="tag q">Quoted</span> Cheapest model under this page's filter on 18 Nov 2026. Filter and prices are restated in the next section. Catalog list price, not a measured bill.</caption>
-      <thead><tr><th scope="col">Slug</th><th scope="col">Input / 1M</th><th scope="col">Output / 1M</th><th scope="col">Context</th></tr></thead>
-      <tbody><tr><td><code>inclusionai/ling-3.0-tiny</code></td><td class="num">$0.015</td><td class="num">$0.045</td><td class="num">262144</td></tr></tbody>
-    </table></div>
-    <div class="row">
-      <label class="field grow"><span>Ticket</span>
-        <select id="liveTicket" aria-label="Ticket to label"></select>
-      </label>
-      <label class="field grow"><span>Live model</span>
-        <select id="liveModel" aria-label="Live model">
-          <option value="inclusionai/ling-3.0-tiny">inclusionai/ling-3.0-tiny</option>
-        </select>
-      </label>
-    </div>
-    <div class="row"><button class="btn" id="tierLive" type="button">Label this ticket</button></div>
-    <div class="out" id="liveOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m2" data-mod="2">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Cost, latency, quality</h2>
-  <p class="lead">Published routers report a cost and a quality pair on their own benchmarks, and those pairs are not interchangeable. The calculator multiplies the shares, token counts, and prices in its controls; it does not replay any paper.</p>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag q">Quoted</span> Reported pairs from the linked papers. Each row is that paper's result on its data, not a result for Halden.</caption>
-    <thead><tr><th scope="col">Source</th><th scope="col">What that source reports</th></tr></thead>
-    <tbody>
-      <tr><td><a href="https://arxiv.org/abs/2406.18665" target="_blank" rel="noopener noreferrer">RouteLLM</a> abstract</td><td>On public benchmarks, the approach can reduce costs by over 2 times without sacrificing response quality.</td></tr>
-      <tr><td><a href="https://arxiv.org/abs/2404.14618" target="_blank" rel="noopener noreferrer">Hybrid LLM</a> abstract</td><td>Up to 40% fewer calls to the large model, with no drop in response quality, in their experiments.</td></tr>
-      <tr><td>Hybrid LLM, Figure 1(c)</td><td>For Llama-2 13B against GPT-3.5-turbo, 22% fewer calls to GPT-3.5-turbo with under a 1% drop in BART score.</td></tr>
-      <tr><td><a href="https://arxiv.org/abs/2305.05176" target="_blank" rel="noopener noreferrer">FrugalGPT</a> abstract</td><td>Match the best individual LLM in their experiments (they name GPT-4) with up to 98% cost reduction, or improve accuracy over GPT-4 by 4% at the same cost.</td></tr>
-      <tr><td><a href="https://arxiv.org/abs/2403.12031" target="_blank" rel="noopener noreferrer">RouterBench</a></td><td>In their evaluation, monetary costs of LLM services can routinely vary by factors of 2 to 5 for comparable levels of performance.</td></tr>
-    </tbody>
-  </table></div>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag q">Quoted</span> <code>pricing.prompt</code>, <code>pricing.completion</code>, and <code>context_length</code> from the <a href="https://openrouter.ai/api/v1/models" target="_blank" rel="noopener noreferrer">OpenRouter catalog API</a> on 18 Nov 2026, prompt and completion converted to dollars per million tokens. The first row matches the <a href="https://openrouter.ai/inclusionai/ling-3.0-tiny" target="_blank" rel="noopener noreferrer">model page</a> list price the same day ($0.015 / $0.045 per 1M; cache reads listed at $0.003 per 1M; P50 latency 0.36 s on Ant Digital). These ids are price examples. They are not Halden's models. Cache reads and long-context overrides are outside this table.</caption>
-    <thead><tr><th scope="col">Tier on this page</th><th scope="col">Catalog id used as the starting price</th><th scope="col">Input / 1M</th><th scope="col">Output / 1M</th><th scope="col">Context</th></tr></thead>
-    <tbody>
-      <tr><td>Small</td><td><code>inclusionai/ling-3.0-tiny</code></td><td class="num">$0.015</td><td class="num">$0.045</td><td class="num">262144</td></tr>
-      <tr><td>Mid</td><td><code>openai/gpt-4.1-mini</code></td><td class="num">$0.400</td><td class="num">$1.600</td><td class="num">1047576</td></tr>
-      <tr><td>Strong</td><td><code>anthropic/claude-sonnet-4.5</code></td><td class="num">$3.000</td><td class="num">$15.000</td><td class="num">1000000</td></tr>
-    </tbody>
-  </table></div>
-  <div class="row"><button class="btn ghost" id="priceCheck" type="button">Check the catalog price</button></div>
-  <div class="out" id="priceOut" aria-live="polite"></div>
-  <div class="lab">
-    <div class="lab-head"><h3>Cost and latency from the sliders</h3><span class="lab-kind">Calculator</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Shares and token counts start as assumptions, and every latency slider starts at 360 ms, which is the quoted 0.36 s P50 copied into all three.</p>
-    <div class="row">
-      <label class="field grow"><span>Small share <b class="num" id="shSmallVal">50%</b></span>
-        <input type="range" id="shSmall" min="0" max="100" step="1" value="50" aria-valuemin="0" aria-valuemax="100">
-      </label>
-      <label class="field grow"><span>Mid share <b class="num" id="shMidVal">30%</b></span>
-        <input type="range" id="shMid" min="0" max="100" step="1" value="30">
-      </label>
-    </div>
-    <p class="muted" style="font-size:.9rem">Strong share <b class="num" id="shStrongVal">20%</b> is the remainder, and moving one slider reduces the other when the pair would pass 100.</p>
-    <div class="row">
-      <label class="field grow"><span>Input tokens <b class="num" id="tokInVal">800</b></span>
-        <input type="range" id="tokIn" min="50" max="4000" step="50" value="800">
-      </label>
-      <label class="field grow"><span>Output tokens <b class="num" id="tokOutVal">200</b></span>
-        <input type="range" id="tokOut" min="20" max="2000" step="20" value="200">
-      </label>
-    </div>
-    <div class="row">
-      <label class="field grow"><span>Small latency, ms <b class="num" id="latSmallVal">360</b></span>
-        <input type="range" id="latSmall" min="50" max="8000" step="10" value="360">
-      </label>
-      <label class="field grow"><span>Mid latency, ms <b class="num" id="latMidVal">360</b></span>
-        <input type="range" id="latMid" min="50" max="8000" step="10" value="360">
-      </label>
-      <label class="field grow"><span>Strong latency, ms <b class="num" id="latStrongVal">360</b></span>
-        <input type="range" id="latStrong" min="50" max="8000" step="10" value="360">
-      </label>
-    </div>
-    <div class="row">
-      <label class="field"><span>Small input / 1M</span><input type="number" id="pSmallIn" min="0" step="0.001" value="0.015" aria-label="Small tier input dollars per million tokens"></label>
-      <label class="field"><span>Small output / 1M</span><input type="number" id="pSmallOut" min="0" step="0.001" value="0.045" aria-label="Small tier output dollars per million tokens"></label>
-      <label class="field"><span>Mid input / 1M</span><input type="number" id="pMidIn" min="0" step="0.001" value="0.4" aria-label="Mid tier input dollars per million tokens"></label>
-      <label class="field"><span>Mid output / 1M</span><input type="number" id="pMidOut" min="0" step="0.001" value="1.6" aria-label="Mid tier output dollars per million tokens"></label>
-      <label class="field"><span>Strong input / 1M</span><input type="number" id="pStrongIn" min="0" step="0.001" value="3" aria-label="Strong tier input dollars per million tokens"></label>
-      <label class="field"><span>Strong output / 1M</span><input type="number" id="pStrongOut" min="0" step="0.001" value="15" aria-label="Strong tier output dollars per million tokens"></label>
-    </div>
-    <div class="row"><button class="btn" id="calcRun" type="button">Compute the mix</button></div>
-    <div class="out" id="calcOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m3" data-mod="3">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Rule, classifier, and LLM routers</h2>
-  <p class="lead">RouteLLM's BERT router and its causal-LLM router both turn a query into a win probability, and a threshold turns that probability into a strong or weak choice. The keyword router in the lab is a rule this page applies to the fictional tickets; that paper does not train this rule.</p>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag q">Quoted</span> Router architectures in RouteLLM, section 4. The win probability is for the strong model against the weak model.</caption>
-    <thead><tr><th scope="col">Router</th><th scope="col">What the paper specifies</th></tr></thead>
-    <tbody>
-      <tr><td>Similarity-weighted ranking</td><td>Bradley-Terry coefficients solved at inference time. Each training query is weighted by embedding similarity to the new query.</td></tr>
-      <tr><td>Matrix factorization</td><td>A bilinear score from model and query embeddings, trained on the preference data.</td></tr>
-      <tr><td>BERT classifier</td><td>BERT base embeds the query. A logistic regression head on the CLS token outputs the win probability. Full-parameter fine-tune.</td></tr>
-      <tr><td>Causal LLM classifier</td><td>Llama 3 8B. An instruction prompt contains the query, and the win probability is a softmax over label tokens added to the vocabulary. No separate classification head.</td></tr>
-    </tbody>
-  </table></div>
-  <div class="lab">
-    <div class="lab-head"><h3>Build a rule router</h3><span class="lab-kind">Rules</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">A keyword matches when the lowercased ticket contains it. Tiers are checked in the order you set, and no match uses the strong tier.</p>
-    <div class="row">
-      <label class="field grow"><span>Check first</span>
-        <select class="ord" id="ord0" aria-label="First tier to check"></select>
-      </label>
-      <label class="field grow"><span>Check second</span>
-        <select class="ord" id="ord1" aria-label="Second tier to check"></select>
-      </label>
-      <label class="field grow"><span>Check third</span>
-        <select class="ord" id="ord2" aria-label="Third tier to check"></select>
-      </label>
-    </div>
-    <label class="field"><span>Small keywords, comma separated</span>
-      <input type="text" id="keySmall" maxlength="240" spellcheck="false" value="password, sign in, sign-in, locked, sso, reset" aria-label="Small tier keywords">
-    </label>
-    <label class="field"><span>Mid keywords</span>
-      <input type="text" id="keyMid" maxlength="240" spellcheck="false" value="laptop, monitor, keyboard, dock, printer, badge, hardware" aria-label="Mid tier keywords">
-    </label>
-    <label class="field"><span>Strong keywords</span>
-      <input type="text" id="keyStrong" maxlength="240" spellcheck="false" value="outage, offline, down, security, phish, malware, breach, forwarded" aria-label="Strong tier keywords">
-    </label>
-    <label class="field" style="margin-top:.6rem"><span>Classifier threshold <b class="num" id="clfThrVal">0.55</b></span>
-      <input type="range" id="clfThr" min="0" max="1" step="0.05" value="0.55" aria-label="Classifier score threshold">
-    </label>
-    <p class="muted" style="font-size:.9rem">Below the threshold the classifier column uses the strong tier, and at or above it the column uses the stored tier, which is a constant on this page.</p>
-    <div class="row"><button class="btn" id="ruleRun" type="button">Run the three routers</button></div>
-    <div class="out" id="ruleOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m4" data-mod="4">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Fallbacks and escalation</h2>
-  <p class="lead">OpenRouter's <code>models</code> list tries the next model when the current one returns an error, including downtime, rate limits, context-length errors, and moderation flags. FrugalGPT's cascade is a separate step: it can move on after a successful generation when a score says that generation is not reliable enough.</p>
-  <div class="tbl-wrap"><table>
-    <caption class="cap"><span class="tag q">Quoted</span> What moves a request along, and what the source says about price. The Halden chain in the lab is not one of these products.</caption>
-    <thead><tr><th scope="col">Mechanism</th><th scope="col">Move to the next model when</th><th scope="col">Price note in the source</th></tr></thead>
-    <tbody>
-      <tr><td>OpenRouter <code>models</code></td><td>The current model returns an error. The docs list context length, moderation flags, rate limits, and downtime. Any error can trigger a fallback by default.</td><td>The request is priced using the model that was ultimately used, returned in the response <code>model</code> field.</td></tr>
-      <tr><td>OpenRouter provider routing</td><td>Another provider of the same model. <code>allow_fallbacks</code> defaults to true.</td><td>This stays on one model id. It is not the <code>models</code> list.</td></tr>
-      <tr><td>FrugalGPT cascade</td><td>The generation score is below that step's threshold. The paper's reported study uses a cascade length of 3.</td><td>Cost in their formulation adds the prompt, generation, and any per-request fee of each API that was queried.</td></tr>
-      <tr><td>Bedrock prompt router</td><td>The guide's fallback model is an anchor. The router leaves it when the response-quality difference says another model in the family is far enough ahead. The <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_RoutingCriteria.html" target="_blank" rel="noopener noreferrer">API reference</a> types <code>responseQualityDifference</code> as a double from 0 to 100.</td><td>The user guide's example: a difference of 10% with Nova Lite as the fallback switches to Nova Pro only when Nova Pro's predicted quality is more than 10% higher.</td></tr>
-    </tbody>
-  </table></div>
-  <div class="lab">
-    <div class="lab-head"><h3>Step a chain of three</h3><span class="lab-kind">Chain</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">The chain is small, then mid, then strong, then a person if nothing is accepted. An error is applied before a quality gate on the same tier.</p>
-    <label class="field"><span>Ticket</span><select id="fallTicket" aria-label="Ticket for the chain"></select></label>
-    <div class="toggles">
-      <label><input type="checkbox" id="smallErr"> <span>Small tier returns an error</span></label>
-      <label><input type="checkbox" id="smallQual"> <span>Small tier fails the quality gate</span></label>
-      <label><input type="checkbox" id="midErr"> <span>Mid tier returns an error</span></label>
-      <label><input type="checkbox" id="midQual"> <span>Mid tier fails the quality gate</span></label>
-      <label><input type="checkbox" id="strongErr"> <span>Strong tier returns an error</span></label>
-      <label><input type="checkbox" id="strongQual"> <span>Strong tier fails the quality gate</span></label>
-    </div>
-    <div class="row"><button class="btn" id="fallRun" type="button">Run the chain</button></div>
-    <div class="out" id="fallOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m5" data-mod="5">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Measure a router</h2>
-  <p class="lead">RouterBench defines a router as a function from a prompt to one model and scores that function on cost and quality over a fixed set of precomputed outputs. The table below scores routers on twelve fictional tickets with labels this page assigned, and that score is not a RouterBench result.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Twelve tickets, four routers</h3><span class="lab-kind">Eval</span></div>
-    <p class="muted" style="font-size:.9rem;margin-top:0">Keyword lists and check order come from the router lab. This threshold is separate. Cost uses 800 input tokens and 200 output tokens at the catalog list prices, with no cache.</p>
-    <label class="field"><span>Classifier threshold for this eval <b class="num" id="evalThrVal">0.55</b></span>
-      <input type="range" id="evalThr" min="0" max="1" step="0.05" value="0.55" aria-label="Eval classifier threshold">
-    </label>
-    <div class="row"><button class="btn" id="evalRun" type="button">Score the routers</button></div>
-    <div class="out" id="evalOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m6" data-mod="6">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>Ship gate</h2>
-  <p class="lead">Tick a line when you can point to the source for it. There is no score.</p>
-  <ul class="gate" id="gate"></ul>
-  <p class="count" id="gateCount" role="status">0 ticked.</p>
-  <div class="limit"><span class="ttl">One honest limitation</span>Amazon Bedrock's user guide says intelligent prompt routing cannot adjust routing decisions or responses from application-specific performance data, and that effectiveness depends on the initial training data. RouterBench and the twelve tickets on this page each score a router on one fixed set, and neither score is the error rate on tickets those sets do not contain.</div>
-</section>
-
+<section class="mod" data-mod="0" id="m0"><div aria-hidden="true" class="tick"></div><h1>Task routing</h1><p class="hook">A router picks which model answers. Sort each description by mechanism, then compare with the sources.</p><div class="lab">
+<div class="lab-head"><h2>Place each description</h2><span class="lab-kind">Sorter</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Choose a bin, then read the source placement beside yours. Nothing is scored.</p>
+<div id="whatRows"></div>
+<div class="row"><button class="btn" id="whatRun" type="button">Show placements</button></div>
+<div aria-live="polite" class="out" id="whatOut"></div>
+</div><p class="cap"><span class="tag d">Derived</span> One request, then a router, then one of three tiers. The three tiers are this page's case, not a split from the papers. Papers cited here often use two models.</p><canvas aria-label="A ticket goes to a router, which selects one of three tiers: small, mid, or strong." class="fig" data-h="168" id="archCanvas" role="img"></canvas><div class="takeaway"><b>Takeaway</b><span>One model, a predictive router, a quality cascade, and an error fallback are four different mechanisms.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>About this page and its sources</summary><div class="in"><p class="lead">A router chooses which model answers a request: RouteLLM trains that choice between a strong model and a weak model on human preference data, and FrugalGPT's cascade calls models in sequence and stops when a score says the generation is reliable enough. Halden Instruments, a fictional internal IT queue, is the running example; its tickets are text, and it is not a product.</p><div aria-label="Evidence labels" class="legend">
+<span><span class="tag q">Quoted</span> a figure or requirement from the linked paper or docs</span>
+<span><span class="tag d">Derived</span> arithmetic from numbers shown on this page</span>
+<span><span class="tag i">Illustrative</span> a simulation, not a measurement</span>
+<span><span class="tag t">Your run</span> a live catalog read or a live model request</span>
+<span><span class="tag c">Convention</span> a label this page assigns for the case</span>
+</div><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> Four ways a request can meet a model, from the sources named in the last column. Halden is not in those sources.</caption>
+<thead><tr><th scope="col">Mechanism</th><th scope="col">What the source says happens</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td>One model</td><td>The request goes to a single model. FrugalGPT's Figure 1 calls this the standard usage.</td><td><a href="https://arxiv.org/abs/2305.05176" rel="noopener noreferrer" target="_blank">FrugalGPT</a></td></tr>
+<tr><td>Predictive router</td><td>A function picks one model before generation. RouteLLM picks a strong or a weak model. RouterBench calls this predictive routing.</td><td><a href="https://arxiv.org/abs/2406.18665" rel="noopener noreferrer" target="_blank">RouteLLM</a>, <a href="https://arxiv.org/abs/2403.12031" rel="noopener noreferrer" target="_blank">RouterBench</a></td></tr>
+<tr><td>Quality cascade</td><td>Models are queried in order. A generation is returned when its score meets that step's threshold. Otherwise the next model is queried.</td><td><a href="https://arxiv.org/abs/2305.05176" rel="noopener noreferrer" target="_blank">FrugalGPT</a></td></tr>
+<tr><td>Error fallback</td><td>If the current model returns an error, the next model id in the list is tried. Listed errors include context length, moderation, rate limits, and downtime.</td><td><a href="https://openrouter.ai/docs/guides/routing/model-fallbacks" rel="noopener noreferrer" target="_blank">OpenRouter model fallbacks</a></td></tr>
+</tbody>
+</table></div></div></details></section>
+<section class="mod" data-mod="1" id="m1"><div aria-hidden="true" class="tick"></div><h2>Task classification</h2><p class="hook">Classify first, route second. Sort four ticket types onto tiers, then ask a model for its label.</p><div class="lab">
+<div class="lab-head"><h3>Sort tickets onto tiers</h3><span class="lab-kind">Sorter</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Place each ticket, then read this page's tier beside yours.</p>
+<div id="tierRows"></div>
+<div class="row"><button class="btn" id="tierRun" type="button">Show placements</button></div>
+<div aria-live="polite" class="out" id="tierOut"></div>
+</div><div class="lab">
+<div class="lab-head"><h3>Ask one model for a label</h3><span class="lab-kind">Live, optional</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Demo mode sends nothing. Connect sends the selected ticket text, and not this page's tier, to the model in the list.</p>
+<div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> Cheapest model under this page's filter on 18 Nov 2026. Filter and prices are restated in the next section. Catalog list price, not a measured bill.</caption>
+<thead><tr><th scope="col">Slug</th><th scope="col">Input / 1M</th><th scope="col">Output / 1M</th><th scope="col">Context</th></tr></thead>
+<tbody><tr><td><code>inclusionai/ling-3.0-tiny</code></td><td class="num">$0.015</td><td class="num">$0.045</td><td class="num">262144</td></tr></tbody>
+</table></div>
+<div class="row">
+<label class="field grow"><span>Ticket</span>
+<select aria-label="Ticket to label" id="liveTicket"></select>
+</label>
+<label class="field grow"><span>Live model</span>
+<select aria-label="Live model" id="liveModel">
+<option value="inclusionai/ling-3.0-tiny">inclusionai/ling-3.0-tiny</option>
+</select>
+</label>
+</div>
+<div class="row"><button class="btn" id="tierLive" type="button">Label this ticket</button></div>
+<div aria-live="polite" class="out" id="liveOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>A router's classifier predicts a target, a preference or a quality gap, and the target shapes what it learns.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">RouteLLM learns which of two models a preference label would pick, and Hybrid LLM trains a BERT-style encoder to score whether the small model's answer will be close enough to the large model's. The four Halden ticket types below carry labels this page assigned for the case; those labels are not a result from either paper.</p><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag c">Convention</span> Page labels for Halden Instruments. Password reset goes to the small tier, hardware requests to the mid tier, and outage reports and security incidents to the strong tier.</caption>
+<thead><tr><th scope="col">Ticket type</th><th scope="col">Page tier</th><th scope="col">Example text on this page</th></tr></thead>
+<tbody>
+<tr><td>Password reset</td><td>Small</td><td>Reset my SSO password. The account is j.okonkwo.</td></tr>
+<tr><td>Hardware request</td><td>Mid</td><td>Request a replacement laptop. The dock failed.</td></tr>
+<tr><td>Outage report</td><td>Strong</td><td>VPN is down for the whole finance floor.</td></tr>
+<tr><td>Security incident</td><td>Strong</td><td>A staff member forwarded a payroll spreadsheet to an external address.</td></tr>
+</tbody>
+</table></div></div></details></section>
+<section class="mod" data-mod="2" id="m2"><div aria-hidden="true" class="tick"></div><h2>Cost, latency, quality</h2><p class="hook">Move shares, tokens, and prices and watch cost and latency recompute. Nothing here replays a paper.</p><div class="lab">
+<div class="lab-head"><h3>Cost and latency from the sliders</h3><span class="lab-kind">Calculator</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Shares and token counts start as assumptions, and every latency slider starts at 360 ms, which is the quoted 0.36 s P50 copied into all three.</p>
+<div class="row">
+<label class="field grow"><span>Small share <b class="num" id="shSmallVal">50%</b></span>
+<input aria-valuemax="100" aria-valuemin="0" id="shSmall" max="100" min="0" step="1" type="range" value="50"/>
+</label>
+<label class="field grow"><span>Mid share <b class="num" id="shMidVal">30%</b></span>
+<input id="shMid" max="100" min="0" step="1" type="range" value="30"/>
+</label>
+</div>
+<p class="muted" style="font-size:.9rem">Strong share <b class="num" id="shStrongVal">20%</b> is the remainder, and moving one slider reduces the other when the pair would pass 100.</p>
+<div class="row">
+<label class="field grow"><span>Input tokens <b class="num" id="tokInVal">800</b></span>
+<input id="tokIn" max="4000" min="50" step="50" type="range" value="800"/>
+</label>
+<label class="field grow"><span>Output tokens <b class="num" id="tokOutVal">200</b></span>
+<input id="tokOut" max="2000" min="20" step="20" type="range" value="200"/>
+</label>
+</div>
+<div class="row">
+<label class="field grow"><span>Small latency, ms <b class="num" id="latSmallVal">360</b></span>
+<input id="latSmall" max="8000" min="50" step="10" type="range" value="360"/>
+</label>
+<label class="field grow"><span>Mid latency, ms <b class="num" id="latMidVal">360</b></span>
+<input id="latMid" max="8000" min="50" step="10" type="range" value="360"/>
+</label>
+<label class="field grow"><span>Strong latency, ms <b class="num" id="latStrongVal">360</b></span>
+<input id="latStrong" max="8000" min="50" step="10" type="range" value="360"/>
+</label>
+</div>
+<div class="row">
+<label class="field"><span>Small input / 1M</span><input aria-label="Small tier input dollars per million tokens" id="pSmallIn" min="0" step="0.001" type="number" value="0.015"/></label>
+<label class="field"><span>Small output / 1M</span><input aria-label="Small tier output dollars per million tokens" id="pSmallOut" min="0" step="0.001" type="number" value="0.045"/></label>
+<label class="field"><span>Mid input / 1M</span><input aria-label="Mid tier input dollars per million tokens" id="pMidIn" min="0" step="0.001" type="number" value="0.4"/></label>
+<label class="field"><span>Mid output / 1M</span><input aria-label="Mid tier output dollars per million tokens" id="pMidOut" min="0" step="0.001" type="number" value="1.6"/></label>
+<label class="field"><span>Strong input / 1M</span><input aria-label="Strong tier input dollars per million tokens" id="pStrongIn" min="0" step="0.001" type="number" value="3"/></label>
+<label class="field"><span>Strong output / 1M</span><input aria-label="Strong tier output dollars per million tokens" id="pStrongOut" min="0" step="0.001" type="number" value="15"/></label>
+</div>
+<div class="row"><button class="btn" id="calcRun" type="button">Compute the mix</button></div>
+<div aria-live="polite" class="out" id="calcOut"></div>
+</div><div class="lab"><div class="lab-head"><h3>Catalog price</h3><span class="lab-kind">Live, optional</span></div><div class="row"><button class="btn ghost" id="priceCheck" type="button">Check the catalog price</button></div><div aria-live="polite" class="out" id="priceOut"></div></div><div class="takeaway"><b>Takeaway</b><span>A mix cost is shares times tokens times prices; a paper's savings figure is a different number.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">Published routers report a cost and a quality pair on their own benchmarks, and those pairs are not interchangeable. The calculator multiplies the shares, token counts, and prices in its controls; it does not replay any paper.</p><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> Reported pairs from the linked papers. Each row is that paper's result on its data, not a result for Halden.</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">What that source reports</th></tr></thead>
+<tbody>
+<tr><td><a href="https://arxiv.org/abs/2406.18665" rel="noopener noreferrer" target="_blank">RouteLLM</a> abstract</td><td>On public benchmarks, the approach can reduce costs by over 2 times without sacrificing response quality.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2404.14618" rel="noopener noreferrer" target="_blank">Hybrid LLM</a> abstract</td><td>Up to 40% fewer calls to the large model, with no drop in response quality, in their experiments.</td></tr>
+<tr><td>Hybrid LLM, Figure 1(c)</td><td>For Llama-2 13B against GPT-3.5-turbo, 22% fewer calls to GPT-3.5-turbo with under a 1% drop in BART score.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2305.05176" rel="noopener noreferrer" target="_blank">FrugalGPT</a> abstract</td><td>Match the best individual LLM in their experiments (they name GPT-4) with up to 98% cost reduction, or improve accuracy over GPT-4 by 4% at the same cost.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2403.12031" rel="noopener noreferrer" target="_blank">RouterBench</a></td><td>In their evaluation, monetary costs of LLM services can routinely vary by factors of 2 to 5 for comparable levels of performance.</td></tr>
+</tbody>
+</table></div><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> <code>pricing.prompt</code>, <code>pricing.completion</code>, and <code>context_length</code> from the <a href="https://openrouter.ai/api/v1/models" rel="noopener noreferrer" target="_blank">OpenRouter catalog API</a> on 18 Nov 2026, prompt and completion converted to dollars per million tokens. The first row matches the <a href="https://openrouter.ai/inclusionai/ling-3.0-tiny" rel="noopener noreferrer" target="_blank">model page</a> list price the same day ($0.015 / $0.045 per 1M; cache reads listed at $0.003 per 1M; P50 latency 0.36 s on Ant Digital). These ids are price examples. They are not Halden's models. Cache reads and long-context overrides are outside this table.</caption>
+<thead><tr><th scope="col">Tier on this page</th><th scope="col">Catalog id used as the starting price</th><th scope="col">Input / 1M</th><th scope="col">Output / 1M</th><th scope="col">Context</th></tr></thead>
+<tbody>
+<tr><td>Small</td><td><code>inclusionai/ling-3.0-tiny</code></td><td class="num">$0.015</td><td class="num">$0.045</td><td class="num">262144</td></tr>
+<tr><td>Mid</td><td><code>openai/gpt-4.1-mini</code></td><td class="num">$0.400</td><td class="num">$1.600</td><td class="num">1047576</td></tr>
+<tr><td>Strong</td><td><code>anthropic/claude-sonnet-4.5</code></td><td class="num">$3.000</td><td class="num">$15.000</td><td class="num">1000000</td></tr>
+</tbody>
+</table></div></div></details></section>
+<section class="mod" data-mod="3" id="m3"><div aria-hidden="true" class="tick"></div><h2>Rule, classifier, and LLM routers</h2><p class="hook">Write keyword rules, set the check order, and see where a rule disagrees with this page's labels.</p><div class="lab">
+<div class="lab-head"><h3>Build a rule router</h3><span class="lab-kind">Rules</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">A keyword matches when the lowercased ticket contains it. Tiers are checked in the order you set, and no match uses the strong tier.</p>
+<div class="row">
+<label class="field grow"><span>Check first</span>
+<select aria-label="First tier to check" class="ord" id="ord0"></select>
+</label>
+<label class="field grow"><span>Check second</span>
+<select aria-label="Second tier to check" class="ord" id="ord1"></select>
+</label>
+<label class="field grow"><span>Check third</span>
+<select aria-label="Third tier to check" class="ord" id="ord2"></select>
+</label>
+</div>
+<label class="field"><span>Small keywords, comma separated</span>
+<input aria-label="Small tier keywords" id="keySmall" maxlength="240" spellcheck="false" type="text" value="password, sign in, sign-in, locked, sso, reset"/>
+</label>
+<label class="field"><span>Mid keywords</span>
+<input aria-label="Mid tier keywords" id="keyMid" maxlength="240" spellcheck="false" type="text" value="laptop, monitor, keyboard, dock, printer, badge, hardware"/>
+</label>
+<label class="field"><span>Strong keywords</span>
+<input aria-label="Strong tier keywords" id="keyStrong" maxlength="240" spellcheck="false" type="text" value="outage, offline, down, security, phish, malware, breach, forwarded"/>
+</label>
+<label class="field" style="margin-top:.6rem"><span>Classifier threshold <b class="num" id="clfThrVal">0.55</b></span>
+<input aria-label="Classifier score threshold" id="clfThr" max="1" min="0" step="0.05" type="range" value="0.55"/>
+</label>
+<p class="muted" style="font-size:.9rem">Below the threshold the classifier column uses the strong tier, and at or above it the column uses the stored tier, which is a constant on this page.</p>
+<div class="row"><button class="btn" id="ruleRun" type="button">Run the three routers</button></div>
+<div aria-live="polite" class="out" id="ruleOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>A rule router is cheap and readable; its errors are tickets that match the wrong keyword first.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">RouteLLM's BERT router and its causal-LLM router both turn a query into a win probability, and a threshold turns that probability into a strong or weak choice. The keyword router in the lab is a rule this page applies to the fictional tickets; that paper does not train this rule.</p><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> Router architectures in RouteLLM, section 4. The win probability is for the strong model against the weak model.</caption>
+<thead><tr><th scope="col">Router</th><th scope="col">What the paper specifies</th></tr></thead>
+<tbody>
+<tr><td>Similarity-weighted ranking</td><td>Bradley-Terry coefficients solved at inference time. Each training query is weighted by embedding similarity to the new query.</td></tr>
+<tr><td>Matrix factorization</td><td>A bilinear score from model and query embeddings, trained on the preference data.</td></tr>
+<tr><td>BERT classifier</td><td>BERT base embeds the query. A logistic regression head on the CLS token outputs the win probability. Full-parameter fine-tune.</td></tr>
+<tr><td>Causal LLM classifier</td><td>Llama 3 8B. An instruction prompt contains the query, and the win probability is a softmax over label tokens added to the vocabulary. No separate classification head.</td></tr>
+</tbody>
+</table></div></div></details></section>
+<section class="mod" data-mod="4" id="m4"><div aria-hidden="true" class="tick"></div><h2>Fallbacks and escalation</h2><p class="hook">Errors move a chain to the next model; a low score is a different step. Step a chain of three.</p><div class="lab">
+<div class="lab-head"><h3>Step a chain of three</h3><span class="lab-kind">Chain</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">The chain is small, then mid, then strong, then a person if nothing is accepted. An error is applied before a quality gate on the same tier.</p>
+<label class="field"><span>Ticket</span><select aria-label="Ticket for the chain" id="fallTicket"></select></label>
+<div class="toggles">
+<label><input id="smallErr" type="checkbox"/> <span>Small tier returns an error</span></label>
+<label><input id="smallQual" type="checkbox"/> <span>Small tier fails the quality gate</span></label>
+<label><input id="midErr" type="checkbox"/> <span>Mid tier returns an error</span></label>
+<label><input id="midQual" type="checkbox"/> <span>Mid tier fails the quality gate</span></label>
+<label><input id="strongErr" type="checkbox"/> <span>Strong tier returns an error</span></label>
+<label><input id="strongQual" type="checkbox"/> <span>Strong tier fails the quality gate</span></label>
+</div>
+<div class="row"><button class="btn" id="fallRun" type="button">Run the chain</button></div>
+<div aria-live="polite" class="out" id="fallOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>OpenRouter falls back on errors; a cascade moves on after a successful but low-scoring reply.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">OpenRouter's <code>models</code> list tries the next model when the current one returns an error, including downtime, rate limits, context-length errors, and moderation flags. FrugalGPT's cascade is a separate step: it can move on after a successful generation when a score says that generation is not reliable enough.</p><div class="tbl-wrap"><table>
+<caption class="cap"><span class="tag q">Quoted</span> What moves a request along, and what the source says about price. The Halden chain in the lab is not one of these products.</caption>
+<thead><tr><th scope="col">Mechanism</th><th scope="col">Move to the next model when</th><th scope="col">Price note in the source</th></tr></thead>
+<tbody>
+<tr><td>OpenRouter <code>models</code></td><td>The current model returns an error. The docs list context length, moderation flags, rate limits, and downtime. Any error can trigger a fallback by default.</td><td>The request is priced using the model that was ultimately used, returned in the response <code>model</code> field.</td></tr>
+<tr><td>OpenRouter provider routing</td><td>Another provider of the same model. <code>allow_fallbacks</code> defaults to true.</td><td>This stays on one model id. It is not the <code>models</code> list.</td></tr>
+<tr><td>FrugalGPT cascade</td><td>The generation score is below that step's threshold. The paper's reported study uses a cascade length of 3.</td><td>Cost in their formulation adds the prompt, generation, and any per-request fee of each API that was queried.</td></tr>
+<tr><td>Bedrock prompt router</td><td>The guide's fallback model is an anchor. The router leaves it when the response-quality difference says another model in the family is far enough ahead. The <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_RoutingCriteria.html" rel="noopener noreferrer" target="_blank">API reference</a> types <code>responseQualityDifference</code> as a double from 0 to 100.</td><td>The user guide's example: a difference of 10% with Nova Lite as the fallback switches to Nova Pro only when Nova Pro's predicted quality is more than 10% higher.</td></tr>
+</tbody>
+</table></div></div></details></section>
+<section class="mod" data-mod="5" id="m5"><div aria-hidden="true" class="tick"></div><h2>Measure a router</h2><p class="hook">Score four routers on twelve fictional tickets. Move the threshold.</p><div class="lab">
+<div class="lab-head"><h3>Twelve tickets, four routers</h3><span class="lab-kind">Eval</span></div>
+<p class="muted" style="font-size:.9rem;margin-top:0">Keyword lists and check order come from the router lab. This threshold is separate. Cost uses 800 input tokens and 200 output tokens at the catalog list prices, with no cache.</p>
+<div aria-label="Presets" class="v2chips" role="group"><span class="tag c">Convention</span><button aria-pressed="false" class="v2chip tpre" data-set='{"evalThr":"0.3"}' type="button">0.30</button><button aria-pressed="false" class="v2chip tpre" data-set='{"evalThr":"0.55"}' type="button">0.55</button><button aria-pressed="false" class="v2chip tpre" data-set='{"evalThr":"0.8"}' type="button">0.80</button></div><label class="field"><span>Classifier threshold for this eval <b class="num" id="evalThrVal">0.55</b></span>
+<input aria-label="Eval classifier threshold" id="evalThr" max="1" min="0" step="0.05" type="range" value="0.55"/>
+</label>
+<div class="row"><button class="btn" id="evalRun" type="button">Score the routers</button></div>
+<div aria-live="polite" class="out" id="evalOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>Agreement on twelve labeled tickets is this page's count, not a RouterBench result.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">RouterBench defines a router as a function from a prompt to one model and scores that function on cost and quality over a fixed set of precomputed outputs. The table below scores routers on twelve fictional tickets with labels this page assigned, and that score is not a RouterBench result.</p></div></details></section>
+<section class="mod" data-mod="6" id="m6"><div aria-hidden="true" class="tick"></div><h2>Ship gate</h2><p class="hook">Tick a line when you can point to its source. There is no score.</p><div class="lab"><div class="lab-head"><h3>Before you ship</h3><span class="lab-kind">Checklist</span></div><ul class="gate" id="gate"></ul><p class="count" id="gateCount" role="status">0 ticked.</p></div><div class="limit"><span class="ttl">One honest limitation</span> A routing score on one fixed set is not the error rate on tickets that set does not contain.</div><div class="takeaway"><b>Takeaway</b><span>Mechanism, target, cost math, rules, fallbacks, and measurement: each one traced to a source.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say</summary><div class="in"><p class="lead">Tick a line when you can point to the source for it. There is no score.</p><div class="limit"><span class="ttl">One honest limitation</span>Amazon Bedrock's user guide says intelligent prompt routing cannot adjust routing decisions or responses from application-specific performance data, and that effectiveness depends on the initial training data. RouterBench and the twelve tickets on this page each score a router on one fixed set, and neither score is the error rate on tickets those sets do not contain.</div></div></details></section>
 </div>
 </main>
 
@@ -1334,6 +1309,52 @@ window.wsTrack=(function(){
   }
   setActive(0);
   paintAll();
+})();
+</script>
+<script>
+(function(){
+'use strict';
+function init(){
+var C={"live": [{"run": "#evalRun", "inputs": "#evalThr"}], "chips": [{"sel": "#whatRows select"}, {"sel": "#tierRows select"}], "presets": [{"sel": ".tpre", "run": "#evalRun"}]};
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function deb(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms)}}
+var fired={};
+function run(sel){var b=$(sel);if(!b)return;if(fired[sel])window.__v2quiet=true;fired[sel]=true;try{b.click()}finally{window.__v2quiet=false}}
+$$('details.deeper').forEach(function(d){d.addEventListener('toggle',function(){window.dispatchEvent(new Event('resize'))})});
+(C.live||[]).forEach(function(L){var go=deb(function(){run(L.run)},180);$$(L.inputs).forEach(function(el){el.addEventListener('input',go);el.addEventListener('change',go)})});
+function chipify(s,runSel){
+  if(s.dataset.v2chips)return;s.dataset.v2chips='1';
+  var g=document.createElement('div');g.className='v2chips';g.setAttribute('role','group');
+  g.setAttribute('aria-label',s.getAttribute('aria-label')||((s.closest('label')||{}).textContent||'Choose').trim());
+  var btns=[];
+  Array.prototype.forEach.call(s.options,function(o){
+    if(o.value==='')return;
+    var c=document.createElement('button');c.type='button';c.className='v2chip';c.textContent=o.textContent;c.dataset.v=o.value;
+    c.addEventListener('click',function(){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));sync();if(runSel)run(runSel)});
+    btns.push(c);g.appendChild(c);
+  });
+  function sync(){btns.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.v===s.value))})}
+  sync();s.addEventListener('change',sync);
+  s.classList.add('v2-hide');s.setAttribute('tabindex','-1');s.setAttribute('aria-hidden','true');
+  var lab=s.closest('label');
+  if(lab){lab.insertAdjacentElement('afterend',g)}
+  else{var w=document.createElement('span');w.className='v2sel';s.parentNode.insertBefore(w,s);w.appendChild(s);w.appendChild(g);if(s.parentNode.parentNode.classList.contains('rowsel'))s.parentNode.parentNode.classList.add('v2row')}
+}
+(C.chips||[]).forEach(function(X){$$(X.sel).forEach(function(s){chipify(s,X.run)})});
+(C.presets||[]).forEach(function(P){
+  $$(P.sel).forEach(function(b){b.addEventListener('click',function(){
+    var v=JSON.parse(b.dataset.set);Object.keys(v).forEach(function(id){var el=document.getElementById(id);if(!el)return;el.value=v[id];el.dispatchEvent(new Event('input',{bubbles:true}))});
+    $$(P.sel).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    setTimeout(function(){run(P.run)},0);
+  })});
+});
+var W=C.ways;if(W){$$('#waysChips .v2chip').forEach(function(b){b.addEventListener('click',function(){
+  $$('#waysChips .v2chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  var w=W[b.dataset.w];$('#waysOut').innerHTML='<p><strong>'+w[0]+'</strong> '+w[1]+'</p><p><a href="#'+w[2]+'">Go to the lab</a></p>';
+})})}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
