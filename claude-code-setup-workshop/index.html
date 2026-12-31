@@ -320,11 +320,300 @@ footer p{margin:0 0 .65rem}
   .caro-track{scroll-behavior:auto}
   .m-run,.m-run-slow,.m-short,.m-detour,.m-loop,.m-pulse,.m-compact,.m-shield,.m-dash{animation:none !important}
 }
+
+/* === Hook-first Carousel Band & Breakout Visuals (v0.5.0) === */
+:root{--nav-w:208px;--rail-w:280px}
+.shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr) var(--rail-w);min-height:100vh;max-width:1520px;margin:0 auto}
+.hero-band{grid-column:1 / -1;grid-row:1;background:var(--bg);border-bottom:1px solid var(--line);padding:1.15rem clamp(1rem,2.4vw,2rem) 1.6rem}
+.hero-band-inner{max-width:1280px;margin:0 auto;min-width:0}
+nav.nav{grid-column:1;grid-row:2;position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--surface)}
+main,main#main{grid-column:2;grid-row:2;min-width:0;padding:1.4rem clamp(.85rem,1.6vw,1.35rem) 3rem}
+aside.rail{grid-column:3;grid-row:2;position:sticky;top:0;height:100vh;overflow-y:auto}
+.content{max-width:928px;margin:0 auto;min-width:0}
+section.mod > .tick,section.mod > h2,section.mod > h3,section.mod > p,section.mod > ul,section.mod > ol,section.mod > .why,section.mod > .tbl-wrap,section.mod > table,section.mod > .try-card,section.mod > .copy-card,section.mod > .lab,section.mod > details,section.mod > .callout,section.mod > .gate-list,section.mod > .limit-box,section.mod > .checklist,section.mod > .diagram-card:not(.wide){max-width:780px;margin-left:auto;margin-right:auto}
+.diagram-card.wide{width:100%;max-width:928px;margin:1.25rem auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;overflow:hidden}
+.diagram-card.wide .diagram-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1.05rem;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:.92rem;font-weight:600;color:var(--ink);flex-wrap:wrap}
+.diagram-card.wide .diagram-bar *{font-size:.875rem}
+.diagram-card.wide .diagram-stage{padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:1rem;font-size:.95rem;line-height:1.48;color:var(--ink);background:var(--surface)}
+.diagram-card.wide .diagram-stage *{font-size:max(.875rem, 14px)}
+.diagram-card.wide .v-foot{font-size:.875rem;color:var(--ink-soft);margin:0}
+
+/* Hero header inside full-width band */
+.hero-band .hero-head{padding-bottom:.85rem;margin-bottom:.85rem;border-bottom:1px solid var(--line)}
+.hero-band .hero-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+.hero-band .hero-back{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
+.hero-band .hero-back:hover{color:var(--accent)}
+.hero-band h1{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:0 0 .35rem;line-height:1.14}
+.hero-band .lead{font-size:.98rem;color:var(--ink-soft);margin:0;max-width:82ch}
+.hero-band .hero-meta{display:flex;flex-wrap:wrap;gap:.45rem .55rem;align-items:center}
+.hero-band .h-badge{display:inline-flex;align-items:center;font:600 .78rem/1 var(--f-body);padding:.28rem .58rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft)}
+.hero-band .h-badge.q{border-color:var(--green);color:var(--green)}
+.hero-band .h-badge.d{border-color:var(--alt);color:var(--alt)}
+
+/* Full-width Hook Carousel */
+.hero-band .caro{position:relative;margin:.25rem 0 0;padding:0;background:transparent;border:none}
+.hero-band .caro-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.55rem;flex-wrap:wrap}
+.hero-band .caro-hint{font-size:.85rem;color:var(--ink-soft);font-weight:600}
+.hero-band .caro-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:.2rem 0 .65rem;scroll-padding-left:0;cursor:grab}
+.hero-band .caro-track::-webkit-scrollbar{display:none}
+.hero-band .caro-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.hero-band .caro-fade{pointer-events:none;position:absolute;top:2.4rem;right:0;bottom:2.1rem;width:48px;background:linear-gradient(90deg,transparent,var(--bg))}
+.hero-band .caro-slide{flex:0 0 86%;width:86%;min-width:0;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:2rem 2.35rem;min-height:550px;display:flex;flex-direction:column;justify-content:space-between;gap:1.15rem;transition:transform .35s ease,opacity .3s ease;opacity:.88;transform:scale(.985)}
+.hero-band .caro-slide.active{opacity:1;transform:scale(1);border-color:var(--accent)}
+.hero-band .caro-slide h3{font-family:var(--f-display);font-weight:600;letter-spacing:-0.025em;line-height:1.06;font-size:clamp(2.5rem,5vw,4.5rem);margin:0 0 .55rem;color:var(--ink);max-width:16ch}
+.hero-band .slide-body,.hero-band .slide-note,.hero-band .slide-vis,.hero-band .slide-vis *{font-size:clamp(1rem,1.25vw,1.1875rem);line-height:1.38}
+.hero-band .slide-body{margin:0;color:var(--ink-soft);max-width:54ch}
+.hero-band .slide-note{margin:0;color:var(--ink-soft)}
+.hero-band .caro-slide.s-hook{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hero-band .caro-slide.s-hook h3,.hero-band .caro-slide.s-hook .slide-body{color:var(--accent-ink)}
+.hero-band .caro-slide.s-hook .slide-vis{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;padding:1.15rem 1.35rem}
+.hero-band .caro-slide.s-interrupt{background:var(--surface-2);border-color:var(--green)}
+.hero-band .caro-slide.s-cta{background:var(--surface-2);border-color:var(--accent)}
+
+/* Slide visuals */
+.s-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.s-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.s-pane{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.s-pane.win{border-color:var(--green)}
+.s-pane.miss{border-color:var(--red)}
+.s-pane.acc{border-color:var(--accent)}
+.s-pane.warn{border-color:var(--clay)}
+.s-head-row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;font-weight:700}
+.s-big{font-family:var(--f-mono);font-weight:700;font-size:clamp(2.5rem,5vw,4.5rem) !important;line-height:1 !important}
+.s-big.g{color:var(--green)}
+.s-big.r{color:var(--red)}
+.s-big.a{color:var(--accent)}
+.s-big.c{color:var(--clay)}
+.s-bar-track{height:18px;border-radius:999px;background:var(--bg);border:1px solid var(--line-strong);overflow:hidden;display:flex}
+.s-bar-seg{height:100%}
+.s-bar-seg.draft{background:var(--line-strong)}
+.s-bar-seg.check{background:var(--green)}
+.s-bar-seg.miss{background:var(--red)}
+.s-bar-seg.acc{background:var(--accent)}
+.s-row{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}
+.s-tag-g{color:var(--green);font-weight:700}
+.s-tag-r{color:var(--red);font-weight:700}
+.s-tag-a{color:var(--accent);font-weight:700}
+.s-tag-c{color:var(--clay);font-weight:700}
+.s-code{font-family:var(--f-mono);background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;padding:.8rem .95rem;display:flex;flex-direction:column;gap:.35rem;overflow-wrap:anywhere}
+.s5-actions{display:flex;flex-direction:column;gap:.9rem}
+.s5-cta{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:.75rem 1.35rem;border-radius:10px;border:1px solid var(--accent)}
+.s5-cta:hover{opacity:.92}
+.hero-band .slide-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.hero-band .slide-map a{display:flex;align-items:center;gap:.45rem;padding:.55rem .65rem;min-height:44px;border-radius:8px;background:var(--surface);border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);font-weight:600}
+.hero-band .slide-map a:hover{border-color:var(--accent)}
+.hero-band .slide-map .n{font-family:var(--f-mono);color:var(--accent)}
+.hero-band .caro-bar{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-top:.55rem}
+.hero-band .caro-pills{display:flex;align-items:center;gap:.5rem}
+
+/* Module breakout visual primitives (all >=14px on mobile) */
+.v-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.v-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.v-quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.v-card{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:1rem 1.05rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.v-card.good{border-color:var(--green)}
+.v-card.bad{border-color:var(--red)}
+.v-card.warn{border-color:var(--clay)}
+.v-card.acc{border-color:var(--accent)}
+.v-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:700;color:var(--ink);flex-wrap:wrap}
+.v-chip{display:inline-flex;align-items:center;padding:.2rem .55rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg);font-weight:700;color:var(--ink)}
+.v-chip.g{border-color:var(--green);color:var(--green)}
+.v-chip.r{border-color:var(--red);color:var(--red)}
+.v-chip.c{border-color:var(--clay);color:var(--clay)}
+.v-chip.a{border-color:var(--accent);color:var(--accent)}
+.v-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
+.v-list li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.v-metric{font-family:var(--f-mono);font-size:1.85rem !important;font-weight:700;line-height:1.08;color:var(--green)}
+.v-metric.a{color:var(--accent)}
+.v-metric.r{color:var(--red)}
+.v-metric.c{color:var(--clay)}
+.v-bar-row{display:grid;grid-template-columns:165px minmax(0,1fr) 92px;gap:.65rem;align-items:center}
+.v-bar-bg{height:16px;background:var(--bg);border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.v-bar-fill{height:100%;border-radius:999px;transform-origin:left center}
+.v-bar-fill.g{background:var(--green)}
+.v-bar-fill.r{background:var(--red)}
+.v-bar-fill.a{background:var(--accent)}
+.v-bar-fill.c{background:var(--clay)}
+.v-ladder{display:flex;flex-direction:column;gap:.7rem}
+.v-rung{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.8rem 1rem;display:grid;grid-template-columns:145px minmax(0,1fr) auto;gap:.75rem;align-items:center}
+.v-rung.g{border-color:var(--green)}
+.v-rung.c{border-color:var(--clay)}
+.v-rung.r{border-color:var(--red)}
+.v-rung.a{border-color:var(--accent)}
+.v-mono{font-family:var(--f-mono)}
+@keyframes vPulse{0%,100%{opacity:1}50%{opacity:.78}}
+.v-anim{animation:vPulse 3.2s ease-in-out infinite}
+.diagram-card.paused .v-anim,.motion-paused .v-anim{animation:none !important}
+
+@media (prefers-reduced-motion:reduce){
+  .v-anim{animation:none !important}
+  .hero-band .caro-slide{transition:none !important}
+}
+@media (max-width:1120px){
+  .shell{grid-template-columns:var(--nav-w) minmax(0,1fr)}
+  aside.rail{grid-column:1 / -1;grid-row:3;position:static;height:auto;border-left:none;border-top:1px solid var(--line)}
+  .hero-band .slide-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v-quad{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v-tri,.s-tri{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.nav{grid-column:1;grid-row:1;position:sticky;top:0;z-index:20;height:auto;padding:.55rem .85rem;border-right:none;border-bottom:1px solid var(--line)}
+  .hero-band{grid-column:1;grid-row:2;padding:.85rem 0 1rem}
+  .hero-band-inner .hero-head,.hero-band-inner .caro-top,.hero-band-inner .caro-bar{padding-inline:.85rem}
+  .hero-band .caro-track{padding:.2rem .85rem .6rem;scroll-padding-left:.85rem}
+  .hero-band .caro-fade{width:28px}
+  main,main#main{grid-column:1;grid-row:3;padding:1.1rem .85rem 2.2rem}
+  aside.rail{grid-column:1;grid-row:4}
+  .hero-band .hero-back{display:none}
+  .hero-band .caro-slide{flex:0 0 88vw;width:88vw;min-height:520px;padding:1.05rem .95rem;gap:.7rem;justify-content:flex-start}
+  .hero-band .caro-slide h3{max-width:none}
+  .hero-band .caro-slide .s-pane{padding:.7rem .8rem;gap:.4rem}
+  .hero-band .caro-slide.s-hook .slide-vis{padding:.75rem .85rem}
+  .s-split,.s-tri,.v-split,.v-tri,.v-quad{grid-template-columns:1fr}
+  .v-bar-row{grid-template-columns:minmax(0,1fr) 92px;gap:.35rem .5rem}
+  .v-bar-bg{grid-column:1 / -1;order:3}
+  .v-rung{grid-template-columns:1fr;gap:.45rem}
+  .hero-band .slide-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.hero-band .caro-track{mask-image:none !important;-webkit-mask-image:none !important}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to workshop</a>
 <div class="shell">
+  <section class="hero-band" id="m0" aria-label="Workshop overview and hook story">
+    <div class="hero-band-inner">
+      <div class="hero-head">
+        <div class="hero-top">
+          <a class="hero-back" href="../">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            All workshops
+          </a>
+          <div class="hero-meta">
+            <span class="h-badge">8 modules + copy configs</span>
+            <span class="h-badge q">Quoted: Anthropic Aug 2026 study</span>
+            <span class="h-badge d">Derived: rule guarantees</span>
+          </div>
+        </div>
+        <h1>Rethinking Claude Code Setup: Guardrails That Beat Prompt Wording</h1>
+        <p class="lead">Claude can work on your repo for hours without babysitting. Turn Anthropic's playbook into lean rules, Auto Mode guardrails, sandboxes, and Stop hooks.</p>
+      </div>
+
+      <div class="caro" id="storyCaro" role="region" aria-roledescription="carousel" aria-label="5-slide hook story">
+        <div class="caro-top">
+          <span class="caro-hint">Swipe, drag, or press Left/Right keys</span>
+          <span class="caro-hint" id="caroCount">1 / 5</span>
+        </div>
+        <div class="caro-track" id="caroTrack" tabindex="0">
+          <article class="caro-slide s-hook active" aria-roledescription="slide" aria-label="1 of 5">
+            <div>
+              <h3>Humans caught 13.6%. Auto Mode caught 89%.</h3>
+              <p class="slide-body">Babysitting every click fails under fatigue. Repo guardrails beat prompt wording every time.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s-split">
+                <div class="s-pane miss">
+                  <div class="s-head-row"><span>Human reviewers</span><span class="s-big r">13.6%</span></div>
+                  <div class="s-bar-track"><div class="s-bar-seg miss" style="width:13.6%"></div></div>
+                  <span class="slide-note">Quoted: Anthropic Aug 2026 study (1,053 paid testers, planted dangerous command).</span>
+                </div>
+                <div class="s-pane win">
+                  <div class="s-head-row"><span>Auto Mode classifier</span><span class="s-big g">89%</span></div>
+                  <div class="s-bar-track"><div class="s-bar-seg check" style="width:89%"></div></div>
+                  <span class="slide-note">Quoted: same study. Let the classifier watch routine actions while you guard one-way doors.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="caro-slide" aria-roledescription="slide" aria-label="2 of 5">
+            <div>
+              <h3>Yelling NEVER in CLAUDE.md is 0%.</h3>
+              <p class="slide-body">Prose rules fade under compaction. Hard blocks live in settings.json, not markdown.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s-split">
+                <div class="s-pane miss">
+                  <strong>Rule in CLAUDE.md (prose only)</strong>
+                  <div class="s-row"><span>"NEVER READ .env FILES!"</span><span class="s-tag-r">0% guarantee</span></div>
+                  <div class="s-row"><span>After context compaction</span><span class="s-tag-r">Fades to hint</span></div>
+                </div>
+                <div class="s-pane win">
+                  <strong>Rule in .claude/settings.json</strong>
+                  <div class="s-row"><span>deny: Read(/.env)</span><span class="s-tag-g">Hard block</span></div>
+                  <div class="s-row"><span>Enforced before model</span><span class="s-tag-g">Never drifts</span></div>
+                </div>
+              </div>
+              <p class="slide-note" style="margin-top:.65rem">Derived: 0% hard guarantee from prose alone. Put hard limits in settings.json deny rules.</p>
+            </div>
+          </article>
+
+          <article class="caro-slide s-interrupt" aria-roledescription="slide" aria-label="3 of 5">
+            <div>
+              <h3>Block one-way doors, automate the rest.</h3>
+              <p class="slide-body">Let Auto Mode approve git-revertible edits while deny rules and sandboxes cap blast radius.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s-tri">
+                <div class="s-pane acc"><span class="s-big a">Steer</span><span>Trim stale CLAUDE.md lines with /doctor prompt-audit.</span></div>
+                <div class="s-pane win"><span class="s-big g">Approve</span><span>Auto Mode + deny rules + local /sandbox or Cloud isolation.</span></div>
+                <div class="s-pane"><span class="s-big">Check</span><span>Stop hooks + CI + fresh reviewer with a 5-nit cap.</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="caro-slide" aria-roledescription="slide" aria-label="4 of 5">
+            <div>
+              <h3>Exit code 2 makes checks self-correct.</h3>
+              <p class="slide-body">A Stop hook runs real tests and feeds failures back to Claude automatically.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s-code">
+                <span>"hooks": { "Stop": [{ "command": "npm test" }] }</span>
+                <span>exit 0  -&gt; Tests pass; Claude hands work back to you</span>
+                <span>exit 2  -&gt; Failure output loops straight back into Claude</span>
+              </div>
+              <p class="slide-note" style="margin-top:.65rem">Pair Stop hooks with CI and CODEOWNERS so bad code cannot slip into main.</p>
+            </div>
+          </article>
+
+          <article class="caro-slide s-cta" aria-roledescription="slide" aria-label="5 of 5">
+            <div>
+              <h3>Configure your repo in 15 minutes.</h3>
+              <p class="slide-body">Eight modules with copy-ready settings, hooks, and prompts straight from Anthropic's playbook.</p>
+            </div>
+            <div class="slide-vis s5-actions">
+              <a class="s5-cta" href="#m1">Start Module 1: The shift</a>
+              <div class="slide-map">
+                <a href="#m1"><span class="n">01</span>The shift</a>
+                <a href="#m2"><span class="n">02</span>CLAUDE.md</a>
+                <a href="#m3"><span class="n">03</span>Auto Mode</a>
+                <a href="#m4"><span class="n">04</span>Deny rules</a>
+                <a href="#m5"><span class="n">05</span>Sandboxes</a>
+                <a href="#m6"><span class="n">06</span>Done checks</a>
+                <a href="#m7"><span class="n">07</span>Stop hooks</a>
+                <a href="#m8"><span class="n">08</span>Reviewers</a>
+              </div>
+              <p class="slide-note">Sources on slides: Anthropic Claude Code documentation &amp; Aug 2026 Auto Mode study (1,053 testers).</p>
+            </div>
+          </article>
+        </div>
+        <div class="caro-fade" aria-hidden="true"></div>
+        <div class="caro-bar">
+          <div class="caro-pills" role="tablist" aria-label="Story slides">
+            <button class="caro-pill" type="button" role="tab" aria-label="Slide 1" aria-selected="true"></button>
+            <button class="caro-pill" type="button" role="tab" aria-label="Slide 2" aria-selected="false"></button>
+            <button class="caro-pill" type="button" role="tab" aria-label="Slide 3" aria-selected="false"></button>
+            <button class="caro-pill" type="button" role="tab" aria-label="Slide 4" aria-selected="false"></button>
+            <button class="caro-pill" type="button" role="tab" aria-label="Slide 5" aria-selected="false"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <nav class="nav" aria-label="Workshop sections">
     <div class="nav-top-row">
       <a class="back" href="../">
@@ -365,192 +654,7 @@ footer p{margin:0 0 .65rem}
     <div class="content">
 
       <!-- ==================== MODULE 0: OPENING VISUAL STORY CAROUSEL ==================== -->
-      <section class="mod vis" id="m0" aria-label="Overview story">
-        <div class="tick" aria-hidden="true"></div>
-        <h1>Rethinking Claude Code setup</h1>
-        <p class="lead">Claude can now work on your codebase for hours without you babysitting every click. This guide turns Anthropic's December 2026 playbook into plain-English visuals, scannable decision tables, and real prompts you can paste straight into your own repo.</p>
-
-        <div class="caro" id="storyCaro" role="region" aria-roledescription="carousel" aria-label="Why setup beats prompting">
-          <div class="caro-track" id="caroTrack" tabindex="0" aria-label="Story cards. Scroll sideways, swipe, drag, or use the Left and Right arrow keys.">
-
-            <!-- Slide 1: The Shift -->
-            <div class="caro-slide active" aria-roledescription="slide" aria-label="1 of 5">
-              <div class="caro-visual">
-                <svg viewBox="0 0 740 250" role="img" aria-label="Comparison of a prompt-only run hitting a wall versus a configured repo gliding through Read, Edit, and Test to a green check">
-                  <!-- Top track: Prompt-only -->
-                  <text x="24" y="34" fill="var(--ink-soft)" font-size="12" font-weight="600">Prompt-only setup (old habit)</text>
-                  <line x1="60" y1="74" x2="430" y2="74" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="5 5"/>
-                  <rect x="38" y="64" width="20" height="20" rx="5" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.8"/>
-                  <rect x="130" y="56" width="96" height="32" rx="16" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
-                  <text x="178" y="76" text-anchor="middle" fill="var(--ink-soft)" font-size="11.5" font-family="var(--f-mono)">Long prompt</text>
-                  <rect x="275" y="56" width="110" height="32" rx="16" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.5"/>
-                  <text x="330" y="76" text-anchor="middle" fill="var(--clay)" font-size="11.5" font-family="var(--f-mono)">Manual clicks</text>
-                  <line x1="436" y1="46" x2="436" y2="102" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
-                  <rect x="454" y="56" width="176" height="34" rx="8" fill="var(--surface)" stroke="var(--red)" stroke-width="1.5"/>
-                  <text x="542" y="77" text-anchor="middle" fill="var(--red)" font-size="11.5" font-weight="600">Stalls or breaks silently</text>
-                  <circle class="m-short svg-anim" cx="68" cy="74" r="6" fill="var(--red)"/>
-
-                  <!-- Divider -->
-                  <line x1="24" y1="126" x2="716" y2="126" stroke="var(--line)" stroke-width="1"/>
-
-                  <!-- Bottom track: Repo configured -->
-                  <text x="24" y="156" fill="var(--accent)" font-size="12" font-weight="600">Repo setup with guardrails (2026 playbook)</text>
-                  <path d="M58 198 C160 172, 260 224, 380 198 C490 174, 570 198, 650 198" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
-                  <rect x="38" y="188" width="20" height="20" rx="5" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
-                  <rect x="138" y="176" width="76" height="30" rx="15" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
-                  <text x="176" y="195" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-family="var(--f-mono)">Read</text>
-                  <rect x="280" y="190" width="84" height="30" rx="15" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-                  <text x="322" y="209" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-family="var(--f-mono)">Edit</text>
-                  <rect x="434" y="176" width="128" height="30" rx="15" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
-                  <text x="498" y="195" text-anchor="middle" fill="var(--green)" font-size="11.5" font-family="var(--f-mono)">check.sh pass</text>
-                  <rect x="650" y="180" width="36" height="36" rx="9" fill="var(--green)"/>
-                  <path d="M660 198l6 6 12-13" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle class="m-run svg-anim" cx="68" cy="198" r="6.5" fill="var(--accent)"/>
-                </svg>
-              </div>
-              <div class="caro-copy">
-                <h2>The shift: setup now matters more than prompt wording</h2>
-                <p>Best practices moved from how you word the prompt to how your repo is set up. Once models can run for hours, your guardrails and checks have to live in the repo, not only in chat.</p>
-              </div>
-            </div>
-
-            <!-- Slide 2: Why Old Habits Backfire -->
-            <div class="caro-slide" aria-roledescription="slide" aria-label="2 of 5">
-              <div class="caro-visual">
-                <svg viewBox="0 0 740 250" role="img" aria-label="All-caps prose rule fading after context compaction versus a deterministic deny rule blocking .env reads in red">
-                  <!-- Top: Prose rule fades -->
-                  <text x="24" y="34" fill="var(--clay)" font-size="12" font-weight="600">Rule written only in prose (CLAUDE.md or chat)</text>
-                  <rect x="38" y="50" width="290" height="44" rx="8" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.5" class="m-compact svg-anim"/>
-                  <text x="54" y="76" fill="var(--clay)" font-size="12" font-family="var(--f-mono)" class="m-compact svg-anim">NEVER READ .env FILES!</text>
-                  <line x1="336" y1="72" x2="466" y2="72" stroke="var(--line-strong)" stroke-width="2" class="m-dash svg-anim"/>
-                  <rect x="472" y="52" width="230" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4"/>
-                  <text x="587" y="76" text-anchor="middle" fill="var(--ink-soft)" font-size="11.5">Compaction fades it to a suggestion</text>
-
-                  <line x1="24" y1="124" x2="716" y2="124" stroke="var(--line)" stroke-width="1"/>
-
-                  <!-- Bottom: Deny rule blocks -->
-                  <text x="24" y="156" fill="var(--green)" font-size="12" font-weight="600">Rule enforced in .claude/settings.json</text>
-                  <line x1="58" y1="196" x2="650" y2="196" stroke="var(--line-strong)" stroke-width="2"/>
-                  <rect x="38" y="186" width="20" height="20" rx="5" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
-                  <rect x="130" y="176" width="136" height="36" rx="18" fill="var(--surface)" stroke="var(--red)" stroke-width="1.8"/>
-                  <text x="198" y="198" text-anchor="middle" fill="var(--red)" font-size="11.5" font-family="var(--f-mono)">Read(.env) X</text>
-                  <rect x="312" y="172" width="176" height="44" rx="8" fill="var(--surface)" stroke="var(--red)" stroke-width="1.8" class="m-shield svg-anim"/>
-                  <text x="400" y="192" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="600">Blocked before model</text>
-                  <text x="400" y="207" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--f-mono)">deny: Read(/.env)</text>
-                  <rect x="536" y="178" width="152" height="34" rx="17" fill="var(--surface)" stroke="var(--green)" stroke-width="1.6"/>
-                  <text x="612" y="199" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="600">Run continues safely</text>
-                </svg>
-              </div>
-              <div class="caro-copy">
-                <h2>Why yelling in ALL CAPS stops working</h2>
-                <p>Once a session runs long enough to compact its history, instructions in prose become suggestions. Real boundaries belong in deny rules, hooks, and CI.</p>
-              </div>
-            </div>
-
-            <!-- Slide 3: Three Numbers Worth Knowing -->
-            <div class="caro-slide" aria-roledescription="slide" aria-label="3 of 5">
-              <div class="caro-visual">
-                <div class="stat-cards">
-                  <div class="stat-card">
-                    <div class="stat-big">89% <span class="ev q">Quoted</span></div>
-                    <div class="stat-bar-track"><div class="stat-bar-fill g" style="--pct:.89"></div></div>
-                    <div class="stat-bar-track"><div class="stat-bar-fill r" style="--pct:.136"></div></div>
-                    <p><strong>vs. 13.6% caught by humans</strong> in Anthropic's Aug 2026 study of 1,053 paid testers when a dangerous command was planted mid-session.</p>
-                  </div>
-                  <div class="stat-card">
-                    <div class="stat-big clay">0% <span class="ev d">Derived</span></div>
-                    <p><strong>Hard guarantee from CLAUDE.md alone.</strong> Prose rules like NEVER or ALWAYS are still judged by the model and can fade after compaction.</p>
-                  </div>
-                  <div class="stat-card">
-                    <div class="stat-big accent">Local <span class="ev q">Quoted</span></div>
-                    <p><strong>"/sandbox isn't a security boundary."</strong> Official docs recommend it for catching accidents locally, and cloud sessions for long unattended runs.</p>
-                  </div>
-                </div>
-              </div>
-              <div class="caro-copy">
-                <h2>Three facts that explain the whole playbook</h2>
-                <p>Humans miss dangerous clicks when tired, prose rules are optional, and a laptop sandbox is a seatbelt rather than a vault.</p>
-              </div>
-            </div>
-
-            <!-- Slide 4: What You'll Walk Away With -->
-            <div class="caro-slide" aria-roledescription="slide" aria-label="4 of 5">
-              <div class="caro-visual">
-                <div class="outcome-grid">
-                  <div class="outcome-tile">
-                    <div class="outcome-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
-                    <div><strong>A lean CLAUDE.md</strong><span>Cut stale advice and folder tours with <code>/doctor prompt-audit</code> so Claude stays focused.</span></div>
-                  </div>
-                  <div class="outcome-tile">
-                    <div class="outcome-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5L4 5v5c0 3.8 2.6 6.7 6 7.8 3.4-1.1 6-4 6-7.8V5l-6-2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
-                    <div><strong>Auto mode + undo-proof deny rules</strong><span>Let Claude move fast on git-revertible edits while blocking secrets and destructive commands.</span></div>
-                  </div>
-                  <div class="outcome-tile">
-                    <div class="outcome-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                    <div><strong>Automatic Stop-hook &amp; CI checks</strong><span>Define done before coding, loop failing checks back to Claude, and lock merges with CI.</span></div>
-                  </div>
-                  <div class="outcome-tile">
-                    <div class="outcome-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="5" width="9" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3h7a2 2 0 012 2v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-                    <div><strong>One setup prompt for your repo</strong><span>Copy a single guided prompt at the end to inspect and harden your own project today.</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="caro-copy">
-                <h2>What you will be able to do in 15 minutes</h2>
-                <p>No fake toys and no made-up company. Every module ends with a real command or prompt you can run on your own project right away.</p>
-              </div>
-            </div>
-
-            <!-- Slide 5: The 4-Part Map -->
-            <div class="caro-slide" aria-roledescription="slide" aria-label="5 of 5">
-              <div class="caro-visual">
-                <div class="pillar-grid">
-                  <button class="pillar-btn" type="button" data-jump="#m1">
-                    <span class="pillar-num">01 / Modules 1–2</span>
-                    <strong>Steer</strong>
-                    <span>Hand off the loop and trim CLAUDE.md so Claude stays on task.</span>
-                  </button>
-                  <button class="pillar-btn" type="button" data-jump="#m3">
-                    <span class="pillar-num">02 / Modules 3–5</span>
-                    <strong>Approve</strong>
-                    <span>Auto mode, deny rules for irreversible actions, and sandboxes.</span>
-                  </button>
-                  <button class="pillar-btn" type="button" data-jump="#m6">
-                    <span class="pillar-num">03 / Modules 6–7</span>
-                    <strong>Check</strong>
-                    <span>Write acceptance checks first, then enforce them with hooks and CI.</span>
-                  </button>
-                  <button class="pillar-btn" type="button" data-jump="#m8">
-                    <span class="pillar-num">04 / Module 8</span>
-                    <strong>Orchestrate</strong>
-                    <span>Fresh PR reviewers, Project threads, and the all-in-one setup prompt.</span>
-                  </button>
-                </div>
-              </div>
-              <div class="caro-copy">
-                <h2>The four-part map: jump anywhere</h2>
-                <p>Tap any pillar above to jump straight to that section, or scroll down to walk through all eight steps in order.</p>
-              </div>
-            </div>
-
-          </div>
-          <div class="caro-foot">
-            <div class="caro-pills" role="tablist" aria-label="Story cards">
-              <button class="caro-pill" type="button" role="tab" aria-selected="true" aria-label="Slide 1: The shift" data-s="0"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Why old habits backfire" data-s="1"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 3: Three numbers worth knowing" data-s="2"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 4: What you walk away with" data-s="3"></button>
-              <button class="caro-pill" type="button" role="tab" aria-selected="false" aria-label="Slide 5: The four-part map" data-s="4"></button>
-            </div>
-            <div class="caro-meta">
-              <span class="caro-hint">Scroll sideways or drag to explore</span>
-              <span class="caro-count num" id="caroCount" aria-live="polite">1 / 5</span>
-              <button class="btn sm" type="button" data-motion-toggle="#storyCaro" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
-            </div>
-          </div>
-        </div>
-
-      </section>
+      
 
       <!-- ==================== MODULE 1: THE SHIFT ==================== -->
       <section class="mod" id="m1">
@@ -558,41 +662,19 @@ footer p{margin:0 0 .65rem}
         <h2>1. The shift: who takes over when you step away</h2>
         <p class="why">Earlier AI coding sessions worked in short bursts: you gave a small instruction, watched every file edit, and clicked Approve on every command. Modern models can work for hours on a real feature, which means you cannot sit there clicking Yes all afternoon. Stepping out of the loop does not remove steering, approving, or checking; it moves each job to one of three layers: <strong>the model</strong>, <strong>Claude Code (the harness)</strong>, or <strong>the environment</strong> (your sandbox, cloud VM, and GitHub).</p>
 
-        <div class="diagram-card" id="diag1">
+        <div class="diagram-card wide" id="diag1">
           <div class="diagram-bar">
-            <span class="diagram-cap">Visual: How your manual loop splits into three layers</span>
+            <span class="diagram-cap">Three-layer setup that replaces manual click-by-click babysitting</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag1" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 220" role="img" aria-label="One person clicking every step splits into three parallel lanes: Model steers, Harness approves and blocks, Environment isolates and verifies">
-              <!-- Left source -->
-              <rect x="24" y="72" width="144" height="76" rx="10" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.6"/>
-              <text x="96" y="102" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">You (start &amp; merge)</text>
-              <text x="96" y="122" text-anchor="middle" fill="var(--ink-soft)" font-size="11">Set goal, review PR</text>
-
-              <!-- Fan lines -->
-              <path d="M168 110 C215 110, 215 44, 268 44" fill="none" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
-              <path d="M168 110 L268 110" fill="none" stroke="var(--clay)" stroke-width="2" class="m-dash svg-anim"/>
-              <path d="M168 110 C215 110, 215 176, 268 176" fill="none" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-
-              <!-- Lane 1: Model -->
-              <rect x="268" y="20" width="444" height="48" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-              <text x="286" y="49" fill="var(--accent)" font-size="12.5" font-weight="700">Model</text>
-              <text x="360" y="49" fill="var(--ink-soft)" font-size="12">Plans steps, edits files, reads short CLAUDE.md</text>
-              <circle class="m-pulse svg-anim" cx="690" cy="44" r="6" fill="var(--accent)"/>
-
-              <!-- Lane 2: Harness -->
-              <rect x="268" y="86" width="444" height="48" rx="8" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.5"/>
-              <text x="286" y="115" fill="var(--clay)" font-size="12.5" font-weight="700">Harness</text>
-              <text x="360" y="115" fill="var(--ink-soft)" font-size="12">Auto mode approves, deny rules block, Stop hooks re-run</text>
-              <circle class="m-pulse svg-anim" cx="690" cy="110" r="6" fill="var(--clay)"/>
-
-              <!-- Lane 3: Environment -->
-              <rect x="268" y="152" width="444" height="48" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
-              <text x="286" y="181" fill="var(--green)" font-size="12.5" font-weight="700">Environment</text>
-              <text x="380" y="181" fill="var(--ink-soft)" font-size="12">Sandbox, cloud VM, CI checks, branch protection</text>
-              <circle class="m-pulse svg-anim" cx="690" cy="176" r="6" fill="var(--green)"/>
-            </svg>
+            
+    <div class="v-tri">
+      <div class="v-card acc"><div class="v-head"><span>1. Steer</span><span class="v-chip a">CLAUDE.md</span></div><span>Keep instructions short and current so Claude knows how your repo works without clutter.</span></div>
+      <div class="v-card good"><div class="v-head"><span>2. Approve</span><span class="v-chip g">Guardrails</span></div><span>Auto Mode for routine edits, settings.json deny rules for irreversible actions, sandboxes for isolation.</span></div>
+      <div class="v-card warn"><div class="v-head"><span>3. Check</span><span class="v-chip c">Verify</span></div><span>Acceptance checks, Stop hooks returning exit 2, CI gates, and a fresh reviewer pass.</span></div>
+    </div>
+  
           </div>
         </div>
 
@@ -638,36 +720,32 @@ footer p{margin:0 0 .65rem}
         <h2>2. Trim your CLAUDE.md before old rules backfire</h2>
         <p class="why"><code>CLAUDE.md</code> is the plain Markdown note at the top of your project that Claude reads at the start of every session. Many teams piled ALL-CAPS warnings and folder maps into it for older models. Newer models follow those instructions so literally that an over-broad rule like <code>IMPORTANT: always use the auth helper</code> can send Claude editing unrelated files. Keep only what Claude cannot discover by reading your code, and explain <strong>why</strong> each rule exists.</p>
 
-        <div class="diagram-card" id="diag2">
+        <div class="diagram-card wide" id="diag2">
           <div class="diagram-bar">
-            <span class="diagram-cap">Visual: An all-caps rule causes a detour; /doctor prompt-audit clears the track</span>
+            <span class="diagram-cap">Before vs. after /doctor prompt-audit on a bloated CLAUDE.md</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag2" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 230" role="img" aria-label="Before audit: ALL-CAPS rule sends Claude detouring through billing.ts and search.ts. After /doctor prompt-audit: three plain lines keep the run straight to green">
-              <!-- Top: Detour -->
-              <text x="24" y="28" fill="var(--clay)" font-size="12" font-weight="600">Before: bloated CLAUDE.md with ALL-CAPS rule</text>
-              <path d="M58 96 L180 96 C230 96, 240 44, 300 44 L450 44 C510 44, 520 96, 580 96 L650 96" fill="none" stroke="var(--clay)" stroke-width="2.2"/>
-              <line x1="58" y1="96" x2="650" y2="96" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <rect x="38" y="86" width="20" height="20" rx="5" fill="var(--surface-2)" stroke="var(--clay)" stroke-width="1.6"/>
-              <rect x="246" y="30" width="94" height="28" rx="14" fill="var(--surface)" stroke="var(--red)" stroke-width="1.4"/>
-              <text x="293" y="48" text-anchor="middle" fill="var(--red)" font-size="11" font-family="var(--f-mono)">billing.ts</text>
-              <rect x="386" y="30" width="94" height="28" rx="14" fill="var(--surface)" stroke="var(--red)" stroke-width="1.4"/>
-              <text x="433" y="48" text-anchor="middle" fill="var(--red)" font-size="11" font-family="var(--f-mono)">search.ts</text>
-              <circle class="m-detour svg-anim" cx="68" cy="96" r="6" fill="var(--clay)"/>
-
-              <line x1="24" y1="126" x2="716" y2="126" stroke="var(--line)" stroke-width="1"/>
-
-              <!-- Bottom: Clean -->
-              <text x="24" y="152" fill="var(--green)" font-size="12" font-weight="600">After /doctor prompt-audit: concise rules with a reason</text>
-              <line x1="58" y1="188" x2="650" y2="188" stroke="var(--green)" stroke-width="2.6"/>
-              <rect x="38" y="178" width="20" height="20" rx="5" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.6"/>
-              <rect x="190" y="169" width="290" height="36" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
-              <text x="335" y="191" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-family="var(--f-mono)">Use auth helper in api/ (refreshes tokens)</text>
-              <rect x="650" y="172" width="32" height="32" rx="8" fill="var(--green)"/>
-              <path d="M659 188l5 5 10-11" fill="none" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle class="m-run svg-anim" cx="68" cy="188" r="6" fill="var(--green)"/>
-            </svg>
+            
+    <div class="v-split">
+      <div class="v-card bad">
+        <div class="v-head"><span>Bloated CLAUDE.md</span><span class="v-chip r">Causes detours</span></div>
+        <ul class="v-list">
+          <li><span>ALL-CAPS legacy rules</span><span class="v-chip r">Distracts</span></li>
+          <li><span>Long folder tours</span><span class="v-chip r">Burns context</span></li>
+          <li><span>Security wishes in prose</span><span class="v-chip r">0% guarantee</span></li>
+        </ul>
+      </div>
+      <div class="v-card good">
+        <div class="v-head"><span>Audited CLAUDE.md</span><span class="v-chip g">High signal</span></div>
+        <ul class="v-list">
+          <li><span>Run /doctor prompt-audit</span><span class="v-chip g">Prunes bloat</span></li>
+          <li><span>Exact build &amp; test commands</span><span class="v-chip g">Actionable</span></li>
+          <li><span>Hard limits moved to settings.json</span><span class="v-chip g">Enforced</span></li>
+        </ul>
+      </div>
+    </div>
+  
           </div>
         </div>
 
@@ -716,42 +794,19 @@ For each one, tell me if it should become a deny rule, a hook, or a CI check, or
         <h2>3. Let Auto Mode handle routine approvals</h2>
         <p class="why">Since August 2026, <strong>Auto mode</strong> is the default permission mode on Pro, Max, and Team plans. Instead of interrupting you for every command, a second model (called a <strong>classifier</strong>) inspects terminal commands and allows safe ones like running tests while blocking dangerous ones like <code>git reset --hard</code>. There is one catch: old "Yes, do not ask again" shortcuts saved in your settings can bypass the classifier completely.</p>
 
-        <div class="diagram-card" id="diag3">
+        <div class="diagram-card wide" id="diag3">
           <div class="diagram-bar">
-            <span class="diagram-cap">Visual: Auto Mode classifier catches risky commands, unless a stale allow rule bypasses it</span>
+            <span class="diagram-cap">Auto Mode classifier vs. human fatigue (and the stale allow-rule trap)</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag3" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 245" role="img" aria-label="Commands flow into the Auto Mode classifier shield: npm test passes green, git reset --hard is blocked red, while a stale allow rule Bash(git push *) curves around the shield">
-              <!-- Main flow -->
-              <line x1="58" y1="98" x2="640" y2="98" stroke="var(--line-strong)" stroke-width="2"/>
-              <rect x="38" y="88" width="20" height="20" rx="5" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
-              <rect x="96" y="80" width="110" height="34" rx="17" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
-              <text x="151" y="101" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-family="var(--f-mono)">npm test</text>
-
-              <!-- Classifier shield -->
-              <rect x="268" y="64" width="166" height="68" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8" class="m-shield svg-anim"/>
-              <text x="351" y="92" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="700">Auto Mode</text>
-              <text x="351" y="112" text-anchor="middle" fill="var(--ink-soft)" font-size="11">Classifier (2nd model)</text>
-
-              <!-- Outcomes -->
-              <rect x="494" y="50" width="204" height="32" rx="16" fill="var(--surface)" stroke="var(--green)" stroke-width="1.6"/>
-              <text x="596" y="70" text-anchor="middle" fill="var(--green)" font-size="11.5" font-family="var(--f-mono)">Safe: runs automatically</text>
-              <rect x="494" y="106" width="204" height="32" rx="16" fill="var(--surface)" stroke="var(--red)" stroke-width="1.6"/>
-              <text x="596" y="126" text-anchor="middle" fill="var(--red)" font-size="11.5" font-family="var(--f-mono)">git reset --hard blocked</text>
-
-              <!-- Bypass path -->
-              <path d="M180 116 C220 185, 450 185, 510 158" fill="none" stroke="var(--clay)" stroke-width="2" class="m-dash svg-anim"/>
-              <rect x="200" y="160" width="308" height="32" rx="8" fill="var(--surface-2)" stroke="var(--clay)" stroke-width="1.5"/>
-              <text x="354" y="180" text-anchor="middle" fill="var(--clay)" font-size="11" font-family="var(--f-mono)">Stale allow: Bash(git push *) skips shield</text>
-
-              <!-- Quoted bar -->
-              <text x="24" y="224" fill="var(--ink-soft)" font-size="11.5">Aug 2026 study (1,053 testers): Auto mode blocked</text>
-              <text x="328" y="224" fill="var(--green)" font-size="12" font-weight="700" font-family="var(--f-mono)">89%</text>
-              <text x="366" y="224" fill="var(--ink-soft)" font-size="11.5">vs. humans</text>
-              <text x="442" y="224" fill="var(--red)" font-size="12" font-weight="700" font-family="var(--f-mono)">13.6%</text>
-              <text x="496" y="224" fill="var(--green)" font-size="10.5" font-weight="600">(Quoted)</text>
-            </svg>
+            
+    <div class="v-card">
+      <div class="v-bar-row"><span>Humans (1,053 testers)</span><div class="v-bar-bg"><div class="v-bar-fill r" style="width:13.6%"></div></div><span class="v-mono">13.6%</span></div>
+      <div class="v-bar-row"><span>Auto Mode classifier</span><div class="v-bar-bg"><div class="v-bar-fill g v-anim" style="width:89%"></div></div><span class="v-mono">89.0%</span></div>
+    </div>
+    <p class="v-foot">Quoted: Anthropic Aug 2026 study. Caution: an overly broad stale allow rule in settings.json can bypass the classifier entirely.</p>
+  
           </div>
         </div>
 
@@ -801,38 +856,18 @@ claude auto-mode critique</code></pre>
         <h2>4. Block what you cannot undo with deny rules</h2>
         <p class="why">Here is the clearest developer habit you can borrow: before writing a rule, ask <strong>"If Claude gets this wrong once, can I undo it with git?"</strong> Bad code can be reverted in two seconds, so let the model move fast there. Reading a secret <code>.env</code> file, force-pushing, or deleting uncommitted work cannot be undone. Put those in <code>.claude/settings.json</code> as <strong>deny rules</strong>, which Claude Code checks before Auto mode ever runs.</p>
 
-        <div class="diagram-card" id="diag4">
+        <div class="diagram-card wide" id="diag4">
           <div class="diagram-bar">
-            <span class="diagram-cap">Visual: Reversible edits flow; irreversible actions stop at deny rules (watch Bash text-match gaps)</span>
+            <span class="diagram-cap">Permission boundary: reversible edits flow, irreversible actions stop at deny rules</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag4" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 230" role="img" aria-label="Reversible code edits pass cleanly, irreversible .env reads and force pushes stop at deny rules, and a caution shows git checkout dot bypassing a narrow Bash text pattern">
-              <!-- Top: Reversible -->
-              <text x="24" y="28" fill="var(--green)" font-size="12" font-weight="600">Reversible with git: let Claude move fast</text>
-              <line x1="58" y1="58" x2="650" y2="58" stroke="var(--green)" stroke-width="2.2"/>
-              <rect x="130" y="42" width="150" height="30" rx="15" fill="var(--surface)" stroke="var(--green)" stroke-width="1.4"/>
-              <text x="205" y="61" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-family="var(--f-mono)">Edit(src/app.ts)</text>
-              <rect x="440" y="42" width="180" height="30" rx="15" fill="var(--surface)" stroke="var(--green)" stroke-width="1.4"/>
-              <text x="530" y="61" text-anchor="middle" fill="var(--green)" font-size="11.5">Undoable via git revert</text>
-              <circle class="m-run svg-anim" cx="68" cy="58" r="5.5" fill="var(--green)"/>
-
-              <line x1="24" y1="92" x2="716" y2="92" stroke="var(--line)" stroke-width="1"/>
-
-              <!-- Middle: Irreversible blocked -->
-              <text x="24" y="118" fill="var(--red)" font-size="12" font-weight="600">Cannot undo: blocked by .claude/settings.json deny rules</text>
-              <rect x="38" y="132" width="156" height="32" rx="16" fill="var(--surface)" stroke="var(--red)" stroke-width="1.6"/>
-              <text x="116" y="152" text-anchor="middle" fill="var(--red)" font-size="11.5" font-family="var(--f-mono)">Read(.env)</text>
-              <rect x="218" y="132" width="180" height="32" rx="16" fill="var(--surface)" stroke="var(--red)" stroke-width="1.6"/>
-              <text x="308" y="152" text-anchor="middle" fill="var(--red)" font-size="11.5" font-family="var(--f-mono)">git push --force</text>
-              <rect x="422" y="132" width="276" height="32" rx="8" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.6" class="m-shield svg-anim"/>
-              <text x="560" y="152" text-anchor="middle" fill="var(--red)" font-size="11.5" font-weight="600">Stopped before Auto Mode runs</text>
-
-              <!-- Bottom: Text-match gap warning -->
-              <rect x="38" y="182" width="660" height="34" rx="8" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.4"/>
-              <text x="54" y="203" fill="var(--clay)" font-size="11.5" font-weight="600">Text-match caveat:</text>
-              <text x="180" y="203" fill="var(--ink-soft)" font-size="11.5" font-family="var(--f-mono)">Bash(git checkout -- *) blocks "git checkout -- ." but NOT "git checkout ."</text>
-            </svg>
+            
+    <div class="v-split">
+      <div class="v-card good"><div class="v-head"><span>Reversible (allow / Auto Mode)</span><span class="v-chip g">Git-undoable</span></div><span>Editing source files, running local tests, formatting code on a feature branch.</span></div>
+      <div class="v-card bad"><div class="v-head"><span>Irreversible (settings.json deny)</span><span class="v-chip r">Blocked</span></div><span>Reading .env secrets, force-pushing main, dropping tables, or sending external requests. Watch Bash text-match gaps.</span></div>
+    </div>
+  
           </div>
         </div>
 
@@ -887,36 +922,19 @@ claude auto-mode critique</code></pre>
         <h2>5. Sandbox local runs, isolate long runs in the cloud</h2>
         <p class="why">Even if you trust Claude, commands like <code>npm test</code> execute code you did not write, such as third-party packages inside <code>node_modules</code>. On an unsandboxed laptop, a compromised dependency can read your SSH keys or send files to an outside server. A local <strong>sandbox</strong> wraps Bash commands so they stay inside your project folder and approved hosts; a <strong>cloud session</strong> goes further by running on a fresh Ubuntu machine where your laptop secrets never exist.</p>
 
-        <div class="diagram-card" id="diag5">
+        <div class="diagram-card wide" id="diag5">
           <div class="diagram-bar">
-            <span class="diagram-cap">Visual: Blast radius across No sandbox, Local /sandbox, and Cloud session</span>
+            <span class="diagram-cap">Blast-radius ladder: No sandbox vs. Local /sandbox vs. Cloud session</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag5" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 245" role="img" aria-label="Three lanes comparing blast radius: No sandbox lets a test package reach .env and SSH keys; Local sandbox blocks outside files and hosts; Cloud session runs on an isolated VM with no laptop secrets">
-              <!-- Lane 1 -->
-              <rect x="24" y="18" width="692" height="60" rx="8" fill="var(--surface)" stroke="var(--red)" stroke-width="1.4"/>
-              <text x="42" y="42" fill="var(--red)" font-size="12" font-weight="700">Laptop (no sandbox)</text>
-              <text x="42" y="61" fill="var(--ink-soft)" font-size="11">Test runner can touch ~/.ssh, .env, &amp; any host</text>
-              <line x1="360" y1="48" x2="660" y2="48" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
-              <rect x="520" y="32" width="176" height="30" rx="15" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.4"/>
-              <text x="608" y="51" text-anchor="middle" fill="var(--red)" font-size="11" font-family="var(--f-mono)">Exfiltrates secrets</text>
-
-              <!-- Lane 2 -->
-              <rect x="24" y="92" width="692" height="60" rx="8" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.5"/>
-              <text x="42" y="116" fill="var(--clay)" font-size="12" font-weight="700">Local /sandbox</text>
-              <text x="42" y="135" fill="var(--ink-soft)" font-size="11">Wraps Bash &amp; child processes; blocks stray writes</text>
-              <rect x="380" y="106" width="144" height="30" rx="15" fill="var(--surface-2)" stroke="var(--clay)" stroke-width="1.5" class="m-shield svg-anim"/>
-              <text x="452" y="125" text-anchor="middle" fill="var(--clay)" font-size="11" font-family="var(--f-mono)">Blocks ../ &amp; hosts</text>
-              <text x="540" y="125" fill="var(--ink-soft)" font-size="11">Still on your laptop</text>
-
-              <!-- Lane 3 -->
-              <rect x="24" y="166" width="692" height="62" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.6"/>
-              <text x="42" y="191" fill="var(--green)" font-size="12" font-weight="700">Cloud session (fresh VM)</text>
-              <text x="42" y="210" fill="var(--ink-soft)" font-size="11">Fresh git clone; no laptop .env, no SSH keys</text>
-              <rect x="380" y="180" width="316" height="32" rx="16" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.5"/>
-              <text x="538" y="200" text-anchor="middle" fill="var(--green)" font-size="11" font-family="var(--f-mono)">Network secrets injected outside VM</text>
-            </svg>
+            
+    <div class="v-ladder">
+      <div class="v-rung r"><span class="v-chip r">No sandbox</span><span><strong>Full host access.</strong> Any allowed shell command sees your home directory, credentials, and network.</span><span class="v-chip r">High risk</span></div>
+      <div class="v-rung c"><span class="v-chip c">Local /sandbox</span><span><strong>OS-level filesystem and network boundaries</strong> around local repo work; fast feedback, lower blast radius.</span><span class="v-chip c">Daily local</span></div>
+      <div class="v-rung g"><span class="v-chip g">Cloud session</span><span><strong>Ephemeral isolated container</strong> with scoped repo token; ideal for long autonomous runs.</span><span class="v-chip g">Long runs</span></div>
+    </div>
+  
           </div>
         </div>
 
@@ -963,39 +981,18 @@ Run: touch ../hello.txt</code></pre>
         <h2>6. Define "done" with checks before writing code</h2>
         <p class="why">When you hand Claude a big task like "move auth over to the new API," it can finish with every unit test green while still breaking real users (for instance, logging everyone out or leaving the old endpoint behind). Reviewing a handful of <strong>acceptance tests</strong> before any application code changes is far faster than auditing a giant diff afterward. Lock those tests with an <code>Edit</code> deny rule so Claude must solve the real problem instead of weakening the test.</p>
 
-        <div class="diagram-card" id="diag6">
+        <div class="diagram-card wide" id="diag6">
           <div class="diagram-bar">
-            <span class="diagram-cap">Visual: Mocked unit tests miss real regressions; acceptance checks catch them before merge</span>
+            <span class="diagram-cap">Mocked unit tests vs. real acceptance checks before merge</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag6" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 230" role="img" aria-label="Three possible branches from one prompt: mocked unit tests pass on a broken build, while acceptance, differential, and property checks catch bugs before merge">
-              <rect x="24" y="88" width="136" height="52" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
-              <text x="92" y="111" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="700">Big feature</text>
-              <text x="92" y="128" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--f-mono)">Move auth API</text>
-
-              <path d="M160 114 C210 114, 210 44, 260 44" fill="none" stroke="var(--clay)" stroke-width="2"/>
-              <path d="M160 114 L260 114" fill="none" stroke="var(--accent)" stroke-width="2"/>
-              <path d="M160 114 C210 114, 210 184, 260 184" fill="none" stroke="var(--green)" stroke-width="2"/>
-
-              <!-- Branch 1 -->
-              <rect x="260" y="24" width="210" height="40" rx="8" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.4"/>
-              <text x="365" y="48" text-anchor="middle" fill="var(--clay)" font-size="11.5" font-family="var(--f-mono)">Mocked unit tests: PASS</text>
-              <rect x="498" y="24" width="216" height="40" rx="8" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.5"/>
-              <text x="606" y="48" text-anchor="middle" fill="var(--red)" font-size="11.5" font-weight="600">Real users logged out!</text>
-
-              <!-- Branch 2 -->
-              <rect x="260" y="94" width="210" height="40" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-              <text x="365" y="118" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-family="var(--f-mono)">Acceptance + diff checks</text>
-              <rect x="498" y="94" width="216" height="40" rx="8" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.5" class="m-pulse svg-anim"/>
-              <text x="606" y="118" text-anchor="middle" fill="var(--clay)" font-size="11.5" font-weight="600">Fails early -> Claude fixes</text>
-
-              <!-- Branch 3 -->
-              <rect x="260" y="164" width="210" height="40" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.5"/>
-              <text x="365" y="188" text-anchor="middle" fill="var(--green)" font-size="11.5" font-family="var(--f-mono)">Locked tests + /verify</text>
-              <rect x="498" y="164" width="216" height="40" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.6"/>
-              <text x="606" y="188" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">Passes real user flow</text>
-            </svg>
+            
+    <div class="v-split">
+      <div class="v-card bad"><div class="v-head"><span>Mocked unit tests alone</span><span class="v-chip r">False green</span></div><span>Tests pass against stubbed responses while real integration, schema, or UI bugs slip through.</span></div>
+      <div class="v-card good"><div class="v-head"><span>Real acceptance checks</span><span class="v-chip g">Catches bugs</span></div><span>Write concrete end-to-end assertions first so Claude verifies real behavior before finishing.</span></div>
+    </div>
+  
           </div>
         </div>
 
@@ -1043,36 +1040,20 @@ Run: touch ../hello.txt</code></pre>
         <h2>7. Make checks run automatically: Stop hooks &amp; CI</h2>
         <p class="why">Asking Claude in your prompt to "always run the tests before finishing" is still optional after a long session compacts. A <strong>Stop hook</strong> is a small script Claude Code runs automatically every time the model tries to finish. If your checks fail and the script returns <code>exit 2</code>, Claude cannot stop yet; it reads the error output, fixes the code, and tries again. Pair that with <strong>CI</strong> and a <code>CODEOWNERS</code> file on GitHub so nobody (human or AI) can merge red code or quietly edit the tests.</p>
 
-        <div class="diagram-card" id="diag7">
+        <div class="diagram-card wide" id="diag7">
           <div class="diagram-bar">
-            <span class="diagram-cap">Visual: Stop hook exit 2 loops failures back to Claude; CI + CODEOWNERS guard the PR</span>
+            <span class="diagram-cap">Automatic check loop: Stop hook exit 2 feeds failures back, CI + CODEOWNERS guard main</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag7" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 230" role="img" aria-label="Claude tries to stop, on-stop.sh runs check.sh, exit 2 sends stderr back into a fix loop up to 3 tries, exit 0 opens a PR guarded by CI and CODEOWNERS">
-              <!-- Main track -->
-              <line x1="58" y1="74" x2="650" y2="74" stroke="var(--line-strong)" stroke-width="2"/>
-              <rect x="38" y="64" width="20" height="20" rx="5" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
-              <rect x="92" y="54" width="136" height="40" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-              <text x="160" y="78" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="600">Claude finishes</text>
-
-              <rect x="272" y="50" width="166" height="48" rx="8" fill="var(--surface)" stroke="var(--clay)" stroke-width="1.6"/>
-              <text x="355" y="71" text-anchor="middle" fill="var(--clay)" font-size="11.5" font-weight="700">Stop hook</text>
-              <text x="355" y="87" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5" font-family="var(--f-mono)">bash scripts/check.sh</text>
-
-              <!-- Green path to CI -->
-              <rect x="490" y="50" width="214" height="48" rx="8" fill="var(--surface)" stroke="var(--green)" stroke-width="1.6"/>
-              <text x="597" y="71" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">exit 0 -> PR + CI</text>
-              <text x="597" y="87" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">CODEOWNERS + branch rule</text>
-
-              <!-- Red retry loop -->
-              <path d="M355 98 L355 156 L160 156 L160 94" fill="none" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
-              <rect x="184" y="138" width="286" height="36" rx="8" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.5"/>
-              <text x="327" y="160" text-anchor="middle" fill="var(--red)" font-size="11" font-family="var(--f-mono)">exit 2 + stderr -> Claude fixes (cap: 3 tries)</text>
-
-              <text x="24" y="208" fill="var(--ink-soft)" font-size="11">Playbook caps on-stop.sh at 3 tries; Claude Code caps consecutive continuations at 8 (Quoted).</text>
-              <circle class="m-loop svg-anim" cx="160" cy="74" r="6" fill="var(--clay)"/>
-            </svg>
+            
+    <div class="v-quad">
+      <div class="v-card"><div class="v-head"><span>1. Edit</span><span class="v-chip a">Claude</span></div><span>Writes code and tries to end its turn.</span></div>
+      <div class="v-card warn"><div class="v-head"><span>2. Stop hook</span><span class="v-chip c">Runs check</span></div><span>Executes your test/lint script automatically.</span></div>
+      <div class="v-card bad"><div class="v-head"><span>3. Exit 2</span><span class="v-chip r">Loop back</span></div><span>Feeds error output straight back to Claude to fix.</span></div>
+      <div class="v-card good"><div class="v-head"><span>4. Exit 0 + CI</span><span class="v-chip g">Merge gate</span></div><span>Opens PR guarded by CI checks and CODEOWNERS.</span></div>
+    </div>
+  
           </div>
         </div>
 
@@ -1134,43 +1115,18 @@ exit 2</code></pre>
         <h2>8. Fresh reviewers, Project threads &amp; the all-in-one prompt</h2>
         <p class="why">Once your checks are automated, you can run several cloud sessions in parallel. Have a <strong>fresh Claude session</strong> review every PR first (fresh context avoids defending mistakes it just wrote) and put a short <code>REVIEW.md</code> in your repo that caps style nits at five so automated fixes do not loop overnight. One critical gotcha: <strong>Cloud Project threads</strong> read your <code>CLAUDE.md</code> and skills, but they do <em>not</em> load repo deny rules or hooks, so CI and branch protection must guard the merge.</p>
 
-        <div class="diagram-card" id="diag8">
+        <div class="diagram-card wide" id="diag8">
           <div class="diagram-bar">
-            <span class="diagram-cap">Visual: Fresh reviewer with a 5-nit cap + what carries into cloud Project threads</span>
+            <span class="diagram-cap">Fresh reviewer with a 5-nit cap + what carries into cloud Project threads</span>
             <button class="btn sm" type="button" data-motion-toggle="#diag8" aria-pressed="false"><span class="m-lbl">Pause motion</span></button>
           </div>
           <div class="diagram-stage">
-            <svg viewBox="0 0 740 235" role="img" aria-label="Main session fans out parallel cloud threads to CI and a fresh reviewer with a 5-nit cap; callout warns that Project threads skip repo deny rules and hooks">
-              <!-- Main session -->
-              <rect x="24" y="54" width="144" height="86" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
-              <text x="96" y="88" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">Main session</text>
-              <text x="96" y="108" text-anchor="middle" fill="var(--ink-soft)" font-size="11">Spawns cloud threads</text>
-
-              <!-- Fan to 3 threads -->
-              <path d="M168 97 C210 97, 210 42, 248 42" fill="none" stroke="var(--line-strong)" stroke-width="1.8" class="m-dash svg-anim"/>
-              <path d="M168 97 L248 97" fill="none" stroke="var(--line-strong)" stroke-width="1.8" class="m-dash svg-anim"/>
-              <path d="M168 97 C210 97, 210 152, 248 152" fill="none" stroke="var(--line-strong)" stroke-width="1.8" class="m-dash svg-anim"/>
-
-              <rect x="248" y="24" width="166" height="34" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
-              <text x="331" y="45" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--f-mono)">Thread 1: feature PR</text>
-              <rect x="248" y="80" width="166" height="34" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
-              <text x="331" y="101" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--f-mono)">Thread 2: flaky test</text>
-              <rect x="248" y="136" width="166" height="34" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
-              <text x="331" y="157" text-anchor="middle" fill="var(--ink)" font-size="11" font-family="var(--f-mono)">Thread 3: docs sweep</text>
-
-              <!-- Fresh reviewer + CI -->
-              <line x1="414" y1="97" x2="464" y2="97" stroke="var(--green)" stroke-width="2"/>
-              <rect x="464" y="46" width="250" height="102" rx="10" fill="var(--surface)" stroke="var(--green)" stroke-width="1.6"/>
-              <text x="589" y="74" text-anchor="middle" fill="var(--green)" font-size="12.5" font-weight="700">Fresh Reviewer + CI</text>
-              <text x="589" y="96" text-anchor="middle" fill="var(--ink-soft)" font-size="11">REVIEW.md caps nits at 5</text>
-              <text x="589" y="114" text-anchor="middle" fill="var(--ink-soft)" font-size="11">Branch rules enforce CI</text>
-              <text x="589" y="132" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">You approve risky paths</text>
-
-              <!-- Bottom warning -->
-              <rect x="24" y="188" width="690" height="34" rx="8" fill="var(--surface-2)" stroke="var(--clay)" stroke-width="1.4"/>
-              <text x="40" y="209" fill="var(--clay)" font-size="11.5" font-weight="600">Project threads caveat:</text>
-              <text x="190" y="209" fill="var(--ink-soft)" font-size="11.5">Repo deny rules &amp; hooks do NOT load in cloud Project threads. CI must catch the rest.</text>
-            </svg>
+            
+    <div class="v-split">
+      <div class="v-card acc"><div class="v-head"><span>Fresh reviewer pass</span><span class="v-chip a">New context</span></div><span>Review the diff in a clean session with a 5-nit cap so it flags real bugs instead of bikeshedding.</span></div>
+      <div class="v-card good"><div class="v-head"><span>Cloud Project threads</span><span class="v-chip g">Shared context</span></div><span>Carry repo instructions, architecture notes, and settled decisions across long-running tasks.</span></div>
+    </div>
+  
           </div>
         </div>
 
