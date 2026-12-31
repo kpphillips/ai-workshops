@@ -107,14 +107,6 @@ main{padding:2rem clamp(1rem,3.5vw,3rem) 4rem;min-width:0}
 .progress small{color:var(--ink-soft);font-size:.78rem}
 
 /* the one authored motion moment: the accent line draws along the tick rule once */
-.sweep{position:relative;margin:.2rem 0 .3rem}
-.sweep .tick{margin:0}
-.sweep b{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform-origin:left center}
-@media (prefers-reduced-motion:no-preference){
- .sweep b{animation:sweep 1.2s cubic-bezier(.16,1,.3,1) .3s both}
-}
-@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.sweep-cap{font-size:.84rem;color:var(--ink-soft);margin:0 0 1rem}
 
 /* modules */
 .mod{padding:2.4rem 0 1.2rem;scroll-margin-top:1rem}
@@ -322,6 +314,92 @@ footer p{max-width:900px;margin:0 auto .5rem}
  html{scroll-behavior:auto}
  .meter span,.rail-body,.connect{transition:none}
 }
+
+/* ---- Format v2 ---- */
+.hook{font-size:1.2rem;line-height:1.45;color:var(--ink);max-width:44ch;margin:0 0 1.1rem;font-weight:500}
+.mod>h1+.hook,.mod>h2+.hook{margin-top:-.1rem}
+.takeaway{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:baseline;border:1px solid var(--line-strong);background:var(--surface-2);border-radius:var(--r);padding:.65rem .9rem;margin:1rem 0}
+.takeaway b{font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+.takeaway span{font-size:1rem}
+details.deeper{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin:.8rem 0}
+details.deeper>summary{cursor:pointer;padding:.6rem .9rem;font-weight:600;font-size:.92rem;color:var(--ink);list-style:none;display:flex;align-items:center;gap:.5rem}
+details.deeper>summary::-webkit-details-marker{display:none}
+details.deeper>summary svg{width:12px;height:12px;flex:none;transition:transform .2s}
+details.deeper[open]>summary svg{transform:rotate(90deg)}
+details.deeper>.in{padding:0 .9rem .7rem;font-size:.92rem}
+.v2chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .4rem}
+.v2chip{all:unset;box-sizing:border-box;cursor:pointer;padding:.3rem .7rem;border:1px solid var(--line-strong);border-radius:999px;font-size:.84rem;font-weight:600;color:var(--ink);background:var(--surface);transition:background-color .15s,border-color .15s}
+.v2chip:hover{background:var(--surface-2)}
+.v2chip[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.v2chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.v2-hide{position:absolute!important;clip:rect(0 0 0 0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.rowsel.v2row{grid-template-columns:1fr}
+.v2sel{display:block;min-width:0}
+.ways-out{margin-top:.5rem}
+@media (max-width:560px){
+ .nav{padding:.8rem 1rem;gap:.5rem}
+ .nav>.tick,.nav .back,.nav-foot .lbl{display:none}
+ .nav-list{display:flex;flex-direction:row;overflow-x:auto;gap:.3rem;scrollbar-width:none}
+ .nav-list a{white-space:nowrap;grid-template-columns:auto auto}
+ .nav-foot{flex-direction:row;align-items:center;justify-content:space-between;padding-top:.5rem;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+ details.deeper>summary svg,.v2chip{transition:none}
+}
+
+/* Format v2: opening stage, UI lab, guess rows, stepper */
+.hero .row{margin-bottom:.7rem}
+.hero .btn[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.hero-stage{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;height:11rem;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:.4rem .8rem;overflow:hidden}
+.hs-head{font:600 1.25rem/1.2 var(--f-body);color:var(--ink);grid-column:1/2}
+.hs-pop{grid-column:2/3;grid-row:1/2;align-self:start;font:600 1.25rem/1.2 var(--f-mono);color:var(--accent);transform-origin:center}
+.hs-bars{grid-column:1/3;display:flex;align-items:flex-end;gap:.6rem;height:100%}
+.hs-bar{display:block;flex:1;background:color-mix(in srgb,var(--accent) 70%,var(--surface));border-radius:3px 3px 0 0;transform-origin:50% 100%}
+.hs-bar:nth-child(1){height:30%}.hs-bar:nth-child(2){height:42%}.hs-bar:nth-child(3){height:51%}.hs-bar:nth-child(4){height:66%}.hs-bar:nth-child(5){height:92%}
+.hs-beats{list-style:none;margin:.7rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.hs-beats li{font-size:.8rem;padding:.15rem .5rem;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);background:var(--surface);transition:background-color .2s,border-color .2s,color .2s}
+.hs-beats li.lit{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.hs-beats:empty{display:none}
+.hs-note{font-size:.84rem;color:var(--ink-soft);margin:.35rem 0 0}
+.ui-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.ui-stage{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);height:9rem;display:grid;place-items:center;margin-top:.6rem;overflow:hidden}
+.ui-card{display:grid;gap:.25rem;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;padding:.7rem .9rem;min-width:12rem;font-size:.9rem;color:var(--ink)}
+.ui-card b{font-weight:600}
+.ui-btn{justify-self:start;margin-top:.3rem;font:600 .82rem var(--f-body);background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:.25rem .7rem;transform-origin:center}
+.ui-curve{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.ui-curve .band{fill:color-mix(in srgb,var(--green) 16%,transparent);stroke:var(--green);stroke-width:1}
+.ui-curve .ax{stroke:var(--line-strong);stroke-width:1}
+.ui-curve .goal{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:3 3}
+.ui-curve .mark{stroke:var(--accent);stroke-width:1.5}
+.ui-curve .mark.off{stroke:var(--clay)}
+.ui-curve .crv{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.ui-curve text{font:500 9px var(--f-body);fill:var(--ink-soft)}
+.ui-curve text.tk{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#uiRead p{margin:.1rem 0}
+.ui-code{margin:.8rem 0 .4rem;white-space:pre-wrap}
+.job{border-top:1px solid var(--line);padding:.6rem 0 .5rem}
+.job:first-of-type{border-top:0;padding-top:0}
+.job-q{margin:0 0 .45rem;font-size:.95rem}
+.job-q b{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;border:1px solid var(--line-strong);font-size:.75rem;margin-right:.35rem}
+.job .v2chips{margin-bottom:.4rem}
+.job-out p{margin:.2rem 0;font-size:.88rem}
+.job-out .dot,.fitrow .dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.4rem;vertical-align:.05em;background:var(--line-strong)}
+.job-out .fit .dot,.fitrow .fit .dot{background:var(--accent)}
+.job-out .can .dot,.fitrow .can .dot{background:var(--clay)}
+.job-out .no .dot,.fitrow .no .dot{background:var(--red)}
+.fitrow{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.82rem;color:var(--ink-soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.steps{display:flex;gap:.35rem;flex-wrap:wrap;margin:0 0 .8rem;padding:0}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .7rem .3rem .35rem;border:1px solid var(--line);border-radius:999px;font:600 .86rem var(--f-body);color:var(--ink-soft);background:var(--surface)}
+.steps button .dot{width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);font-size:.75rem;font-variant-numeric:tabular-nums}
+.steps button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+.steps button[aria-selected="true"] .dot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.steps button.done .dot{border-color:var(--accent)}
+.steps button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.step-panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:.7rem .9rem;margin-bottom:.7rem;font-size:.93rem;min-height:3.4rem}
+.step-panel p{margin:0}
+@media (max-width:760px){.ui-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hs-beats li{transition:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="1e1f8f28-e5be-4248-a060-d36f6c30d2c1"></script>
 <script>
@@ -337,13 +415,13 @@ window.wsTrack=(function(){
   document.addEventListener('DOMContentLoaded',function(){ready=true;q.splice(0).forEach(function(a){send(a[0],a[1]);});});
   t.once=function(n,k,p){var id=n+':'+k;if(seen[id])return;seen[id]=1;t(n,p);};
   t.module=function(m){t.once('module',m,{module:m});};
-  t.labs=function(map){document.addEventListener('click',function(e){
+  t.labs=function(map){document.addEventListener('click',function(e){if(window.__v2quiet)return;
     if(!e.target.closest)return;
     Object.keys(map).forEach(function(s){
       if(!e.target.closest(s))return;
       var v=[].concat(map[s]),p={lab:v[0]},m=v[1]&&document.getElementById(v[1]);
       if(m&&m.tagName==='SELECT')p.model=String(m.value).slice(0,60);
-      t('lab_run',p);
+      t.once('lab_run',v[0],p);
     });
   });};
   t.gate=function(sel,on){var done=false;document.addEventListener('click',function(e){
@@ -369,11 +447,11 @@ window.wsTrack=(function(){
 <div class="shell">
 <nav class="nav" aria-label="Workshop modules">
   <div class="brand">Directing motion as code<span>Beats, numbers, frame checks, Opus 5.5</span></div>
-  <a class="back" href="https://www.kpphillips.com/ai-workshops/" style="display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
+  <a class="back" href="https://www.kpphillips.com/ai-workshops/" style="display:inline-flex;align-items:center;gap:.3rem;font:600 .82rem var(--f-body);color:var(--accent);text-decoration:none;"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All workshops</a>
   <div class="tick" aria-hidden="true"></div>
   <div class="progress">
-    <div class="meter" role="progressbar" aria-label="Modules visited" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
-    <small id="progressLabel">0 of 10 modules visited</small>
+    <div class="meter" role="progressbar" aria-label="Modules visited" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
+    <small id="progressLabel">0 of 11 modules visited</small>
   </div>
   <ol class="nav-list" id="navList">
     <li><a href="#m0"><span class="n">0</span>Start here</a></li>
@@ -384,8 +462,9 @@ window.wsTrack=(function(){
     <li><a href="#m5"><span class="n">5</span>Generate</a></li>
     <li><a href="#m6"><span class="n">6</span>Frame-check loop</a></li>
     <li><a href="#m7"><span class="n">7</span>Data to motion</a></li>
-    <li><a href="#m8"><span class="n">8</span>Take it to Claude</a></li>
-    <li><a href="#m9"><span class="n">9</span>Ship gate</a></li>
+    <li><a href="#m8"><span class="n">8</span>UI libraries</a></li>
+    <li><a href="#m9"><span class="n">9</span>Take it to Claude</a></li>
+    <li><a href="#m10"><span class="n">10</span>Ship gate</a></li>
   </ol>
   <div class="nav-foot">
     <span class="lbl" id="palLbl">Palette</span>
@@ -400,356 +479,324 @@ window.wsTrack=(function(){
 
 <main id="main">
 <div class="content">
-
-<section class="mod" id="m0" data-mod="0">
-  <div class="sweep" aria-hidden="true"><div class="tick"></div><b></b></div>
-  <p class="sweep-cap num">That line: starts at 0.3 s, runs 1.2 s, cubic-bezier(0.16, 1, 0.3, 1). Reload to see it again.</p>
-  <h1>Directing motion as code with Opus 5.5</h1>
-  <p class="lead">A model can write code that animates text, charts and shapes. Whether the result feels directed or generic depends on what you hand it: beats in seconds, durations, easing curves, springs, stagger. You will write a motion brief, retime a scene, tune the numbers, have a model generate an animation, check its frames, revise it, and carry the same package to Claude Motion if you have it.</p>
-  <div class="legend" aria-label="Evidence labels">
-    <span><span class="tag q">Quoted</span> published by the linked source</span>
-    <span><span class="tag d">Derived</span> computed on this page</span>
-    <span><span class="tag i">Illustrative</span> hand-authored demo, not measurements</span>
-    <span><span class="tag t">Your run</span> a live call you paid for</span>
-    <span><span class="tag c">Convention</span> this workshop's choice, not a spec</span>
-    <span><span class="tag m">Community</span> a third-party claim, untested here</span>
-  </div>
-  <p class="muted" style="font-size:.95rem">Every module is a lab: you do one thing, read a result, move on. Nothing here asks you for answers or gives you a mark. Animations play on this page, inside a sandbox, and nothing starts by itself except the line above. Labs run in demo mode with hand-authored animations, labelled illustrative, until you connect an OpenRouter key in the <a href="#connect">Live labs panel</a> (right rail; at the bottom on phones). Demo mode teaches every lab. Live mode makes the output yours.</p>
-
-  <div class="lab">
-    <div class="lab-head"><h3>What Claude Motion is, per Anthropic</h3><span class="tag q">Quoted</span></div>
-    <p class="muted" style="font-size:.92rem;margin-top:0">Claude Motion is the in-app endpoint of this workflow, not the subject of the workshop. Everything below comes from two Anthropic pages: the <a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion" target="_blank" rel="noopener">Get started with Claude Motion</a> help article and the <a href="https://claude.com/resources/articles/dashboards-and-motion" target="_blank" rel="noopener">Dashboards and Motion announcement</a> (October 8, 2026).</p>
-    <div class="quote">&ldquo;Claude Motion is available in beta on Team and Enterprise plans.&rdquo;<cite>Help center. It is on by default on Team plans; on Enterprise, off until an owner turns it on in Organization settings &gt; Artifacts.</cite></div>
-    <div class="quote">&ldquo;An animation is an artifact made from the Motion template. Claude builds it from your prompt as code that animates the text, charts, shapes, and images in it, and it plays like a short video.&rdquo;<cite>Help center, How Claude Motion works</cite></div>
-    <div class="quote">&ldquo;Claude Motion doesn't use a video generation model, so it doesn't create realistic footage or people.&rdquo;<cite>Help center, How Claude Motion works</cite></div>
-    <div class="quote">&ldquo;To download an animation, click &quot;Export&quot; and choose MP4.&rdquo;<cite>Help center, Export and share</cite></div>
-    <div class="callout caution">
-      <span class="ttl">What Anthropic's pages do not say</span>
+<section class="mod" data-mod="0" id="m0"><div aria-hidden="true" class="tick"></div><h1>Directing motion as code with Opus 5.5</h1><p class="hook">One headline, five bars. Press both prompts: one says "smooth", the other gives beats and numbers.</p><div class="lab hero" id="heroLab">
+<div class="lab-head"><h3>Same scene, two prompts</h3><span class="lab-kind">Press one</span></div>
+<div class="row"><button aria-pressed="false" class="btn ghost" id="heroVague" type="button">"Make it smooth"</button><button aria-pressed="false" class="btn ghost" id="heroFlat" type="button">Beats, no stagger</button><button aria-pressed="false" class="btn" id="heroDir" type="button">Beats and numbers</button></div>
+<div aria-hidden="true" class="hero-stage" id="heroStage"><div class="hs-head">Signups this week</div><div class="hs-pop">+18%</div><div class="hs-bars"><i class="hs-bar"></i><i class="hs-bar"></i><i class="hs-bar"></i><i class="hs-bar"></i><i class="hs-bar"></i></div></div>
+<ol aria-label="Beats as they fire" class="hs-beats" id="heroBeats"></ol>
+<div aria-live="polite" class="out" id="heroOut"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>Directed motion is timing written as numbers: beats in seconds, durations, curves, springs and staggers.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>About this page and its sources</summary><div class="in"><p class="lead">A model can write code that animates text, charts and shapes. Whether the result feels directed or generic depends on what you hand it: beats in seconds, durations, easing curves, springs, stagger. You will write a motion brief, retime a scene, tune the numbers, have a model generate an animation, check its frames, revise it, and carry the same package to Claude Motion if you have it.</p><div aria-label="Evidence labels" class="legend">
+<span><span class="tag q">Quoted</span> published by the linked source</span>
+<span><span class="tag d">Derived</span> computed on this page</span>
+<span><span class="tag i">Illustrative</span> hand-authored demo, not measurements</span>
+<span><span class="tag t">Your run</span> a live call you paid for</span>
+<span><span class="tag c">Convention</span> this workshop's choice, not a spec</span>
+<span><span class="tag m">Community</span> a third-party claim, untested here</span>
+</div><p class="muted" style="font-size:.95rem">Every module is a lab: you do one thing, read a result, move on. Nothing here asks you for answers or gives you a mark. Animations play on this page, inside a sandbox, and nothing starts by itself. Labs run in demo mode with hand-authored animations, labelled illustrative, until you connect an OpenRouter key in the <a href="#connect">Live labs panel</a> (right rail; at the bottom on phones). Demo mode teaches every lab. Live mode makes the output yours.</p><div class="lab">
+<div class="lab-head"><h3>What Claude Motion is, per Anthropic</h3><span class="tag q">Quoted</span></div>
+<p class="muted" style="font-size:.92rem;margin-top:0">Claude Motion is the in-app endpoint of this workflow, not the subject of the workshop. Everything below comes from two Anthropic pages: the <a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion" rel="noopener" target="_blank">Get started with Claude Motion</a> help article and the <a href="https://claude.com/resources/articles/dashboards-and-motion" rel="noopener" target="_blank">Dashboards and Motion announcement</a> (October 8, 2026).</p>
+<div class="quote">“Claude Motion is available in beta on Team and Enterprise plans.”<cite>Help center. It is on by default on Team plans; on Enterprise, off until an owner turns it on in Organization settings &gt; Artifacts.</cite></div>
+<div class="quote">“An animation is an artifact made from the Motion template. Claude builds it from your prompt as code that animates the text, charts, shapes, and images in it, and it plays like a short video.”<cite>Help center, How Claude Motion works</cite></div>
+<div class="quote">“Claude Motion doesn't use a video generation model, so it doesn't create realistic footage or people.”<cite>Help center, How Claude Motion works</cite></div>
+<div class="quote">“To download an animation, click "Export" and choose MP4.”<cite>Help center, Export and share</cite></div>
+<div class="callout caution">
+<span class="ttl">What Anthropic's pages do not say</span>
       Neither page states which model Claude Motion uses, and neither states its code stack (for example HTML, SVG, canvas or a video library). Neither mentions an API for Motion. So this workshop calls a model through OpenRouter and previews the code itself. What you build here is the same idea, animation as code, not a copy of Motion.
     </div>
-    <div class="callout">
-      <span class="ttl">Community sources <span class="tag m">Community</span></span>
-      Two third-party sources inspired the method. An X article by @flxrnc, <a href="https://x.com/flxrnc/status/2105311836190978392" target="_blank" rel="noopener">&ldquo;Opus 5.5 Motion Lab&rdquo;</a>, argues that directed prompts with numbers beat vague ones and that a model can check its own frames. The GitHub repo <a href="https://github.com/whaleyxbt/claude-motion" target="_blank" rel="noopener">whaleyxbt/claude-motion</a> (third party, MIT license, no relation to the Claude product) is an agent toolkit built around the same ideas. Neither is Anthropic's. Any claim they make about what Opus 5.5 can do with motion is a community claim and is not tested here; the labs let you test it yourself.
+<div class="callout">
+<span class="ttl">Community sources <span class="tag m">Community</span></span>
+      Two third-party sources inspired the method. An X article by @flxrnc, <a href="https://x.com/flxrnc/status/2105311836190978392" rel="noopener" target="_blank">“Opus 5.5 Motion Lab”</a>, argues that directed prompts with numbers beat vague ones and that a model can check its own frames. The GitHub repo <a href="https://github.com/whaleyxbt/claude-motion" rel="noopener" target="_blank">whaleyxbt/claude-motion</a> (third party, MIT license, no relation to the Claude product) is an agent toolkit built around the same ideas. Neither is Anthropic's. Any claim they make about what Opus 5.5 can do with motion is a community claim and is not tested here; the labs let you test it yourself.
     </div>
-  </div>
+</div><div class="lab">
+<div class="lab-head"><h3>The contract every model-written animation must meet</h3><span class="tag c">Convention</span></div>
+<p class="muted" style="font-size:.92rem;margin-top:0">Model output is untrusted code. This page runs it only inside an <code>&lt;iframe sandbox="allow-scripts" srcdoc&gt;</code> with no <code>allow-same-origin</code>, so the code gets no access to this page, its storage, or your key. A Content-Security-Policy injected into the document blocks the network as a second wall. Before any frame plays, the page checks the document against this contract and shows an error if it breaks a rule.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th scope="col">Rule</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><td>One HTML document, inline CSS and JS only</td><td class="num">no src, link, import or @import</td></tr>
+<tr><td>Stage element <code>#stage</code> (div, svg or canvas)</td><td class="num">640 x 360 px, fixed</td></tr>
+<tr><td><code>window.DURATION</code></td><td class="num">1 to 12 s, fixed</td></tr>
+<tr><td><code>window.renderAt(t)</code>, t in seconds</td><td class="num">pure function of t, any order</td></tr>
+<tr><td>Frame rate for stepping and sheets</td><td class="num">30 fps (frame n = n / 30 s)</td></tr>
+<tr><td>No network, no libraries, no clocks, no randomness</td><td class="num">CSP plus static checks</td></tr>
+<tr><td>Code size</td><td class="num">20,000 characters max</td></tr>
+<tr><td>Output tokens per reply</td><td class="num">capped in Live labs (default 6,000)</td></tr>
+</tbody>
+</table></div>
+<p class="faint" style="font-size:.84rem;margin:0">The page owns time: it calls <code>renderAt(t)</code> by message. That is why a scrubber, frame stepping and contact sheets work on any stack. A runaway loop in model code can still freeze a tab; the static check rejects the obvious forms, and reloading the page clears the rest.</p>
+</div><div class="lab">
+<div class="lab-head"><h3>The two models on offer</h3><span class="tag q">Quoted</span></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th scope="col">Model</th><th scope="col">OpenRouter slug</th><th class="n" scope="col">In / out per 1M</th><th class="n" scope="col">Context</th></tr></thead>
+<tbody id="rosterBody"></tbody>
+</table></div>
+<p class="faint" style="font-size:.84rem;margin:0 0 .6rem">Slugs, prices and context from OpenRouter's <a href="https://openrouter.ai/api/v1/models" rel="noopener" target="_blank">model catalog</a>, read on 2026-10-11. Opus 5.5 is the model this workshop is about. Sonnet 5.5 is a cheaper option for iterating. Prices change, so check before you rely on a number; the check also updates the page's spend estimate.</p>
+<div class="row"><button class="btn ghost sm" id="rosterCheck" type="button">Check these slugs and prices against the live catalog</button><span class="faint" style="font-size:.84rem">Public catalog, no key needed.</span></div>
+<div aria-live="polite" class="out" id="rosterOut"></div>
+</div></div></details></section>
+<section class="mod" data-mod="1" id="m1"><div aria-hidden="true" class="tick"></div><h2>1. Vague versus directed</h2><p class="hook">Same six-second explainer, two prompts. Press +1 frame from frame 0 and watch when each element starts.</p><div class="lab">
+<div class="lab-head"><h3>Play both on one clock</h3><span class="lab-kind">Do it yourself</span></div><p><button class="btn" id="p1Go" style="margin-top:.4rem" type="button">Play both from the start</button></p>
+<span class="illus">Hand-authored animations, not model output. Illustrative, not measurements.</span>
 
-  <div class="lab">
-    <div class="lab-head"><h3>The contract every model-written animation must meet</h3><span class="tag c">Convention</span></div>
-    <p class="muted" style="font-size:.92rem;margin-top:0">Model output is untrusted code. This page runs it only inside an <code>&lt;iframe sandbox="allow-scripts" srcdoc&gt;</code> with no <code>allow-same-origin</code>, so the code gets no access to this page, its storage, or your key. A Content-Security-Policy injected into the document blocks the network as a second wall. Before any frame plays, the page checks the document against this contract and shows an error if it breaks a rule.</p>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th scope="col">Rule</th><th scope="col">Value</th></tr></thead>
-      <tbody>
-        <tr><td>One HTML document, inline CSS and JS only</td><td class="num">no src, link, import or @import</td></tr>
-        <tr><td>Stage element <code>#stage</code> (div, svg or canvas)</td><td class="num">640 x 360 px, fixed</td></tr>
-        <tr><td><code>window.DURATION</code></td><td class="num">1 to 12 s, fixed</td></tr>
-        <tr><td><code>window.renderAt(t)</code>, t in seconds</td><td class="num">pure function of t, any order</td></tr>
-        <tr><td>Frame rate for stepping and sheets</td><td class="num">30 fps (frame n = n / 30 s)</td></tr>
-        <tr><td>No network, no libraries, no clocks, no randomness</td><td class="num">CSP plus static checks</td></tr>
-        <tr><td>Code size</td><td class="num">20,000 characters max</td></tr>
-        <tr><td>Output tokens per reply</td><td class="num">capped in Live labs (default 6,000)</td></tr>
-      </tbody>
-    </table></div>
-    <p class="faint" style="font-size:.84rem;margin:0">The page owns time: it calls <code>renderAt(t)</code> by message. That is why a scrubber, frame stepping and contact sheets work on any stack. A runaway loop in model code can still freeze a tab; the static check rejects the obvious forms, and reloading the page clears the rest.</p>
-  </div>
+<div class="pl" id="p1"></div>
+<div aria-live="polite" class="out" id="p1Out"></div><div class="ab">
+<div><h4>Vague prompt</h4><pre id="p1VagueTxt"></pre></div>
+<div><h4>Directed prompt</h4><pre id="p1DirTxt"></pre></div>
+</div>
+<p class="muted" style="font-size:.9rem;margin:.6rem 0 0">Try this: press <b>+1 frame</b> from frame 0. The vague version moves on frame 1 and every element moves together at one speed. The directed version holds still, then each beat starts on its own frame. The words are the same; only the numbers differ. All shapes and text in these animations are original and abstract.</p>
 
-  <div class="lab">
-    <div class="lab-head"><h3>The two models on offer</h3><span class="tag q">Quoted</span></div>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th scope="col">Model</th><th scope="col">OpenRouter slug</th><th scope="col" class="n">In / out per 1M</th><th scope="col" class="n">Context</th></tr></thead>
-      <tbody id="rosterBody"></tbody>
-    </table></div>
-    <p class="faint" style="font-size:.84rem;margin:0 0 .6rem">Slugs, prices and context from OpenRouter's <a href="https://openrouter.ai/api/v1/models" target="_blank" rel="noopener">model catalog</a>, read on 2026-10-11. Opus 5.5 is the model this workshop is about. Sonnet 5.5 is a cheaper option for iterating. Prices change, so check before you rely on a number; the check also updates the page's spend estimate.</p>
-    <div class="row"><button class="btn ghost sm" id="rosterCheck" type="button">Check these slugs and prices against the live catalog</button><span class="faint" style="font-size:.84rem">Public catalog, no key needed.</span></div>
-    <div class="out" id="rosterOut" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m1" data-mod="1">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>1. Vague versus directed</h2>
-  <p class="intro">Same idea, two prompts. The idea: a six-second explainer that shows weekly signups rising to 18%. The vague prompt names no timing, so everything happens together and evenly. The directed prompt gives beats, curves, a spring and a stagger. Play both on one clock, then step frame by frame and watch when each element starts.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Play both on one clock</h3><span class="lab-kind">Do it yourself</span></div>
-    <span class="illus">Hand-authored animations, not model output. Illustrative, not measurements.</span>
-    <div class="ab">
-      <div><h4>Vague prompt</h4><pre id="p1VagueTxt"></pre></div>
-      <div><h4>Directed prompt</h4><pre id="p1DirTxt"></pre></div>
-    </div>
-    <div class="pl" id="p1"></div>
-    <div class="out" id="p1Out" aria-live="polite"></div>
-    <p class="muted" style="font-size:.9rem;margin:.6rem 0 0">Try this: press <b>+1 frame</b> from frame 0. The vague version moves on frame 1 and every element moves together at one speed. The directed version holds still, then each beat starts on its own frame. The words are the same; only the numbers differ. All shapes and text in these animations are original and abstract.</p>
-    <p><button class="btn" id="p1Go" type="button" style="margin-top:.4rem">Play both from the start</button></p>
-  </div>
-</section>
-
-<section class="mod" id="m2" data-mod="2">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>2. Write a motion brief</h2>
-  <p class="intro">Anthropic's own tip for Motion is to say who will watch it, where it will play, and roughly how long it should be <span class="tag q">Quoted</span>. A brief adds the parts a model cannot guess: beat times, one accent color, a mood. Fill the fields and the page compiles them into a prompt block you reuse in modules 5 to 8.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Your brief</h3><span class="lab-kind">Do it yourself</span></div>
-    <div class="row">
-      <label class="field grow"><span>Audience</span><input type="text" id="brAud" maxlength="90" value="Product team at a Monday standup"></label>
-      <label class="field grow"><span>Where it plays</span>
-        <select id="brWhere">
-          <option>Meeting slide, presented live</option>
-          <option>Social feed, muted, on a phone</option>
-          <option>Product page, loops quietly</option>
-          <option>Board deck, the last frame is what gets printed</option>
-        </select></label>
-      <label class="field"><span>Length, seconds</span><input type="number" id="brLen" min="3" max="10" step="1" value="6"></label>
-    </div>
-    <label class="field"><span>On-screen content</span><textarea id="brContent" class="prose" maxlength="400" spellcheck="false" style="min-height:4rem">Headline: Signups up 18% this week
+</div><div class="takeaway"><b>Takeaway</b><span>A vague prompt moves everything at once; a directed prompt gives each element its own start, curve and order.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the two prompts change</summary><div class="in"><p class="intro">Same idea, two prompts. The idea: a six-second explainer that shows weekly signups rising to 18%. The vague prompt names no timing, so everything happens together and evenly. The directed prompt gives beats, curves, a spring and a stagger. Play both on one clock, then step frame by frame and watch when each element starts.</p></div></details></section>
+<section class="mod" data-mod="2" id="m2"><div aria-hidden="true" class="tick"></div><h2>2. Write a motion brief</h2><p class="hook">Who watches, where it plays, how long. Fill the brief and watch the prompt block compile.</p><div class="lab">
+<div class="lab-head"><h3>Your brief</h3><span class="lab-kind">Do it yourself</span></div>
+<div class="row">
+<label class="field grow"><span>Audience</span><input id="brAud" maxlength="90" type="text" value="Product team at a Monday standup"/></label>
+<label class="field grow"><span>Where it plays</span>
+<select id="brWhere">
+<option>Meeting slide, presented live</option>
+<option>Social feed, muted, on a phone</option>
+<option>Product page, loops quietly</option>
+<option>Board deck, the last frame is what gets printed</option>
+</select></label>
+<label class="field"><span>Length, seconds</span><input id="brLen" max="10" min="3" step="1" type="number" value="6"/></label>
+</div>
+<label class="field"><span>On-screen content</span><textarea class="prose" id="brContent" maxlength="400" spellcheck="false" style="min-height:4rem">Headline: Signups up 18% this week
 Bars (weekly signups): Mon 12, Tue 15, Wed 18, with the last bar in the accent color</textarea></label>
-    <label class="field" style="margin-top:.7rem"><span>Beats, one per line: seconds, then what happens</span><textarea id="brBeats" spellcheck="false" maxlength="900" style="min-height:7.4rem"></textarea></label>
-    <div class="row" style="margin-top:.7rem">
-      <div class="field"><span id="brAccLbl">One accent color</span>
-        <div class="swc" role="group" aria-labelledby="brAccLbl">
-          <input type="color" id="brAccent" value="#5cc8e6" aria-label="Accent color picker">
-          <span id="brSw" class="swc"></span>
-          <span class="num" id="brAccHex" style="font-size:.84rem"></span>
-        </div>
-      </div>
-      <div class="field grow"><span id="brMoodLbl">Mood</span>
-        <div class="chiprow" id="brMood" role="group" aria-labelledby="brMoodLbl">
-          <button class="chip" type="button" data-v="calm" aria-pressed="false">Calm</button>
-          <button class="chip" type="button" data-v="crisp" aria-pressed="true">Crisp</button>
-          <button class="chip" type="button" data-v="playful" aria-pressed="false">Playful</button>
-          <button class="chip" type="button" data-v="serious" aria-pressed="false">Serious</button>
-        </div>
-      </div>
-    </div>
-    <div class="out" id="brCheck" aria-live="polite"></div>
-    <h3>Compiled prompt block</h3>
-    <p class="faint" style="font-size:.84rem;margin:0 0 .4rem">This is what modules 5, 6 and 8 send or copy. It includes the numbers you set in module 4. Nothing here leaves your browser until you run a live lab.</p>
-    <pre id="brOut" aria-label="Compiled prompt block"></pre>
-    <div class="row"><button class="btn" id="brCopy" type="button">Copy the prompt block</button><span class="msg" id="brMsg" role="status"></span></div>
-  </div>
-</section>
-
-<section class="mod" id="m3" data-mod="3">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>3. Edit the beats on a timeline</h2>
-  <p class="intro">A beat is a named moment with a start time. At 30 fps every start snaps to a frame, so "1.00 s" and "frame 30" are the same fact. Drag a bar, or focus it and use the arrow keys (shift for five frames). The second scene below retimes live; the first keeps the starting beats so you can compare.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Retime a sample scene</h3><span class="lab-kind">Do it yourself</span></div>
-    <span class="illus">Hand-authored scene. Illustrative, not measurements.</span>
-    <div class="tl" id="tl" style="--n:6"></div>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th scope="col">Beat</th><th scope="col" class="n">Start, s</th><th scope="col" class="n">Frame</th><th scope="col" class="n">Runs, s</th></tr></thead>
-      <tbody id="tlBody"></tbody>
-    </table></div>
-    <div class="pl" id="p3"></div>
-    <div class="row"><button class="btn" id="tlToBrief" type="button">Write these beats into my brief</button><button class="btn ghost" id="tlReset" type="button">Reset to the starting beats</button><span class="msg" id="tlMsg" role="status"></span></div>
-  </div>
-</section>
-
-<section class="mod" id="m4" data-mod="4">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>4. Easing and springs are numbers</h2>
-  <p class="intro">"Smooth" is not an instruction. A cubic-bezier is four numbers and a duration. A spring is a stiffness and a damping. Tune one, watch a dot and a card move, read the measured values, and put the numbers in your prompt so the model does not have to guess.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Easing bench</h3><span class="lab-kind">Do it yourself</span></div>
-    <div class="chips" role="group" aria-label="Curve type" id="ezMode">
-      <button class="chip" type="button" data-v="bezier" aria-pressed="true">Cubic-bezier</button>
-      <button class="chip" type="button" data-v="spring" aria-pressed="false">Spring</button>
-    </div>
-    <div class="chips" role="group" aria-label="Presets" id="ezPresets"></div>
-    <div class="bench">
-      <div>
-        <div id="ezBez">
-          <div class="sl"><label for="ezX1">x1</label><input type="range" id="ezX1" min="0" max="1" step="0.01"><span class="num" id="ezX1v"></span></div>
-          <div class="sl"><label for="ezY1">y1</label><input type="range" id="ezY1" min="-1" max="2" step="0.01"><span class="num" id="ezY1v"></span></div>
-          <div class="sl"><label for="ezX2">x2</label><input type="range" id="ezX2" min="0" max="1" step="0.01"><span class="num" id="ezX2v"></span></div>
-          <div class="sl"><label for="ezY2">y2</label><input type="range" id="ezY2" min="-1" max="2" step="0.01"><span class="num" id="ezY2v"></span></div>
-          <div class="sl"><label for="ezMs">Duration</label><input type="range" id="ezMs" min="100" max="1500" step="10"><span class="num" id="ezMsv"></span></div>
-        </div>
-        <div id="ezSpr" hidden>
-          <div class="sl"><label for="ezK">Stiffness</label><input type="range" id="ezK" min="10" max="600" step="1"><span class="num" id="ezKv"></span></div>
-          <div class="sl"><label for="ezC">Damping</label><input type="range" id="ezC" min="1" max="80" step="0.5"><span class="num" id="ezCv"></span></div>
-          <div class="sl"><label>Mass</label><span class="muted" style="font-size:.84rem">fixed at 1</span><span class="num">1</span></div>
-        </div>
-        <div class="readout-line" id="ezRead" aria-live="polite"></div>
-        <p class="faint" style="font-size:.8rem;margin:0"><span class="tag d">Derived</span> Measured from the curve itself on this page, sampled every 1/240 s.</p>
-      </div>
-      <div>
-        <svg class="curve" id="ezCurve" viewBox="0 0 260 150" role="img" aria-label="Plot of progress against time for the current curve"></svg>
-      </div>
-    </div>
-    <div class="demo" id="ezDemo" aria-label="A dot and a card driven by the current curve"><div class="rail-line"></div><div class="mdot" id="ezDot"></div><div class="mcard" id="ezCard"><i></i><i></i><i></i></div></div>
-    <div class="tp">
-      <button class="btn sm" id="ezPlay" type="button">Play once</button>
-      <input class="scrub" type="range" id="ezScrub" min="0" max="1000" value="0" aria-label="Scrub the curve">
-      <span class="readout" id="ezT"></span>
-    </div>
-    <div class="row" style="margin-top:.8rem">
-      <label class="field"><span>Use it as</span><select id="ezRole"><option value="enter">Entrance</option><option value="exit">Exit</option><option value="emphasis">Emphasis (the number's pop)</option></select></label>
-      <label class="field"><span>Stagger between items, ms</span><input type="number" id="ezStag" min="0" max="400" step="5" value="90"></label>
-      <button class="btn" id="ezUse" type="button">Use in my prompt</button>
-    </div>
-    <div class="msg" id="ezMsg" role="status"></div>
-    <h3>Numbers block in your prompt</h3>
-    <pre id="ezNumbers"></pre>
-    <p class="faint" style="font-size:.84rem;margin:0">Starting values here (entrance cubic-bezier(0.16, 1, 0.3, 1) at 600 ms, exits at half that length, 90 ms stagger) follow rules of thumb in the community repo, so they are a place to begin, not a finding <span class="tag m">Community</span> <span class="tag c">Convention</span>. The spring uses the standard damped-spring equation with mass 1.</p>
-  </div>
-</section>
-
-<section class="mod" id="m5" data-mod="5">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>5. Generate, render inline, scrub</h2>
-  <p class="intro">Now send the directed prompt to a model. The system message carries the contract from module 0; the user message is your compiled block from modules 2 to 4. The reply is checked against the contract, then played in the sandbox. In demo mode a hand-authored scene stands in. It reads your accent color, length, beat times and numbers, but not your words.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Generate an animation</h3><span class="lab-kind">Test it yourself</span></div>
-    <div class="row">
-      <label class="field"><span>Model</span><select id="genModel"></select></label>
-      <button class="btn" id="genBtn" type="button">Generate</button>
-      <span class="num faint" id="genEst" style="font-size:.84rem"></span>
-    </div>
-    <div class="msg" id="genMsg" role="status"></div>
-    <details><summary>See exactly what is sent</summary>
-      <p class="lbl-sm" style="margin:.5rem 0 .2rem">System message (the contract)</p><pre id="genSys"></pre>
-      <p class="lbl-sm" style="margin:.5rem 0 .2rem">User message (your compiled block)</p><pre id="genUsr"></pre>
-    </details>
-    <div id="genErr"></div>
-    <div class="pl" id="p5"></div>
-    <div class="out" id="genStats" aria-live="polite"></div>
-    <details><summary>View the HTML the sandbox is running</summary><pre id="genCode" style="max-height:18rem"></pre>
-      <div class="row"><button class="btn ghost sm" id="genCopy" type="button">Copy the HTML</button></div></details>
-  </div>
-</section>
-
-<section class="mod" id="m6" data-mod="6">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>6. The frame-check loop</h2>
-  <p class="intro">A model cannot watch a video, but you can show it frames. Render a contact sheet, find the frame where the motion goes wrong, and write a note tied to that frame number: "frame 84 peaks late", not "make it snappier". The model revises, and you compare the same frames before and after. A community repo describes the same loop, and suggests higher effort for the review step <span class="tag m">Community</span>; that suggestion is not tested here, but the effort control in Live labs lets you try it.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>1. Look at the contact sheet</h3><span class="lab-kind">Do it yourself</span></div>
-    <div class="chips" role="group" aria-label="Animation to check" id="fxSrc">
-      <button class="chip" type="button" data-v="demo" aria-pressed="true">Demo animation with a planted flaw</button>
-      <button class="chip" type="button" data-v="gen" aria-pressed="false" disabled>Module 5 output</button>
-    </div>
-    <span class="illus" id="fxIllus">The planted-flaw demo is hand-authored. Illustrative, not measurements.</span>
-    <div class="pl" id="p6"></div>
-    <div class="row">
-      <div class="field"><span id="fxNLbl">Stills on the sheet</span>
-        <div class="chiprow" id="fxN" role="group" aria-labelledby="fxNLbl">
-          <button class="chip" type="button" data-v="6" aria-pressed="false">6</button>
-          <button class="chip" type="button" data-v="12" aria-pressed="true">12</button>
-          <button class="chip" type="button" data-v="24" aria-pressed="false">24</button>
-        </div>
-      </div>
-      <button class="btn" id="fxSheetBtn" type="button">Render the contact sheet</button>
-    </div>
-    <p class="faint" style="font-size:.84rem;margin:0">Each still is a frozen copy of the sandbox, told by message to draw one timestamp. Press a frame label to jump the player to it.</p>
-    <div class="sheet" id="fxSheet" aria-live="polite"></div>
-    <div class="out" id="fxFacts" aria-live="polite"></div>
-  </div>
-  <div class="lab">
-    <div class="lab-head"><h3>2. Write fix notes tied to frames</h3><span class="lab-kind">Do it yourself</span></div>
-    <div class="row">
-      <label class="field"><span>Frame</span><input type="number" id="fxFrame" min="0" max="360" value="84"></label>
-      <label class="field grow"><span>What is wrong, and what you want</span><input type="text" id="fxNote" maxlength="200" value="The number's pop peaks late and keeps wobbling. Peak by frame 75 and settle before the accent line."></label>
-      <button class="btn ghost" id="fxAdd" type="button">Add note</button>
-    </div>
-    <div id="fxNotes"></div>
-    <div class="row" style="margin-top:.7rem">
-      <label class="field"><span>Model</span><select id="fxModel"></select></label>
-      <button class="btn" id="fxRevise" type="button">Revise from my notes</button>
-    </div>
-    <div class="msg" id="fxMsg" role="status"></div>
-    <div id="fxErr"></div>
-  </div>
-  <div class="lab">
-    <div class="lab-head"><h3>3. Compare before and after</h3><span class="lab-kind">Do it yourself</span></div>
-    <div class="pl" id="p6b"></div>
-    <div id="fxCmp" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="mod" id="m7" data-mod="7">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>7. Data to motion</h2>
-  <p class="intro">Anthropic's announcement pairs Motion with charts: "add motion to a chart in a board deck" <span class="tag q">Quoted</span>. Paste a small CSV of labels and numbers and get an animated SVG chart, run in the same sandbox. Demo mode uses a hand-authored chart template. Live mode asks the model to write the chart under the contract, and your rows go to OpenRouter and the model's provider.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Animate your own numbers</h3><span class="lab-kind">Do it yourself</span></div>
-    <label class="field"><span>CSV: label, value (2 to 12 rows, values zero or more)</span><textarea id="csvIn" spellcheck="false" maxlength="2000" style="min-height:8rem">month,signups
+<label class="field" style="margin-top:.7rem"><span>Beats, one per line: seconds, then what happens</span><textarea id="brBeats" maxlength="900" spellcheck="false" style="min-height:7.4rem"></textarea></label>
+<div class="row" style="margin-top:.7rem">
+<div class="field"><span id="brAccLbl">One accent color</span>
+<div aria-labelledby="brAccLbl" class="swc" role="group">
+<input aria-label="Accent color picker" id="brAccent" type="color" value="#5cc8e6"/>
+<span class="swc" id="brSw"></span>
+<span class="num" id="brAccHex" style="font-size:.84rem"></span>
+</div>
+</div>
+<div class="field grow"><span id="brMoodLbl">Mood</span>
+<div aria-labelledby="brMoodLbl" class="chiprow" id="brMood" role="group">
+<button aria-pressed="false" class="chip" data-v="calm" type="button">Calm</button>
+<button aria-pressed="true" class="chip" data-v="crisp" type="button">Crisp</button>
+<button aria-pressed="false" class="chip" data-v="playful" type="button">Playful</button>
+<button aria-pressed="false" class="chip" data-v="serious" type="button">Serious</button>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="out" id="brCheck"></div>
+<h3>Compiled prompt block</h3>
+<p class="faint" style="font-size:.84rem;margin:0 0 .4rem">This is what modules 5, 6 and 9 send or copy. It includes the numbers you set in module 4. Nothing here leaves your browser until you run a live lab.</p>
+<pre aria-label="Compiled prompt block" id="brOut"></pre>
+<div class="row"><button class="btn" id="brCopy" type="button">Copy the prompt block</button><span class="msg" id="brMsg" role="status"></span></div>
+</div><div class="takeaway"><b>Takeaway</b><span>A brief names audience, place, length, beats in seconds, one accent color and a mood, so the model guesses nothing.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>Anthropic's tip and how the block is used</summary><div class="in"><p class="intro">Anthropic's own tip for Motion is to say who will watch it, where it will play, and roughly how long it should be <span class="tag q">Quoted</span>. A brief adds the parts a model cannot guess: beat times, one accent color, a mood. Fill the fields and the page compiles them into a prompt block you reuse in modules 5 to 8.</p></div></details></section>
+<section class="mod" data-mod="3" id="m3"><div aria-hidden="true" class="tick"></div><h2>3. Edit the beats on a timeline</h2><p class="hook">Drag a beat and the scene retimes. Every start snaps to a frame at 30 fps.</p><div class="lab">
+<div class="lab-head"><h3>Retime a sample scene</h3><span class="lab-kind">Do it yourself</span></div>
+<span class="illus">Hand-authored scene. Illustrative, not measurements.</span>
+<div class="tl" id="tl" style="--n:6"></div>
+<div class="tbl-wrap"><table>
+<thead><tr><th scope="col">Beat</th><th class="n" scope="col">Start, s</th><th class="n" scope="col">Frame</th><th class="n" scope="col">Runs, s</th></tr></thead>
+<tbody id="tlBody"></tbody>
+</table></div>
+<div class="pl" id="p3"></div>
+<div class="row"><button class="btn" id="tlToBrief" type="button">Write these beats into my brief</button><button class="btn ghost" id="tlReset" type="button">Reset to the starting beats</button><span class="msg" id="tlMsg" role="status"></span></div>
+</div><div class="takeaway"><b>Takeaway</b><span>A beat is a named start time; at 30 fps it snaps to a frame number you can point to.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>How beats snap to frames</summary><div class="in"><p class="intro">A beat is a named moment with a start time. At 30 fps every start snaps to a frame, so "1.00 s" and "frame 30" are the same fact. Drag a bar, or focus it and use the arrow keys (shift for five frames). The second scene below retimes live; the first keeps the starting beats so you can compare.</p></div></details></section>
+<section class="mod" data-mod="4" id="m4"><div aria-hidden="true" class="tick"></div><h2>4. Easing and springs are numbers</h2><p class="hook">"Smooth" is not an instruction. Drag the numbers and watch the card move.</p><div class="lab">
+<div class="lab-head"><h3>Easing bench</h3><span class="lab-kind">Do it yourself</span></div>
+<div aria-label="Curve type" class="chips" id="ezMode" role="group">
+<button aria-pressed="true" class="chip" data-v="bezier" type="button">Cubic-bezier</button>
+<button aria-pressed="false" class="chip" data-v="spring" type="button">Spring</button>
+</div>
+<div aria-label="Presets" class="chips" id="ezPresets" role="group"></div>
+<div class="bench">
+<div>
+<div id="ezBez">
+<div class="sl"><label for="ezX1">x1</label><input id="ezX1" max="1" min="0" step="0.01" type="range"/><span class="num" id="ezX1v"></span></div>
+<div class="sl"><label for="ezY1">y1</label><input id="ezY1" max="2" min="-1" step="0.01" type="range"/><span class="num" id="ezY1v"></span></div>
+<div class="sl"><label for="ezX2">x2</label><input id="ezX2" max="1" min="0" step="0.01" type="range"/><span class="num" id="ezX2v"></span></div>
+<div class="sl"><label for="ezY2">y2</label><input id="ezY2" max="2" min="-1" step="0.01" type="range"/><span class="num" id="ezY2v"></span></div>
+<div class="sl"><label for="ezMs">Duration</label><input id="ezMs" max="1500" min="100" step="10" type="range"/><span class="num" id="ezMsv"></span></div>
+</div>
+<div hidden="" id="ezSpr">
+<div class="sl"><label for="ezK">Stiffness</label><input id="ezK" max="600" min="10" step="1" type="range"/><span class="num" id="ezKv"></span></div>
+<div class="sl"><label for="ezC">Damping</label><input id="ezC" max="80" min="1" step="0.5" type="range"/><span class="num" id="ezCv"></span></div>
+<div class="sl"><label>Mass</label><span class="muted" style="font-size:.84rem">fixed at 1</span><span class="num">1</span></div>
+</div>
+<div aria-live="polite" class="readout-line" id="ezRead"></div>
+<p class="faint" style="font-size:.8rem;margin:0"><span class="tag d">Derived</span> Measured from the curve itself on this page, sampled every 1/240 s.</p>
+</div>
+<div>
+<svg aria-label="Plot of progress against time for the current curve" class="curve" id="ezCurve" role="img" viewbox="0 0 260 150"></svg>
+</div>
+</div>
+<div aria-label="A dot and a card driven by the current curve" class="demo" id="ezDemo"><div class="rail-line"></div><div class="mdot" id="ezDot"></div><div class="mcard" id="ezCard"><i></i><i></i><i></i></div></div>
+<div class="tp">
+<button class="btn sm" id="ezPlay" type="button">Play once</button>
+<input aria-label="Scrub the curve" class="scrub" id="ezScrub" max="1000" min="0" type="range" value="0"/>
+<span class="readout" id="ezT"></span>
+</div>
+<div class="row" style="margin-top:.8rem">
+<label class="field"><span>Use it as</span><select id="ezRole"><option value="enter">Entrance</option><option value="exit">Exit</option><option value="emphasis">Emphasis (the number's pop)</option></select></label>
+<label class="field"><span>Stagger between items, ms</span><input id="ezStag" max="400" min="0" step="5" type="number" value="90"/></label>
+<button class="btn" id="ezUse" type="button">Use in my prompt</button>
+</div>
+<div class="msg" id="ezMsg" role="status"></div>
+<h3>Numbers block in your prompt</h3>
+<pre id="ezNumbers"></pre>
+<p class="faint" style="font-size:.84rem;margin:0">Starting values here (entrance cubic-bezier(0.16, 1, 0.3, 1) at 600 ms, exits at half that length, 90 ms stagger) follow rules of thumb in the community repo, so they are a place to begin, not a finding <span class="tag m">Community</span> <span class="tag c">Convention</span>. The spring uses the standard damped-spring equation with mass 1.</p>
+</div><div class="takeaway"><b>Takeaway</b><span>A cubic-bezier is four numbers and a duration; a spring is stiffness and damping. Put the numbers in the prompt.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>Why numbers beat adjectives</summary><div class="in"><p class="intro">"Smooth" is not an instruction. A cubic-bezier is four numbers and a duration. A spring is a stiffness and a damping. Tune one, watch a dot and a card move, read the measured values, and put the numbers in your prompt so the model does not have to guess.</p></div></details></section>
+<section class="mod" data-mod="5" id="m5"><div aria-hidden="true" class="tick"></div><h2>5. Generate, render inline, scrub</h2><p class="hook">Send the directed prompt to a model. Its code runs only in a sandbox, then you scrub it.</p><div class="lab">
+<div class="lab-head"><h3>Generate an animation</h3><span class="lab-kind">Test it yourself</span></div>
+<div class="row">
+<label class="field"><span>Model</span><select id="genModel"></select></label>
+<button class="btn" id="genBtn" type="button">Generate</button>
+<span class="num faint" id="genEst" style="font-size:.84rem"></span>
+</div>
+<div class="msg" id="genMsg" role="status"></div>
+<details><summary>See exactly what is sent</summary>
+<p class="lbl-sm" style="margin:.5rem 0 .2rem">System message (the contract)</p><pre id="genSys"></pre>
+<p class="lbl-sm" style="margin:.5rem 0 .2rem">User message (your compiled block)</p><pre id="genUsr"></pre>
+</details>
+<div id="genErr"></div>
+<div class="pl" id="p5"></div>
+<div aria-live="polite" class="out" id="genStats"></div>
+<details><summary>View the HTML the sandbox is running</summary><pre id="genCode" style="max-height:18rem"></pre>
+<div class="row"><button class="btn ghost sm" id="genCopy" type="button">Copy the HTML</button></div></details>
+</div><div class="takeaway"><b>Takeaway</b><span>Model output is untrusted code: run it in a sandboxed iframe behind a contract check, then scrub it frame by frame.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What is sent and how it is checked</summary><div class="in"><p class="intro">Now send the directed prompt to a model. The system message carries the contract from module 0; the user message is your compiled block from modules 2 to 4. The reply is checked against the contract, then played in the sandbox. In demo mode a hand-authored scene stands in. It reads your accent color, length, beat times and numbers, but not your words.</p></div></details></section>
+<section class="mod" data-mod="6" id="m6"><div aria-hidden="true" class="tick"></div><h2>6. The frame-check loop</h2><p class="hook">A model cannot watch video, but it can read frames. Find the flawed frame on the contact sheet.</p><div class="lab">
+<div class="lab-head"><h3>1. Look at the contact sheet</h3><span class="lab-kind">Do it yourself</span></div>
+<div aria-label="Animation to check" class="chips" id="fxSrc" role="group">
+<button aria-pressed="true" class="chip" data-v="demo" type="button">Demo animation with a planted flaw</button>
+<button aria-pressed="false" class="chip" data-v="gen" disabled="" type="button">Module 5 output</button>
+</div>
+<span class="illus" id="fxIllus">The planted-flaw demo is hand-authored. Illustrative, not measurements.</span>
+<div class="pl" id="p6"></div>
+<div class="row">
+<div class="field"><span id="fxNLbl">Stills on the sheet</span>
+<div aria-labelledby="fxNLbl" class="chiprow" id="fxN" role="group">
+<button aria-pressed="false" class="chip" data-v="6" type="button">6</button>
+<button aria-pressed="true" class="chip" data-v="12" type="button">12</button>
+<button aria-pressed="false" class="chip" data-v="24" type="button">24</button>
+</div>
+</div>
+<button class="btn" id="fxSheetBtn" type="button">Render the contact sheet</button>
+</div>
+<p class="faint" style="font-size:.84rem;margin:0">Each still is a frozen copy of the sandbox, told by message to draw one timestamp. Press a frame label to jump the player to it.</p>
+<div aria-live="polite" class="sheet" id="fxSheet"></div>
+<div aria-live="polite" class="out" id="fxFacts"></div>
+</div><div class="lab">
+<div class="lab-head"><h3>2. Write fix notes tied to frames</h3><span class="lab-kind">Do it yourself</span></div>
+<div class="row">
+<label class="field"><span>Frame</span><input id="fxFrame" max="360" min="0" type="number" value="84"/></label>
+<label class="field grow"><span>What is wrong, and what you want</span><input id="fxNote" maxlength="200" type="text" value="The number's pop peaks late and keeps wobbling. Peak by frame 75 and settle before the accent line."/></label>
+<button class="btn ghost" id="fxAdd" type="button">Add note</button>
+</div>
+<div id="fxNotes"></div>
+<div class="row" style="margin-top:.7rem">
+<label class="field"><span>Model</span><select id="fxModel"></select></label>
+<button class="btn" id="fxRevise" type="button">Revise from my notes</button>
+</div>
+<div class="msg" id="fxMsg" role="status"></div>
+<div id="fxErr"></div>
+</div><div class="lab">
+<div class="lab-head"><h3>3. Compare before and after</h3><span class="lab-kind">Do it yourself</span></div>
+<div class="pl" id="p6b"></div>
+<div aria-live="polite" id="fxCmp"></div>
+</div><div class="takeaway"><b>Takeaway</b><span>Review by frames: a contact sheet, fix notes tied to frame numbers, then the same frames before and after.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>Why frames, and the community source</summary><div class="in"><p class="intro">A model cannot watch a video, but you can show it frames. Render a contact sheet, find the frame where the motion goes wrong, and write a note tied to that frame number: "frame 84 peaks late", not "make it snappier". The model revises, and you compare the same frames before and after. A community repo describes the same loop, and suggests higher effort for the review step <span class="tag m">Community</span>; that suggestion is not tested here, but the effort control in Live labs lets you try it.</p></div></details></section>
+<section class="mod" data-mod="7" id="m7"><div aria-hidden="true" class="tick"></div><h2>7. Data to motion</h2><p class="hook">Paste a few rows of numbers and watch them become an animated chart.</p><div class="lab">
+<div class="lab-head"><h3>Animate your own numbers</h3><span class="lab-kind">Do it yourself</span></div>
+<label class="field"><span>CSV: label, value (2 to 12 rows, values zero or more)</span><textarea id="csvIn" maxlength="2000" spellcheck="false" style="min-height:8rem">month,signups
 Apr,42
 May,58
 Jun,51
 Jul,77
 Aug,93
 Sep,121</textarea></label>
-    <div class="row" style="margin-top:.7rem">
-      <label class="field grow"><span>Chart title</span><input type="text" id="csvTitle" maxlength="60" value="Signups per month"></label>
-      <div class="field"><span id="csvTypeLbl">Chart</span>
-        <div class="chiprow" id="csvType" role="group" aria-labelledby="csvTypeLbl">
-          <button class="chip" type="button" data-v="bar" aria-pressed="true">Bars</button>
-          <button class="chip" type="button" data-v="line" aria-pressed="false">Line</button>
-        </div>
-      </div>
-      <label class="field"><span>Model (live only)</span><select id="csvModel"></select></label>
-      <button class="btn" id="csvBtn" type="button">Animate this data</button>
-    </div>
-    <div class="msg" id="csvMsg" role="status"></div>
-    <div id="csvErr"></div>
-    <div class="pl" id="p7"></div>
-    <p class="faint" style="font-size:.84rem;margin:0" id="csvPath"></p>
-  </div>
+<div class="row" style="margin-top:.7rem">
+<label class="field grow"><span>Chart title</span><input id="csvTitle" maxlength="60" type="text" value="Signups per month"/></label>
+<div class="field"><span id="csvTypeLbl">Chart</span>
+<div aria-labelledby="csvTypeLbl" class="chiprow" id="csvType" role="group">
+<button aria-pressed="true" class="chip" data-v="bar" type="button">Bars</button>
+<button aria-pressed="false" class="chip" data-v="line" type="button">Line</button>
+</div>
+</div>
+<label class="field"><span>Model (live only)</span><select id="csvModel"></select></label>
+<button class="btn" id="csvBtn" type="button">Animate this data</button>
+</div>
+<div class="msg" id="csvMsg" role="status"></div>
+<div id="csvErr"></div>
+<div class="pl" id="p7"></div>
+<p class="faint" id="csvPath" style="font-size:.84rem;margin:0"></p>
+</div><div class="takeaway"><b>Takeaway</b><span>Your rows become the beats: each bar or point gets its own start, and the same contract check guards the chart code.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>Where your rows go</summary><div class="in"><p class="intro">Anthropic's announcement pairs Motion with charts: "add motion to a chart in a board deck" <span class="tag q">Quoted</span>. Paste a small CSV of labels and numbers and get an animated SVG chart, run in the same sandbox. Demo mode uses a hand-authored chart template. Live mode asks the model to write the chart under the contract, and your rows go to OpenRouter and the model's provider.</p></div></details></section>
+<section class="mod" data-mod="8" id="m8">
+<div aria-hidden="true" class="tick"></div>
+<h2>8. Web UI motion: GSAP, Motion or CSS</h2>
+<p class="hook">Same card, three ways to write it. Pick a library, tune duration and bounce, and watch it replay.</p>
+<div class="lab" id="uiLab">
+<div class="lab-head"><h3>One moment, three codebases</h3><span class="lab-kind">Do it yourself</span></div>
+<div aria-label="Library" class="v2chips" id="uiLib" role="group"><button aria-pressed="true" class="v2chip" data-v="gsap" type="button">GSAP</button><button aria-pressed="false" class="v2chip" data-v="motion" type="button">Motion</button><button aria-pressed="false" class="v2chip" data-v="css" type="button">CSS</button></div>
+<div aria-label="UI moment" class="v2chips" id="uiMoment" role="group"><button aria-pressed="true" class="v2chip" data-v="card" type="button">Card enters</button><button aria-pressed="false" class="v2chip" data-v="press" type="button">Button release</button></div>
+<div class="ui-grid">
+<div>
+<div class="sl"><label for="uiDur">Duration</label><input id="uiDur" max="400" min="100" step="10" type="range" value="300"/><span class="num" id="uiDurV">300 ms</span></div>
+<div class="sl"><label for="uiBounce">Bounce</label><input id="uiBounce" max="0.5" min="0" step="0.05" type="range" value="0.25"/><span class="num" id="uiBounceV">0.25</span></div>
+<div aria-label="Preview" class="ui-stage" id="uiStage">
+<div class="ui-card" id="uiCard"><b>Weekly report</b><span>Signups up <span class="num">18%</span></span><span class="ui-btn" id="uiBtn">Open</span></div>
+</div>
+<p><button class="btn" id="uiReplay" type="button">Replay</button></p>
+</div>
+<div>
+<svg aria-label="Progress over time for the chosen settings" class="ui-curve" id="uiCurve" role="img" viewbox="0 0 300 130"></svg>
+<div aria-live="polite" class="out" id="uiRead"></div>
+</div>
+</div>
+<pre class="ui-code" id="uiCode"></pre>
+<span class="illus">Simulated in plain JavaScript on this page; no library is loaded. Illustrative, not measurements.</span>
+</div>
+<div class="lab" id="uiJobs">
+<div class="lab-head"><h3>Which tool fits the job?</h3><span class="lab-kind">Guess, then see</span></div>
+<div class="job" data-job="scroll"><p class="job-q"><b class="num">1</b> A scroll-linked story that scrubs with the scrollbar.</p><div aria-label="Your guess for job 1" class="v2chips" role="group"><button aria-pressed="false" class="v2chip" data-t="gsap" type="button">GSAP</button><button aria-pressed="false" class="v2chip" data-t="motion" type="button">Motion</button><button aria-pressed="false" class="v2chip" data-t="css" type="button">CSS</button><button aria-pressed="false" class="v2chip" data-t="lottie" type="button">Lottie player</button><button aria-pressed="false" class="v2chip" data-t="skill" type="button">motion-design-skill</button></div><div aria-live="polite" class="job-out"></div></div>
+<div class="job" data-job="react"><p class="job-q"><b class="num">2</b> A React button that springs back when tapped.</p><div aria-label="Your guess for job 2" class="v2chips" role="group"><button aria-pressed="false" class="v2chip" data-t="gsap" type="button">GSAP</button><button aria-pressed="false" class="v2chip" data-t="motion" type="button">Motion</button><button aria-pressed="false" class="v2chip" data-t="css" type="button">CSS</button><button aria-pressed="false" class="v2chip" data-t="lottie" type="button">Lottie player</button><button aria-pressed="false" class="v2chip" data-t="skill" type="button">motion-design-skill</button></div><div aria-live="polite" class="job-out"></div></div>
+<div class="job" data-job="lottie"><p class="job-q"><b class="num">3</b> A designer hands you a Lottie file from After Effects.</p><div aria-label="Your guess for job 3" class="v2chips" role="group"><button aria-pressed="false" class="v2chip" data-t="gsap" type="button">GSAP</button><button aria-pressed="false" class="v2chip" data-t="motion" type="button">Motion</button><button aria-pressed="false" class="v2chip" data-t="css" type="button">CSS</button><button aria-pressed="false" class="v2chip" data-t="lottie" type="button">Lottie player</button><button aria-pressed="false" class="v2chip" data-t="skill" type="button">motion-design-skill</button></div><div aria-live="polite" class="job-out"></div></div>
+<p class="faint" style="font-size:.84rem;margin:.6rem 0 0">No score. Each tap shows what the sources say about every tool.</p>
+</div>
+<div class="takeaway"><b>Takeaway</b><span>Pick by job: GSAP for scroll timelines, Motion for React springs, CSS for simple states, a Lottie player for designer files.</span></div>
+<details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What the sources say: licenses, pricing, springs</summary><div class="in">
+<div class="tbl-wrap"><table>
+<thead><tr><th>Claim</th><th>Source</th><th>Tag</th></tr></thead>
+<tbody>
+<tr><td>"GSAP is now <b>100% FREE</b> including ALL of the bonus plugins ... even for commercial use."</td><td><a href="https://github.com/greensock/GSAP" rel="noopener" target="_blank">GSAP README</a></td><td><span class="tag q">Quoted</span></td></tr>
+<tr><td>Free is not MIT. GSAP ships under Webflow's Standard "No Charge" license. It bars use in no-code visual animation builders that compete with Webflow, and its FAQ says "AI-generated code is not a 'Prohibited Use'."</td><td><a href="https://gsap.com/standard-license" rel="noopener" target="_blank">GSAP Standard License</a>, effective April 30, 2025</td><td><span class="tag q">Quoted</span></td></tr>
+<tr><td>"If you're looking for scroll-driven animations, GSAP's ScrollTrigger plugin is the standard." A vendor's own claim. <code>scrub: 1</code> "takes 1 second to 'catch up' to the scrollbar."</td><td><a href="https://gsap.com/docs/v3/Plugins/ScrollTrigger/" rel="noopener" target="_blank">ScrollTrigger docs</a></td><td><span class="tag q">Quoted</span></td></tr>
+<tr><td>"Motion is MIT licensed." "Framer Motion is now Motion. Import from <code>motion/react</code> instead of <code>framer-motion</code>."</td><td><a href="https://github.com/motiondivision/motion" rel="noopener" target="_blank">Motion README</a></td><td><span class="tag q">Quoted</span></td></tr>
+<tr><td>Motion+ is paid: "A one-time Personal licence with lifetime updates, or an annual per-seat Business plan for teams." The price did not appear in the page text read on December 15, 2026, so none is shown here.</td><td><a href="https://motion.dev/plus" rel="noopener" target="_blank">motion.dev/plus</a></td><td><span class="tag q">Quoted</span></td></tr>
+<tr><td>"A <code>duration</code> spring always lasts exactly its duration." Motion's source "maps bounce to a damping ratio as SwiftUI does": ratio = 1 − bounce. Defaults: <span class="num">800</span> ms, bounce <span class="num">0.3</span>.</td><td><a href="https://motion.dev/docs/react-transitions" rel="noopener" target="_blank">Motion transitions docs</a>; <a href="https://github.com/motiondivision/motion/blob/main/packages/motion-dom/src/animation/generators/spring.ts" rel="noopener" target="_blank">spring.ts</a></td><td><span class="tag q">Quoted</span></td></tr>
+<tr><td>The motion-design-skill is "Universal motion design principles for AI agents. Philosophy-first, implementation-agnostic." MIT. It renders nothing; its README points rendered exports to Creator MCP, a separate LottieFiles service whose pricing was not checked here.</td><td><a href="https://github.com/LottieFiles/motion-design-skill" rel="noopener" target="_blank">motion-design-skill README</a></td><td><span class="tag q">Quoted</span></td></tr>
+<tr><td>Durations: button or toggle <span class="num">120 to 180</span> ms; card enter or exit <span class="num">200 to 350</span> ms. These are the bands on the curve.</td><td><a href="https://github.com/LottieFiles/motion-design-skill/blob/main/skills/motion-design/reference/timing-easing-tables.md" rel="noopener" target="_blank">timing-easing-tables.md</a></td><td><span class="tag q">Quoted</span></td></tr>
+<tr><td>lottie-web: "Render After Effects animations natively on Web, Android and iOS, and React Native." MIT. dotlottie-web is LottieFiles' MIT web player for .lottie and Lottie JSON.</td><td><a href="https://github.com/airbnb/lottie-web" rel="noopener" target="_blank">lottie-web</a>; <a href="https://github.com/LottieFiles/dotlottie-web" rel="noopener" target="_blank">dotlottie-web</a></td><td><span class="tag q">Quoted</span></td></tr>
+</tbody></table></div>
+<p class="faint"><span class="tag d">Derived</span> Every curve here is computed on this page. Motion's curve uses the 1 − bounce damping ratio with a frequency chosen to settle by the duration; it approximates Motion's solver, it does not run it.</p>
+<p class="faint"><span class="tag c">Convention</span> GSAP's core eases are curves, not springs. This page maps bounce to <code>back.out(s)</code> with the same peak overshoot, and to <code>power2.out</code> at zero bounce. CSS uses <code>cubic-bezier(0.16, 1, 0.3, 1)</code> at zero bounce, else a <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear" rel="noopener" target="_blank"><code>linear()</code></a> list sampled from the spring.</p>
+<p class="faint">Reduced motion: <a href="https://gsap.com/docs/v3/GSAP/gsap.matchMedia()" rel="noopener" target="_blank">gsap.matchMedia()</a>, Motion's <a href="https://motion.dev/docs/react-accessibility" rel="noopener" target="_blank">reducedMotion option</a>, or a CSS media query. Facts read from the repos and docs on December 15, 2026.</p>
+</div></details>
 </section>
+<section class="mod" data-mod="9" id="m9"><div aria-hidden="true" class="tick"></div><h2>9. Take it to Claude</h2><p class="hook">Your brief, beats and numbers travel as plain text. Copy the package, then step through Anthropic's steps.</p><div class="lab">
+<div class="lab-head"><h3>Your copy-ready package</h3><span class="lab-kind">Do it yourself</span></div><div class="row"><button class="btn" id="pkCopy" type="button">Copy the package</button><span class="msg" id="pkMsg" role="status"></span></div>
+<pre aria-label="Package for Claude Motion" id="pkOut" style="max-height:24rem"></pre>
 
-<section class="mod" id="m8" data-mod="8">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>8. Take it to Claude</h2>
-  <p class="intro">If your plan includes Claude Motion, the work you did here travels as plain text: a brief, beats, numbers and fix notes. Motion writes its own code, so the package leaves out the <code>renderAt(t)</code> contract, which belongs to this page.</p>
-  <div class="lab">
-    <div class="lab-head"><h3>Your copy-ready package</h3><span class="lab-kind">Do it yourself</span></div>
-    <pre id="pkOut" aria-label="Package for Claude Motion" style="max-height:24rem"></pre>
-    <div class="row"><button class="btn" id="pkCopy" type="button">Copy the package</button><span class="msg" id="pkMsg" role="status"></span></div>
-  </div>
-  <div class="lab">
-    <div class="lab-head"><h3>Steps, quoted from the help article</h3><span class="tag q">Quoted</span></div>
-    <ol style="margin:.2rem 0 .6rem;padding-left:1.2rem;font-size:.93rem">
-      <li>Ask Claude for an animation in any chat. You can also select &ldquo;Output&rdquo; in the message box and choose &ldquo;Motion.&rdquo; Or go to the Artifacts tab, select a Motion template, and describe the animation you want.</li>
-      <li>&ldquo;Say who will watch it, where it will play, and roughly how long it should be.&rdquo;</li>
-      <li>&ldquo;Attach the report, data, or images you want Claude to use, so the animation is built from your own content.&rdquo;</li>
-      <li>Edit by asking in the chat, &ldquo;like &quot;Slow down the second scene&quot; or &quot;Change the Q3 number to 18%.&quot;&rdquo; Or &ldquo;Adjust the animation yourself in the editor.&rdquo;</li>
-      <li>&ldquo;To download an animation, click &quot;Export&quot; and choose MP4.&rdquo; &ldquo;Animations start private to you. To share one, open it and click &quot;Share.&quot;&rdquo;</li>
-    </ol>
-    <p class="faint" style="font-size:.84rem;margin:0">Source: <a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion" target="_blank" rel="noopener">Get started with Claude Motion</a>. Usage: &ldquo;Claude Motion counts toward your plan's usage limits,&rdquo; and &ldquo;Longer or more complex animations use more of your limit than a typical message.&rdquo; Anthropic's <a href="https://claude.com/resources/articles/dashboards-and-motion" target="_blank" rel="noopener">announcement</a> lists these places to open an animation next: Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI and Runway, with Canva and Captions coming soon.</p>
-  </div>
-  <div class="lab">
-    <div class="lab-head"><h3>Where each one may do better</h3><span class="tag c">Convention</span></div>
-    <div class="tbl-wrap"><table class="cmp">
-      <thead><tr><th scope="col">Topic</th><th scope="col">Claude app (what Anthropic's pages state)</th><th scope="col">This inline preview</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Output</th><td>MP4 export, sharing as an artifact.</td><td>Plays on the page. No video export. The HTML is yours to copy.</td></tr>
-        <tr><th scope="row">Editing</th><td>Chat requests and a direct editor.</td><td>Edit the numbers, add frame-tied notes, or edit the code by hand.</td></tr>
-        <tr><th scope="row">Handoff</th><td>Open in Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI or Runway.</td><td>None. You take the code elsewhere yourself.</td></tr>
-        <tr><th scope="row">Access and cost</th><td>Beta on Team and Enterprise. Counts toward plan usage limits.</td><td>Demo mode is free. Live mode costs per token on your own OpenRouter key.</td></tr>
-        <tr><th scope="row">Inspect</th><td>Built as code you can edit, per the announcement.</td><td>Code on screen, a scrubber, 30 fps stepping, contact sheets.</td></tr>
-        <tr><th scope="row">Model and stack</th><td>Not stated on either page.</td><td>The model you pick; HTML, SVG or canvas under the contract.</td></tr>
-      </tbody>
-    </table></div>
-    <div class="callout caution">
-      <span class="ttl">Rendering quality is not measured here</span>
+</div><div class="lab" id="ckSteps"><div class="lab-head"><h3>Anthropic's steps, one at a time</h3><span class="lab-kind">Quoted</span></div><div aria-label="Steps" class="steps" role="tablist"><button aria-controls="ckP1" aria-selected="true" id="ckT1" role="tab" tabindex="0" type="button"><span class="dot">1</span>Ask</button><button aria-controls="ckP2" aria-selected="false" id="ckT2" role="tab" tabindex="-1" type="button"><span class="dot">2</span>Brief</button><button aria-controls="ckP3" aria-selected="false" id="ckT3" role="tab" tabindex="-1" type="button"><span class="dot">3</span>Attach</button><button aria-controls="ckP4" aria-selected="false" id="ckT4" role="tab" tabindex="-1" type="button"><span class="dot">4</span>Edit</button><button aria-controls="ckP5" aria-selected="false" id="ckT5" role="tab" tabindex="-1" type="button"><span class="dot">5</span>Export</button></div><div aria-labelledby="ckT1" class="step-panel" id="ckP1" role="tabpanel"><p>Ask Claude for an animation in any chat. You can also select “Output” in the message box and choose “Motion.” Or go to the Artifacts tab, select a Motion template, and describe the animation you want.</p></div><div aria-labelledby="ckT2" class="step-panel" hidden="" id="ckP2" role="tabpanel"><p>“Say who will watch it, where it will play, and roughly how long it should be.”</p></div><div aria-labelledby="ckT3" class="step-panel" hidden="" id="ckP3" role="tabpanel"><p>“Attach the report, data, or images you want Claude to use, so the animation is built from your own content.”</p></div><div aria-labelledby="ckT4" class="step-panel" hidden="" id="ckP4" role="tabpanel"><p>Edit by asking in the chat, “like "Slow down the second scene" or "Change the Q3 number to 18%."” Or “Adjust the animation yourself in the editor.”</p></div><div aria-labelledby="ckT5" class="step-panel" hidden="" id="ckP5" role="tabpanel"><p>“To download an animation, click "Export" and choose MP4.” “Animations start private to you. To share one, open it and click "Share."”</p></div><div class="row"><button class="btn ghost sm" id="ckBack" type="button">Back</button><button class="btn sm" id="ckNext" type="button">Next</button></div><p class="faint" style="font-size:.84rem;margin:0">Source: <a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion" rel="noopener" target="_blank">Get started with Claude Motion</a>. Usage: “Claude Motion counts toward your plan's usage limits,” and “Longer or more complex animations use more of your limit than a typical message.” Anthropic's <a href="https://claude.com/resources/articles/dashboards-and-motion" rel="noopener" target="_blank">announcement</a> lists these places to open an animation next: Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI and Runway, with Canva and Captions coming soon.</p></div><div class="takeaway"><b>Takeaway</b><span>The brief and numbers travel to Claude Motion as plain text; check its render yourself, since this page never measured it.</span></div><details class="deeper"><summary><svg aria-hidden="true" viewbox="0 0 12 12"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>What travels, and where each tool may do better</summary><div class="in"><p class="intro">If your plan includes Claude Motion, the work you did here travels as plain text: a brief, beats, numbers and fix notes. Motion writes its own code, so the package leaves out the <code>renderAt(t)</code> contract, which belongs to this page.</p><h3>Where each one may do better</h3><div class="tbl-wrap"><table class="cmp">
+<thead><tr><th scope="col">Topic</th><th scope="col">Claude app (what Anthropic's pages state)</th><th scope="col">This inline preview</th></tr></thead>
+<tbody>
+<tr><th scope="row">Output</th><td>MP4 export, sharing as an artifact.</td><td>Plays on the page. No video export. The HTML is yours to copy.</td></tr>
+<tr><th scope="row">Editing</th><td>Chat requests and a direct editor.</td><td>Edit the numbers, add frame-tied notes, or edit the code by hand.</td></tr>
+<tr><th scope="row">Handoff</th><td>Open in Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI or Runway.</td><td>None. You take the code elsewhere yourself.</td></tr>
+<tr><th scope="row">Access and cost</th><td>Beta on Team and Enterprise. Counts toward plan usage limits.</td><td>Demo mode is free. Live mode costs per token on your own OpenRouter key.</td></tr>
+<tr><th scope="row">Inspect</th><td>Built as code you can edit, per the announcement.</td><td>Code on screen, a scrubber, 30 fps stepping, contact sheets.</td></tr>
+<tr><th scope="row">Model and stack</th><td>Not stated on either page.</td><td>The model you pick; HTML, SVG or canvas under the contract.</td></tr>
+</tbody>
+</table></div><div class="callout caution">
+<span class="ttl">Rendering quality is not measured here</span>
       This workshop did not compare what the Claude app renders against what this preview renders, so it makes no claim about which looks better. The app may handle export, editing and handoff better. This page may be faster to iterate on and easier to inspect. Test your own brief in both before you choose.
-    </div>
-  </div>
-</section>
-
-<section class="mod" id="m9" data-mod="9">
-  <div class="tick" aria-hidden="true"></div>
-  <h2>9. Ship gate</h2>
-  <p class="intro">Tap an item once you have done it on your own animation, not just on this page. The count is only a tally of what you have ticked.</p>
-  <ul class="gate" id="gate"></ul>
-  <p class="msg" id="gateCount" role="status" style="margin:.4rem 0 1rem"></p>
-  <h3>One honest limitation</h3>
-  <div class="callout caution">
-    <span class="ttl">This page previews code you steer with numbers. It is not Claude Motion.</span>
+    </div></div></details></section>
+<section class="mod" data-mod="10" id="m10"><div aria-hidden="true" class="tick"></div><h2>10. Ship gate</h2><p class="hook">Tick a line only when it is true of your own animation. There is no score.</p><div class="lab"><div class="lab-head"><h3>Before you ship</h3><span class="lab-kind">Checklist</span></div><ul class="gate" id="gate"></ul><p class="msg" id="gateCount" role="status" style="margin:.4rem 0 1rem"></p></div><h3>One honest limitation</h3><div class="callout caution">
+<span class="ttl">This page previews code you steer with numbers. It is not Claude Motion.</span>
     Anthropic's pages state neither the model nor the code stack behind Motion, and this workshop never ran Motion, so nothing here predicts what Motion will render for the same brief.
-  </div>
-</section>
-
+  </div><div class="takeaway"><b>Takeaway</b><span>Done means a brief with numbers, a sandboxed run that passed the contract, frames you checked, and a capped key.</span></div></section>
 </div>
 </main>
 
@@ -776,10 +823,10 @@ Sep,121</textarea></label>
 </div>
 
 <footer>
-  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenRouter, or any other company named on this page, including Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI, Runway, Canva and Captions. Product and model names belong to their owners. The third-party X article and GitHub repository cited here are by their own authors.</p>
+  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenRouter, or any other company named on this page, including Webflow (GSAP), Motion (motion.dev), LottieFiles, Airbnb (lottie-web), Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI, Runway, Canva and Captions. Product and model names belong to their owners. The third-party X article and GitHub repository cited here are by their own authors.</p>
   <p>Live labs call paid models through your own OpenRouter key and cost real money. Set a credit limit on the key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> before connecting, and set the session budget in the Live labs panel. Code-writing replies are long, so check the estimate beside each button before you run.</p>
-  <p>Usage policies and terms: <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Usage Policy</a> and <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter Terms</a>. Claude Motion facts come from <a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion" target="_blank" rel="noopener">Anthropic's help center</a> and <a href="https://claude.com/resources/articles/dashboards-and-motion" target="_blank" rel="noopener">announcement</a>, read on October 11, 2026.</p>
-  <p>Facts checked against primary sources on October 11, 2026. Model slugs, prices and product details change; re-check them before relying on them. Illustrative outputs are labelled "illustrative, not measurements".</p>
+  <p>Usage policies and terms: <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Usage Policy</a> and <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter Terms</a>. UI libraries: <a href="https://gsap.com/standard-license" target="_blank" rel="noopener">GSAP Standard License</a> and <a href="https://webflow.com/legal/terms" target="_blank" rel="noopener">Webflow Terms</a>, <a href="https://github.com/motiondivision/motion/blob/main/LICENSE.md" target="_blank" rel="noopener">Motion license (MIT)</a> and <a href="https://motion.dev/plus" target="_blank" rel="noopener">Motion+ terms</a>, and <a href="https://lottiefiles.com/page/terms-and-conditions" target="_blank" rel="noopener">LottieFiles Terms</a>. Claude Motion facts come from <a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion" target="_blank" rel="noopener">Anthropic's help center</a> and <a href="https://claude.com/resources/articles/dashboards-and-motion" target="_blank" rel="noopener">announcement</a>, read on October 11, 2026.</p>
+  <p>Facts checked against primary sources on October 11, 2026; UI library facts on December 15, 2026. Model slugs, prices and product details change; re-check them before relying on them. Illustrative outputs are labelled "illustrative, not measurements".</p>
   <p><a href="../privacy/">Privacy</a>: this page uses cookie-free analytics and collects no personal data.</p>
 </footer>
 <script id="lib">
@@ -1248,13 +1295,22 @@ Sep,121</textarea></label>
     aup: ['Anthropic Usage Policy', 'https://www.anthropic.com/legal/aup'],
     easing: ['MDN: CSS easing functions', 'https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function'],
     iframe: ['MDN: the iframe element and its sandbox attribute', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe'],
-    pm: ['MDN: window.postMessage', 'https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage']
+    pm: ['MDN: window.postMessage', 'https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage'],
+    gsap: ['GSAP on GitHub (README)', 'https://github.com/greensock/GSAP'],
+    gsapLic: ['GSAP Standard "No Charge" License', 'https://gsap.com/standard-license'],
+    gsapST: ['GSAP docs: ScrollTrigger', 'https://gsap.com/docs/v3/Plugins/ScrollTrigger/'],
+    motion: ['Motion on GitHub (README, MIT)', 'https://github.com/motiondivision/motion'],
+    motionTr: ['Motion docs: transitions and springs', 'https://motion.dev/docs/react-transitions'],
+    motionPlus: ['Motion+ plans', 'https://motion.dev/plus'],
+    mds: ['LottieFiles motion-design-skill on GitHub', 'https://github.com/LottieFiles/motion-design-skill'],
+    lottieWeb: ['lottie-web on GitHub', 'https://github.com/airbnb/lottie-web'],
+    cssLinear: ['MDN: the linear() easing function', 'https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear']
   };
   function refLi(k) { var s = S[k]; return '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }
   var RAIL = [
     { name: 'Start here',
       tips: ['Demo mode plays hand-authored animations in the sandbox. Every lab works with no key.', 'Anthropic\'s pages describe Motion as animation written as code that plays like a short video. They do not name its model or code stack.', 'The X article and the GitHub repo are community sources. Their claims about Opus 5.5 are untested here.', 'Model-written code runs only in an iframe with sandbox="allow-scripts", no same-origin, plus a CSP that blocks the network.', 'Set a credit limit on your OpenRouter key before you connect.'],
-      refs: ['help', 'ann', 'xart', 'repo', 'orOpus'],
+      refs: ['help', 'ann', 'xart', 'repo'],
       gloss: [['renderAt(t)', 'A function that draws the frame for time t in seconds. The page, not the animation, owns the clock.'], ['Sandbox', 'An iframe with scripts allowed and nothing else: no access to this page, its storage or your key.'], ['Slug', 'OpenRouter\'s model id, in the form vendor/model-name.']] },
     { name: 'Vague vs directed',
       tips: ['Use +1 frame from frame 0 and watch what moves.', 'Vague prompts leave timing to the model, so it picks one speed for everything.', 'A directed prompt names when, how long, which curve, and in what order.', 'The two animations are hand-authored to show the contrast. They are not a measurement of any model.'],
@@ -1284,6 +1340,10 @@ Sep,121</textarea></label>
       tips: ['Two to twelve rows, label then a number, zero or more.', 'Demo mode uses a hand-authored template. No model is called.', 'Live mode sends your rows to OpenRouter and the model\'s provider.', 'Never paste data you are not allowed to share.', 'The same contract check applies to the chart the model writes.'],
       refs: ['ann', 'orOpus'],
       gloss: [['CSV', 'Comma-separated values. Here: a label, a comma, a number, one per line.'], ['Stroke dash', 'An SVG trick that draws a line gradually by hiding part of its stroke.']] },
+    { name: 'UI libraries',
+      tips: ['Same moment, three codebases: GSAP tweens a duration and an ease, Motion springs, and CSS needs no JavaScript.', 'Motion\'s duration spring lasts exactly its duration. Its source maps bounce to a damping ratio of 1 minus bounce.', 'GSAP\'s core eases are curves. This page maps bounce to back.out(s) with the same peak; that mapping is a convention here.', 'CSS linear() can carry a sampled spring. The points in the code are computed on this page.', 'The green band is the LottieFiles skill\'s duration range for that moment, quoted from its timing table.', 'GSAP is free, including commercial use, under Webflow\'s own Standard "No Charge" license, not MIT. It bars no-code builders that compete with Webflow.', 'Motion is MIT. Motion+ is a paid add-on: a one-time Personal licence or a yearly per-seat Business plan.', 'The motion-design-skill renders nothing. It teaches an agent timing, easing and choreography; a Lottie file needs a player.', 'Honor reduced motion: gsap.matchMedia(), Motion\'s reducedMotion option, or a CSS media query.'],
+      refs: ['gsapLic', 'motion', 'motionTr', 'mds'],
+      gloss: [['Tween', 'One animation from a start value to an end value over a duration, shaped by an ease.'], ['Duration spring', 'A spring set by duration and bounce instead of stiffness and damping. Motion ends it exactly at its duration.'], ['Lottie', 'A JSON animation format, usually exported from After Effects and played by a Lottie player.']] },
     { name: 'Take it to Claude',
       tips: ['Motion writes its own code, so the package leaves out renderAt.', 'Steps in the list are quoted from Anthropic\'s help article.', 'Export is MP4. Handoff targets are listed in the announcement.', 'Rendering quality between the app and this preview was not measured.', 'Motion counts toward plan usage limits. Longer animations use more.'],
       refs: ['help', 'ann'],
@@ -1898,7 +1958,7 @@ Sep,121</textarea></label>
     }).join('');
     $$('#ezPresets .chip').forEach(function (c) {
       c.addEventListener('click', function () {
-        var v = EZ_PRE[ez.mode][+c.getAttribute('data-i')][1];
+        var pre = EZ_PRE[ez.mode][+c.getAttribute('data-i')]; if (!pre) return; var v = pre[1];
         if (ez.mode === 'bezier') ez.b = v.slice(); else { ez.k = v[0]; ez.c = v[1]; }
         ezRender();
       });
@@ -2109,7 +2169,7 @@ Sep,121</textarea></label>
           if (state.fxSrc !== 'demo') { setMsg(msg, 'Demo mode can only revise the planted-flaw animation. Switch the source above, or connect a key to revise your own output.', 'warnm'); return; }
           after = fxAfterDemo();
           var a = ML.springStats(30, 3), b = ML.springStats(300, 26), nn = BEATS0.num;
-          facts = illus('The demo revision is canned: it replaces the planted spring whatever your notes say. Your notes are saved in the package for module 8.') +
+          facts = illus('The demo revision is canned: it replaces the planted spring whatever your notes say. Your notes are saved in the package for module 9.') +
             '<span class="tag d">Derived</span> <span class="muted" style="font-size:.84rem">from the spring numbers in the two scene files</span><div class="tbl-wrap"><table><thead><tr><th scope="col">The number\'s pop</th><th scope="col" class="n">Spring</th><th scope="col" class="n">Peak at</th><th scope="col" class="n">Past rest</th><th scope="col" class="n">Within 1% of rest</th></tr></thead><tbody>' +
             '<tr><th scope="row">Before</th><td class="n num">30 / 3</td><td class="n num">frame ' + Math.round((nn + a.peakT) * FPS) + '</td><td class="n num">+' + a.overshootPct.toFixed(0) + '%</td><td class="n num">frame ' + Math.round((nn + a.settleT) * FPS) + '</td></tr>' +
             '<tr><th scope="row">After</th><td class="n num">300 / 26</td><td class="n num">frame ' + Math.round((nn + b.peakT) * FPS) + '</td><td class="n num">+' + b.overshootPct.toFixed(1) + '%</td><td class="n num">frame ' + Math.round((nn + b.settleT) * FPS) + '</td></tr></tbody></table></div>';
@@ -2193,7 +2253,8 @@ Sep,121</textarea></label>
     'My fix notes name a frame number and say what is wrong and what I want instead.',
     'I compared before and after on the same frames.',
     'I set a credit limit on my OpenRouter key and a session budget, and I know what one call can cost.',
-    'If I take it to Claude Motion, I will check that render myself and not assume it matches the preview.'
+    'If I take it to Claude Motion, I will check that render myself and not assume it matches the preview.',
+    'For UI motion I picked the tool by job, kept feedback at 400 ms or less on transform and opacity, and honored reduced motion.'
   ];
   var gateState = {}; try { gateState = JSON.parse(store('mow-gate') || '{}') || {}; } catch (e) { gateState = {}; }
   var CHECK_SVG = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2208,7 +2269,7 @@ Sep,121</textarea></label>
   wsTrack.labs({
     '#rosterCheck': 'm0-catalog', '#p1Go': 'm1-compare', '#brCopy': 'm2-brief', '#tlToBrief': 'm3-beats', '#ezUse': 'm4-numbers',
     '#genBtn': ['m5-generate', 'genModel'], '#fxSheetBtn': 'm6-sheet', '#fxRevise': ['m6-revise', 'fxModel'],
-    '#csvBtn': ['m7-chart', 'csvModel'], '#pkCopy': 'm8-package'
+    '#csvBtn': ['m7-chart', 'csvModel'], '#uiReplay': 'm8-ui', '#uiJobs .v2chip': 'm8-guess', '#pkCopy': 'm9-package', '#ckSteps button': 'm9-steps', '#heroVague': 'm0-hero', '#heroFlat': 'm0-hero', '#heroDir': 'm0-hero'
   });
 
   // ---------------- scroll spy and progress ----------------
@@ -2239,6 +2300,229 @@ Sep,121</textarea></label>
   fxLoad(); buildChart(false, true);
   refreshMode(); setActive(0);
   window.__labs = { state: state, ML: ML, players: players, Stage: Stage, buildSrcdoc: buildSrcdoc, Sheet: Sheet, activeStages: function () { return activeStages; }, ez: ez, lens: lens };
+})();
+</script>
+<script>
+(function(){
+'use strict';
+function $(s){return document.querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function reduced(){return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}
+var raf=window.requestAnimationFrame?function(f){return window.requestAnimationFrame(f)}:function(f){return setTimeout(function(){f(Date.now())},16)};
+function now(){return (window.performance&&performance.now)?performance.now():Date.now()}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function cb(x1,y1,x2,y2){
+  function A(a,b){return 1-3*b+3*a}function B(a,b){return 3*b-6*a}function C(a){return 3*a}
+  function calc(t,a,b){return ((A(a,b)*t+B(a,b))*t+C(a))*t}
+  return function(x){if(x<=0)return 0;if(x>=1)return 1;var lo=0,hi=1,t=x;for(var i=0;i<40;i++){var v=calc(t,x1,x2);if(v<x)lo=t;else hi=t;t=(lo+hi)/2}return calc(t,y1,y2)};
+}
+function backOut(s){return function(p){var u=p-1;return 1+(s+1)*u*u*u+s*u*u}}
+function power2Out(p){return 1-Math.pow(1-p,3)}
+var OUT=cb(0.16,1,0.3,1);
+
+/* ---------- opening: same scene, two prompts ---------- */
+var heroTok=0;
+function heroApply(e,v){
+  if(e.classList.contains('hs-bar'))e.style.transform='scaleY('+Math.max(0,v).toFixed(3)+')';
+  else if(e.classList.contains('hs-pop')){e.style.opacity=String(clamp(v*2,0,1));e.style.transform='scale('+(0.6+0.4*v).toFixed(3)+')'}
+  else{e.style.opacity=String(clamp(v,0,1));e.style.transform='translateY('+((1-v)*14).toFixed(2)+'px)'}
+}
+function heroRun(kind){
+  var st=$('#heroStage');if(!st)return;
+  var tok=++heroTok;
+  var head=st.querySelector('.hs-head'),bars=$$('.hs-bar',st),pop=st.querySelector('.hs-pop');
+  var all=[head].concat(bars,[pop]),beats=[];
+  if(kind==='vague')beats.push({el:all,at:0,dur:400,ease:function(p){return p},t:'0.00 s',l:'all 7 elements, linear, 400 ms'});
+  else{
+    beats.push({el:[head],at:0,dur:360,ease:OUT,t:'0.00 s',l:'headline rises, 360 ms'});
+    if(kind==='flat')beats.push({el:bars,at:300,dur:320,ease:OUT,t:'0.30 s',l:'all 5 bars together, 320 ms'});
+    else bars.forEach(function(b,i){beats.push({el:[b],at:300+80*i,dur:320,ease:OUT,t:((300+80*i)/1000).toFixed(2)+' s',l:'bar '+(i+1)+', 320 ms'})});
+    var pat=kind==='flat'?660:1060;
+    beats.push({el:[pop],at:pat,dur:300,ease:backOut(1.7),t:(pat/1000).toFixed(2)+' s',l:'18% pops, 300 ms'});
+  }
+  st.setAttribute('data-run',kind);
+  var ids={vague:'heroVague',flat:'heroFlat',dir:'heroDir'};
+  $$('#heroVague,#heroFlat,#heroDir').forEach(function(b){b.setAttribute('aria-pressed',String(b.id===ids[kind]))});
+  var ol=$('#heroBeats');ol.innerHTML=beats.map(function(b){return '<li><span class="num">'+b.t+'</span> '+b.l+'</li>'}).join('');
+  var lis=$$('li',ol);
+  var end=beats.reduce(function(m,b){return Math.max(m,b.at+b.dur)},0);
+  $('#heroOut').innerHTML=(kind==='vague'
+    ?'<p><b>"Make it smooth":</b> <span class="num">1</span> beat. All <span class="num">7</span> elements start on frame <span class="num">0</span> and move at one speed.</p>'
+    :kind==='flat'?'<p><b>Beats, no stagger:</b> <span class="num">'+beats.length+'</span> beats over <span class="num">'+(end/1000).toFixed(2)+' s</span>. The bars rise as one block, so the eye has no order to follow.</p>'
+    :'<p><b>Beats and numbers:</b> <span class="num">'+beats.length+'</span> beats over <span class="num">'+(end/1000).toFixed(2)+' s</span>, an <span class="num">80 ms</span> stagger, <span class="num">cubic-bezier(0.16, 1, 0.3, 1)</span>.</p>')+
+    '<p class="hs-note"><span class="tag i">Illustrative</span> Hand-authored scenes, not model output. Illustrative, not measurements. <a href="#m1">Step it frame by frame</a></p>';
+  if(reduced()){all.forEach(function(e){heroApply(e,1)});lis.forEach(function(l){l.classList.add('lit')});return}
+  all.forEach(function(e){heroApply(e,0)});
+  var t0=now();
+  (function frame(){
+    if(tok!==heroTok)return;
+    var t=now()-t0,done=true;
+    beats.forEach(function(b,i){var p=(t-b.at)/b.dur;if(p<1)done=false;p=clamp(p,0,1);var v=b.ease(p);b.el.forEach(function(e){heroApply(e,v)});if(t>=b.at)lis[i].classList.add('lit')});
+    if(!done&&t<3000)raf(frame);else{all.forEach(function(e){heroApply(e,1)});lis.forEach(function(l){l.classList.add('lit')})}
+  })();
+}
+var hv=$('#heroVague'),hd=$('#heroDir');
+if(hv)hv.addEventListener('click',function(){heroRun('vague')});
+if(hd)hd.addEventListener('click',function(){heroRun('dir')});
+var hf=$('#heroFlat');if(hf)hf.addEventListener('click',function(){heroRun('flat')});
+
+/* ---------- module 8: one moment, three codebases ---------- */
+var ui={lib:'gsap',moment:'card',dur:300,bounce:0.25};
+var BAND={card:[200,350,'card enter or exit'],press:[120,180,'button or toggle']};
+function springFn(D,b){
+  var z=Math.max(1-b,0.05),w;
+  if(z<0.999){w=Math.log(200/Math.sqrt(1-z*z))/(z*D);var wd=w*Math.sqrt(1-z*z);
+    return function(p){if(p>=1)return 1;var t=p*D;return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t))}}
+  w=7.43/D;return function(p){if(p>=1)return 1;var t=p*D;return 1-Math.exp(-w*t)*(1+w*t)};
+}
+function springOver(b){var z=Math.max(1-b,0.05);if(z>=0.999)return 0;return Math.exp(-z*Math.PI/Math.sqrt(1-z*z))}
+function sForOver(o){if(o<=0)return 0;var lo=0,hi=12;for(var i=0;i<50;i++){var s=(lo+hi)/2,v=4*s*s*s/(27*(s+1)*(s+1));if(v<o)lo=s;else hi=s}return (lo+hi)/2}
+function linPts(f,n){var a=[];for(var i=0;i<=n;i++)a.push(f(i/n));return a}
+function linFn(pts){var n=pts.length-1;return function(p){if(p>=1)return pts[n];var x=p*n,i=Math.floor(x);return pts[i]+(pts[i+1]-pts[i])*(x-i)}}
+function curve(){
+  var b=ui.bounce,D=ui.dur;
+  if(ui.lib==='motion')return {f:springFn(D,b)};
+  if(ui.lib==='gsap'){if(b<=0.001)return {f:power2Out,ease:'power2.out'};var s=sForOver(springOver(b));return {f:backOut(s),ease:'back.out('+s.toFixed(2)+')'}}
+  if(b<=0.001)return {f:OUT,ease:'cubic-bezier(0.16, 1, 0.3, 1)'};
+  var pts=linPts(springFn(D,b),10);return {f:linFn(pts),ease:'linear('+pts.map(function(v,i){return (i===0||i===10)?v.toFixed(0):v.toFixed(3)}).join(', ')+')'};
+}
+function codeFor(c){
+  var d=(ui.dur/1000).toFixed(2),ms=ui.dur,b=ui.bounce.toFixed(2),card=ui.moment==='card';
+  if(ui.lib==='gsap')return card
+    ?'// GSAP 3: a tween is a duration plus an ease\ngsap.from(".card", {\n  y: 24, autoAlpha: 0,\n  duration: '+d+',\n  ease: "'+c.ease+'"\n});\n// reduced motion: wrap in gsap.matchMedia()'
+    :'// GSAP 3: spring back after a press\nbutton.addEventListener("pointerup", () =>\n  gsap.fromTo(button, { scale: 0.94 },\n    { scale: 1, duration: '+d+', ease: "'+c.ease+'" }));';
+  if(ui.lib==='motion')return card
+    ?'// Motion for React: a spring that lasts exactly its duration\nimport { motion } from "motion/react"\n\n<motion.div\n  initial={{ y: 24, opacity: 0 }}\n  animate={{ y: 0, opacity: 1 }}\n  transition={{ type: "spring", duration: '+d+', bounce: '+b+' }}\n/>\n// reduced motion: <MotionConfig reducedMotion="user">'
+    :'// Motion for React: press and release\nimport { motion } from "motion/react"\n\n<motion.button\n  whileTap={{ scale: 0.94 }}\n  transition={{ type: "spring", duration: '+d+', bounce: '+b+' }}\n/>';
+  return card
+    ?'/* CSS: no JavaScript at all */\n.card { animation: card-in '+ms+'ms '+c.ease+' both; }\n@keyframes card-in { from { transform: translateY(24px); opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .card { animation: none; } }'
+    :'/* CSS: the release eases back from :active */\n.btn { transition: transform '+ms+'ms '+c.ease+'; }\n.btn:active { transform: scale(0.94); transition-duration: 80ms; }\n@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }';
+}
+function uiApply(v){
+  var card=$('#uiCard'),btn=$('#uiBtn');if(!card)return;
+  if(ui.moment==='card'){card.style.opacity=String(clamp(v,0,1));card.style.transform='translateY('+((1-v)*24).toFixed(2)+'px)';btn.style.transform=''}
+  else{card.style.opacity='1';card.style.transform='';btn.style.transform='scale('+(0.94+0.06*v).toFixed(4)+')'}
+}
+function drawCurve(c){
+  var svg=$('#uiCurve');if(!svg)return;
+  var X=function(ms){return 30+ms/400*262},Y=function(v){return 104-v*70};
+  var bd=BAND[ui.moment],D=ui.dur,pts=[];
+  for(var i=0;i<=80;i++){var p=i/80;pts.push(X(p*D).toFixed(1)+','+Y(c.f(p)).toFixed(1))}
+  pts.push(X(400).toFixed(1)+','+Y(1).toFixed(1));
+  var inBand=D>=bd[0]&&D<=bd[1];
+  svg.innerHTML='<rect class="band" x="'+X(bd[0]).toFixed(1)+'" y="10" width="'+(X(bd[1])-X(bd[0])).toFixed(1)+'" height="98"/>'+
+    '<text class="lbl" x="'+(X(bd[0])+3).toFixed(1)+'" y="21">skill band</text>'+
+    '<line class="ax" x1="30" y1="104" x2="292" y2="104"/><line class="ax" x1="30" y1="10" x2="30" y2="104"/>'+
+    '<line class="goal" x1="30" y1="'+Y(1)+'" x2="292" y2="'+Y(1)+'"/>'+
+    '<line class="mark'+(inBand?'':' off')+'" x1="'+X(D).toFixed(1)+'" y1="10" x2="'+X(D).toFixed(1)+'" y2="104"/>'+
+    '<polyline class="crv" points="'+pts.join(' ')+'"/>'+
+    '<text class="tk" x="30" y="122">0</text><text class="tk" x="'+X(200).toFixed(1)+'" y="122" text-anchor="middle">200</text><text class="tk" x="292" y="122" text-anchor="end">400 ms</text>';
+  var mx=0,settle=0;for(var j=0;j<=400;j++){var v=c.f(j/400);if(v>mx)mx=v;if(Math.abs(v-1)>0.01)settle=j/400*D}
+  var over=Math.max(0,mx-1)*100;
+  $('#uiRead').innerHTML='<p><span class="num">'+D+' ms</span> is '+(inBand?'inside':'outside')+' the <span class="num">'+bd[0]+' to '+bd[1]+' ms</span> '+bd[2]+' band <span class="tag q">Quoted</span></p>'+
+    '<p>Overshoot <span class="num">'+over.toFixed(1)+'%</span>, within 1% by <span class="num">'+Math.round(settle)+' ms</span> <span class="tag d">Derived</span></p>'+
+    (reduced()?'<p>Reduced motion is on: the preview jumps to the end state.</p>':'');
+}
+var uiTok=0;
+function uiRun(){
+  var c=curve();drawCurve(c);$('#uiCode').textContent=codeFor(c);
+  var tok=++uiTok;
+  if(reduced()){uiApply(1);return}
+  uiApply(0);var t0=now(),D=ui.dur;
+  (function frame(){if(tok!==uiTok)return;var p=clamp((now()-t0)/D,0,1);uiApply(c.f(p));if(p<1)raf(frame)})();
+}
+function chipGroup(id,key){var g=$(id);if(!g)return;$$('.v2chip',g).forEach(function(b){b.addEventListener('click',function(){ui[key]=b.getAttribute('data-v');$$('.v2chip',g).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});var r=$('#uiReplay');if(r)r.click()})})}
+chipGroup('#uiLib','lib');chipGroup('#uiMoment','moment');
+var du=$('#uiDur'),bo=$('#uiBounce');
+function readSl(){ui.dur=+du.value;ui.bounce=+bo.value;$('#uiDurV').textContent=ui.dur+' ms';$('#uiBounceV').textContent=ui.bounce.toFixed(2)}
+if(du&&bo){readSl();du.addEventListener('input',readSl);bo.addEventListener('input',readSl)}
+var rp=$('#uiReplay');if(rp){rp.addEventListener('click',function(){readSl();uiRun()});var c0=curve();drawCurve(c0);$('#uiCode').textContent=codeFor(c0);uiApply(1)}
+
+/* ---------- module 8: which tool fits the job (unscored) ---------- */
+var NAMES={gsap:'GSAP',motion:'Motion',css:'CSS',lottie:'Lottie player',skill:'motion-design-skill'};
+var FIT={
+  scroll:{gsap:['fit','ScrollTrigger ties a timeline to the scrollbar; scrub: 1 "takes 1 second to catch up."','https://gsap.com/docs/v3/Plugins/ScrollTrigger/'],
+    motion:['can','Its README lists scroll-linked effects among its features.','https://github.com/motiondivision/motion'],
+    css:['can','CSS scroll-driven animations exist; check browser support first.','https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline'],
+    lottie:['no','A player renders a file; the scroll story still needs a timeline.','https://github.com/airbnb/lottie-web'],
+    skill:['no','Renders nothing. It advises timing and choreography.','https://github.com/LottieFiles/motion-design-skill']},
+  react:{motion:['fit','Import motion from motion/react; whileTap animates on press.','https://motion.dev/docs/react-gestures'],
+    gsap:['can','The @gsap/react useGSAP() hook automates cleanup in React.','https://github.com/greensock/GSAP'],
+    css:['can','An :active transition needs no JavaScript.','https://developer.mozilla.org/en-US/docs/Web/CSS/:active'],
+    lottie:['no','Plays authored files, not live UI state.','https://github.com/LottieFiles/dotlottie-web'],
+    skill:['no','Renders nothing; its table gives 120 to 180 ms for a button.','https://github.com/LottieFiles/motion-design-skill/blob/main/skills/motion-design/reference/timing-easing-tables.md']},
+  lottie:{lottie:['fit','lottie-web renders After Effects animations; dotlottie-web plays .lottie and Lottie JSON.','https://github.com/airbnb/lottie-web'],
+    gsap:['can','Cannot render Lottie JSON alone; it can drive a player\'s frame.','https://github.com/greensock/GSAP'],
+    motion:['no','Animates your elements; it does not parse Lottie JSON.','https://github.com/motiondivision/motion'],
+    css:['no','No way to read Lottie JSON.','https://developer.mozilla.org/en-US/docs/Web/CSS/animation'],
+    skill:['no','Not a player. Its README sends rendered exports to Creator MCP.','https://github.com/LottieFiles/motion-design-skill']}
+};
+var WORD={fit:'Built for it',can:'Can, with work',no:'Not this job'};
+$$('#uiJobs .job').forEach(function(job){
+  var k=job.getAttribute('data-job'),out=job.querySelector('.job-out');
+  $$('.v2chip',job).forEach(function(b){b.addEventListener('click',function(){
+    var t=b.getAttribute('data-t'),F=FIT[k];
+    $$('.v2chip',job).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    var p=F[t];
+    out.innerHTML='<p class="pick '+p[0]+'"><i class="dot" aria-hidden="true"></i><b>'+NAMES[t]+': '+WORD[p[0]]+'.</b> '+p[1]+' <a href="'+p[2]+'" target="_blank" rel="noopener">Source</a></p>'+
+      '<ul class="fitrow">'+Object.keys(NAMES).map(function(n){return '<li class="'+F[n][0]+'"><i class="dot" aria-hidden="true"></i>'+NAMES[n]+'<span class="sr"> ('+WORD[F[n][0]]+')</span></li>'}).join('')+'</ul>';
+  })});
+});
+
+/* ---------- module 9: quoted steps, one at a time ---------- */
+var tabs=$$('#ckSteps [role=tab]'),cur=0;
+function showStep(i){cur=(i+tabs.length)%tabs.length;tabs.forEach(function(t,j){var on=j===cur;t.setAttribute('aria-selected',String(on));t.setAttribute('tabindex',on?'0':'-1');var p=document.getElementById(t.getAttribute('aria-controls'));if(p)p.hidden=!on;if(j<cur)t.classList.add('done')})}
+tabs.forEach(function(t,j){t.addEventListener('click',function(){showStep(j)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showStep(cur+(e.key==='ArrowRight'?1:-1));tabs[cur].focus()}})});
+var cb2=$('#ckBack'),cn=$('#ckNext');
+if(cb2)cb2.addEventListener('click',function(){showStep(cur-1)});
+if(cn)cn.addEventListener('click',function(){showStep(cur+1)});
+if(tabs.length)showStep(0);
+})();
+</script>
+<script>
+(function(){
+'use strict';
+function init(){
+var C={"live": [{"run": "#uiReplay", "inputs": "#uiDur,#uiBounce"}]};
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function deb(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms)}}
+var fired={};
+function run(sel){var b=$(sel);if(!b)return;if(fired[sel])window.__v2quiet=true;fired[sel]=true;try{b.click()}finally{window.__v2quiet=false}}
+$$('details.deeper').forEach(function(d){d.addEventListener('toggle',function(){window.dispatchEvent(new Event('resize'))})});
+(C.live||[]).forEach(function(L){var go=deb(function(){run(L.run)},180);$$(L.inputs).forEach(function(el){el.addEventListener('input',go);el.addEventListener('change',go)})});
+function chipify(s,runSel){
+  if(s.dataset.v2chips)return;s.dataset.v2chips='1';
+  var g=document.createElement('div');g.className='v2chips';g.setAttribute('role','group');
+  g.setAttribute('aria-label',s.getAttribute('aria-label')||((s.closest('label')||{}).textContent||'Choose').trim());
+  var btns=[];
+  Array.prototype.forEach.call(s.options,function(o){
+    if(o.value==='')return;
+    var c=document.createElement('button');c.type='button';c.className='v2chip';c.textContent=o.textContent;c.dataset.v=o.value;
+    c.addEventListener('click',function(){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));sync();if(runSel)run(runSel)});
+    btns.push(c);g.appendChild(c);
+  });
+  function sync(){btns.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.v===s.value))})}
+  sync();s.addEventListener('change',sync);
+  s.classList.add('v2-hide');s.setAttribute('tabindex','-1');s.setAttribute('aria-hidden','true');
+  var lab=s.closest('label');
+  if(lab){lab.insertAdjacentElement('afterend',g)}
+  else{var w=document.createElement('span');w.className='v2sel';s.parentNode.insertBefore(w,s);w.appendChild(s);w.appendChild(g);if(s.parentNode.parentNode.classList.contains('rowsel'))s.parentNode.parentNode.classList.add('v2row')}
+}
+(C.chips||[]).forEach(function(X){$$(X.sel).forEach(function(s){chipify(s,X.run)})});
+(C.presets||[]).forEach(function(P){
+  $$(P.sel).forEach(function(b){b.addEventListener('click',function(){
+    var v=JSON.parse(b.dataset.set);Object.keys(v).forEach(function(id){var el=document.getElementById(id);if(!el)return;el.value=v[id];el.dispatchEvent(new Event('input',{bubbles:true}))});
+    $$(P.sel).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+    setTimeout(function(){run(P.run)},0);
+  })});
+});
+var W=C.ways;if(W){$$('#waysChips .v2chip').forEach(function(b){b.addEventListener('click',function(){
+  $$('#waysChips .v2chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  var w=W[b.dataset.w];$('#waysOut').innerHTML='<p><strong>'+w[0]+'</strong> '+w[1]+'</p><p><a href="#'+w[2]+'">Go to the lab</a></p>';
+})})}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 </body>
