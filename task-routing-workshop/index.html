@@ -5,26 +5,21 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Task routing</title>
-<meta name="description" content="A hands-on Field Guide to task routing: predictive routers, cascades, error fallbacks, cost and latency, and a twelve-ticket eval. Labs run in demo mode. Independent project by Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/task-routing-workshop/">
+<meta name="description" content="A hands-on Field Guide to task routing: predictive routers, cascades, error fallbacks, cost and latency, and a twelve-ticket eval. Labs run in demo mode. Independent project by ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <meta property="og:title" content="Task routing">
 <meta property="og:description" content="Six modules on routing a request to a model: classification, cost and latency, rules and learned routers, fallbacks, and a small eval. Demo mode needs no key.">
-<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/task-routing-workshop/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Task routing">
 <meta name="twitter:description" content="Predictive routers, cascades, error fallbacks, and a twelve-ticket eval. Demo mode needs no key.">
-<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "name": "Task routing",
   "description": "A hands-on guide to routing a request to a model: classification, cost and latency, rule and learned routers, fallbacks, and a small eval on a fictional IT queue.",
-  "url": "https://www.kpphillips.com/ai-workshops/task-routing-workshop/",
-  "author": { "@type": "Person", "name": "Kevin Phillips" },
+  "author": { "@type": "Organization", "name": "ThreeCoasts" },
   "educationalLevel": "Intermediate",
   "learningResourceType": "Interactive workshop",
   "isAccessibleForFree": true
@@ -275,7 +270,7 @@ window.wsTrack=(function(){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!/^https?:$/.test(a.protocol))return;
     var h=a.hostname.replace(/^www\./,'');
-    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    if(!h||h===location.hostname.replace(/^www\./,''))return;
     t('ref_click',{domain:h});
   }
   document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
@@ -288,7 +283,7 @@ window.wsTrack=(function(){
 <div class="shell">
 <nav class="nav" aria-label="Workshop modules">
   <div class="brand">Task routing<span>Intermediate</span></div>
-  <a class="back" href="https://www.kpphillips.com/ai-workshops/"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All workshops</a>
+  <a class="back" href="../"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M12 7H2.5M6.5 3L2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All workshops</a>
   <div class="tick" aria-hidden="true"></div>
   <div class="progress">
     <div class="meter" role="progressbar" aria-label="Sections visited" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
@@ -532,7 +527,7 @@ window.wsTrack=(function(){
 </div>
 
 <footer>
-  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by OpenRouter, Ant Digital, Amazon, Anthropic, OpenAI, or the authors of the papers cited here. Product and model names belong to their owners. Halden Instruments and its tickets are fictional.</p>
+  <p>An independent project by ThreeCoasts. Not affiliated with, endorsed by, or sponsored by OpenRouter, Ant Digital, Amazon, Anthropic, OpenAI, or the authors of the papers cited here. Product and model names belong to their owners. Halden Instruments and its tickets are fictional.</p>
   <p>Live requests use your own OpenRouter key to send one ticket to <code>inclusionai/ling-3.0-tiny</code> and cost real money. On 18 Nov 2026 the model page and the catalog API both listed <span class="num">$0.015</span> per million input tokens and <span class="num">$0.045</span> per million output tokens. Ant Digital is the provider named on that page. Set a credit limit on the key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/keys</a> before connecting, and set the session budget in the Live labs panel.</p>
   <p>Usage policies and terms: <a href="https://openrouter.ai/terms" target="_blank" rel="noopener noreferrer">OpenRouter Terms</a>, <a href="https://maas-global.oss-ap-southeast-1.aliyuncs.com/Terms%20of%20Service.pdf" target="_blank" rel="noopener noreferrer">Ant Digital Terms of Service</a> (the URL OpenRouter lists for this provider), <a href="https://aws.amazon.com/aup/" target="_blank" rel="noopener noreferrer">AWS Acceptable Use Policy</a>, <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic Usage Policy</a>, and <a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener noreferrer">OpenAI Usage Policies</a>.</p>
   <p>Papers and prices were checked on 18 Nov 2026. Spec text, model slugs, and prices change; re-check them before you rely on a number. Simulated rows say "illustrative, not measurements".</p>

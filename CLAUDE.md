@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A static, hand-authored site of interactive AI workshops by Kevin Phillips. No build step, no framework, no tests, no lint. Each page is a single self-contained `index.html` with an inline `<style>` block and inline `<script>`; the only external requests are Google Fonts and (in some workshops) the Anthropic API. Served as static files from `https://github.com/kpphillips/ai-workshops` (relative links only — `./fable-5.1-workshop/`, etc.).
+A static, hand-authored site of interactive AI workshops by ThreeCoasts. No build step, no framework, no tests, no lint. Each page is a single self-contained `index.html` with an inline `<style>` block and inline `<script>`; the only external requests are Google Fonts and (in some workshops) the Anthropic API. Served as static files from the current GitHub repository host (relative links only — `./fable-5.1-workshop/`, etc.).
 
 Tracked content is the root `index.html` (landing page) plus one folder per published workshop. `docs/`, `archive/`, `working/`, and `.cursor/` are gitignored — `working/` is where WIP workshops live before they are promoted, `docs/workshop-platform-prd.html|md` is a longer-term product vision that is NOT the current state.
 
@@ -37,7 +37,7 @@ New workshops should follow the Field Guide system for consistency with the two 
 
 ## Analytics (Umami Cloud, cookie-free)
 
-Every page (hub, each workshop, `privacy/`) carries the same Umami `<script defer ... data-website-id=...>` tag in `<head>`; nothing else loads besides Google Fonts. Each workshop also has a small inline `window.wsTrack` helper right after that tag (no-op when the script is blocked). A new workshop must copy the tag and helper, set its folder slug in `WS`, wire the hooks below, and add a footer link to `../privacy/` plus a `sitemap.xml` entry if it is a new page. Never send keys, prompts, lab inputs, model output, or any typed text; properties are fixed slugs and ids only.
+Every page (hub, each workshop, `privacy/`) carries the same Umami `<script defer ... data-website-id=...>` tag in `<head>`; nothing else loads besides Google Fonts. Each workshop also has a small inline `window.wsTrack` helper right after that tag (no-op when the script is blocked). A new workshop must copy the tag and helper, set its folder slug in `WS`, wire the hooks below, and add a footer link to `../privacy/`. Never send keys, prompts, lab inputs, model output, or any typed text; properties are fixed slugs and ids only.
 
 Events (all carry `workshop` = folder slug):
 
@@ -68,4 +68,4 @@ Run it on the changed page(s) after any UI edit. Exit 0 = clean, 2 = findings. F
 
 ## Git
 
-Remote `origin` is `github.com/kpphillips/ai-workshops`. Commit or push only when asked. `docs/`, `archive/`, `working/` are intentionally gitignored — do not `git add -f` them.
+Remote `origin` is the current GitHub repository host. Commit or push only when asked. `docs/`, `archive/`, `working/` are intentionally gitignored — do not `git add -f` them.

@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skills that stay true</title>
-<meta name="description" content="A hands-on workshop on writing agent skills that keep working: trim SKILL.md, choose degrees of freedom, write frontmatter once, and run a repeated with-and-without eval across five models via OpenRouter. By Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/skills-workshop/">
+<meta name="description" content="A hands-on workshop on writing agent skills that keep working: trim SKILL.md, choose degrees of freedom, write frontmatter once, and run a repeated with-and-without eval across five models via OpenRouter. By ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -293,7 +292,7 @@ window.wsTrack=(function(){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!/^https?:$/.test(a.protocol))return;
     var h=a.hostname.replace(/^www\./,'');
-    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    if(!h||h===location.hostname.replace(/^www\./,''))return;
     t('ref_click',{domain:h});
   }
   document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
@@ -306,7 +305,7 @@ window.wsTrack=(function(){
 <div class="shell">
 <nav class="nav" aria-label="Workshop modules">
   <div class="brand">Skills that stay true<span>Write one SKILL.md, then prove it still works</span></div>
-  <a class="back" href="https://www.kpphillips.com/ai-workshops/" style="display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
+  <a class="back" href="../" style="display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
   <div class="tick" aria-hidden="true"></div>
   <div class="progress">
     <div class="meter" role="progressbar" aria-label="Modules visited" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
@@ -672,7 +671,7 @@ window.wsTrack=(function(){
 </div>
 
 <footer>
-  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, Qwen, Z.ai, or OpenRouter. Product and model names belong to their owners.</p>
+  <p>An independent project by ThreeCoasts. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, Qwen, Z.ai, or OpenRouter. Product and model names belong to their owners.</p>
   <p>Live labs call paid models through your own OpenRouter key and cost real money. Set a credit limit on the key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> before connecting, and set the session budget in the Live labs panel. A repeated eval makes many calls, so check the plan line in module 5 before you run.</p>
   <p>Usage policies and terms: <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Usage Policy</a>, <a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener">OpenAI Usage Policies</a>, <a href="https://chat.qwen.ai/legal-agreement/terms-of-use" target="_blank" rel="noopener">Qwen Terms of Use</a> (the open weights carry their own license on <a href="https://huggingface.co/Qwen/Qwen3.8-27B" target="_blank" rel="noopener">Hugging Face</a>), <a href="https://docs.z.ai/legal-agreement/terms-of-use" target="_blank" rel="noopener">Z.ai Terms of Use</a>, and <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter Terms</a>.</p>
   <p>Facts checked against primary sources on October 4, 2026. Model slugs, prices and docs change; re-check them before relying on them. Illustrative outputs are labelled "illustrative, not measurements".</p>

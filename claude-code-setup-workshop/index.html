@@ -4,26 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rethinking Claude Code Setup: From Prompts to Guardrails</title>
-<meta name="description" content="Set up Claude Code for long-running sessions: trim CLAUDE.md, audit auto mode, block irreversible actions with deny rules, sandbox or isolate in the cloud, enforce checks with a Stop hook and CI, and use fresh PR reviewers. Motion visuals, comparison matrices, and copy-paste prompts for your own repo. Independent project by Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/claude-code-setup-workshop/">
+<meta name="description" content="Set up Claude Code for long-running sessions: trim CLAUDE.md, audit auto mode, block irreversible actions with deny rules, sandbox or isolate in the cloud, enforce checks with a Stop hook and CI, and use fresh PR reviewers. Motion visuals, comparison matrices, and copy-paste prompts for your own repo. Independent project by ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <meta property="og:title" content="Rethinking Claude Code Setup: From Prompts to Guardrails">
 <meta property="og:description" content="Best practices moved from how you word the prompt to how your repo is set up. Motion visuals, scannable matrices, and copy-paste prompts you can run in your own project today.">
-<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/claude-code-setup-workshop/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rethinking Claude Code Setup: From Prompts to Guardrails">
 <meta name="twitter:description" content="Move guardrails from your prompt to your repo setup. Motion visuals, comparison matrices, and copy-paste prompts for Claude Code.">
-<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "name": "Rethinking Claude Code Setup: From Prompts to Guardrails",
   "description": "A visual Field Guide workshop on setting up Claude Code for long-running local and cloud sessions: CLAUDE.md audits, auto mode, deny rules, sandboxing, cloud environments, acceptance checks, Stop hooks, CI, fresh reviewers, and Project threads.",
-  "url": "https://www.kpphillips.com/ai-workshops/claude-code-setup-workshop/",
-  "author": { "@type": "Person", "name": "Kevin Phillips" },
+  "author": { "@type": "Organization", "name": "ThreeCoasts" },
   "educationalLevel": "Beginner to Intermediate",
   "learningResourceType": "Interactive workshop",
   "isAccessibleForFree": true
@@ -52,7 +47,7 @@ window.wsTrack=(function(){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!/^https?:$/.test(a.protocol))return;
     var h=a.hostname.replace(/^www\./,'');
-    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    if(!h||h===location.hostname.replace(/^www\./,''))return;
     t('ref_click',{domain:h});
   }
   document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
@@ -1233,7 +1228,7 @@ Check each item against my installed Claude Code version and official docs first
 </div>
 
 <footer>
-  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, GitHub, or the authors linked in this workshop. Product and model names belong to their owners.</p>
+  <p>An independent project by ThreeCoasts. Not affiliated with, endorsed by, or sponsored by Anthropic, GitHub, or the authors linked in this workshop. Product and model names belong to their owners.</p>
   <p>Every prompt and command on this page runs in your own Claude Code setup with zero API key entered here. Usage policy reference: <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener noreferrer">Anthropic Usage Policy</a>.</p>
   <p>Sources verified Dec 18, 2026. Claude Code features and defaults change fast; re-check the official docs before locking a team policy.</p>
   <p><a href="../">All workshops</a> · <a href="../claude-5.5-workshop/">Claude model workshop</a> · <a href="../evals-workshop/">Evals workshop</a> · <a href="../privacy/">Privacy</a> (cookie-free analytics; nothing you click or copy is sent as free text).</p>

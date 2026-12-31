@@ -4,26 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste</title>
-<meta name="description" content="Build Layer 1 of an AI-agent content factory: score viral outliers against each creator's baseline, triage posts yes or no with one-sentence reasons into corpus.jsonl, and rank fresh candidates against your growing taste file. Independent project by Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/content-discovery-loop-workshop/">
+<meta name="description" content="Build Layer 1 of an AI-agent content factory: score viral outliers against each creator's baseline, triage posts yes or no with one-sentence reasons into corpus.jsonl, and rank fresh candidates against your growing taste file. Independent project by ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <meta property="og:title" content="Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste">
 <meta property="og:description" content="Hands-on Field Guide workshop on Layer 1 of an AI-agent content factory: outlier scoring, yes/no triage into corpus.jsonl, corpus-aware ranking, pluggable connectors, and the 4-layer map.">
-<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/content-discovery-loop-workshop/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste">
 <meta name="twitter:description" content="Score viral outliers, build a real corpus.jsonl taste file, and run corpus-aware ranking in demo mode or live via OpenRouter.">
-<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "name": "Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste",
   "description": "An interactive Field Guide workshop on building Layer 1 of an AI-agent content factory: creator-baseline outlier scoring, yes/no plus one-sentence reason triage into corpus.jsonl, corpus-aware ranking, pluggable social-data connectors, and a 4-layer factory map.",
-  "url": "https://www.kpphillips.com/ai-workshops/content-discovery-loop-workshop/",
-  "author": { "@type": "Person", "name": "Kevin Phillips" },
+  "author": { "@type": "Organization", "name": "ThreeCoasts" },
   "educationalLevel": "Beginner to Intermediate",
   "learningResourceType": "Interactive workshop",
   "isAccessibleForFree": true
@@ -1721,7 +1716,7 @@ console.log(JSON.stringify(outliers.slice(0, 10), null, 2));</code></pre>
 </div>
 
 <footer>
-  <p><strong>Independent project by Kevin Phillips.</strong> Not affiliated with, endorsed by, or sponsored by X Corp., YouTube / Google, OpenRouter, Klint AI, TubeMind, Anthropic, or OpenAI. All sample posts in Labs 1, 2, and 5 use generic handles and illustrative figures, not real accounts or measured benchmarks.</p>
+  <p><strong>Independent project by ThreeCoasts.</strong> Not affiliated with, endorsed by, or sponsored by X Corp., YouTube / Google, OpenRouter, Klint AI, TubeMind, Anthropic, or OpenAI. All sample posts in Labs 1, 2, and 5 use generic handles and illustrative figures, not real accounts or measured benchmarks.</p>
   <p><strong>Live API cost &amp; platform terms notice:</strong> Optional live scoring in Lab 5 makes paid API calls through your own OpenRouter key; set a hard spend limit on your key before connecting. Keys stay in page memory only and clear on reload. When connecting social-data sources in your own project, use official APIs and follow each platform's developer terms: <a href="https://developer.x.com/en/developer-terms/policy" target="_blank" rel="noopener">X Developer Policy</a>, <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener">YouTube API Terms</a>, <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter Terms</a>, <a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener">OpenAI Usage Policies</a>, and <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Acceptable Use Policy</a>.</p>
   <p><a href="../">All workshops</a> &middot; <a href="../privacy/">Privacy &amp; analytics</a></p>
 </footer>
@@ -2780,7 +2775,7 @@ console.log(JSON.stringify(outliers.slice(0, 10), null, 2));</code></pre>
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer ' + liveApiKey,
-        'HTTP-Referer': location.origin || 'https://www.kpphillips.com',
+        'HTTP-Referer': location.origin,
         'X-Title': 'Content Discovery Loop Workshop'
       },
       body: JSON.stringify({

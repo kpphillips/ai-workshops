@@ -4,20 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Architecting with System One AI</title>
-<meta name="description" content="A hands-on workshop building a real-time typed-decision engine with Jev, TypeSafe's System One model — typed decisions, calibration, escalation rules, and cost math. Independent project by Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/jev-workshop/">
+<meta name="description" content="A hands-on workshop building a real-time typed-decision engine with Jev, TypeSafe's System One model — typed decisions, calibration, escalation rules, and cost math. Independent project by ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <!-- Open Graph -->
 <meta property="og:title" content="Architecting with System One AI">
 <meta property="og:description" content="A hands-on workshop building a real-time typed-decision engine with Jev, TypeSafe's System One model.">
-<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/jev-workshop/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Architecting with System One AI">
 <meta name="twitter:description" content="A hands-on workshop building a real-time typed-decision engine with Jev, TypeSafe's System One model.">
-<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- JSON-LD -->
 <script type="application/ld+json">
 {
@@ -25,10 +21,9 @@
   "@type": "LearningResource",
   "name": "Architecting with System One AI",
   "description": "A hands-on workshop building a real-time typed-decision engine with Jev, TypeSafe's System One model.",
-  "url": "https://www.kpphillips.com/ai-workshops/jev-workshop/",
   "author": {
-    "@type": "Person",
-    "name": "Kevin Phillips"
+    "@type": "Organization",
+    "name": "ThreeCoasts"
   },
   "educationalLevel": "Intermediate",
   "learningResourceType": "Interactive workshop"
@@ -340,7 +335,7 @@ window.wsTrack=(function(){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!/^https?:$/.test(a.protocol))return;
     var h=a.hostname.replace(/^www\./,'');
-    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    if(!h||h===location.hostname.replace(/^www\./,''))return;
     t('ref_click',{domain:h});
   }
   document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
@@ -354,7 +349,7 @@ window.wsTrack=(function(){
 <nav class="side" id="sideNav">
   <div class="brand">Architecting with System One AI</div>
   <div class="brand-sub">Zero-hallucination workflows with Jev</div>
-  <a href="https://www.kpphillips.com/ai-workshops/" style="display:inline-block;margin:2px 0 16px;font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
+  <a href="../" style="display:inline-block;margin:2px 0 16px;font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
   <div class="connect" id="connectPanel">
@@ -685,7 +680,7 @@ async function routeSignal(state, attempt = 1) {
 </section>
 
 <footer class="legal">
-  <p>Independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by TypeSafe AI, Anthropic, or OpenAI. "Jev" and "TypeSafe" are marks of TypeSafe AI; this workshop discusses their publicly announced product and links to their own published claims and caveats.</p>
+  <p>Independent project by ThreeCoasts. Not affiliated with, endorsed by, or sponsored by TypeSafe AI, Anthropic, or OpenAI. "Jev" and "TypeSafe" are marks of TypeSafe AI; this workshop discusses their publicly announced product and links to their own published claims and caveats.</p>
   <p>Live labs in this workshop call OpenRouter's API directly from your browser using a key you provide. That key is held in memory for this tab only, never written to storage, and cleared the moment you disconnect or close the page. Set a spend limit on any key you use here. Review <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter's terms</a> and <a href="https://typesafe.ai/legal/terms" target="_blank" rel="noopener">TypeSafe's terms</a> before connecting one.</p>
   <p><a href="../privacy/">Privacy</a>: this page uses cookie-free analytics and collects no personal data.</p>
 </footer>
