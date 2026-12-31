@@ -4,20 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OpenAI Agents API: Building a Research Agent</title>
-<meta name="description" content="A hands-on workshop on the OpenAI Agents API: sessions, turns, events, tools, context compaction, and resume/steer. Build a research agent with the managed Codex harness. Independent project by Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/agents-api-workshop/">
+<meta name="description" content="A hands-on workshop on the OpenAI Agents API: sessions, turns, events, tools, context compaction, and resume/steer. Build a research agent with the managed Codex harness. Independent project by ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <!-- Open Graph -->
 <meta property="og:title" content="OpenAI Agents API: Building a Research Agent">
 <meta property="og:description" content="A hands-on workshop on the OpenAI Agents API: sessions, turns, events, tools, context compaction, and resume/steer.">
-<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/agents-api-workshop/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenAI Agents API: Building a Research Agent">
 <meta name="twitter:description" content="A hands-on workshop on the OpenAI Agents API: sessions, turns, events, tools, context compaction, and resume/steer.">
-<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- JSON-LD -->
 <script type="application/ld+json">
 {
@@ -25,10 +21,9 @@
   "@type": "LearningResource",
   "name": "OpenAI Agents API: Building a Research Agent",
   "description": "A hands-on workshop on the OpenAI Agents API: sessions, turns, events, tools, context compaction, and resume/steer. Build a research agent with the managed Codex harness.",
-  "url": "https://www.kpphillips.com/ai-workshops/agents-api-workshop/",
   "author": {
-    "@type": "Person",
-    "name": "Kevin Phillips"
+    "@type": "Organization",
+    "name": "ThreeCoasts"
   },
   "educationalLevel": "Intermediate",
   "learningResourceType": "Interactive workshop"
@@ -303,7 +298,7 @@ window.wsTrack=(function(){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!/^https?:$/.test(a.protocol))return;
     var h=a.hostname.replace(/^www\./,'');
-    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    if(!h||h===location.hostname.replace(/^www\./,''))return;
     t('ref_click',{domain:h});
   }
   document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
@@ -318,7 +313,7 @@ window.wsTrack=(function(){
 <nav class="side" aria-label="Modules">
   <div class="tick accent"></div>
   <div class="brand">OpenAI Agents API<span>Building a Research Agent</span></div>
-  <a href="https://www.kpphillips.com/ai-workshops/" style="display:inline-block;margin-bottom:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">All workshops</a>
+  <a href="../" style="display:inline-block;margin-bottom:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">All workshops</a>
   <ul class="links" id="navLinks">
     <li><a href="#m0"><span class="n">00</span>Start here</a></li>
     <li><a href="#m1"><span class="n">01</span>Runtime choice</a></li>
@@ -648,7 +643,7 @@ client.beta.agents.sessions.events.create(
 
 <footer class="legal">
   <div class="tick"></div>
-  <p>Independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, OpenRouter, or any vendor mentioned. Model names and API shapes are their owners' intellectual property; API details are quoted from public documentation.</p>
+  <p>Independent project by ThreeCoasts. Not affiliated with, endorsed by, or sponsored by OpenAI, Anthropic, OpenRouter, or any vendor mentioned. Model names and API shapes are their owners' intellectual property; API details are quoted from public documentation.</p>
   <p>Live labs make paid API calls with your key through OpenRouter. Set a spend limit on the key before you connect it, and read the <a href="https://openai.com/policies/usage-policies" target="_blank" rel="noopener">OpenAI Usage Policy</a> and <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter terms</a>. The key is held in memory for this tab only and is never written to storage.</p>
   <p>Source read date: September 2026. API shapes and pricing change; re-check the linked documentation before relying on details here.</p>
   <p><a href="../privacy/">Privacy</a>: this page uses cookie-free analytics and collects no personal data.</p>

@@ -4,20 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OPUS 4.8 // FIELD WORKSHOP</title>
-<meta name="description" content="A practical, interactive tour of Claude Opus 4.8 and the workflows that make a frontier model useful. Learn effort levels, honesty probes, long-horizon planning, cost routing, and prompt engineering. Independent project by Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/opus-4.8-workshop/">
+<meta name="description" content="A practical, interactive tour of Claude Opus 4.8 and the workflows that make a frontier model useful. Learn effort levels, honesty probes, long-horizon planning, cost routing, and prompt engineering. Independent project by ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <!-- Open Graph -->
 <meta property="og:title" content="Opus 4.8 Field Workshop">
 <meta property="og:description" content="A practical, interactive tour of Claude Opus 4.8 and the workflows that make a frontier model useful. Learn effort levels, honesty probes, long-horizon planning, and more.">
-<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/opus-4.8-workshop/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Opus 4.8 Field Workshop">
 <meta name="twitter:description" content="A practical, interactive tour of Claude Opus 4.8 and the workflows that make a frontier model useful.">
-<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- JSON-LD -->
 <script type="application/ld+json">
 {
@@ -25,10 +21,9 @@
   "@type": "LearningResource",
   "name": "Opus 4.8 Field Workshop",
   "description": "A practical, interactive tour of Claude Opus 4.8 and the workflows that make a frontier model useful.",
-  "url": "https://www.kpphillips.com/ai-workshops/opus-4.8-workshop/",
   "author": {
-    "@type": "Person",
-    "name": "Kevin Phillips"
+    "@type": "Organization",
+    "name": "ThreeCoasts"
   },
   "educationalLevel": "Intermediate",
   "learningResourceType": "Interactive workshop"
@@ -388,7 +383,7 @@ window.wsTrack=(function(){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!/^https?:$/.test(a.protocol))return;
     var h=a.hostname.replace(/^www\./,'');
-    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    if(!h||h===location.hostname.replace(/^www\./,''))return;
     t('ref_click',{domain:h});
   }
   document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
@@ -399,7 +394,7 @@ window.wsTrack=(function(){
 <body>
 <div class="wrap">
 
-  <a href="https://www.kpphillips.com/ai-workshops/" style="display:inline-block;margin:24px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
+  <a href="../" style="display:inline-block;margin:24px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
 
   <!-- HEADER -->
   <header>
@@ -1126,7 +1121,7 @@ client = anthropic.<span class="f">AsyncAnthropic</span>()
 
   <!-- FOOTER -->
   <footer style="border-top:1px solid var(--border);margin-top:48px;padding:24px 0;font-size:12px;color:var(--text-dim);line-height:1.7">
-    <p>Independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenRouter, or OpenAI. "Claude" and "Opus" are marks of Anthropic; this workshop discusses their publicly announced product.</p>
+    <p>Independent project by ThreeCoasts. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenRouter, or OpenAI. "Claude" and "Opus" are marks of Anthropic; this workshop discusses their publicly announced product.</p>
     <p style="margin-top:12px">Live labs make paid API calls with your key through OpenRouter. Set a spend limit on your key before connecting. Review the <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener" style="color:var(--accent)">Anthropic Usage Policy</a> and <a href="https://openrouter.ai/terms" target="_blank" rel="noopener" style="color:var(--accent)">OpenRouter terms</a>. The key is held in memory for this tab only and is never written to storage.</p>
     <p style="margin-top:12px"><a href="../privacy/" style="color:var(--accent)">Privacy</a>: cookie-free analytics, no personal data.</p>
   </footer>

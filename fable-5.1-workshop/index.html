@@ -4,20 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fable 5.1: Measuring Cost per Task — an interactive workshop</title>
-<meta name="description" content="A hands-on workshop on Claude Fable 5.1: effort levels, cache-read pricing, cost per task, prompt simplification, append-only history, and migration. Independent project by Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/fable-5.1-workshop/">
+<meta name="description" content="A hands-on workshop on Claude Fable 5.1: effort levels, cache-read pricing, cost per task, prompt simplification, append-only history, and migration. Independent project by ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <!-- Open Graph -->
 <meta property="og:title" content="Fable 5.1: Measuring Cost per Task — an interactive workshop">
 <meta property="og:description" content="A hands-on workshop on Claude Fable 5.1: effort levels, cache-read pricing, cost per task, prompt simplification, append-only history, and migration.">
-<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/fable-5.1-workshop/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fable 5.1: Measuring Cost per Task">
 <meta name="twitter:description" content="A hands-on workshop on Claude Fable 5.1: effort levels, cache-read pricing, cost per task, prompt simplification, append-only history, and migration.">
-<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- JSON-LD -->
 <script type="application/ld+json">
 {
@@ -25,10 +21,9 @@
   "@type": "LearningResource",
   "name": "Fable 5.1: Measuring Cost per Task",
   "description": "A hands-on workshop on Claude Fable 5.1: effort levels, cache-read pricing, cost per task, prompt simplification, append-only history, and migration.",
-  "url": "https://www.kpphillips.com/ai-workshops/fable-5.1-workshop/",
   "author": {
-    "@type": "Person",
-    "name": "Kevin Phillips"
+    "@type": "Organization",
+    "name": "ThreeCoasts"
   },
   "educationalLevel": "Intermediate",
   "learningResourceType": "Interactive workshop"
@@ -295,7 +290,7 @@ window.wsTrack=(function(){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!/^https?:$/.test(a.protocol))return;
     var h=a.hostname.replace(/^www\./,'');
-    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    if(!h||h===location.hostname.replace(/^www\./,''))return;
     t('ref_click',{domain:h});
   }
   document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
@@ -309,8 +304,8 @@ window.wsTrack=(function(){
 <!-- ===================== NAV ===================== -->
 <nav class="side" aria-label="Modules">
   <div class="tick accent"></div>
-  <div class="brand">Fable 5.1: Measuring Cost per Task<span>An interactive workshop by Kevin Phillips</span></div>
-  <a href="https://www.kpphillips.com/ai-workshops/" style="display:inline-block;margin-bottom:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
+  <div class="brand">Fable 5.1: Measuring Cost per Task<span>An interactive workshop by ThreeCoasts</span></div>
+  <a href="../" style="display:inline-block;margin-bottom:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);text-decoration:none;">← All workshops</a>
   <ul class="links" id="navLinks">
     <li><a href="#m0"><span class="n">00</span>Start here</a></li>
     <li><a href="#m1"><span class="n">01</span>What changed</a></li>
@@ -602,7 +597,7 @@ urgency:string</textarea>
 
 <footer class="legal">
   <div class="tick"></div>
-  <p>Independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, Cursor, OpenAI, xAI, OpenRouter, or Artificial Analysis. Model names are their owners' trademarks; benchmark figures are quoted from the sources listed in the rail with the date they were read.</p>
+  <p>Independent project by ThreeCoasts. Not affiliated with, endorsed by, or sponsored by Anthropic, Cursor, OpenAI, xAI, OpenRouter, or Artificial Analysis. Model names are their owners' trademarks; benchmark figures are quoted from the sources listed in the rail with the date they were read.</p>
   <p>Live labs make paid API calls with your key through OpenRouter. Set a spend limit on the key before you connect it, and read the <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Usage Policy</a> and <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter terms</a>. The key is held in memory for this tab only and is never written to storage.</p>
   <p>Source read date: September 1, 2026. Vendor pricing and benchmark tables change; re-check the linked pages before relying on a number here.</p>
   <p><a href="../privacy/">Privacy</a>: this page uses cookie-free analytics and collects no personal data.</p>
@@ -1178,7 +1173,7 @@ input_transformations the API reports. A non-empty list means your harness edite
 turn between requests; fix the edit, do not ship with drop_block as a workaround.
 
 Docs: platform.claude.com/docs/en/build-with-claude/preserved-thinking
-Independent script by Kevin Phillips; not affiliated with Anthropic. Uses paid API calls.
+Independent script by ThreeCoasts; not affiliated with Anthropic. Uses paid API calls.
 """
 import anthropic
 

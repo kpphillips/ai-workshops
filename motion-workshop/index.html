@@ -4,20 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Directing motion as code with Opus 5.5 — an interactive workshop</title>
-<meta name="description" content="A hands-on workshop on directing a model that writes animation code: motion briefs, beat timelines, easing and spring numbers, sandboxed live previews, frame-check loops and CSV-to-chart motion, with Opus 5.5 via OpenRouter. Independent project by Kevin Phillips.">
-<meta name="author" content="Kevin Phillips">
-<link rel="canonical" href="https://www.kpphillips.com/ai-workshops/motion-workshop/">
+<meta name="description" content="A hands-on workshop on directing a model that writes animation code: motion briefs, beat timelines, easing and spring numbers, sandboxed live previews, frame-check loops and CSV-to-chart motion, with Opus 5.5 via OpenRouter. Independent project by ThreeCoasts.">
+<meta name="author" content="ThreeCoasts">
 <!-- Open Graph -->
 <meta property="og:title" content="Directing motion as code with Opus 5.5 — an interactive workshop">
 <meta property="og:description" content="Direct a model that writes animation code with beats, durations, easing and springs, then frame-check and revise it. Live sandboxed previews, a demo mode for every lab, and Opus 5.5 via OpenRouter.">
-<meta property="og:url" content="https://www.kpphillips.com/ai-workshops/motion-workshop/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Directing motion as code with Opus 5.5">
 <meta name="twitter:description" content="Direct a model that writes animation code with beats, durations, easing and springs, then frame-check and revise it. Live sandboxed previews and a demo mode for every lab.">
-<meta name="twitter:image" content="https://www.kpphillips.com/ai-workshops/social-card.svg">
 <!-- JSON-LD -->
 <script type="application/ld+json">
 {
@@ -25,10 +21,9 @@
   "@type": "LearningResource",
   "name": "Directing motion as code with Opus 5.5",
   "description": "Direct a model that writes animation code with beats, durations, easing and springs, then frame-check and revise it. Eight hands-on labs with sandboxed live previews and a demo mode.",
-  "url": "https://www.kpphillips.com/ai-workshops/motion-workshop/",
   "author": {
-    "@type": "Person",
-    "name": "Kevin Phillips"
+    "@type": "Organization",
+    "name": "ThreeCoasts"
   },
   "educationalLevel": "Intermediate",
   "learningResourceType": "Interactive workshop"
@@ -434,7 +429,7 @@ window.wsTrack=(function(){
     var a=e.target.closest&&e.target.closest('a[href]');
     if(!a||!/^https?:$/.test(a.protocol))return;
     var h=a.hostname.replace(/^www\./,'');
-    if(!h||h===location.hostname.replace(/^www\./,'')||/(^|\.)kpphillips\.com$/.test(h))return;
+    if(!h||h===location.hostname.replace(/^www\./,''))return;
     t('ref_click',{domain:h});
   }
   document.addEventListener('click',ref);document.addEventListener('auxclick',ref);
@@ -447,7 +442,7 @@ window.wsTrack=(function(){
 <div class="shell">
 <nav class="nav" aria-label="Workshop modules">
   <div class="brand">Directing motion as code<span>Beats, numbers, frame checks, Opus 5.5</span></div>
-  <a class="back" href="https://www.kpphillips.com/ai-workshops/" style="display:inline-flex;align-items:center;gap:.3rem;font:600 .82rem var(--f-body);color:var(--accent);text-decoration:none;"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All workshops</a>
+  <a class="back" href="../" style="display:inline-flex;align-items:center;gap:.3rem;font:600 .82rem var(--f-body);color:var(--accent);text-decoration:none;"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All workshops</a>
   <div class="tick" aria-hidden="true"></div>
   <div class="progress">
     <div class="meter" role="progressbar" aria-label="Modules visited" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
@@ -823,7 +818,7 @@ Sep,121</textarea></label>
 </div>
 
 <footer>
-  <p>An independent project by Kevin Phillips. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenRouter, or any other company named on this page, including Webflow (GSAP), Motion (motion.dev), LottieFiles, Airbnb (lottie-web), Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI, Runway, Canva and Captions. Product and model names belong to their owners. The third-party X article and GitHub repository cited here are by their own authors.</p>
+  <p>An independent project by ThreeCoasts. Not affiliated with, endorsed by, or sponsored by Anthropic, OpenRouter, or any other company named on this page, including Webflow (GSAP), Motion (motion.dev), LottieFiles, Airbnb (lottie-web), Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI, Runway, Canva and Captions. Product and model names belong to their owners. The third-party X article and GitHub repository cited here are by their own authors.</p>
   <p>Live labs call paid models through your own OpenRouter key and cost real money. Set a credit limit on the key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> before connecting, and set the session budget in the Live labs panel. Code-writing replies are long, so check the estimate beside each button before you run.</p>
   <p>Usage policies and terms: <a href="https://www.anthropic.com/legal/aup" target="_blank" rel="noopener">Anthropic Usage Policy</a> and <a href="https://openrouter.ai/terms" target="_blank" rel="noopener">OpenRouter Terms</a>. UI libraries: <a href="https://gsap.com/standard-license" target="_blank" rel="noopener">GSAP Standard License</a> and <a href="https://webflow.com/legal/terms" target="_blank" rel="noopener">Webflow Terms</a>, <a href="https://github.com/motiondivision/motion/blob/main/LICENSE.md" target="_blank" rel="noopener">Motion license (MIT)</a> and <a href="https://motion.dev/plus" target="_blank" rel="noopener">Motion+ terms</a>, and <a href="https://lottiefiles.com/page/terms-and-conditions" target="_blank" rel="noopener">LottieFiles Terms</a>. Claude Motion facts come from <a href="https://support.claude.com/en/articles/17454997-get-started-with-claude-motion" target="_blank" rel="noopener">Anthropic's help center</a> and <a href="https://claude.com/resources/articles/dashboards-and-motion" target="_blank" rel="noopener">announcement</a>, read on October 11, 2026.</p>
   <p>Facts checked against primary sources on October 11, 2026; UI library facts on December 15, 2026. Model slugs, prices and product details change; re-check them before relying on them. Illustrative outputs are labelled "illustrative, not measurements".</p>
