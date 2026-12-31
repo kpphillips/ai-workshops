@@ -106,20 +106,22 @@ input,textarea,select,button{font-family:var(--f-body);font-variant-numeric:tabu
 .tick{height:10px;width:100%;background:repeating-linear-gradient(90deg,var(--line-strong) 0 1px,transparent 1px 16px) left bottom/100% 5px no-repeat,linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat;margin:0 0 1rem}
 .tick.sm{height:7px;margin:0 0 .65rem}
 
-/* Three-pane shell */
-.shell{display:grid;grid-template-columns:236px minmax(0,1fr) 316px;min-height:100vh;max-width:1520px;margin:0 auto}
-nav.nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.1rem .95rem;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.85rem}
+/* Three-pane shell with full-width opening carousel band */
+.shell{display:grid;grid-template-columns:208px minmax(0,1fr) 280px;min-height:100vh;max-width:1520px;margin:0 auto}
+.hero-band{grid-column:1 / -1;grid-row:1;background:var(--bg);border-bottom:1px solid var(--line);padding:1.15rem clamp(1rem,2.4vw,2rem) 1.6rem}
+.hero-band-inner{max-width:1280px;margin:0 auto;min-width:0}
+nav.nav{grid-column:1;grid-row:2;position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.05rem .85rem;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.8rem}
 .back-link{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;color:var(--ink-soft);text-decoration:none}
 .back-link:hover{color:var(--accent)}
 .brand{display:flex;flex-direction:column;gap:.2rem}
-.brand strong{font:700 .98rem/1.25 var(--f-body);color:var(--ink)}
+.brand strong{font:700 .96rem/1.25 var(--f-body);color:var(--ink)}
 .brand small{font-size:.78rem;color:var(--ink-soft);line-height:1.35}
 .prog-wrap{display:flex;flex-direction:column;gap:.32rem}
 .prog-head{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-soft);font-weight:600}
 .prog-bar{height:5px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
 .prog-fill{height:100%;width:100%;background:var(--accent);transform-origin:left center;transform:scaleX(.125);transition:transform .35s ease}
 .nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
-.nav-list a{display:flex;align-items:baseline;gap:.55rem;padding:.42rem .55rem;border-radius:6px;text-decoration:none;color:var(--ink-soft);font-size:.85rem;line-height:1.3;border:1px solid transparent}
+.nav-list a{display:flex;align-items:baseline;gap:.5rem;padding:.4rem .5rem;border-radius:6px;text-decoration:none;color:var(--ink-soft);font-size:.84rem;line-height:1.3;border:1px solid transparent}
 .nav-list a .n{font-family:var(--f-mono);font-size:.74rem;color:var(--ink-faint);flex:0 0 auto}
 .nav-list a:hover{background:var(--surface-2);color:var(--ink)}
 .nav-list a.on{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong);font-weight:600}
@@ -135,40 +137,93 @@ nav.nav{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.1rem .95rem
 .theme-btn:hover{border-color:var(--accent)}
 
 /* Main content */
-main.main{min-width:0;padding:1.6rem clamp(1rem,3vw,2.4rem) 3rem}
-.wrap{max-width:780px;margin:0 auto;min-width:0}
-header.hero{padding-bottom:1.25rem;margin-bottom:1.25rem;border-bottom:1px solid var(--line)}
-.hero-sub{font-size:1.04rem;color:var(--ink-soft);margin-bottom:.85rem}
-.hero-meta{display:flex;flex-wrap:wrap;gap:.5rem .75rem;font-size:.82rem;color:var(--ink-soft);align-items:center}
+main.main{grid-column:2;grid-row:2;min-width:0;padding:1.4rem clamp(.85rem,1.6vw,1.35rem) 3rem}
+.wrap{max-width:928px;margin:0 auto;min-width:0}
+.mod > .tick,.mod > .mod-head,.mod > .why,.mod > .def-note,.mod > .tbl-wrap,.mod > .lab,.mod > .try-card,.mod > details.deeper,.mod > .gate-list,.mod > .limit-box,.mod > .diag:not(.wide){max-width:780px;margin-left:auto;margin-right:auto}
+.diag.wide{width:100%;max-width:928px;margin-left:auto;margin-right:auto}
+header.hero{padding-bottom:.85rem;margin-bottom:.85rem;border-bottom:1px solid var(--line)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+header.hero h1{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:0 0 .35rem;line-height:1.14}
+.hero-sub{font-size:.98rem;color:var(--ink-soft);margin:0 0 .65rem;max-width:78ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.45rem .6rem;font-size:.82rem;color:var(--ink-soft);align-items:center}
 .badge{display:inline-flex;align-items:center;gap:.3rem;font:600 .73rem/1 var(--f-body);padding:.26rem .54rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-soft)}
 .badge.q{border-color:var(--green);color:var(--green)}
 .badge.d{border-color:var(--alt);color:var(--alt)}
 .badge.c{border-color:var(--clay);color:var(--clay)}
 .badge.r{border-color:var(--red);color:var(--red)}
 
-/* Opening 5-slide native horizontal-scroll Visual Story Carousel */
-.caro-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.65rem;flex-wrap:wrap}
+/* Opening 5-slide native horizontal-scroll Hook Story Carousel */
+.caro-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.55rem;flex-wrap:wrap}
 .caro-title{font:700 .88rem/1.3 var(--f-body);color:var(--ink-soft)}
-.caro-wrap{position:relative;margin-bottom:1.8rem}
-.caro-lane{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:.25rem 0 .6rem;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.caro-wrap{position:relative;margin-bottom:.25rem}
+.caro-lane{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:.25rem 0 .6rem;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
 .caro-lane::-webkit-scrollbar{display:none}
 .caro-lane.dragging{cursor:grabbing;scroll-snap-type:none}
-.caro-fade{pointer-events:none;position:absolute;top:0;right:0;bottom:.6rem;width:44px;background:linear-gradient(90deg,transparent,var(--bg))}
-.slide{flex:0 0 86%;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:1.15rem 1.2rem;transition:transform .35s var(--spring),opacity .3s ease;opacity:.82;transform:scale(.98);min-width:0}
+.caro-fade{pointer-events:none;position:absolute;top:2.4rem;right:0;bottom:2.1rem;width:48px;background:linear-gradient(90deg,transparent,var(--bg))}
+.slide{flex:0 0 86%;scroll-snap-align:start;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:2rem 2.35rem;min-height:550px;display:flex;flex-direction:column;justify-content:space-between;gap:1.15rem;transition:transform .35s var(--spring),opacity .3s ease;opacity:.88;transform:scale(.985);min-width:0}
 .slide.active{opacity:1;transform:scale(1);border-color:var(--accent)}
-.slide h3{font-size:1.2rem;margin-bottom:.45rem}
-.slide p{font-size:.94rem;color:var(--ink-soft);margin-bottom:.75rem}
-.slide-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:.6rem 0}
-.stat-box{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:.65rem .7rem}
-.stat-box .big{font-family:var(--f-mono);font-size:1.12rem;font-weight:500;color:var(--ink);display:block;margin-bottom:.2rem}
-.stat-box span{font-size:.78rem;color:var(--ink-soft);line-height:1.35;display:block}
-.slide-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.5rem}
-.slide-map a{display:flex;align-items:baseline;gap:.45rem;padding:.42rem .55rem;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:.82rem;font-weight:500}
+/* Strict 2-tier slide typography: display headline + single readable secondary size */
+.slide h3{font-family:var(--f-display);font-weight:600;letter-spacing:-0.025em;line-height:1.04;font-size:clamp(2.5rem,5vw,4.5rem);margin:0;color:var(--ink);max-width:16ch}
+.slide-body,.slide-note,.slide-vis,.slide-vis *{font-size:clamp(1rem,1.25vw,1.1875rem);line-height:1.38}
+.slide-body{margin:0;color:var(--ink-soft);max-width:52ch}
+.slide-note{margin:0;color:var(--ink-faint)}
+/* Slide 1: solid --accent field so it contrasts with the page */
+.slide.s-hook{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.slide.s-hook h3,.slide.s-hook .slide-body{color:var(--accent-ink)}
+.slide.s-hook .slide-vis{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;padding:1.15rem 1.35rem}
+.slide.s-hook .slide-note{color:var(--ink-soft)}
+.slide.s-interrupt{background:var(--surface-2);border-color:var(--green)}
+.slide.s-cta{background:var(--surface-2);border-color:var(--accent)}
+/* Slide 1 bar-to-median contrast */
+.s1-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:end}
+.s1-card{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.95rem 1.05rem;display:flex;flex-direction:column;gap:.65rem}
+.s1-card.win{border-color:var(--green)}
+.s1-card.miss{border-color:var(--red)}
+.s1-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;font-weight:700}
+.s1-mult{font-family:var(--f-mono);font-weight:700;font-size:clamp(2.5rem,5vw,4.5rem) !important;line-height:1 !important}
+.s1-card.win .s1-mult{color:var(--green)}
+.s1-card.miss .s1-mult{color:var(--red)}
+.s1-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;align-items:end;height:110px;padding-top:.4rem}
+.s1-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.3rem;height:100%}
+.s1-bar{width:100%;max-width:72px;border-radius:6px 6px 2px 2px;transform-origin:bottom center}
+.s1-bar.med{background:var(--line-strong)}
+.s1-bar.post-miss{background:var(--red)}
+.s1-bar.post-win{background:var(--green);animation:barGrow 3.4s ease-in-out infinite}
+@keyframes barGrow{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.92)}}
+/* Slide 2 chaos-vs-order split */
+.s2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.s2-pane{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem}
+.s2-pane.good{border-color:var(--accent)}
+.s2-pane.bad{border-color:var(--red)}
+.s2-item{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.s2-tag-bad{color:var(--red);font-weight:700}
+.s2-tag-good{color:var(--green);font-weight:700}
+/* Slide 3 big-number formula + threshold gauge */
+.s3-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:1.15rem 1.35rem;display:flex;flex-direction:column;gap:.9rem}
+.s3-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.s3-big{font-family:var(--f-mono);font-weight:700;color:var(--green);font-size:clamp(2.5rem,5vw,4.5rem) !important;line-height:1 !important}
+.s3-meter{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+.s3-stop{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;display:flex;flex-direction:column;gap:.2rem}
+.s3-stop.cut{border-color:var(--accent);background:var(--bg)}
+.s3-stop.win{border-color:var(--green);background:var(--bg)}
+/* Slide 4 real corpus.jsonl line card */
+.s4-box{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:12px;padding:1.15rem 1.3rem;display:flex;flex-direction:column;gap:.85rem}
+.s4-code{font-family:var(--f-mono);background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;padding:.85rem 1rem;overflow-wrap:anywhere;color:var(--ink)}
+.s4-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.s4-pill{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.6rem .85rem;font-weight:600}
+.s4-pill.no{border-color:var(--red);color:var(--red)}
+.s4-pill.yes{border-color:var(--green);color:var(--green)}
+/* Slide 5 CTA + module links */
+.s5-actions{display:flex;flex-direction:column;gap:.9rem}
+.s5-cta{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:.75rem 1.35rem;border-radius:10px;border:1px solid var(--accent)}
+.s5-cta:hover{opacity:.92}
+.slide-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.slide-map a{display:flex;align-items:center;gap:.45rem;padding:.55rem .65rem;min-height:44px;border-radius:8px;background:var(--surface);border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);font-weight:600}
 .slide-map a:hover{border-color:var(--accent)}
-.slide-map a .n{font-family:var(--f-mono);font-size:.74rem;color:var(--accent)}
-.caro-pills{display:flex;align-items:center;justify-content:center;gap:.45rem;margin-top:.35rem}
-.pill{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);width:10px;height:10px;border-radius:999px;padding:0;cursor:pointer;transition:transform .4s var(--spring),background-color .2s ease}
-.pill[aria-current="true"]{background:var(--accent);border-color:var(--accent);transform:scaleX(2.4)}
+.slide-map .n{font-family:var(--f-mono);color:var(--accent)}
+.caro-pills{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.4rem}
+.pill{appearance:none;border:none;height:8px;width:28px;border-radius:999px;background:var(--line-strong);cursor:pointer;padding:0;transition:transform .35s var(--spring),background-color .25s ease}
+.pill[aria-current="true"]{background:var(--accent);transform:scaleX(1.6)}
 
 /* Modules */
 section.mod{padding:1.85rem 0 1.4rem;opacity:1;transform:none;transition:opacity .45s ease,transform .45s ease}
@@ -180,18 +235,118 @@ section.mod.reveal-ready.in{opacity:1;transform:none}
 .def-note{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.7rem .9rem;margin:0 0 1rem;font-size:.9rem;color:var(--ink-soft)}
 .def-note strong{color:var(--ink)}
 
-/* Motion SVG diagrams */
-.diag{background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.8rem .9rem;margin:1rem 0 1.15rem}
-.diag-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.55rem;flex-wrap:wrap}
-.diag-cap{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
-.svg-anim{animation-duration:2.6s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
-.m-dash{stroke-dasharray:7 6;animation-name:dashFlow;animation-timing-function:linear}
-.m-pulse{animation-name:softPulse}
-.m-slide{animation-name:softSlide}
-.diag.paused .svg-anim,html.motion-paused .svg-anim{animation-play-state:paused !important}
-@keyframes dashFlow{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
-@keyframes softPulse{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes softSlide{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+/* Rich responsive module visuals (HTML + inline SVG, >= 14px on mobile) */
+.diag{background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:1rem 1.15rem;margin:1.1rem auto 1.3rem}
+.diag-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-bottom:.85rem;flex-wrap:wrap}
+.diag-cap{font-size:.94rem;font-weight:700;color:var(--ink)}
+.diag-note{font-size:.875rem;color:var(--ink-soft);margin:.75rem 0 0}
+.diag .badge,.diag .btn.sm.diag-toggle,.diag code{font-size:.875rem}
+.diag.paused .svg-anim,html.motion-paused .svg-anim,.diag.paused .vis-anim,html.motion-paused .vis-anim{animation-play-state:paused !important}
+.vis-pulse{animation:pulseNode 3.2s ease-in-out infinite}
+@keyframes pulseNode{0%,100%{opacity:1}50%{opacity:.65}}
+.vis-flow{stroke-dasharray:6 6;animation:dashMove 2.2s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-24}}
+.vis-scale{transform-origin:left center;animation:scaleBar 3.6s ease-in-out infinite}
+@keyframes scaleBar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.95)}}
+
+/* d1: Big-number split + outlier bar chart */
+.d1-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-bottom:1rem}
+.d1-card{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.9rem 1rem}
+.d1-card.miss{border-color:var(--red)}
+.d1-card.win{border-color:var(--green)}
+.d1-label{font-size:.875rem;font-weight:700;color:var(--ink-soft);margin-bottom:.35rem}
+.d1-nums{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
+.d1-views{font-family:var(--f-mono);font-size:1.15rem;font-weight:700;color:var(--ink)}
+.d1-mult{font-family:var(--f-mono);font-size:1.85rem;font-weight:700;line-height:1.1}
+.d1-card.miss .d1-mult{color:var(--red)}
+.d1-card.win .d1-mult{color:var(--green)}
+.d1-sub{font-size:.875rem;color:var(--ink-soft);margin:0}
+.d1-chart{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;position:relative}
+.d1-chart-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem;font-size:.875rem;font-weight:700;color:var(--ink-soft)}
+.d1-rows{display:flex;flex-direction:column;gap:.55rem}
+.d1-row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 74px;gap:.65rem;align-items:center;font-size:.875rem}
+.d1-name{color:var(--ink);font-weight:600}
+.d1-bar-bg{height:18px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;position:relative}
+.d1-bar-fg{height:100%;border-radius:999px;transform-origin:left center}
+.d1-bar-fg.pass{background:var(--green)}
+.d1-bar-fg.fail{background:var(--red)}
+.d1-bar-fg.near{background:var(--clay)}
+.d1-val{font-family:var(--f-mono);font-weight:700;text-align:right;font-size:.875rem}
+
+/* d2: Annotated Yes/No post cards -> saved corpus rows */
+.d2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem}
+.d2-post{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.55rem}
+.d2-post.yes{border-color:var(--green)}
+.d2-post.no{border-color:var(--red)}
+.d2-meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.875rem}
+.d2-stamp{font-family:var(--f-mono);font-weight:700;padding:.2rem .55rem;border-radius:999px;border:1px solid currentColor;font-size:.875rem}
+.d2-post.yes .d2-stamp{color:var(--green)}
+.d2-post.no .d2-stamp{color:var(--red)}
+.d2-hook{font-size:.95rem;font-weight:700;color:var(--ink);margin:0}
+.d2-why{font-size:.875rem;color:var(--ink-soft);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;margin:0}
+.d2-saved{font-family:var(--f-mono);font-size:.875rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-strong);border-radius:8px;padding:.55rem .7rem;overflow-wrap:anywhere}
+
+/* d3: Annotated before/after reason rewrite */
+.d3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.d3-col{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:1rem;display:flex;flex-direction:column;gap:.65rem}
+.d3-col.bad{border-color:var(--red)}
+.d3-col.good{border-color:var(--green)}
+.d3-head{font-size:.9rem;font-weight:700}
+.d3-col.bad .d3-head{color:var(--red)}
+.d3-col.good .d3-head{color:var(--green)}
+.d3-quote{font-family:var(--f-display);font-size:1.12rem;line-height:1.35;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.75rem .85rem;margin:0}
+.d3-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.d3-chip{font-size:.875rem;font-weight:600;padding:.24rem .6rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--bg)}
+.d3-chip.ok{border-color:var(--green);color:var(--green)}
+.d3-chip.miss{border-color:var(--red);color:var(--red)}
+.d3-out{font-size:.875rem;color:var(--ink-soft);margin:0}
+
+/* d4: Annotated corpus.jsonl ledger */
+.d4-wrap{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:.9rem;align-items:stretch}
+.d4-ledger{display:flex;flex-direction:column;gap:.55rem}
+.d4-row{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;font-family:var(--f-mono);font-size:.875rem;line-height:1.45;overflow-wrap:anywhere;color:var(--ink)}
+.d4-row.new{border-color:var(--accent);background:var(--surface-2)}
+.d4-tag{display:inline-block;font-family:var(--f-body);font-weight:700;font-size:.875rem;margin-right:.45rem;color:var(--accent)}
+.d4-backup{background:var(--surface-2);border:1px solid var(--green);border-radius:10px;padding:.85rem .95rem;display:flex;flex-direction:column;justify-content:center;gap:.4rem;font-size:.875rem}
+.d4-backup strong{color:var(--green);font-size:.95rem}
+
+/* d5: Before/after rank-change slope chart */
+.d5-grid{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);gap:.5rem;align-items:stretch}
+.d5-col{display:flex;flex-direction:column;gap:.55rem}
+.d5-col-head{font-size:.875rem;font-weight:700;color:var(--ink-soft);margin-bottom:.15rem}
+.d5-item{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;padding:.6rem .75rem;font-size:.875rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;min-height:54px}
+.d5-item.up{border-color:var(--green)}
+.d5-item.down{border-color:var(--red)}
+.d5-move{font-family:var(--f-mono);font-weight:700;white-space:nowrap}
+.d5-item.up .d5-move{color:var(--green)}
+.d5-item.down .d5-move{color:var(--red)}
+.d5-mid{display:flex;align-items:center;justify-content:center}
+.d5-mid svg{width:100%;height:244px}
+
+/* d6: Source-to-normalized-record field mapping */
+.d6-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+.d6-sources{display:flex;flex-direction:column;gap:.7rem}
+.d6-box{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.85rem .95rem;font-size:.875rem}
+.d6-box.norm{border-color:var(--green);background:var(--bg)}
+.d6-title{font-weight:700;color:var(--ink);margin-bottom:.45rem;font-size:.92rem}
+.d6-fields{display:flex;flex-wrap:wrap;gap:.4rem}
+.d6-f{font-family:var(--f-mono);font-size:.875rem;padding:.22rem .5rem;border-radius:6px;background:var(--bg);border:1px solid var(--line-strong);color:var(--ink)}
+.d6-f.m-acc{border-color:var(--accent);color:var(--accent)}
+.d6-f.m-grn{border-color:var(--green);color:var(--green)}
+.d6-f.m-alt{border-color:var(--alt);color:var(--alt)}
+
+/* d7: 4-layer storyboard with approval swimlane */
+.d7-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.d7-col{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.85rem .9rem;display:flex;flex-direction:column;gap:.65rem;font-size:.875rem}
+.d7-col.active{border-color:var(--accent);background:var(--bg)}
+.d7-lane{font-size:.875rem;font-weight:700;color:var(--ink-soft)}
+.d7-stage{font-size:1rem;font-weight:700;color:var(--ink)}
+.d7-col.active .d7-stage{color:var(--accent)}
+.d7-art{font-family:var(--f-mono);font-size:.875rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem;color:var(--ink)}
+.d7-gate{margin-top:auto;border-top:1px solid var(--line);padding-top:.55rem;font-size:.875rem;font-weight:600}
+.d7-gate.g{color:var(--green)}
+.d7-gate.c{color:var(--clay)}
+.d7-gate.r{color:var(--red)}
 
 /* Tables */
 .table-wrap{overflow-x:auto;margin:1rem 0 1.15rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface)}
@@ -278,7 +433,7 @@ details.deeper p{margin:.55rem 0 0}
 .callout-limit .c-label{font:700 .8rem/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.04em;color:var(--clay);margin-bottom:.35rem}
 
 /* Right Rail + Connect Panel */
-aside.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.05rem .95rem;border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.85rem}
+aside.rail{grid-column:3;grid-row:2;position:sticky;top:0;height:100vh;overflow-y:auto;padding:1rem .85rem;border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:.8rem}
 .connect{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:.78rem .85rem;transition:border-color .2s ease}
 .connect.live{border-color:var(--green)}
 .connect-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.45rem}
@@ -313,30 +468,198 @@ footer p{max-width:86ch;margin:0 0 .55rem}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .svg-anim{animation:none !important}
+  .svg-anim,.vis-anim,.s1-bar.post-win,.vis-pulse,.vis-flow,.vis-scale{animation:none !important}
   .slide,.pill,.prog-fill,.rank-bar-fill,section.mod{transition:none !important}
 }
 @media (max-width:1040px){
-  .shell{grid-template-columns:220px minmax(0,1fr)}
-  aside.rail{grid-column:1 / -1;position:static;height:auto;border-left:none;border-top:1px solid var(--line)}
+  .shell{grid-template-columns:208px minmax(0,1fr)}
+  aside.rail{grid-column:1 / -1;grid-row:3;position:static;height:auto;border-left:none;border-top:1px solid var(--line)}
+  .d7-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slide-map{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
   .shell{grid-template-columns:minmax(0,1fr)}
-  nav.nav{position:sticky;top:0;z-index:20;height:auto;padding:.65rem .85rem;border-right:none;border-bottom:1px solid var(--line);gap:.5rem}
+  nav.nav{grid-column:1;grid-row:1;position:sticky;top:0;z-index:20;height:auto;padding:.55rem .85rem;border-right:none;border-bottom:1px solid var(--line);gap:.4rem}
+  .hero-band{grid-column:1;grid-row:2;padding:.85rem 0 1rem}
+  .hero-band-inner header.hero,.hero-band-inner .caro-head,.hero-band-inner .caro-pills{padding-inline:.85rem}
+  .caro-lane{padding:.2rem .85rem .6rem;scroll-padding-inline:.85rem}
+  .caro-fade{width:28px}
+  main.main{grid-column:1;grid-row:3;padding:1.1rem .85rem 2.2rem}
+  aside.rail{grid-column:1;grid-row:4}
   .brand small{display:none}
   .nav-list{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:.35rem;padding-bottom:.1rem}
   .nav-list::-webkit-scrollbar{display:none}
   .nav-list a{white-space:nowrap;padding:.32rem .55rem;font-size:.8rem}
-  .nav-foot{padding-top:.45rem;margin-top:0}
-  .slide{flex:0 0 88%;padding:.95rem 1rem}
-  .slide-stats,.slide-map,.out-grid,.ctrl-grid{grid-template-columns:1fr}
+  .nav-foot{padding-top:.4rem;margin-top:0}
+  .hero-top .back-link{display:none}
+  .slide{flex:0 0 calc(88vw);min-height:520px;padding:1.1rem 1rem;gap:.75rem;justify-content:flex-start}
+  .s1-card{padding:.65rem .75rem;gap:.35rem}
+  .s1-bars{height:58px;padding-top:.15rem}
+  .slide h3{max-width:none}
+  .s1-grid,.s2-grid,.s3-meter,.s4-pills,.d1-split,.d2-grid,.d3-grid,.d4-wrap,.d5-grid,.d6-grid,.d7-grid{grid-template-columns:1fr}
+  .s1-bars{height:76px}
+  .d1-row{grid-template-columns:minmax(0,1fr) 64px;gap:.35rem .5rem}
+  .d1-bar-bg{grid-column:1 / -1;order:3}
+  .d5-mid{display:none}
+  .slide-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .out-grid,.ctrl-grid{grid-template-columns:1fr}
   .layer-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  main.main{padding:1.1rem .85rem 2.2rem}
 }
 </style>
 </head>
 <body>
 <div class="shell">
+  <section class="hero-band" aria-label="Workshop overview and hook story">
+    <div class="hero-band-inner">
+      <header class="hero">
+        <div class="hero-top">
+          <a class="back-link" href="../">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            All workshops
+          </a>
+          <div class="hero-meta">
+            <span class="badge">8 modules + live labs</span>
+            <span class="badge">Demo mode by default</span>
+            <span class="badge q">Quoted: practitioner claims</span>
+            <span class="badge d">Derived: formulas &amp; demo scores</span>
+          </div>
+        </div>
+        <h1>Build a Content Discovery Loop: Find Outliers With Your Own Taste</h1>
+        <p class="hero-sub">Score posts against each creator's own median, mark them yes or no with one honest sentence in <code>corpus.jsonl</code>, and let your next search learn your taste.</p>
+      </header>
+
+      <div class="caro-wrap" aria-label="Opening visual story">
+        <div class="caro-head">
+          <span class="caro-title">Swipe, drag, or press Left/Right keys</span>
+          <button type="button" class="btn sm" id="globalMotionBtn" aria-pressed="false">Pause all motion</button>
+        </div>
+        <div class="caro-lane" id="caroLane" tabindex="0" role="region" aria-label="5-slide hook story">
+          <!-- Slide 1: Hook (belief break + specific number) -->
+          <article class="slide s-hook active" data-slide="0">
+            <div>
+              <h3>75,000 views beat 500,000.</h3>
+              <p class="slide-body">Stop chasing raw views. Measure what beat its own creator.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s1-grid">
+                <div class="s1-card miss">
+                  <div class="s1-head"><span>Big account</span><span class="s1-mult">0.25x</span></div>
+                  <div class="s1-bars" aria-label="500K post sitting below 2M median">
+                    <div class="s1-col"><div class="s1-bar med" style="height:92%"></div><span>2M med</span></div>
+                    <div class="s1-col"><div class="s1-bar post-miss" style="height:24%"></div><span>500K post</span></div>
+                  </div>
+                </div>
+                <div class="s1-card win">
+                  <div class="s1-head"><span>Small account</span><span class="s1-mult">30x</span></div>
+                  <div class="s1-bars" aria-label="75K post towering over 2.5K median">
+                    <div class="s1-col"><div class="s1-bar med" style="height:12%"></div><span>2.5K med</span></div>
+                    <div class="s1-col"><div class="s1-bar post-win vis-anim" style="height:96%"></div><span>75K post</span></div>
+                  </div>
+                </div>
+              </div>
+              <p class="slide-note" style="margin-top:.75rem">Derived · Illustrative example, not real posts.</p>
+            </div>
+          </article>
+
+          <!-- Slide 2: Stakes + Open loop 1 -->
+          <article class="slide" data-slide="1">
+            <div>
+              <h3>Your taste dies in a bookmark folder.</h3>
+              <p class="slide-body">You save posts, never write why. There is a better filter than views.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s2-grid">
+                <div class="s2-pane bad">
+                  <strong>Saved bookmarks</strong>
+                  <div class="s2-item"><span>Untitled clip save</span><span class="s2-tag-bad">No reason</span></div>
+                  <div class="s2-item"><span>Watch later #41</span><span class="s2-tag-bad">No reason</span></div>
+                  <div class="s2-item"><span>Good hook maybe</span><span class="s2-tag-bad">No memory</span></div>
+                </div>
+                <div class="s2-pane good">
+                  <strong>One taste file: corpus.jsonl</strong>
+                  <div class="s2-item"><span>Saved with Yes or No</span><span class="s2-tag-good">Kept</span></div>
+                  <div class="s2-item"><span>One honest sentence why</span><span class="s2-tag-good">Kept</span></div>
+                  <div class="s2-item"><span>Next search reads it first</span><span class="s2-tag-good">Learned</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3: Partial payoff + Pattern interrupt + Open loop 2 -->
+          <article class="slide s-interrupt" data-slide="2">
+            <div>
+              <h3>Score posts against their own median.</h3>
+              <p class="slide-body">Views divided by creator median spots breakouts. But the score isn't the secret.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s3-box">
+                <div class="s3-top">
+                  <span class="s3-big">5x+</span>
+                  <span>Formula: <code>views / creator_median</code> (Derived)</span>
+                </div>
+                <div class="s3-meter">
+                  <div class="s3-stop"><strong>0.25x</strong><span>Below normal</span></div>
+                  <div class="s3-stop"><strong>1.0x</strong><span>Usual views</span></div>
+                  <div class="s3-stop cut"><strong>5.0x</strong><span>Outlier gate</span></div>
+                  <div class="s3-stop win"><strong>30.0x</strong><span>Breakout</span></div>
+                </div>
+                <p class="slide-note">Quoted (TubeMind): compare same-format posts with 5+ uploads.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 4: Twist / Core insight (Nos teach as much as Yeses) -->
+          <article class="slide" data-slide="3">
+            <div>
+              <h3>Your Nos teach as much as Yeses.</h3>
+              <p class="slide-body">One honest sentence per post turns your taste into searchable memory.</p>
+            </div>
+            <div class="slide-vis">
+              <div class="s4-box">
+                <div class="s4-code">{"decision":"no","outlier_x":11.2,"reason":"For accountants, not the founders who hire them."}</div>
+                <div class="s4-pills">
+                  <div class="s4-pill no">No sets your boundary</div>
+                  <div class="s4-pill yes">Yes sets your target</div>
+                </div>
+                <p class="slide-note">Quoted (David Roberts): one corpus file beat 18 months of filter rules. Illustrative line.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 5: Payoff + Proof + Primary CTA + Module links -->
+          <article class="slide s-cta" data-slide="4">
+            <div>
+              <h3>Build your own discovery loop today.</h3>
+              <p class="slide-body">David Roberts reports 1.4M views from 36 Reels using one taste file.</p>
+            </div>
+            <div class="slide-vis s5-actions">
+              <a class="s5-cta" href="#m1">Score your first post</a>
+              <div class="slide-map">
+                <a href="#m1"><span class="n">01</span><span>Outlier score</span></a>
+                <a href="#m2"><span class="n">02</span><span>Yes/No triage</span></a>
+                <a href="#m3"><span class="n">03</span><span>Sharp reasons</span></a>
+                <a href="#m4"><span class="n">04</span><span>JSONL schema</span></a>
+                <a href="#m5"><span class="n">05</span><span>Taste ranker</span></a>
+                <a href="#m6"><span class="n">06</span><span>Any connector</span></a>
+                <a href="#m7"><span class="n">07</span><span>4-layer map</span></a>
+                <a href="#m8"><span class="n">08</span><span>Ship checklist</span></a>
+              </div>
+              <p class="slide-note">Quoted practitioner claim · Demo mode runs with zero API key.</p>
+            </div>
+          </article>
+        </div>
+        <div class="caro-fade" aria-hidden="true"></div>
+        <div class="caro-pills" id="caroPills" role="tablist" aria-label="Story slides">
+          <button type="button" class="pill" data-to="0" aria-label="Slide 1" aria-current="true"></button>
+          <button type="button" class="pill" data-to="1" aria-label="Slide 2" aria-current="false"></button>
+          <button type="button" class="pill" data-to="2" aria-label="Slide 3" aria-current="false"></button>
+          <button type="button" class="pill" data-to="3" aria-label="Slide 4" aria-current="false"></button>
+          <button type="button" class="pill" data-to="4" aria-label="Slide 5" aria-current="false"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <nav class="nav" aria-label="Workshop sections">
     <a class="back-link" href="../">
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -372,119 +695,6 @@ footer p{max-width:86ch;margin:0 0 .55rem}
 
   <main class="main">
     <div class="wrap">
-      <header class="hero">
-        <h1>Build a Content Discovery Loop: Find Viral Outliers With Your Own Taste</h1>
-        <p class="hero-sub">Stop scrolling feeds for content ideas. Score posts against each creator's own baseline, mark them yes or no with one honest sentence into <code>corpus.jsonl</code>, and run corpus-aware searches that learn your taste without hard-coded rules.</p>
-        <div class="hero-meta">
-          <span class="badge">8 modules + live labs</span>
-          <span class="badge">Demo mode by default (no key)</span>
-          <span class="badge q">Quoted: practitioner claims</span>
-          <span class="badge d">Derived: formulas &amp; demo scores</span>
-        </div>
-      </header>
-
-      <div class="caro-head">
-        <span class="caro-title">Visual story: swipe, drag, or press Left/Right keys</span>
-        <button type="button" class="btn ghost sm" id="globalMotionBtn" aria-pressed="false">Pause all motion</button>
-      </div>
-      <div class="caro-wrap" aria-label="Opening visual story">
-        <div class="caro-lane" id="caroLane" tabindex="0" role="region" aria-label="Workshop overview slides">
-          <article class="slide active" data-slide="0">
-            <h3>1. The pain: your taste is trapped in your head</h3>
-            <p>Most builders and creators hunt for content ideas by scrolling TikTok, YouTube, or X for hours. You spot a post that clicks, save it to a messy bookmark folder, and start from zero again next week.</p>
-            <svg viewBox="0 0 600 112" role="img" aria-label="Manual scrolling loop burning hours with no reusable file">
-              <rect x="8" y="14" width="166" height="84" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-              <text x="91" y="48" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="600">Scroll 4 platforms</text>
-              <text x="91" y="68" text-anchor="middle" fill="var(--ink-faint)" font-size="10.5">Hours lost every week</text>
-              <path d="M180 56 L216 56" stroke="var(--clay)" stroke-width="2" class="m-dash svg-anim"/>
-              <rect x="220" y="14" width="166" height="84" rx="8" fill="var(--surface-2)" stroke="var(--clay)"/>
-              <text x="303" y="48" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="600">Gut reaction</text>
-              <text x="303" y="68" text-anchor="middle" fill="var(--clay)" font-size="10.5">"Good idea" (never written)</text>
-              <path d="M392 56 L428 56" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
-              <rect x="432" y="14" width="160" height="84" rx="8" fill="var(--surface-2)" stroke="var(--red)"/>
-              <text x="512" y="48" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="600">Blank page Monday</text>
-              <text x="512" y="68" text-anchor="middle" fill="var(--ink-faint)" font-size="10.5">No memory for an agent</text>
-            </svg>
-          </article>
-
-          <article class="slide" data-slide="1">
-            <h3>2. Why old habits break: raw views and rigid rules</h3>
-            <p>Filtering by raw view counts mostly surfaces giant accounts whose normal posts get 500K views anyway. Writing rigid filter rules ("must have 500 bookmarks and under 45 seconds") misses why a great angle actually worked.</p>
-            <svg viewBox="0 0 600 112" role="img" aria-label="Comparing raw view sorting against creator baseline outlier detection">
-              <rect x="8" y="12" width="278" height="88" rx="8" fill="var(--surface-2)" stroke="var(--red)"/>
-              <text x="22" y="34" fill="var(--red)" font-size="11.5" font-weight="700">Old way: raw views</text>
-              <text x="22" y="56" fill="var(--ink-soft)" font-size="11">500K views on a 2M-view channel = 0.25x (underperformed)</text>
-              <text x="22" y="76" fill="var(--ink-faint)" font-size="10.5">Rewards follower count, not idea strength</text>
-              <rect x="304" y="12" width="288" height="88" rx="8" fill="var(--surface-2)" stroke="var(--green)"/>
-              <text x="318" y="34" fill="var(--green)" font-size="11.5" font-weight="700">New way: creator-baseline outlier + corpus</text>
-              <text x="318" y="56" fill="var(--ink-soft)" font-size="11">75K views on a 2.5K-median channel = 30x breakout</text>
-              <text x="318" y="76" fill="var(--green)" font-size="10.5">Then your Yes/No reasons teach the next search</text>
-            </svg>
-          </article>
-
-          <article class="slide" data-slide="2">
-            <h3>3. Three backed nuggets worth knowing</h3>
-            <p>This workshop builds on David Roberts's (@recap_david, Dec 2026) Layer 1 discovery writeup and standard channel-baseline outlier scoring (TubeMind docs).</p>
-            <div class="slide-stats">
-              <div class="stat-box">
-                <span class="big">5x+</span>
-                <span><strong>Quoted (TubeMind):</strong> comparing views to a creator's own baseline (with 5+ uploads, same format) isolates breakouts across channel sizes.</span>
-              </div>
-              <div class="stat-box">
-                <span class="big">1 file</span>
-                <span><strong>Quoted (Roberts):</strong> one <code>corpus.jsonl</code> of Yes/No + one-sentence reasons beat 18 months of hard-coded filter rules.</span>
-              </div>
-              <div class="stat-box">
-                <span class="big">Yes + No</span>
-                <span><strong>Quoted (Roberts):</strong> Nos are just as valuable as Yeses, and format (long-form vs Short) waits for Layer 2 (Scripting).</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="slide" data-slide="3">
-            <h3>4. What you will build in this workshop</h3>
-            <p>Every lab works in demo mode with zero API key using clearly labeled illustrative sample posts or posts you paste in. Add an optional OpenRouter key to score candidates with a live model.</p>
-            <div class="slide-stats">
-              <div class="stat-box">
-                <span class="big">corpus.jsonl</span>
-                <span>Triage a sample deck (or your own posts) and download a real, valid JSONL file.</span>
-              </div>
-              <div class="stat-box">
-                <span class="big">Live ranker</span>
-                <span>Watch candidate rankings shift as you add Yes and No judgments to your corpus.</span>
-              </div>
-              <div class="stat-box">
-                <span class="big">Copy kit</span>
-                <span>Grab the agent prompt, JSONL schema, connector adapter, and starter Node script.</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="slide" data-slide="4">
-            <h3>5. Tappable map of all 8 modules</h3>
-            <p>Jump straight to any stage of the discovery loop or walk through in order.</p>
-            <div class="slide-map">
-              <a href="#m1"><span class="n">01</span><span>Outlier scoring calculator</span></a>
-              <a href="#m2"><span class="n">02</span><span>Yes/No triage deck + JSONL</span></a>
-              <a href="#m3"><span class="n">03</span><span>Bad vs. good reason rewriter</span></a>
-              <a href="#m4"><span class="n">04</span><span>corpus.jsonl schema builder</span></a>
-              <a href="#m5"><span class="n">05</span><span>Corpus-aware candidate ranker</span></a>
-              <a href="#m6"><span class="n">06</span><span>Pluggable connector adapters</span></a>
-              <a href="#m7"><span class="n">07</span><span>4-layer content factory map</span></a>
-              <a href="#m8"><span class="n">08</span><span>Ship-gate checklist + limits</span></a>
-            </div>
-          </article>
-        </div>
-        <div class="caro-fade" aria-hidden="true"></div>
-        <div class="caro-pills" id="caroPills" role="tablist" aria-label="Story slides">
-          <button type="button" class="pill" data-to="0" aria-label="Slide 1" aria-current="true"></button>
-          <button type="button" class="pill" data-to="1" aria-label="Slide 2" aria-current="false"></button>
-          <button type="button" class="pill" data-to="2" aria-label="Slide 3" aria-current="false"></button>
-          <button type="button" class="pill" data-to="3" aria-label="Slide 4" aria-current="false"></button>
-          <button type="button" class="pill" data-to="4" aria-label="Slide 5" aria-current="false"></button>
-        </div>
-      </div>
-
       <!-- ==================== MODULE 1 ==================== -->
       <section class="mod" id="m1" data-mod="m1">
         <div class="tick" aria-hidden="true"></div>
@@ -495,32 +705,51 @@ footer p{max-width:86ch;margin:0 0 .55rem}
         <p class="why">Raw view counts tell you how big an account is, not whether an idea is strong. A post with 75,000 views is a quiet miss on a 1,000,000-view channel and a massive breakout on a 2,500-view channel. Comparing each post to that same creator's own recent median strips out follower size and surfaces ideas that carried themselves.</p>
         <div class="def-note"><strong>New term: Outlier multiplier.</strong> A post's views divided by that creator's normal views for the same format (for example, Shorts compared only with Shorts, never with long-form videos). We use <code>views / creator_median_views</code> with at least 5 recent uploads <span class="badge d">Derived</span>.</div>
 
-        <div class="diag" data-diag="d1">
+        <div class="diag wide" data-diag="d1">
           <div class="diag-bar">
             <span class="diag-cap">Same 75,000 views, opposite signals once normalized by each creator's baseline</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+            <button type="button" class="btn sm diag-toggle" data-target="d1" aria-pressed="false">Pause</button>
           </div>
-          <svg viewBox="0 0 680 176" role="img" aria-label="Comparing 75K views on a large baseline channel versus a small baseline channel">
-            <rect x="10" y="14" width="314" height="148" rx="9" fill="var(--surface-2)" stroke="var(--red)" stroke-width="1.3"/>
-            <text x="24" y="36" fill="var(--red)" font-size="12" font-weight="700">Account A: huge baseline (1,000,000 median)</text>
-            <rect x="24" y="52" width="124" height="36" rx="6" fill="var(--bg)" stroke="var(--line-strong)"/>
-            <text x="86" y="74" text-anchor="middle" fill="var(--ink)" font-size="11">Post: 75,000</text>
-            <path d="M154 70 L186 70" stroke="var(--red)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="190" y="52" width="120" height="36" rx="6" fill="var(--bg)" stroke="var(--red)"/>
-            <text x="250" y="74" text-anchor="middle" fill="var(--red)" font-size="11.5" font-weight="700">0.08x (Skip)</text>
-            <text x="24" y="114" fill="var(--ink-soft)" font-size="10.5">Below normal for this creator. Audience size</text>
-            <text x="24" y="132" fill="var(--ink-faint)" font-size="10.5">masked a weak hook. Raw views would fool you.</text>
-
-            <rect x="344" y="14" width="326" height="148" rx="9" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.4"/>
-            <text x="358" y="36" fill="var(--green)" font-size="12" font-weight="700">Account B: small baseline (2,500 median)</text>
-            <rect x="358" y="52" width="124" height="36" rx="6" fill="var(--bg)" stroke="var(--line-strong)"/>
-            <text x="420" y="74" text-anchor="middle" fill="var(--ink)" font-size="11">Post: 75,000</text>
-            <path d="M488 70 L520 70" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="524" y="52" width="132" height="36" rx="6" fill="var(--bg)" stroke="var(--green)" class="m-pulse svg-anim"/>
-            <text x="590" y="74" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">30.0x (Outlier)</text>
-            <text x="358" y="114" fill="var(--ink-soft)" font-size="10.5">The followers did not do that: the idea did.</text>
-            <text x="358" y="132" fill="var(--green)" font-size="10.5">Passes filter -> sent to human Yes/No triage.</text>
-          </svg>
+          <div class="d1-split">
+            <div class="d1-card miss">
+              <div class="d1-label">Account A: huge baseline (1,000,000 median)</div>
+              <div class="d1-nums"><span class="d1-views">75,000 views</span><span class="d1-mult">0.08x</span></div>
+              <p class="d1-sub">Skip. Audience size masked a weak hook. Raw views would fool you.</p>
+            </div>
+            <div class="d1-card win">
+              <div class="d1-label">Account B: small baseline (2,500 median)</div>
+              <div class="d1-nums"><span class="d1-views">75,000 views</span><span class="d1-mult">30.0x</span></div>
+              <p class="d1-sub">Outlier. The followers did not do that: the idea did. Send to triage.</p>
+            </div>
+          </div>
+          <div class="d1-chart">
+            <div class="d1-chart-head">
+              <span>Outlier multiplier bar chart (5.0x gate)</span>
+              <span class="badge d">Derived · Illustrative, not measurements</span>
+            </div>
+            <div class="d1-rows">
+              <div class="d1-row">
+                <span class="d1-name">Small account breakout</span>
+                <div class="d1-bar-bg"><div class="d1-bar-fg pass vis-anim vis-scale" style="width:100%"></div></div>
+                <span class="d1-val" style="color:var(--green)">30.0x</span>
+              </div>
+              <div class="d1-row">
+                <span class="d1-name">Solo dev Short (76K / 4.1K)</span>
+                <div class="d1-bar-bg"><div class="d1-bar-fg pass vis-anim vis-scale" style="width:61%"></div></div>
+                <span class="d1-val" style="color:var(--green)">18.4x</span>
+              </div>
+              <div class="d1-row">
+                <span class="d1-name">Mid-channel post (below 5x)</span>
+                <div class="d1-bar-bg"><div class="d1-bar-fg near" style="width:14%"></div></div>
+                <span class="d1-val" style="color:var(--clay)">4.2x</span>
+              </div>
+              <div class="d1-row">
+                <span class="d1-name">Big account miss (75K / 1M)</span>
+                <div class="d1-bar-bg"><div class="d1-bar-fg fail" style="width:3%"></div></div>
+                <span class="d1-val" style="color:var(--red)">0.08x</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -623,29 +852,24 @@ footer p{max-width:86ch;margin:0 0 .55rem}
 
         <div class="diag" data-diag="d2">
           <div class="diag-bar">
-            <span class="diag-cap">One post at a time: your Yes/No + reason appends to corpus.jsonl and steers the next run</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+            <span class="diag-cap">Annotated post triage: one Yes and one No become two lines in corpus.jsonl</span>
+            <button type="button" class="btn sm diag-toggle" data-target="d2" aria-pressed="false">Pause</button>
           </div>
-          <svg viewBox="0 0 680 156" role="img" aria-label="Triage loop from outlier candidate to human yes/no decision into corpus.jsonl and back to next search">
-            <rect x="10" y="34" width="136" height="62" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="78" y="61" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="600">Outlier post</text>
-            <text x="78" y="79" text-anchor="middle" fill="var(--ink-faint)" font-size="10">1 card at a time</text>
-            <path d="M150 65 L186 65" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="190" y="24" width="176" height="82" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
-            <text x="278" y="50" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">Human triage</text>
-            <text x="278" y="70" text-anchor="middle" fill="var(--green)" font-size="10.5">Yes + 1-sentence why</text>
-            <text x="278" y="88" text-anchor="middle" fill="var(--red)" font-size="10.5">No + 1-sentence why</text>
-            <path d="M370 65 L406 65" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="410" y="24" width="128" height="82" rx="8" fill="var(--surface-2)" stroke="var(--green)" class="m-pulse svg-anim"/>
-            <text x="474" y="58" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">corpus.jsonl</text>
-            <text x="474" y="78" text-anchor="middle" fill="var(--ink-soft)" font-size="10">Append 1 line</text>
-            <path d="M542 65 L572 65" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="576" y="34" width="94" height="62" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="623" y="61" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600">Next search</text>
-            <text x="623" y="79" text-anchor="middle" fill="var(--accent)" font-size="10">Reads all lines</text>
-            <path d="M623 96 L623 136 L78 136 L78 100" fill="none" stroke="var(--line-strong)" stroke-width="1.5" class="m-dash svg-anim"/>
-            <text x="350" y="130" text-anchor="middle" fill="var(--ink-faint)" font-size="10">Aim for 10+ judged posts before trusting the loop (4 is a thin start)</text>
-          </svg>
+          <div class="d2-grid">
+            <div class="d2-post yes">
+              <div class="d2-meta"><strong>@sample_creator_a · 18.4x</strong><span class="d2-stamp vis-anim vis-pulse">YES</span></div>
+              <p class="d2-hook">"60-second side-by-side speed test for solo developers"</p>
+              <p class="d2-why"><strong>Your reason:</strong> Right audience (solo builders), concrete benchmark angle, we can film our own version.</p>
+              <div class="d2-saved">{"id":"p01","decision":"yes","outlier_x":18.4,"reason":"Solo builders, timed speed test we can replicate."}</div>
+            </div>
+            <div class="d2-post no">
+              <div class="d2-meta"><strong>@sample_creator_b · 11.2x</strong><span class="d2-stamp vis-anim vis-pulse">NO</span></div>
+              <p class="d2-hook">"IRS depreciation trick every CPA should know"</p>
+              <p class="d2-why"><strong>Your reason:</strong> For accountants, not for the business owners who hire them.</p>
+              <div class="d2-saved">{"id":"p02","decision":"no","outlier_x":11.2,"reason":"For accountants, not the people who hire them."}</div>
+            </div>
+          </div>
+          <p class="diag-note">Illustrative sample cards, not real posts. Aim for 10+ judged posts before trusting the loop (4 is a thin start · Quoted: Roberts).</p>
         </div>
 
         <div class="table-wrap">
@@ -777,29 +1001,33 @@ Append each approved decision as one compact JSON line to corpus.jsonl (never ov
         <p class="why">Your one-sentence reason is the entire steering wheel of the discovery loop. If you write "No, boring" or "Yes, went viral", the agent learns almost nothing about *why* and brings back the same misses next week. A sharp reason takes ten extra seconds and names three concrete things: who it is for, what angle worked or failed, and whether you can film or write your own version.</p>
         <div class="def-note"><strong>New term: Three-part reason.</strong> A judgment sentence containing (1) <strong>Audience</strong> (who it targets or misses), (2) <strong>Angle</strong> (the specific hook, format, or proof), and (3) <strong>Actionability</strong> (whether you can build an original spin on it). <span class="badge d">Derived</span></div>
 
-        <div class="diag" data-diag="d3">
+        <div class="diag wide" data-diag="d3">
           <div class="diag-bar">
-            <span class="diag-cap">Vague reasons scatter the next search; 3-part reasons tighten it around your exact lane</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+            <span class="diag-cap">Before and after: why a 3-part reason steers the next search while a vague one scatters it</span>
+            <button type="button" class="btn sm diag-toggle" data-target="d3" aria-pressed="false">Pause</button>
           </div>
-          <svg viewBox="0 0 680 162" role="img" aria-label="Comparing vague reason producing scattered results versus three-part reason producing focused results">
-            <rect x="10" y="14" width="314" height="134" rx="9" fill="var(--surface-2)" stroke="var(--red)"/>
-            <text x="24" y="36" fill="var(--red)" font-size="11.5" font-weight="700">Vague reason: "No, it's boring"</text>
-            <circle cx="95" cy="84" r="7" fill="var(--red)" class="m-pulse svg-anim"/>
-            <circle cx="155" cy="62" r="7" fill="var(--clay)" class="m-pulse svg-anim"/>
-            <circle cx="220" cy="108" r="7" fill="var(--red)" class="m-pulse svg-anim"/>
-            <circle cx="275" cy="74" r="7" fill="var(--clay)" class="m-pulse svg-anim"/>
-            <text x="24" y="134" fill="var(--ink-faint)" font-size="10.5">Agent guesses randomly on the next search</text>
-
-            <rect x="344" y="14" width="326" height="134" rx="9" fill="var(--surface-2)" stroke="var(--green)"/>
-            <text x="358" y="36" fill="var(--green)" font-size="11.5" font-weight="700">3-part reason: audience + angle + fit</text>
-            <circle cx="510" cy="84" r="36" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <circle cx="496" cy="78" r="6" fill="var(--green)" class="m-pulse svg-anim"/>
-            <circle cx="516" cy="74" r="6" fill="var(--green)" class="m-pulse svg-anim"/>
-            <circle cx="506" cy="94" r="6" fill="var(--green)" class="m-pulse svg-anim"/>
-            <circle cx="526" cy="90" r="6" fill="var(--accent)" class="m-pulse svg-anim"/>
-            <text x="358" y="134" fill="var(--green)" font-size="10.5">Agent extracts exact include/exclude rules</text>
-          </svg>
+          <div class="d3-grid">
+            <div class="d3-col bad">
+              <span class="d3-head">Before: weak reason (Avoid)</span>
+              <p class="d3-quote">"No, it's boring." <span class="badge q">Quoted</span></p>
+              <div class="d3-chips">
+                <span class="d3-chip miss">Audience: missing</span>
+                <span class="d3-chip miss">Angle: missing</span>
+                <span class="d3-chip miss">Fit: missing</span>
+              </div>
+              <p class="d3-out"><strong>Result:</strong> The agent guesses randomly on the next run and brings back the same off-target topics.</p>
+            </div>
+            <div class="d3-col good">
+              <span class="d3-head">After: 3-part reason (Use)</span>
+              <p class="d3-quote">"No, this is for accountants, not for the people who hire them." <span class="badge q">Quoted</span></p>
+              <div class="d3-chips">
+                <span class="d3-chip ok vis-anim vis-pulse">Audience named</span>
+                <span class="d3-chip ok">Angle clear</span>
+                <span class="d3-chip ok">Clear boundary</span>
+              </div>
+              <p class="d3-out"><strong>Result:</strong> The agent extracts an exact rule: exclude practitioner jargon, keep buyer-facing problems.</p>
+            </div>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -913,24 +1141,22 @@ If my reason misses 2 or more parts, do NOT save it yet. Ask me one short questi
 
         <div class="diag" data-diag="d4">
           <div class="diag-bar">
-            <span class="diag-cap">Append-only JSONL: every new judgment adds one clean line without touching earlier records</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+            <span class="diag-cap">Append-only ledger: each new judgment adds one clean JSON line without editing earlier rows</span>
+            <button type="button" class="btn sm diag-toggle" data-target="d4" aria-pressed="false">Pause</button>
           </div>
-          <svg viewBox="0 0 680 154" role="img" aria-label="Append-only corpus.jsonl file receiving new lines and backing up to git">
-            <rect x="12" y="16" width="440" height="122" rx="9" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="26" y="37" fill="var(--accent)" font-size="11.5" font-weight="700">corpus.jsonl (one JSON object per line)</text>
-            <rect x="26" y="48" width="412" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
-            <text x="34" y="63" fill="var(--green)" font-size="10" font-family="JetBrains Mono,monospace">{"id":"p01","decision":"yes","outlier_x":18.4,"reason":"..."}</text>
-            <rect x="26" y="76" width="412" height="22" rx="4" fill="var(--bg)" stroke="var(--line)"/>
-            <text x="34" y="91" fill="var(--red)" font-size="10" font-family="JetBrains Mono,monospace">{"id":"p02","decision":"no","outlier_x":11.2,"reason":"..."}</text>
-            <rect x="26" y="104" width="412" height="22" rx="4" fill="var(--bg)" stroke="var(--accent)" class="m-pulse svg-anim"/>
-            <text x="34" y="119" fill="var(--accent)" font-size="10" font-family="JetBrains Mono,monospace">{"id":"p03","decision":"yes","outlier_x":9.6,"reason":"..."}  &lt;- appended</text>
-            <path d="M458 77 L502 77" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-            <rect x="506" y="36" width="162" height="82" rx="9" fill="var(--surface-2)" stroke="var(--green)"/>
-            <text x="587" y="68" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">Back it up</text>
-            <text x="587" y="88" text-anchor="middle" fill="var(--ink-soft)" font-size="10">git commit / cloud sync</text>
-            <text x="587" y="104" text-anchor="middle" fill="var(--ink-faint)" font-size="9.5">The one file you cannot rebuild</text>
-          </svg>
+          <div class="d4-wrap">
+            <div class="d4-ledger">
+              <div class="d4-row"><span class="d4-tag">Line 1</span>{"id":"p01","decision":"yes","outlier_x":18.4,"reason":"Solo dev speed test we can replicate."}</div>
+              <div class="d4-row"><span class="d4-tag">Line 2</span>{"id":"p02","decision":"no","outlier_x":11.2,"reason":"For accountants, not the buyers who hire them."}</div>
+              <div class="d4-row new vis-anim vis-pulse"><span class="d4-tag">Line 3 (appended)</span>{"id":"p03","decision":"yes","outlier_x":9.6,"reason":"Two-person skit explaining a dry workflow trap."}</div>
+            </div>
+            <div class="d4-backup">
+              <strong>Back up corpus.jsonl</strong>
+              <span><code>git commit</code> or cloud sync after every session.</span>
+              <span>"The one file you can't get back." (Quoted: Roberts)</span>
+            </div>
+          </div>
+          <p class="diag-note">Derived minimal contract · Illustrative records, not real posts.</p>
         </div>
 
         <div class="table-wrap">
@@ -1006,38 +1232,36 @@ git add corpus.jsonl &amp;&amp; git commit -m "Update discovery corpus ($(wc -l 
         <p class="why">A corpus sitting in a folder does nothing until the next search reads it. Before your agent brings back fresh outliers, it loads <code>corpus.jsonl</code>, summarizes what your Yeses share and what your Nos rule out, and scores new candidates against *your* taste. Add even two new Nos and the ranked shortlist shifts immediately.</p>
         <div class="def-note"><strong>New term: Corpus-aware ranking.</strong> Scoring new candidate posts by comparing their topic, audience, and hook against your labeled Yes and No examples before you ever spend time reviewing them.</div>
 
-        <div class="diag" data-diag="d5">
+        <div class="diag wide" data-diag="d5">
           <div class="diag-bar">
-            <span class="diag-cap">Fresh candidates pass through your Yes signals (+) and No fence (-) before reaching your queue</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+            <span class="diag-cap">Rank-change chart: how your Yes and No reasons reorder the exact same outlier candidates</span>
+            <button type="button" class="btn sm diag-toggle" data-target="d5" aria-pressed="false">Pause</button>
           </div>
-          <svg viewBox="0 0 680 166" role="img" aria-label="Corpus-aware ranker scoring fresh candidate posts against yes examples and no boundaries">
-            <rect x="10" y="22" width="152" height="122" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="86" y="45" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">corpus.jsonl</text>
-            <rect x="24" y="58" width="124" height="32" rx="5" fill="var(--bg)" stroke="var(--green)"/>
-            <text x="86" y="78" text-anchor="middle" fill="var(--green)" font-size="10.5">Yes reasons (+)</text>
-            <rect x="24" y="98" width="124" height="32" rx="5" fill="var(--bg)" stroke="var(--red)"/>
-            <text x="86" y="118" text-anchor="middle" fill="var(--red)" font-size="10.5">No reasons (-)</text>
-
-            <path d="M168 83 L214 83" stroke="var(--accent)" stroke-width="2" class="m-dash svg-anim"/>
-
-            <rect x="218" y="28" width="196" height="110" rx="9" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
-            <text x="316" y="56" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">Corpus-Aware Scorer</text>
-            <text x="316" y="78" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">Demo: keyword &amp; tag overlap</text>
-            <text x="316" y="96" text-anchor="middle" fill="var(--ink-soft)" font-size="10.5">Live: OpenRouter chat model</text>
-            <text x="316" y="118" text-anchor="middle" fill="var(--ink-faint)" font-size="9.5">Reads all Yes/No lines first</text>
-
-            <path d="M420 83 L466 83" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-
-            <rect x="470" y="22" width="200" height="122" rx="8" fill="var(--surface-2)" stroke="var(--green)"/>
-            <text x="570" y="45" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">Re-sorted Candidates</text>
-            <rect x="484" y="56" width="172" height="22" rx="4" fill="var(--bg)" stroke="var(--green)" class="m-pulse svg-anim"/>
-            <text x="492" y="71" fill="var(--green)" font-size="10">#1 Strong Yes match</text>
-            <rect x="484" y="84" width="172" height="22" rx="4" fill="var(--bg)" stroke="var(--line-strong)"/>
-            <text x="492" y="99" fill="var(--ink-soft)" font-size="10">#2 Borderline (review)</text>
-            <rect x="484" y="112" width="172" height="22" rx="4" fill="var(--bg)" stroke="var(--red)"/>
-            <text x="492" y="127" fill="var(--red)" font-size="10">#5 Blocked by No reason</text>
-          </svg>
+          <div class="d5-grid">
+            <div class="d5-col">
+              <span class="d5-col-head">Before corpus (sorted by raw outlier_x)</span>
+              <div class="d5-item down"><span>#1 Celebrity drama clip (22.0x)</span><span class="d5-move">-3</span></div>
+              <div class="d5-item up"><span>#2 Solo dev speed test (18.4x)</span><span class="d5-move">+1</span></div>
+              <div class="d5-item down"><span>#3 CPA tax code rant (11.2x)</span><span class="d5-move">0</span></div>
+              <div class="d5-item up"><span>#4 45s workflow demo (8.5x)</span><span class="d5-move">+2</span></div>
+            </div>
+            <div class="d5-mid" aria-hidden="true">
+              <svg viewBox="0 0 90 244" role="img" aria-label="Slope lines connecting before and after rankings">
+                <path d="M4 28 C42 28,48 214,86 214" fill="none" stroke="var(--red)" stroke-width="2.5" class="svg-anim vis-flow"/>
+                <path d="M4 90 C42 90,48 28,86 28" fill="none" stroke="var(--green)" stroke-width="3" class="svg-anim vis-flow"/>
+                <path d="M4 152 C42 152,48 152,86 152" fill="none" stroke="var(--red)" stroke-width="2"/>
+                <path d="M4 214 C42 214,48 90,86 90" fill="none" stroke="var(--green)" stroke-width="3" class="svg-anim vis-flow"/>
+              </svg>
+            </div>
+            <div class="d5-col">
+              <span class="d5-col-head">After corpus (taste-ranked shortlist)</span>
+              <div class="d5-item up"><span>#1 Solo dev speed test</span><span class="d5-move">Yes match</span></div>
+              <div class="d5-item up"><span>#2 45s workflow demo</span><span class="d5-move">Yes match</span></div>
+              <div class="d5-item down"><span>#3 CPA tax code rant</span><span class="d5-move">Blocked (No)</span></div>
+              <div class="d5-item down"><span>#4 Celebrity drama clip</span><span class="d5-move">Blocked (No)</span></div>
+            </div>
+          </div>
+          <p class="diag-note">Derived · Illustrative ranking shift, not live measurements.</p>
         </div>
 
         <div class="table-wrap">
@@ -1132,35 +1356,47 @@ git add corpus.jsonl &amp;&amp; git commit -m "Update discovery corpus ($(wc -l 
         <p class="why">An AI model cannot browse live TikTok, Instagram, or YouTube view counts on its own. It needs a social-data connector. The trick is keeping your <code>corpus.jsonl</code> completely decoupled from any single vendor: every connector simply hands your loop the same normalized post fields, so you can swap connectors without losing a single judgment.</p>
         <div class="def-note"><strong>New term: Normalized post record.</strong> A small, vendor-neutral JSON shape (<code>id</code>, <code>url</code>, <code>platform</code>, <code>format</code>, <code>handle</code>, <code>views</code>, <code>baseline_views</code>, <code>text</code>) that any API, MCP server, or manual paste converts into before outlier scoring runs.</div>
 
-        <div class="diag" data-diag="d6">
+        <div class="diag wide" data-diag="d6">
           <div class="diag-bar">
-            <span class="diag-cap">Vendor-neutral bus: swap APIs or MCP connectors freely while keeping one corpus.jsonl</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+            <span class="diag-cap">Source-to-record mapping: any connector outputs the same 8 fields for corpus.jsonl</span>
+            <button type="button" class="btn sm diag-toggle" data-target="d6" aria-pressed="false">Pause</button>
           </div>
-          <svg viewBox="0 0 680 166" role="img" aria-label="Multiple social data connectors feeding a normalized post adapter into corpus.jsonl">
-            <rect x="10" y="14" width="168" height="28" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="94" y="32" text-anchor="middle" fill="var(--ink)" font-size="10.5">YouTube Data API v3</text>
-            <rect x="10" y="48" width="168" height="28" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="94" y="66" text-anchor="middle" fill="var(--ink)" font-size="10.5">X API v2</text>
-            <rect x="10" y="82" width="168" height="28" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="94" y="100" text-anchor="middle" fill="var(--ink)" font-size="10.5">TubeAlfred / Klint MCP</text>
-            <rect x="10" y="116" width="168" height="28" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="94" y="134" text-anchor="middle" fill="var(--ink)" font-size="10.5">Manual paste / CSV</text>
-
-            <path d="M182 28 L244 76 M182 62 L244 80 M182 96 L244 86 M182 130 L244 92" stroke="var(--accent)" stroke-width="1.6" class="m-dash svg-anim"/>
-
-            <rect x="248" y="44" width="174" height="78" rx="9" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
-            <text x="335" y="74" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">Normalizer</text>
-            <text x="335" y="94" text-anchor="middle" fill="var(--ink-soft)" font-size="10">Same 8 JSON fields</text>
-            <text x="335" y="110" text-anchor="middle" fill="var(--ink-faint)" font-size="9.5">Respects API rate limits</text>
-
-            <path d="M426 83 L474 83" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-
-            <rect x="478" y="44" width="192" height="78" rx="9" fill="var(--surface-2)" stroke="var(--green)"/>
-            <text x="574" y="74" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">Your Discovery Loop</text>
-            <text x="574" y="94" text-anchor="middle" fill="var(--ink-soft)" font-size="10">Outlier math + corpus.jsonl</text>
-            <text x="574" y="110" text-anchor="middle" fill="var(--ink-faint)" font-size="9.5">Zero vendor lock-in</text>
-          </svg>
+          <div class="d6-grid">
+            <div class="d6-sources">
+              <div class="d6-box">
+                <div class="d6-title">YouTube Data API v3 (Official API)</div>
+                <div class="d6-fields">
+                  <span class="d6-f m-acc">id</span>
+                  <span class="d6-f m-grn">statistics.viewCount</span>
+                  <span class="d6-f m-alt">snippet.channelTitle</span>
+                  <span class="d6-f">snippet.title</span>
+                </div>
+              </div>
+              <div class="d6-box">
+                <div class="d6-title">Manual paste / CSV (or X API v2 / TubeAlfred / Klint MCP)</div>
+                <div class="d6-fields">
+                  <span class="d6-f m-acc">post_url</span>
+                  <span class="d6-f m-grn">views</span>
+                  <span class="d6-f m-alt">creator_handle</span>
+                  <span class="d6-f">hook_text</span>
+                </div>
+              </div>
+            </div>
+            <div class="d6-box norm vis-anim vis-pulse">
+              <div class="d6-title">One normalized post record (Zero vendor lock-in)</div>
+              <div class="d6-fields">
+                <span class="d6-f m-acc">id</span>
+                <span class="d6-f m-acc">url</span>
+                <span class="d6-f">platform</span>
+                <span class="d6-f">format</span>
+                <span class="d6-f m-grn">views</span>
+                <span class="d6-f m-grn">creator_median</span>
+                <span class="d6-f m-grn">outlier_x</span>
+                <span class="d6-f m-alt">hook</span>
+              </div>
+              <p class="diag-note">Swap data sources anytime without losing a single judgment in <code>corpus.jsonl</code>.</p>
+            </div>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -1281,38 +1517,41 @@ console.log(JSON.stringify(outliers.slice(0, 10), null, 2));</code></pre>
         <p class="why">Discovery is only Layer 1 of the factory. Once a proven outlier earns a Yes in <code>corpus.jsonl</code>, three downstream layers turn it into finished work: Scripting (Layer 2), Production (Layer 3), and Distribution (Layer 4). Each layer feeds the next, so a bad idea at Layer 1 produces a polished video nobody watches, and skipping human approval gates lets off-brand posts publish themselves.</p>
         <div class="def-note"><strong>New term: Human approval gate.</strong> A mandatory pause between layers where a person approves the idea, script, cut, or publish queue before the next agent runs. Never auto-publish without a human check.</div>
 
-        <div class="diag" data-diag="d7">
+        <div class="diag wide" data-diag="d7">
           <div class="diag-bar">
-            <span class="diag-cap">The 4-layer factory: Layer 1 (Discovery) is the foundation; human gates sit between every handoff</span>
-            <button type="button" class="btn ghost sm diag-toggle" aria-pressed="false">Pause</button>
+            <span class="diag-cap">4-layer storyboard: what each layer produces (top) and the human approval gate (bottom)</span>
+            <button type="button" class="btn sm diag-toggle" data-target="d7" aria-pressed="false">Pause</button>
           </div>
-          <svg viewBox="0 0 680 146" role="img" aria-label="Four-layer content factory pipeline from Discovery to Scripting to Production to Distribution with human gates">
-            <rect x="8" y="24" width="136" height="72" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="76" y="52" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">1. Discovery</text>
-            <text x="76" y="72" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">Outliers + corpus.jsonl</text>
-            <path d="M148 60 L176 60" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-            <circle cx="162" cy="60" r="8" fill="var(--bg)" stroke="var(--green)" stroke-width="1.6" class="m-pulse svg-anim"/>
-            <text x="162" y="114" text-anchor="middle" fill="var(--green)" font-size="9">Gate 1</text>
-
-            <rect x="180" y="24" width="136" height="72" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="248" y="52" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">2. Scripting</text>
-            <text x="248" y="72" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">Your spin + voice</text>
-            <path d="M320 60 L348 60" stroke="var(--green)" stroke-width="2" class="m-dash svg-anim"/>
-            <circle cx="334" cy="60" r="8" fill="var(--bg)" stroke="var(--green)" stroke-width="1.6"/>
-            <text x="334" y="114" text-anchor="middle" fill="var(--green)" font-size="9">Gate 2</text>
-
-            <rect x="352" y="24" width="136" height="72" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="420" y="52" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">3. Production</text>
-            <text x="420" y="72" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">Film / edit / render</text>
-            <path d="M492 60 L520 60" stroke="var(--clay)" stroke-width="2" class="m-dash svg-anim"/>
-            <circle cx="506" cy="60" r="8" fill="var(--bg)" stroke="var(--clay)" stroke-width="1.6"/>
-            <text x="506" y="114" text-anchor="middle" fill="var(--clay)" font-size="9">Gate 3</text>
-
-            <rect x="524" y="24" width="148" height="72" rx="8" fill="var(--surface-2)" stroke="var(--line-strong)"/>
-            <text x="598" y="52" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">4. Distribution</text>
-            <text x="598" y="72" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">Schedule + measure</text>
-            <text x="340" y="136" text-anchor="middle" fill="var(--ink-faint)" font-size="10">This workshop builds Layer 1 in full; Layers 2 to 4 are a map for what comes next</text>
-          </svg>
+          <div class="d7-grid">
+            <div class="d7-col active vis-anim vis-pulse">
+              <span class="d7-lane">Layer 1 · Built here</span>
+              <span class="d7-stage">Discovery</span>
+              <span>Find creator-baseline outliers and record taste.</span>
+              <span class="d7-art">corpus.jsonl</span>
+              <span class="d7-gate g">Gate 1: Yes/No + 1-sentence reason</span>
+            </div>
+            <div class="d7-col">
+              <span class="d7-lane">Layer 2 · Next</span>
+              <span class="d7-stage">Scripting</span>
+              <span>Adapt the angle in your own voice and format.</span>
+              <span class="d7-art">scripts/&lt;id&gt;.md</span>
+              <span class="d7-gate g">Gate 2: Verify voice &amp; facts</span>
+            </div>
+            <div class="d7-col">
+              <span class="d7-lane">Layer 3 · Next</span>
+              <span class="d7-stage">Production</span>
+              <span>Film, edit, caption, and render the asset.</span>
+              <span class="d7-art">renders/&lt;id&gt;.mp4</span>
+              <span class="d7-gate c">Gate 3: Watch full cut</span>
+            </div>
+            <div class="d7-col">
+              <span class="d7-lane">Layer 4 · Next</span>
+              <span class="d7-stage">Distribution</span>
+              <span>Schedule, publish, and log real results.</span>
+              <span class="d7-art">publish-queue/</span>
+              <span class="d7-gate r">Gate 4: One-way door sign-off</span>
+            </div>
+          </div>
         </div>
 
         <div class="table-wrap">
