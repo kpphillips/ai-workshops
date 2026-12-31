@@ -12,6 +12,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.kpphillips.com/ai-workshops/code-to-video-workshop/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kpphillips.com/ai-workshops/earning-write-access-workshop/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.kpphillips.com/ai-workshops/claude-5.6-workshop/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
